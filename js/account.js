@@ -92,7 +92,7 @@
       const mobile = ($("#loginMobile")?.value || "").trim();
       const pin = $("#loginPin")?.value || "";
 
-      if (!role) return say(bn ? "আপনার ভূমিকা নির্বাচন করুন।" : "Please select your role.", "err");
+      if (!role) return say(bn ? "আপনার ভূমিকা বেছে নিন।" : "Please select your role.", "err");
       if (!/^\+?[0-9\s-]{10,}$/.test(mobile))
         return say(bn ? "সঠিক মোবাইল নম্বর দিন।" : "Enter a valid mobile number.", "err");
       if (!/^\d{4}$/.test(pin))
@@ -100,7 +100,7 @@
 
       const meta = roleMeta(role);
       if (!meta || meta.tier !== "external")
-        return say(bn ? "এই ভূমিকা এখানে সাইন ইন করতে পারে না।" : "This role cannot sign in here.", "err");
+        return say(bn ? "এই ভূমিকা দিয়ে এখানে প্রবেশ করা যায় না।" : "This role cannot sign in here.", "err");
 
       let approved = false;
       try {
@@ -111,7 +111,7 @@
       if (!approved) {
         return say(
           bn
-            ? "এই অ্যাকাউন্ট এখনো অনুমোদিত নয় — রেজিস্ট্রেশন জমা দিন, অ্যাডমিন অনুমোদনের পর সাইন ইন করতে পারবেন।"
+            ? "এই হিসাব এখনো অনুমোদিত হয়নি — নিবন্ধন জমা দিন, প্রশাসকের অনুমোদনের পর প্রবেশ করতে পারবেন।"
             : "This account is not approved yet — submit a registration; you can sign in once an administrator approves it.",
           "err"
         );
@@ -120,7 +120,7 @@
       sessionStorage.setItem("stflAuthed", "1");
       sessionStorage.setItem("stflRole", role);
       sessionStorage.setItem("stflScope", meta.scope);
-      say(bn ? "সাইন ইন সফল ✓ সাইটে ফিরে যাচ্ছে…" : "Signed in ✓ Returning to the site…", "ok");
+      say(bn ? "প্রবেশ সফল ✓ সাইটে ফিরে যাচ্ছে…" : "Signed in ✓ Returning to the site…", "ok");
       setTimeout(() => { location.href = "index.html#stfl-house"; }, 700);
     };
   }
@@ -152,23 +152,23 @@
       if (!name) return say(bn ? "পূর্ণ নাম লিখুন।" : "Please enter your full name.", "err");
       if (!/^\+?[0-9\s-]{10,}$/.test(mobile))
         return say(bn ? "সঠিক মোবাইল নম্বর দিন।" : "Enter a valid mobile number.", "err");
-      if (!role) return say(bn ? "আপনার ভূমিকা নির্বাচন করুন।" : "Please select your role.", "err");
+      if (!role) return say(bn ? "আপনার ভূমিকা বেছে নিন।" : "Please select your role.", "err");
       if (isInternal(role)) {
         return say(
           bn
-            ? `${role.toUpperCase()} একটি অভ্যন্তরীণ পদ — সোহেলতাসনীম ফাউন্ডেশন নিয়োগ দেয়, নিজে রেজিস্টার করা যায় না।`
+            ? `${role.toUpperCase()} একটি অভ্যন্তরীণ পদ — সোহেলতাসনীম ফাউন্ডেশন নিয়োগ দেয়, নিজে নিবন্ধন করা যায় না।`
             : `${role.toUpperCase()} is an internal position — assigned by SohaelTasneem Foundation, not self-registered.`,
           "err"
         );
       }
       if (!isExternal(role))
-        return say(bn ? "অবৈধ ভূমিকা।" : "Invalid role selected.", "err");
+        return say(bn ? "ভূমিকা সঠিক নয়।" : "Invalid role selected.", "err");
       if (!/^\d{4}$/.test(pin))
         return say(bn ? "পিন ৪ ডিজিটের হতে হবে।" : "PIN must be exactly 4 digits.", "err");
       if (pin !== pin2)
         return say(bn ? "পিন মিলছে না।" : "PINs do not match.", "err");
       if (!terms)
-        return say(bn ? "শর্তাবলী মেনে নিন।" : "Please accept the terms to continue.", "err");
+        return say(bn ? "এগিয়ে যেতে শর্তাবলি মেনে নিন।" : "Please accept the terms to continue.", "err");
 
       try {
         const users = JSON.parse(localStorage.getItem("stflUsers") || "[]");
@@ -187,7 +187,7 @@
 
       say(
         bn
-          ? "জমা হয়েছে ✓ প্রশাসনিক অনুমোদনের অপেক্ষায়। অনুমোদনের পর সাইন ইন করতে পারবেন।"
+          ? "জমা হয়েছে ✓ প্রশাসনিক অনুমোদনের অপেক্ষায়। অনুমোদনের পর প্রবেশ করতে পারবেন।"
           : "Submitted ✓ Awaiting administrative approval. You can sign in once approved.",
         "ok"
       );

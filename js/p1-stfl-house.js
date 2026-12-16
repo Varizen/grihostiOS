@@ -223,18 +223,18 @@
     if (sec) sec.classList.toggle("unlocked", authed);
 
     const signedInLabel = (bn ? "লগআউট (" : "Logout (") + role.toUpperCase() + ")";
-    const signInLabel = bn ? "লগইন" : "Login";
+    const signInLabel = bn ? "প্রবেশ" : "Login";
     if (headerBtn) headerBtn.textContent = authed ? signedInLabel : signInLabel;
     if (footBtn) footBtn.textContent = authed ? signedInLabel : (bn ? "সাইন ইন →" : "Sign In →");
 
     if (status) {
       if (authed) {
         status.textContent = bn
-          ? `${role.toUpperCase()} হিসেবে সাইন ইন — রুম ম্যাপ ও টেন্যান্ট ডেস্ক আনলক হয়েছে।`
+          ? `${role.toUpperCase()} হিসেবে প্রবেশ করেছেন — ঘরচিত্র ও ভাড়াটে ডেস্ক খুলে গেছে।`
           : `Signed in as ${role.toUpperCase()} — Room Map & Tenant Desk unlocked.`;
       } else {
         status.textContent = bn
-          ? "আপনার ভাড়াটিয়া তথ্য, চুক্তি, ইউটিলিটি লেজার ও ভাড়ার রসিদ পরিচালনা করতে সাইন ইন করুন।"
+          ? "আপনার ভাড়াটে তথ্য, চুক্তি, ইউটিলিটি লেজার ও ভাড়ার রসিদ দেখতে প্রবেশ করুন।"
           : "Sign in to manage your tenancy, agreements, utility ledger and rent receipts.";
       }
     }

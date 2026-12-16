@@ -19,9 +19,18 @@
     activeRuralZone: "agri"
   };
 
+  // Bangla digits, declared before anything that formats a number.
+  const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  const bnNumRaw = (v) => String(v).replace(/[0-9]/g, (d) => BN_DIGITS[+d]);
+
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
-  const fmt = (n) => "৳" + Number(n).toLocaleString("en-IN");
+
+  const fmtRaw = (n) => "৳" + Number(n).toLocaleString("en-IN");
+  // In Bengali mode every figure on the page uses Bangla numerals, money included,
+  // so a price never sits beside a Bengali count in two different scripts.
+  const fmt = (n) => (state.lang === "bn" ? bnNumRaw(fmtRaw(n)) : fmtRaw(n));
+  const bnNum = (v) => bnNumRaw(v);
 
   function applyLang(lang) {
     state.lang = lang;
@@ -51,6 +60,7 @@
     renderCircularLoops();
     renderPortal();
     renderMates();
+    renderCalc();
   }
 
   /* ------------------------------------------------------------------
@@ -109,7 +119,7 @@
 
   function renderHouses() {
     const bn = state.lang === "bn";
-    const pillRoom = (v) => bn ? ({ single: "সিঙ্গেল", double: "ডাবল", shared_bed: "শেয়ার্ড বেড" }[v] || v) : v;
+    const pillRoom = (v) => bn ? ({ single: "সিঙ্গেল রুম", double: "ডাবল রুম", shared_bed: "শেয়ার্ড বেড" }[v] || v) : v;
     const pillBed = (v) => bn ? ({ single: "সিঙ্গেল বেড", double: "ডাবল বেড", bunk: "বাঙ্ক বেড" }[v] || v) : `${v} bed`;
     const pillBath = (v) => bn ? ({ attached: "সংযুক্ত বাথ", shared: "শেয়ার্ড বাথ" }[v] || v) : `${v} bath`;
     const pillGender = (v) => bn ? ({ any: "যেকোনো", female: "মহিলা", male: "পুরুষ" }[v] || v) : v;
@@ -131,19 +141,19 @@
             const pwr = state.lang === "bn" ? h.condition_power_bn : h.condition_power_en;
             const wat = state.lang === "bn" ? h.condition_water_bn : h.condition_water_en;
             const net = state.lang === "bn" ? h.condition_internet_bn : h.condition_internet_en;
-            const depText = h.deposit === 0 ? (state.lang === "bn" ? "জিরো-ডিপোজিট" : "৳0 Deposit") : `${fmt(h.deposit)} Escrow`;
+            const depText = h.deposit === 0 ? (state.lang === "bn" ? "জামানতহীন" : "৳0 Deposit") : `${fmt(h.deposit)} ${state.lang === "bn" ? "অছি" : "Escrow"}`;
 
             return `
             <article class="house-card">
               <div class="house-media">
                 <img src="${h.image}" alt="${title}" loading="lazy" />
                 <div class="house-badges">
-                  <span class="badge badge-green">Eco ${h.ecoScore}/100</span>
+                  <span class="badge badge-green">${bn ? "পরিবেশ" : "Eco"} ${bn ? bnNum(h.ecoScore) : h.ecoScore}${bn ? "/১০০" : "/100"}</span>
                   <span class="badge badge-amber">${depText}</span>
                 </div>
               </div>
               <div class="house-body">
-                <div style="font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;">${zone} • ${h.bedsLeft} ${D.i18n[state.lang].bedsOpen || "beds open"}</div>
+                <div style="font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;">${zone} • ${bn ? bnNum(h.bedsLeft) : h.bedsLeft} ${D.i18n[state.lang].bedsOpen || "beds open"}</div>
                 <h3 style="margin:4px 0;font-family:var(--font-display);font-size:17px;">${title}</h3>
                 <div class="spec-pills">
                   <span class="spec-pill">${pillRoom(h.room_type)}</span>
@@ -156,23 +166,22 @@
                   ⚡ ${pwr} · 💧 ${wat} · 🌐 ${net}
                 </div>
                 <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);">
-                  <div>
-                    <strong style="font-size:18px;">${fmt(h.rent_monthly)}</strong>
-                    <span style="font-size:11px;color:var(--muted);"> + ${fmt(h.service_fee)} fee</span>
+                  <div style="min-width:0;">
+                    <strong style="font-size:18px;white-space:nowrap;display:block;">${fmt(h.rent_monthly)}</strong>
+                    <span style="font-size:11px;color:var(--muted);white-space:nowrap;display:block;">+ ${fmt(h.service_fee)} ${bn ? "সেবা" : "fee"}</span>
                   </div>
                   <button type="button" class="btn btn-plum btn-sm" data-open="${h.id}">
-                    ${state.lang === "bn" ? "বিস্তারিত ও বুক" : "Inspect & Book"}
+                    ${state.lang === "bn" ? "বিস্তারিত দেখুন ও বুক করুন" : "Inspect & Book"}
                   </button>
                 </div>
               </div>
             </article>`;
           })
           .join("")
-      : `<div style="grid-column:1/-1;padding:32px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">No matching units found.</div>`;
+      : `<div style="grid-column:1/-1;padding:32px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">${bn ? "এই শর্তে কোনো ইউনিট পাওয়া যায়নি।" : "No matching units found."}</div>`;
 
     renderCoverageMap();
   }
-
   /* A3 Itemized Checkout Drawer + P3 Honest Conditions */
   function openCheckoutDrawer(id) {
     const h = D.houses.find((x) => x.id === id);
@@ -205,44 +214,44 @@
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;font-size:13px;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
             <div>
-              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Lease Term</label>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">${state.lang === "bn" ? "চুক্তির মেয়াদ" : "Lease Term"}</label>
               <select id="dTerm" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);">
-                <option value="1" ${leaseMonths === 1 ? "selected" : ""}>1 Month</option>
-                <option value="3" ${leaseMonths === 3 ? "selected" : ""}>3 Months</option>
-                <option value="6" ${leaseMonths === 6 ? "selected" : ""}>6 Months</option>
-                <option value="12" ${leaseMonths === 12 ? "selected" : ""}>12 Months</option>
+                <option value="1" ${leaseMonths === 1 ? "selected" : ""}>${state.lang === "bn" ? "১ মাস" : "1 Month"}</option>
+                <option value="3" ${leaseMonths === 3 ? "selected" : ""}>${state.lang === "bn" ? "৩ মাস" : "3 Months"}</option>
+                <option value="6" ${leaseMonths === 6 ? "selected" : ""}>${state.lang === "bn" ? "৬ মাস" : "6 Months"}</option>
+                <option value="12" ${leaseMonths === 12 ? "selected" : ""}>${state.lang === "bn" ? "১২ মাস" : "12 Months"}</option>
               </select>
             </div>
             <div>
-              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Payment Timing</label>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">${state.lang === "bn" ? "পরিশোধের সময়" : "Payment Timing"}</label>
               <select id="dPayMode" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);">
-                <option value="now" ${payMode === "now" ? "selected" : ""}>Pay Now (Full)</option>
-                <option value="later" ${payMode === "later" ? "selected" : ""}>Pay Later (৳1,000 Hold)</option>
+                <option value="now" ${payMode === "now" ? "selected" : ""}>${state.lang === "bn" ? "এখনই পরিশোধ (সম্পূর্ণ)" : "Pay Now (Full)"}</option>
+                <option value="later" ${payMode === "later" ? "selected" : ""}>পরে পরিশোধ (৳১,০০০ অগ্রিম)</option>
               </select>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Monthly Rent</span><strong>${fmt(h.rent_monthly)}</strong></div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Security Deposit (Escrow)</span><strong>${fmt(h.deposit)}</strong></div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Service Fee (Exact DPDC/WASA/Fiber)</span><strong>${fmt(h.service_fee)}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${state.lang === "bn" ? "মাসিক ভাড়া" : "Monthly Rent"}</span><strong>${fmt(h.rent_monthly)}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${state.lang === "bn" ? "জামানত (অছি)" : "Security Deposit (Escrow)"}</span><strong>${fmt(h.deposit)}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>${state.lang === "bn" ? "সেবা ফি (DPDC/ওয়াসা/ফাইবার)" : "Service Fee (Exact DPDC/WASA/Fiber)"}</span><strong>${fmt(h.service_fee)}</strong></div>
           <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);font-size:16px;">
-            <strong>Due Now</strong><strong style="color:var(--green);">${fmt(dueNow)}</strong>
+            <strong>${state.lang === "bn" ? "এখন দিতে হবে" : "Due Now"}</strong><strong style="color:var(--green);">${fmt(dueNow)}</strong>
           </div>
-          ${deferred > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px;"><span>Due Before Move-In</span><span>${fmt(deferred)}</span></div>` : ""}
+          ${deferred > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px;"><span>${state.lang === "bn" ? "ওঠার আগে বাকি" : "Due Before Move-In"}</span><span>${fmt(deferred)}</span></div>` : ""}
         </div>
 
         <form id="dBookForm" style="display:grid;gap:9px;">
-          <input type="text" required placeholder="Full Name / আপনার নাম" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);" />
+          <input type="text" required placeholder="আপনার পূর্ণ নাম" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);" />
           <input type="tel" required placeholder="+880 1XXX-XXXXXX" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);" />
           <select style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);">
-            <option>bKash (SSLCommerz)</option>
-            <option>Nagad (SSLCommerz)</option>
-            <option>Visa / Mastercard</option>
+            <option>বিকাশ (SSLCommerz)</option>
+            <option>নগদ (SSLCommerz)</option>
+            <option>ভিসা / মাস্টারকার্ড</option>
           </select>
           <label style="display:flex;gap:8px;align-items:center;font-size:12px;cursor:pointer;">
             <input type="checkbox" required />
-            <span>I have read &amp; agree to the statutory BD lease terms (e-Sign Consent).</span>
+            <span>${state.lang === "bn" ? "আমি বাংলাদেশের statutory ভাড়াচুক্তির শর্তাবলি পড়েছি ও মেনে নিচ্ছি (ই-স্বাক্ষর সম্মতি)।" : "I have read &amp; agree to the statutory BD lease terms (e-Sign Consent)."}</span>
           </label>
-          <button type="submit" class="btn btn-green" style="width:100%;">Confirm &amp; Issue SHA-256 Receipt</button>
+          <button type="submit" class="btn btn-green" style="width:100%;">${state.lang === "bn" ? "নিশ্চিত করুন ও SHA-256 রসিদ দিন" : "Confirm &amp; Issue SHA-256 Receipt"}</button>
         </form>`;
 
       $("#closeDrawer").onclick = () => $("#drawer").classList.remove("open");
@@ -254,9 +263,9 @@
         $("#drawerBody").innerHTML = `
           <div style="text-align:center;padding:36px 12px;">
             <div style="font-size:48px;">✅</div>
-            <h2 style="font-family:var(--font-display);">Booking &amp; Receipt Issued</h2>
-            <p style="color:var(--muted);font-size:13px;">Receipt ID: <strong>${ref}</strong><br/>Hash: sha256:9f4b2c...a17e</p>
-            <button type="button" class="btn btn-plum" onclick="document.getElementById('drawer').classList.remove('open')">Done</button>
+            <h2 style="font-family:var(--font-display);">${state.lang === "bn" ? "বুকিং সম্পন্ন ও রসিদ দেওয়া হয়েছে" : "Booking &amp; Receipt Issued"}</h2>
+            <p style="color:var(--muted);font-size:13px;">${state.lang === "bn" ? "রসিদ নম্বর" : "Receipt ID"}: <strong>${ref}</strong><br/>Hash: sha256:9f4b2c...a17e</p>
+            <button type="button" class="btn btn-plum" onclick="document.getElementById('drawer').classList.remove('open')">${state.lang === "bn" ? "সম্পন্ন" : "Done"}</button>
           </div>`;
       };
     }
@@ -271,7 +280,10 @@
       .map((m) => {
         const diff = Math.abs(m.vec[0] - v[0]) + Math.abs(m.vec[1] - v[1]) + Math.abs(m.vec[2] - v[2]);
         const pct = Math.max(55, Math.round(100 - diff / 3.2));
-        return `<div class="mate-row"><div><strong>${m.name}</strong><div style="font-size:12px;color:var(--muted);">${m.role} • ${m.house}</div></div><span class="mate-score">${pct}%</span></div>`;
+        const nm = state.lang === "bn" ? (m.name_bn || m.name) : m.name;
+        const rl = state.lang === "bn" ? (m.role_bn || m.role) : m.role;
+        const hs = state.lang === "bn" ? (m.house_bn || m.house) : m.house;
+        return `<div class="mate-row"><div><strong>${nm}</strong><div style="font-size:12px;color:var(--muted);">${rl} • ${hs}</div></div><span class="mate-score">${pct}%</span></div>`;
       })
       .join("");
   }
@@ -441,8 +453,8 @@
             <span class="portal-status ok">${t.portalLogged}</span>
           </div>
           <ul class="portal-log">
-            <li><span class="portal-dot"></span><div><strong>${state.lang === "bn" ? "সোলার ইনভার্টার পরিদর্শন" : "Solar inverter inspection"}</strong><small>${state.lang === "bn" ? "আগামীকাল · সকাল ১১:০০ — ২৬ ঘণ্টা আগে নোটিশ" : "Tomorrow · 11:00 AM — 26h advance notice"}</small></div></li>
-            <li><span class="portal-dot"></span><div><strong>${state.lang === "bn" ? "বাড়িওয়ালাকে প্রবেশ অনুমতি" : "Entry granted to landlord"}</strong><small>${state.lang === "bn" ? "২৬ নভে · বিকাল ৩:১০ — অ্যাপে স্বীকৃত" : "26 Nov · 3:10 PM — tenant acknowledged in-app"}</small></div></li>
+            <li><span class="portal-dot"></span><div><strong>${state.lang === "bn" ? "সৌর ইনভার্টার পরিদর্শন" : "Solar inverter inspection"}</strong><small>${state.lang === "bn" ? "আগামীকাল · সকাল ১১:০০ — ২৬ ঘণ্টা আগে নোটিশ" : "Tomorrow · 11:00 AM — 26h advance notice"}</small></div></li>
+            <li><span class="portal-dot"></span><div><strong>${state.lang === "bn" ? "বাড়িওয়ালাকে প্রবেশের অনুমতি" : "Entry granted to landlord"}</strong><small>${state.lang === "bn" ? "২৬ নভে · বিকাল ৩:১০ — অ্যাপে স্বীকৃত" : "26 Nov · 3:10 PM — tenant acknowledged in-app"}</small></div></li>
           </ul>
         </div>`;
     }
@@ -461,8 +473,10 @@
     const bn = state.lang === "bn";
     const dict = D.i18n[state.lang];
     const acres = Number($("#estateAcres")?.value || 10);
-    const zAcres = ((acres * z.pct) / 100).toFixed(2);
-    const zBigha = (zAcres * 3.025).toFixed(1);
+    const zAcresRaw = ((acres * z.pct) / 100).toFixed(2);
+    const zBighaRaw = (Number(zAcresRaw) * 3.025).toFixed(1);
+    const zAcres = bn ? bnNum(zAcresRaw) : zAcresRaw;
+    const zBigha = bn ? bnNum(zBighaRaw) : zBighaRaw;
     const title = bn ? z.title_bn : z.title_en;
     const summary = bn ? z.summary_bn : z.summary_en;
     const items = bn && z.items_bn ? z.items_bn : z.items;
@@ -493,14 +507,25 @@
     const acres = Number($("#estateAcres").value) || 10;
     const acreWord = dict.ruralAcres || "Acres";
     const bighaWord = dict.ruralBigha || "Bigha";
-    $("#acresVal").textContent = acres + " " + acreWord + " (" + (acres * 3.025).toFixed(1) + " " + bighaWord + ")";
+    $("#acresVal").textContent = (bn ? bnNum(acres) : acres) + " " + acreWord + " (" + (bn ? bnNum((acres * 3.025).toFixed(1)) : (acres * 3.025).toFixed(1)) + " " + bighaWord + ")";
 
     // keep the zone-tile metric line in sync with the estate size
     $$("[data-zone-area]").forEach((el) => {
       const z = D.ruralZones[el.dataset.zoneArea];
       if (!z) return;
       const a = ((acres * z.pct) / 100).toFixed(2);
-      el.textContent = `${a} ${acreWord}`;
+      el.textContent = `${bn ? bnNum(a) : a} ${acreWord}`;
+    });
+
+    // stream counts and zone percentages must follow the active language,
+    // otherwise the English view keeps Bengali numerals
+    $$("[data-zone-streams]").forEach((el) => {
+      const n = (D.ruralZones[el.dataset.zoneStreams]?.items || []).length;
+      el.textContent = bn ? bnNum(n) : String(n);
+    });
+    $$("[data-zone-pct]").forEach((el) => {
+      el.textContent = el.dataset.zonePct.split("+")
+        .map((v) => `${bn ? bnNum(v) : v}%`).join(" + ");
     });
     $("#scheduleBody").innerHTML = D.landSchedule
       .map((row) => {
@@ -509,8 +534,8 @@
         return `
         <tr>
           <td><strong>${bn ? row.zone_bn : row.zone}</strong></td>
-          <td><strong>${row.pct}%</strong></td>
-          <td>${a} ${bn ? "একর" : "ac"} (${b} ${bn ? "বিঘা" : "bigha"})</td>
+          <td><strong>${bn ? bnNum(row.pct) : row.pct}%</strong></td>
+          <td>${bn ? bnNum(a) : a} ${bn ? "একর" : "ac"} (${bn ? bnNum(b) : b} ${bn ? "বিঘা" : "bigha"})</td>
           <td>${bn ? row.purpose_bn : row.purpose}</td>
           <td><span class="spec-pill">${bn ? row.buffer_bn : row.buffer}</span></td>
         </tr>`;
