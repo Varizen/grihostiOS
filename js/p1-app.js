@@ -646,15 +646,29 @@
       $$("#paletteBar .pal-dot").forEach((x) => x.classList.toggle("active", x === d));
     });
 
-    const savedLogo = localStorage.getItem("p1_logo") || "dark-text-logo-on-light.png";
+    // Only these five wordmarks are offered in the header picker. A visitor who
+    // previously chose a retired option still has it cached in localStorage, so
+    // validate the saved value and fall back rather than leaving a blank select.
+    const LOGO_CHOICES = [
+      "colored-text-logo-on-light.png",
+      "dark-text-logo-on-light.png",
+      "light-text-logo-on-light.png",
+      "light-emblem-logo-on-light.png",
+      "light-emblem2-logo-on-light.png"
+    ];
+    const DEFAULT_LOGO = "dark-text-logo-on-light.png";
+
+    const cachedLogo = localStorage.getItem("p1_logo");
+    const savedLogo = LOGO_CHOICES.includes(cachedLogo) ? cachedLogo : DEFAULT_LOGO;
+    if (cachedLogo && !LOGO_CHOICES.includes(cachedLogo)) {
+      try { localStorage.setItem("p1_logo", DEFAULT_LOGO); } catch (_) { /* storage blocked */ }
+    }
     // Footer sits on a dark plum surface: map light-surface assets to their light/white counterpart.
     const FOOTER_LOGO_MAP = {
-      "logo-on-light.png": "logo-white.png",
       "colored-text-logo-on-light.png": "logo-white.png",
       "dark-text-logo-on-light.png": "logo-white.png",
       "light-emblem-logo-on-light.png": "logo-white.png",
       "light-emblem2-logo-on-light.png": "logo-white.png",
-      "logo-on-dark.png": "logo-white.png",
       "logo-white.png": "logo-white.png"
     };
     function footerSrc(file) {
