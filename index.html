@@ -72,6 +72,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#explore" data-i18n="navExplore">ঘর খুঁজুন</a>
       <a href="#match" data-i18n="navMatch">রুমমেট ম্যাচ</a>
+      <a href="#calc" data-i18n="navCalc">ভাড়া হিসাব</a>
       <a href="#yield" data-i18n="navYield">লভ্যাংশ হিসাব</a>
       <a href="#rural-ecosystem" data-i18n="navRural">খামার ও উৎপাদন</a>
       <a href="#portal" data-i18n="navPortal">রেসিডেন্ট ওএস</a>
@@ -183,6 +184,27 @@
           </div>
           <div id="portalBody"></div>
         </div>
+      </div>
+
+      <!-- All-In Rent & Move-In Calculator -->
+      <div id="calc" class="panel" style="margin-top:18px;">
+        <h2 class="sec-title" style="font-size:26px;" data-i18n="calcTitle">All-In Rent &amp; Move-In</h2>
+        <p class="sec-sub" style="margin:6px 0 0;" data-i18n="calcSub">
+          One rent, nothing hidden. Pick a unit and see the exact monthly cost and what it takes to move in today.
+        </p>
+
+        <div class="calc-controls">
+          <label class="calc-field">
+            <span data-i18n="calcUnit">Unit</span>
+            <select id="calcUnit"></select>
+          </label>
+          <div class="calc-addons" id="calcAddons">
+            <label class="calc-chip"><input type="checkbox" id="calcAc" /> <span data-i18n="calcAc">Add AC</span></label>
+            <label class="calc-chip"><input type="checkbox" id="calcBath" /> <span data-i18n="calcBath">Add private bath</span></label>
+          </div>
+        </div>
+
+        <div id="calcBody"></div>
       </div>
     </section>
 

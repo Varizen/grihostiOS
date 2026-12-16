@@ -13,6 +13,9 @@
     zeroDepOnly: false,
     portalTab: "key",
     rentPaid: false,
+    calcUnit: "",
+    calcAc: false,
+    calcBath: false,
     activeRuralZone: "agri"
   };
 
@@ -296,6 +299,97 @@
     $("#outY").textContent = Y.toFixed(1) + "%";
   }
 
+  /* ------------------------------------------------------------------
+     All-In Rent & Move-In Calculator
+     Backs the hero promise: one rent, no hidden costs. Reads the live
+     house dataset so the numbers can never drift from the listings.
+     ------------------------------------------------------------------ */
+  const UTILITY_CAP = 0.10;   // GWD split is capped at 10% of base rent
+  const AC_RATE = 0.12;       // AC surcharge on base rent
+  const BATH_RATE = 0.08;     // private-bath surcharge on base rent
+
+  function calcFor(house, addAc, addBath) {
+    const base = house.rent_monthly;
+    const service = house.service_fee || 0;
+    const util = Math.round(base * UTILITY_CAP);
+    const ac = addAc ? Math.round(base * AC_RATE) : 0;
+    const bath = addBath ? Math.round(base * BATH_RATE) : 0;
+    const monthly = base + service + util + ac + bath;
+    // a traditional Dhaka lease asks for 3 months up front (2 advance + 1 rent)
+    const traditional = monthly * 3;
+    const moveIn = monthly + (house.deposit || 0);
+    return { base, service, util, ac, bath, monthly, traditional, moveIn, saved: traditional - moveIn };
+  }
+
+  function renderCalc() {
+    const body = $("#calcBody");
+    const select = $("#calcUnit");
+    if (!body || !select) return;
+
+    const bn = state.lang === "bn";
+    const t = D.i18n[state.lang];
+
+    // rebuild the option labels on every pass so language switches take effect,
+    // while keeping whatever the visitor had chosen
+    if (!state.calcUnit) state.calcUnit = D.houses[0]?.id || "";
+    select.innerHTML = D.houses
+      .map((h) => `<option value="${h.id}">${bn ? h.title_bn : h.title_en}</option>`)
+      .join("");
+    select.value = state.calcUnit;
+
+    const house = D.houses.find((h) => h.id === state.calcUnit) || D.houses[0];
+    if (!house) return;
+
+    const acBox = $("#calcAc");
+    const bathBox = $("#calcBath");
+    if (acBox) { acBox.checked = state.calcAc; acBox.disabled = !house.aircond; }
+    if (bathBox) { bathBox.checked = state.calcBath; bathBox.disabled = house.bath === "attached"; }
+
+    const addAc = state.calcAc && house.aircond;
+    const addBath = state.calcBath && house.bath !== "attached";
+    const c = calcFor(house, addAc, addBath);
+
+    const rows = [
+      [t.calcBase, c.base],
+      [t.calcService, c.service],
+      [t.calcUtil, c.util]
+    ];
+    if (addAc) rows.push([t.calcAcAdd, c.ac]);
+    if (addBath) rows.push([t.calcBathAdd, c.bath]);
+
+    body.innerHTML = `
+      <div class="calc-hero">
+        <div>
+          <span class="portal-label">${t.calcMonthly}</span>
+          <div class="calc-amount">${fmt(c.monthly)}</div>
+        </div>
+        <span class="portal-status ok">${t.calcInclusive}</span>
+      </div>
+
+      <div class="calc-breakdown">
+        ${rows.map(([label, val]) => `
+          <div class="portal-row"><span class="portal-label">${label}</span><code>${fmt(val)}</code></div>
+        `).join("")}
+      </div>
+
+      <div class="calc-movein">
+        <div class="portal-row">
+          <span class="portal-label">${t.calcMoveInLabel}</span>
+          <strong class="portal-amount">${fmt(c.moveIn)}</strong>
+        </div>
+        <div class="portal-row">
+          <span class="portal-label">${t.calcDeposit}</span>
+          <code>${house.deposit > 0 ? fmt(house.deposit) : t.calcZeroDep}</code>
+        </div>
+        <div class="portal-row calc-saved">
+          <span class="portal-label">${t.calcSaved}</span>
+          <code>${fmt(Math.max(0, c.saved))}</code>
+        </div>
+      </div>
+
+      <p class="calc-note">${t.calcNote}</p>`;
+  }
+
   /* Resident OS Mini-Portal */
   function renderPortal() {
     const body = $("#portalBody");
@@ -497,6 +591,17 @@
     ["#rSleep", "#rWork", "#rSoc"].forEach((s) => $(s).addEventListener("input", renderMates));
     ["#yR0", "#yV0", "#yC", "#yN", "#yR", "#yU", "#yF", "#yM"].forEach((s) => $(s).addEventListener("input", calcYield));
 
+    $("#calcUnit").onchange = (e) => {
+      state.calcUnit = e.target.value;
+      // a new unit may not support the add-ons currently ticked
+      const h = D.houses.find((x) => x.id === state.calcUnit);
+      if (h && !h.aircond) state.calcAc = false;
+      if (h && h.bath === "attached") state.calcBath = false;
+      renderCalc();
+    };
+    $("#calcAc").onchange = (e) => { state.calcAc = e.target.checked; renderCalc(); };
+    $("#calcBath").onchange = (e) => { state.calcBath = e.target.checked; renderCalc(); };
+
     $("#portalTabs").onclick = (e) => {
       const b = e.target.closest(".chip");
       if (!b) return;
@@ -605,6 +710,7 @@
     applyLang(localStorage.getItem("p1_lang") === "en" ? "en" : "bn");
     renderMates();
     calcYield();
+    renderCalc();
     renderPortal();
     renderCircularLoops();
     renderLandSchedule();
