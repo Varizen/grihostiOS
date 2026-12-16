@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>GrihostiOS — On-Ground Manager Standard Operating Procedure (SOP) — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>GrihostiOS — On-Ground Manager Standard Operating Procedure (SOP)</h1>
+    <span class="g-coll-tag">Law &amp; Compliance</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: ../lcgc/05_ON_GROUND_MANAGER_SOP.md</p>
+  <article class="g-doc">
+<h1 id="grihostios-on-ground-manager-standard-operating-procedure-sop">GrihostiOS — On-Ground Manager Standard Operating Procedure (SOP)</h1>
+<h3 id="_1">মাঠপর্যায়ে বাড়িওয়ালার পক্ষে পরিচালনাকারীদের নির্দেশিকা — স্তরে স্তরে</h3>
+<blockquote>
+<p><strong>Umbrella:</strong> grihosti.xyz · <strong>Applies to:</strong> every person who manages, supervises, collects rent, inspects, or represents a landlord on the ground under GrihostiOS.
+<strong>Authority:</strong> the manager acts as the landlord's <strong>agent</strong> (Contract Act 1872 ss. 230, 238 — acts of the agent bind the landlord). Every action must therefore be one the landlord could lawfully do himself.
+<strong>Golden rule:</strong> <em>If it would be unlawful for the landlord to do it, it is unlawful for the manager to do it — and the landlord is liable for it.</em></p>
+</blockquote>
+<hr>
+<h2 id="layer-0-appointment-and-authority">LAYER 0 — Appointment and authority (নিয়োগ ও ক্ষমতা)</h2>
+<h3 id="01-before-the-first-day">0.1 Before the first day</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.1</td>
+<td>Sign the GrihostiOS <strong>Manager Appointment Letter</strong> (scope, properties, limits)</td>
+<td>Letter on file</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>Obtain the landlord's <strong>written authority</strong> — Power of Attorney or Letter of Authority, signed and, where the landlord is a company, board-resolution</td>
+<td>Annexure D2</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>Complete GrihostiOS KYC (NID, photo, address, references)</td>
+<td>KYC record</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td>Read and sign acknowledgement of: this SOP, the Agreement template, the Prohibitions list, the House Rules</td>
+<td>Signed acknowledgement</td>
+</tr>
+<tr>
+<td>0.1.5</td>
+<td>Receive the GrihostiOS manager app account (role: <code>organizer</code>)</td>
+<td>Account ID</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-what-the-manager-may-do-without-further-approval">0.2 What the manager may do <strong>without</strong> further approval</h3>
+<ul>
+<li>Show the premises to prospective tenants during vacancy.</li>
+<li>Collect rent through the GrihostiOS <code>ENG-PAY</code> channel and issue <code>ENG-RCP</code> receipts.</li>
+<li>Book and carry out inspections with 24 h notice.</li>
+<li>Log repair requests; approve minor repairs up to ৳ [ ] per item.</li>
+<li>Issue written reminders and first written warnings.</li>
+<li>Take dated photographs of the premises' condition.</li>
+</ul>
+<h3 id="03-what-the-manager-may-not-do-ever">0.3 What the manager may <strong>not</strong> do — ever</h3>
+<ul>
+<li>Evict, lock out, change locks, or remove a tenant's belongings.</li>
+<li>Disconnect or tamper with electricity, water, gas, or internet.</li>
+<li>Enter without notice except a genuine emergency (Layer 3).</li>
+<li>Threaten, shout at, intimidate, or touch a tenant or occupant.</li>
+<li>Accept cash without issuing a receipt.</li>
+<li>Alter the agreement, rent amount, or dates without the landlord's written instruction.</li>
+<li>Promise repairs, alterations, or rent reductions not approved in writing.</li>
+<li>Keep a tenant's original NID, passport, or TIN certificate.</li>
+<li>Share a tenant's personal data with anyone outside the tenancy.</li>
+<li>Use the landlord's property for personal purposes or sub-let it.</li>
+</ul>
+<h3 id="04-escalation-contacts">0.4 Escalation contacts</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Who</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>GrihostiOS manager (you)</td>
+<td>Routine</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>GrihostiOS operations lead</td>
+<td>Repairs &gt; ৳ [ ], disputes, first serious breach</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Landlord</td>
+<td>Rent changes, termination decisions, legal action, settlement &gt; deposit</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>GrihostiOS panel lawyer</td>
+<td>Notices to quit, suits, court</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="layer-1-onboarding-a-property">LAYER 1 — Onboarding a property (সম্পত্তি গ্রহণ)</h2>
+<h3 id="11-verify-the-landlord">1.1 Verify the landlord</h3>
+<ol>
+<li>NID and photo match.</li>
+<li>Title: khatiyan / dag / mutation / registered deed — copy on file (Annexure D3).</li>
+<li>If the landlord is not the owner: Power of Attorney (registered) on file.</li>
+<li>Co-sharer consent where the property is jointly inherited.</li>
+<li>Existing tenants: list, agreements, rent, deposits held — <strong>transfer of deposits is recorded in writing</strong>.</li>
+</ol>
+<h3 id="12-verify-the-premises">1.2 Verify the premises</h3>
+<ol>
+<li>Physical inspection with dated photographs of every room, fixture, meter.</li>
+<li>Meter numbers and opening readings.</li>
+<li>Safety: electrical earthing, gas line, fire exit, structural cracks — note and flag.</li>
+<li>Legal: RAJUK/City Corporation approval for the use; trade licence if commercial.</li>
+<li>Outstanding utility bills and holding tax — settled or disclosed.</li>
+</ol>
+<h3 id="13-create-the-property-file">1.3 Create the property file</h3>
+<ul>
+<li>Property ID, address, unit, area, facilities, photos, meter readings, title references, landlord details, manager assigned.</li>
+<li>Set rent, deposit, advance, due date per landlord's written instruction.</li>
+</ul>
+<hr>
+<h2 id="layer-2-onboarding-a-tenant">LAYER 2 — Onboarding a tenant (ভাড়াটিয়া নিয়োগ)</h2>
+<h3 id="21-enquiry-and-showing">2.1 Enquiry and showing</h3>
+<ul>
+<li>Show only during reasonable hours; do not enter an occupied unit without 24 h notice.</li>
+<li>Give the same information to every enquirer — no discrimination (Constitution Art. 27–28).</li>
+<li>Record: name, contact, family size, move-in date, profession.</li>
+</ul>
+<h3 id="22-screening-kyc">2.2 Screening (KYC)</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>NID scan + photo match + liveness</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>Age ≥ 18, sound mind (Contract Act s. 11)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Employment</td>
+<td>Employer letter / trade licence / student ID</td>
+<td>Plausible income ≥ 3× rent</td>
+</tr>
+<tr>
+<td>Previous landlord</td>
+<td>Phone reference, 3 questions: paid on time? kept well? would re-let?</td>
+<td>2 of 3 positive</td>
+</tr>
+<tr>
+<td>Guarantor</td>
+<td>Required for companies, students, no-reference applicants</td>
+<td>Signed guarantee</td>
+</tr>
+</tbody>
+</table>
+<p>Record only what is needed; store masked; delete on request after the tenancy ends.</p>
+<h3 id="23-agreement-signing">2.3 Agreement signing</h3>
+<ol>
+<li>Generate the agreement from <code>04_RENTAL_AGREEMENT_TEMPLATE.md</code> with all fields filled — <strong>no blanks</strong>.</li>
+<li>Stamp it (Stamp Act 1899); register if term &gt; 1 year (Registration Act 1908 s. 17).</li>
+<li>Read out the clauses in Bangla; answer questions; initial each page.</li>
+<li>Collect: advance, deposit, first month's rent — issue receipts for each.</li>
+<li>Hand over: keys, inventory (Annexure A) signed, meter readings recorded, photos stored.</li>
+<li>Give the tenant: signed copy, house rules (Annexure B), receipt, emergency contact card.</li>
+</ol>
+<hr>
+<h2 id="layer-3-rent-collection">LAYER 3 — Rent collection (ভাড়া সংগ্রহ)</h2>
+<h3 id="31-monthly-cycle">3.1 Monthly cycle</h3>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Due date − 3</td>
+<td>App/SMS reminder with amount and channel</td>
+</tr>
+<tr>
+<td>Due date</td>
+<td>Rent due; <code>ENG-PAY</code> records payment</td>
+</tr>
+<tr>
+<td>Due + 1</td>
+<td>If unpaid: courtesy reminder (written)</td>
+</tr>
+<tr>
+<td>Due + grace</td>
+<td>If unpaid: <strong>first written reminder</strong> (date, amount, late fee per clause C6)</td>
+</tr>
+<tr>
+<td>Due + 15</td>
+<td>If unpaid: <strong>second reminder</strong> + notify L2 and landlord</td>
+</tr>
+<tr>
+<td>Due + 30</td>
+<td>If unpaid: <strong>notice to remedy</strong> (15 days) — Layer 4; escalate to L3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-cash-handling">3.2 Cash handling</h3>
+<ul>
+<li>Count in front of the tenant; issue <code>ENG-RCP</code> receipt immediately; tenant signs the receipt book.</li>
+<li>Deposit cash in the landlord's account within 24 h; record the bank reference.</li>
+<li>Never keep cash overnight in the premises; never pay the landlord in cash without a voucher.</li>
+</ul>
+<h3 id="33-mfs-bank">3.3 MFS / bank</h3>
+<ul>
+<li>Reconcile daily: MFS transaction ID ↔ receipt ↔ ledger.</li>
+<li>Flag unmatched payments within 48 h.</li>
+</ul>
+<h3 id="34-never">3.4 Never</h3>
+<ul>
+<li>Never accept rent for a period after a known breach without issuing the <strong>rights-reservation notice</strong> (Agreement I6; TPA s. 113).</li>
+<li>Never accept a "partial" payment and mark the month as paid.</li>
+<li>Never accept payment from a third party without identifying them and recording why.</li>
+</ul>
+<hr>
+<h2 id="layer-4-breach-management-warning-ladder">LAYER 4 — Breach management (warning ladder)</h2>
+<h3 id="41-classify-the-breach">4.1 Classify the breach</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Examples</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minor</td>
+<td>Late payment within grace, minor noise, small repair not reported</td>
+<td>Verbal → written reminder</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>Persistent arrears, unauthorised sub-let, alteration, nuisance</td>
+<td>Written warning → notice to remedy → legal</td>
+</tr>
+<tr>
+<td>Serious / illegal</td>
+<td>Drugs, violence, structural damage, threat</td>
+<td>Immediate escalation to L3 + lawyer; police only for a crime</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-warning-ladder-document-every-step">4.2 Warning ladder (document every step)</h3>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Action</th>
+<th>Timing</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Verbal conversation</td>
+<td>On observation</td>
+<td>Note in app (date, time, what was said)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Written reminder</td>
+<td>Within 24 h</td>
+<td>Letter/SMS copy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Written warning</td>
+<td>After 7 days uncured</td>
+<td>Signed letter, photo of service</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Notice to remedy (15 days)</td>
+<td>After 14 days uncured</td>
+<td>Registered post + SMS + hand</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Notice to quit / forfeiture notice</td>
+<td>After remedy period</td>
+<td>Registered post + SMS + hand; lawyer review</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Legal action</td>
+<td>After notice period</td>
+<td>Lawyer files suit; manager supplies evidence file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-evidence-standard-what-a-court-will-accept">4.3 Evidence standard (what a court will accept)</h3>
+<ul>
+<li>Dated photograph or video with location.</li>
+<li>Written notice with proof of service (acknowledgement, registered-post receipt, SMS screenshot with number and timestamp).</li>
+<li>Witness statement with name and NID.</li>
+<li>Ledger extract from GrihostiOS with hash.</li>
+<li>Repair bills, engineer's report.</li>
+</ul>
+<h3 id="44-prohibited-responses">4.4 Prohibited responses</h3>
+<p>Lock-out · lock change · utility cut · removing goods · hired muscle · verbal abuse · entry with police without a court order · stopping the tenant's visitors · blocking the gate.</p>
+<hr>
+<h2 id="layer-5-inspections-repairs-maintenance">LAYER 5 — Inspections, repairs, maintenance (পরিদর্শন ও মেরামত)</h2>
+<h3 id="51-routine-inspection">5.1 Routine inspection</h3>
+<ul>
+<li>Frequency: every [3] months and in the last 30 days of the term.</li>
+<li>Notice: 24 h written (app/SMS). Hours: 9:00–18:00.</li>
+<li>Two persons; tenant or representative present; log sheet signed by both; photos.</li>
+</ul>
+<h3 id="52-repair-request">5.2 Repair request</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>SLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tenant logs in app / calls manager</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Manager acknowledges</td>
+<td>24 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Classify: landlord (E1) / tenant (E2) / emergency (E3)</td>
+<td>48 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Approve and schedule; inform tenant of date</td>
+<td>3 days</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Carry out with tenant present; before/after photos</td>
+<td>Per E1 SLA</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tenant signs completion; bill filed</td>
+<td>On completion</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-emergency">5.3 Emergency</h3>
+<ul>
+<li>Fire, flood, gas leak, electrical danger, structural risk: call emergency services first; enter without notice; log reason, time, persons, photos; inform tenant and landlord within 24 h.</li>
+</ul>
+<h3 id="54-annual">5.4 Annual</h3>
+<ul>
+<li>Safety audit (electrical, gas, fire), paint/repair plan, rent review per clause C5, insurance renewal reminder.</li>
+</ul>
+<hr>
+<h2 id="layer-6-termination-and-exit">LAYER 6 — Termination and exit (চুক্তি শেষ ও খালি করা)</h2>
+<h3 id="61-expiry">6.1 Expiry</h3>
+<ul>
+<li>60 days before: remind tenant and landlord; offer renewal per C5 or confirm exit.</li>
+<li>30 days before: if exiting, schedule showing visits (G2) and the move-out inspection.</li>
+<li>Expiry date: keys, final readings, joint inspection, signed exit inventory.</li>
+</ul>
+<h3 id="62-early-exit-by-tenant">6.2 Early exit by tenant</h3>
+<ul>
+<li>Written notice per I2; rent payable to end of notice; deposit settlement per J3.</li>
+</ul>
+<h3 id="63-termination-by-landlord">6.3 Termination by landlord</h3>
+<ul>
+<li>Only on grounds I4; only after the ladder in Layer 4; notice to quit per I5; lawyer review before service.</li>
+</ul>
+<h3 id="64-tenant-refuses-to-leave">6.4 Tenant refuses to leave</h3>
+<ol>
+<li>Do <strong>not</strong> pressure, disconnect, or lock.</li>
+<li>Record daily from expiry: occupancy, mesne profits accruing (I6c).</li>
+<li>Lawyer files suit for possession; manager supplies the evidence file.</li>
+<li>After decree: execution under CPC Order XXI with the court's Nazir; manager attends with the decree, inventory, and keys.</li>
+</ol>
+<h3 id="65-deposit-settlement-within-days">6.5 Deposit settlement (within [ ] days)</h3>
+<table>
+<thead>
+<tr>
+<th>Deduction type</th>
+<th>Proof required</th>
+<th>Allowed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unpaid rent</td>
+<td>Ledger</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Utility arrears</td>
+<td>Bills</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Damage beyond wear</td>
+<td>Photos + bills</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Cleaning beyond normal</td>
+<td>Photos + bill</td>
+<td>Yes, if agreed</td>
+</tr>
+<tr>
+<td>Repainting (normal use)</td>
+<td>—</td>
+<td><strong>No</strong> — wear</td>
+</tr>
+<tr>
+<td>"Full forfeiture"</td>
+<td>—</td>
+<td><strong>No</strong> — void</td>
+</tr>
+</tbody>
+</table>
+<p>Deliver Annexure E with the refund; tenant signs receipt.</p>
+<h3 id="66-abandoned-goods">6.6 Abandoned goods</h3>
+<ul>
+<li>Inventory with photos and two witnesses; store securely; two written notices; dispose after [ ] days; pay net proceeds to tenant.</li>
+</ul>
+<hr>
+<h2 id="layer-7-records-reporting-integrity">LAYER 7 — Records, reporting, integrity (হিসাব ও সততা)</h2>
+<h3 id="71-daily">7.1 Daily</h3>
+<ul>
+<li>Reconcile receipts ↔ payments; log visits, calls, incidents.</li>
+</ul>
+<h3 id="72-weekly">7.2 Weekly</h3>
+<ul>
+<li>Arrears list to landlord; repair status; upcoming inspections.</li>
+</ul>
+<h3 id="73-monthly">7.3 Monthly</h3>
+<ul>
+<li>Rent roll, collections, arrears, expenses with bills, deposit balance, incidents, photos of common areas.</li>
+</ul>
+<h3 id="74-records-to-keep-minimum-5-years-after-tenancy-ends">7.4 Records to keep (minimum 5 years after tenancy ends)</h3>
+<ul>
+<li>Signed agreement, annexures, receipts, ledger, notices and proof of service, inspection logs, photos, repair bills, settlement statement.</li>
+</ul>
+<h3 id="75-integrity-rules">7.5 Integrity rules</h3>
+<ul>
+<li>No personal money mixed with landlord funds.</li>
+<li>No commission from tenants, repair vendors, or brokers without written disclosure.</li>
+<li>No side agreements; everything in the app.</li>
+<li>Declare any conflict (relative as tenant or vendor).</li>
+</ul>
+<h3 id="76-data-protection">7.6 Data protection</h3>
+<ul>
+<li>Access on need-to-know; masked NID; no sharing; delete on lawful request; report any breach to L2 within 24 h.</li>
+</ul>
+<hr>
+<h2 id="layer-8-safety-and-emergency">LAYER 8 — Safety and emergency (নিরাপত্তা)</h2>
+<ul>
+<li>Manager never enters alone where a conflict is expected; two-person rule.</li>
+<li>Never physically restrain or block a person.</li>
+<li>If threatened: leave, call police (999), record, report to L2.</li>
+<li>Fire: evacuate, call fire service, then landlord.</li>
+<li>Accident on premises: first aid, record, photographs, report.</li>
+</ul>
+<hr>
+<h2 id="quick-card-what-to-say">Quick card — what to say</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Say</th>
+<th>Do not say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rent late</td>
+<td>"Rent for [month] is due; here is the reminder with the channel."</td>
+<td>"Pay or leave."</td>
+</tr>
+<tr>
+<td>Repair request</td>
+<td>"Logged; classified as landlord repair; scheduled for [date]."</td>
+<td>"Fix it yourself."</td>
+</tr>
+<tr>
+<td>Tenant sub-let</td>
+<td>"The agreement requires written consent; please regularise or stop."</td>
+<td>"I'll throw them out."</td>
+</tr>
+<tr>
+<td>Tenant refuses entry</td>
+<td>"Inspection is on 24 h notice; let's agree a time."</td>
+<td>"I have a key; I'll come anyway."</td>
+</tr>
+<tr>
+<td>Exit dispute</td>
+<td>"Settlement per Annexure E within [ ] days; here is the itemisation."</td>
+<td>"Deposit is forfeited."</td>
+</tr>
+<tr>
+<td>Refusal to vacate</td>
+<td>"The matter goes to the landlord's lawyer; you'll receive notice."</td>
+<td>"Police will come."</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="managers-daily-checklist">Manager's daily checklist</h2>
+<ul>
+<li>[ ] Receipts issued for every payment received</li>
+<li>[ ] Arrears reminders sent per schedule</li>
+<li>[ ] Visits logged with notice reference</li>
+<li>[ ] Repair tickets updated</li>
+<li>[ ] Incidents recorded with photos</li>
+<li>[ ] Cash banked</li>
+<li>[ ] No unauthorised promises made</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

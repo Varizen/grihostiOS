@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrihostiOS Option C — Cyber-Botanical Dark OS | grihosti.xyz</title>
+  <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/option-c.css" />
+</head>
+<body>
+
+  <header class="nav-c">
+    <div class="wrap nav-c-inner">
+      <a href="#top" class="brand-c">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="#0F1613" stroke="#00E599" stroke-width="2.5" />
+          <path d="M18 22C21 13 31 9 41 12C35 16 30 20 27 25" stroke="#00E599" stroke-width="3" stroke-linecap="round" />
+          <path d="M16 33L32 20L48 33" stroke="#A78BFA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 31V44H43V31" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="29" y="35" width="6" height="9" rx="1.5" fill="#00E599" />
+        </svg>
+        grihosti<span>OS</span>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="../lcgc/index.html" target="_blank" class="btn-c">BD Law ↗</a>
+        <button type="button" id="langC" class="btn-c">বাংলা</button>
+        <a href="#nodes" class="btn-c btn-c-mint">Explore Nodes</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero-c">
+      <span class="hud-pill">● LIVE SMART-ECO NETWORK • DHAKA &amp; GAZIPUR</span>
+      <h1>The Operating System for <em>Utopian Co-Living</em></h1>
+      <p style="color:var(--c-muted);max-width:58ch;margin:0 auto;" data-i18n="heroDesc">
+        Solar-backed sanctuaries, rooftop aquaponics, 1Gbps dual-ISP fiber, and cryptographically signed zero-markup leases.
+      </p>
+
+      <div class="cmd-bar">
+        <input type="text" id="cmdQuery" placeholder="Search hub, rooftop farm, coworking, studio..." />
+        <select id="cmdHub">
+          <option value="all">All Network Hubs</option>
+          <option value="Dhanmondi">Dhanmondi</option>
+          <option value="Banani-Gulshan">Banani-Gulshan</option>
+          <option value="Uttara">Uttara</option>
+          <option value="Bashundhara">Bashundhara</option>
+          <option value="Mirpur">Mirpur</option>
+          <option value="Gazipur Retreat">Gazipur Retreat</option>
+        </select>
+      </div>
+
+      <div class="hud-grid">
+        <div class="hud-tile"><div class="hud-val">18.4 kW</div><div class="hud-lbl">Live Solar Micro-Grid Output</div></div>
+        <div class="hud-tile"><div class="hud-val">142 kg</div><div class="hud-lbl">Monthly Rooftop Hydroponic Yield</div></div>
+        <div class="hud-tile"><div class="hud-val">0%</div><div class="hud-lbl">Broker Fee &amp; Utility Markup</div></div>
+        <div class="hud-tile"><div class="hud-val">SHA-256</div><div class="hud-lbl">Immutable Lease &amp; Receipt Seal</div></div>
+      </div>
+    </section>
+
+    <section id="nodes" style="padding:20px 0 80px;">
+      <h2 style="font-family:var(--font-display);font-size:28px;margin:0;" data-i18n="exploreTitle">Verified Houses Ready for Move-In</h2>
+      <div class="grid-c" id="gridC"></div>
+    </section>
+  </main>
+
+  <div class="modal-c" id="modalC">
+    <div class="modal-c-box" id="modalCBody"></div>
+  </div>
+
+  <div class="option-switcher">
+    <span>Design:</span>
+    <a href="option-a.html">A • Bento</a>
+    <a href="option-b.html">B • Classic</a>
+    <a href="option-c.html" class="active">C • Cyber</a>
+    <a href="option-d.html">D • Eco-Clay</a>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/option-c.js"></script>
+</body>
+</html>

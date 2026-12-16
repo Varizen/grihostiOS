@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>07 — Electronic Rent Payment (ই-ভাড়া পরিশোধ) Specification — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>07 — Electronic Rent Payment (ই-ভাড়া পরিশোধ) Specification</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/10_RULES_07_ELECTRONIC_RENT_PAYMENT_SPEC.md</p>
+  <article class="g-doc">
+<h1 id="07-electronic-rent-payment-specification">07 — Electronic Rent Payment (ই-ভাড়া পরিশোধ) Specification</h1>
+<p><strong>Module ID:</strong> <code>ENG-PAY</code> · <strong>Priority:</strong> P0 (must-have) · <strong>Status:</strong> SPEC</p>
+<hr>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Collect rent digitally, reconcile it against a real statement, and hand the result to the
+receipt engine — without ever using access or utility cut-off as leverage.</p>
+<h2 id="2-legal-basis-constraints">2. Legal basis &amp; constraints</h2>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Source</th>
+<th>Design consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payment systems are regulated</td>
+<td>Bangladesh Bank Payment Systems Act 2024</td>
+<td>GrihostiOS is a <strong>merchant/aggregator</strong>, not a PSP. It must route through a licensed PSP.</td>
+</tr>
+<tr>
+<td>MFS rules</td>
+<td>Bangladesh Bank MFS Guidelines</td>
+<td>bKash/Nagad merchant or disbursement account only</td>
+</tr>
+<tr>
+<td>No coercion</td>
+<td><code>03</code> A6.1, BD-PAY-07</td>
+<td><strong>No lock-out, no meter cut-off, no access freeze</strong></td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Evidence Act 1872 s. 65A</td>
+<td>Every state change is logged with hash</td>
+</tr>
+<tr>
+<td>Refunds</td>
+<td>Digital Commerce Guidelines 2021</td>
+<td>Refund to original payer within a stated SLA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-payment-rails">3. Payment rails</h2>
+<table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Direction</th>
+<th>Reconciliation</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bKash</td>
+<td>in / out</td>
+<td>TrxID match</td>
+<td>Merchant or personal-with-reference</td>
+</tr>
+<tr>
+<td>Nagad</td>
+<td>in / out</td>
+<td>TrxID match</td>
+<td></td>
+</tr>
+<tr>
+<td>Rocket</td>
+<td>in / out</td>
+<td>TrxID match</td>
+<td></td>
+</tr>
+<tr>
+<td>Bank (BEFTN/RTGS)</td>
+<td>in / out</td>
+<td>Statement line</td>
+<td>Preferred for commercial</td>
+</tr>
+<tr>
+<td>Card</td>
+<td>in</td>
+<td>PSP settlement</td>
+<td></td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>in</td>
+<td>Signed cash log</td>
+<td>Must still produce a receipt</td>
+</tr>
+<tr>
+<td>Cheque</td>
+<td>in</td>
+<td>Clearing confirmation</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-payment-lifecycle">4. Payment lifecycle</h2>
+<pre><code>INITIATED
+   │  (payer selects rail, amount, period)
+   ▼
+PENDING ────(timeout / abandon)────► EXPIRED
+   │  (funds seen at PSP/bank)
+   ▼
+RECONCILED ──(mismatch)──► DISPUTED ──► REVERSED
+   │  (funds cleared, no chargeback window)
+   ▼
+SETTLED ──► RECEIPT ISSUED
+</code></pre>
+<h2 id="5-data-model">5. Data model</h2>
+<pre><code class="language-ts">type PaymentStatus =
+  | 'INITIATED' | 'PENDING' | 'RECONCILED' | 'SETTLED'
+  | 'DISPUTED' | 'REVERSED' | 'EXPIRED' | 'FAILED';
+
+interface Payment {
+  id: string;                    // STFL-PAY-YYYY-#####
+  status: PaymentStatus;
+  agreementId: string;
+  payerId: string;
+  payeeId: string;
+
+  purpose: 'RENT'|'ADVANCE'|'DEPOSIT'|'UTILITY'|'LATE_FEE'|'OTHER';
+  period?: { from: string; to: string };
+
+  amount: { currency: 'BDT'; value: number };
+  rail: 'BKASH'|'NAGAD'|'ROCKET'|'BANK'|'CARD'|'CASH'|'CHEQUE';
+  railReference?: string;
+
+  initiatedAt: string;
+  reconciledAt?: string;
+  settledAt?: string;
+  expiresAt: string;
+
+  receiptId?: string;
+  reversalReason?: string;
+  hash: string;
+}
+</code></pre>
+<h2 id="6-reminder-schedule">6. Reminder schedule</h2>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Channel</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-7</td>
+<td>push + SMS</td>
+<td>Upcoming rent, amount, pay link</td>
+</tr>
+<tr>
+<td>T-3</td>
+<td>push + SMS</td>
+<td>Reminder</td>
+</tr>
+<tr>
+<td>T-1</td>
+<td>push + SMS</td>
+<td>Due tomorrow</td>
+</tr>
+<tr>
+<td>T+1</td>
+<td>push + SMS</td>
+<td>Overdue, grace period notice</td>
+</tr>
+<tr>
+<td>T+7</td>
+<td>SMS + email</td>
+<td>Escalation to mediation offer</td>
+</tr>
+<tr>
+<td>T+15</td>
+<td>email</td>
+<td>Formal arrears notice (template)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never</strong> in a reminder: threats, public shaming, mention of lock-out or disconnection.</p>
+<h2 id="7-partial-over-and-advance-payment">7. Partial, over, and advance payment</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partial</td>
+<td>Recorded as partial; balance remains; receipt issued for the partial amount</td>
+</tr>
+<tr>
+<td>Over</td>
+<td>Excess recorded as <code>creditBalance</code>; refundable or adjustable</td>
+</tr>
+<tr>
+<td>Advance</td>
+<td>Applied to the earliest unpaid period first</td>
+</tr>
+<tr>
+<td>Multi-period</td>
+<td>Allowed; one receipt per period, or one receipt with a period range</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-refunds">8. Refunds</h2>
+<ul>
+<li>Refund only to the <strong>original payer</strong> unless a signed direction says otherwise.</li>
+<li>Refund SLA: <strong>7 working days</strong> from approval.</li>
+<li>Refund produces <code>RCP-REF</code>.</li>
+<li>A refund never deletes the original receipt; it references it.</li>
+</ul>
+<h2 id="9-auto-debit-standing-instruction">9. Auto-debit / standing instruction</h2>
+<ul>
+<li>Requires explicit, revocable consent captured with a timestamp and device fingerprint.</li>
+<li>Consent is per-agreement, per-rail, per-amount-cap.</li>
+<li>Revocation takes effect at the next cycle.</li>
+<li>GrihostiOS must not retry a failed auto-debit more than <strong>3 times</strong> in a cycle.</li>
+</ul>
+<h2 id="10-prohibited-behaviours-hard-coded">10. Prohibited behaviours (hard-coded)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prohibited</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PAY-X1</code></td>
+<td>Remote lock / access freeze on overdue</td>
+<td>No API exists; UI has no affordance</td>
+</tr>
+<tr>
+<td><code>PAY-X2</code></td>
+<td>Utility disconnection instruction</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td><code>PAY-X3</code></td>
+<td>Publishing a defaulter list</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td><code>PAY-X4</code></td>
+<td>Charging a fee not disclosed at agreement signing</td>
+<td>Fee must exist in the agreement</td>
+</tr>
+<tr>
+<td><code>PAY-X5</code></td>
+<td>Retrying a failed debit indefinitely</td>
+<td>Hard cap of 3</td>
+</tr>
+<tr>
+<td><code>PAY-X6</code></td>
+<td>Refunding to a third party without written direction</td>
+<td>Blocked</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-reconciliation-engine">11. Reconciliation engine</h2>
+<pre><code>for each statement line:
+    match by (rail, railReference) → exact
+    else match by (amount, date±1, payerId) → probable
+    else match by (amount, date±3) → review queue
+    else → unmatched
+</code></pre>
+<ul>
+<li>Exact matches auto-reconcile.</li>
+<li>Probable matches require one-click confirmation.</li>
+<li>Review-queue items require manual adjudication with a reason code.</li>
+<li>Unmatched lines are surfaced daily.</li>
+</ul>
+<h2 id="12-api-surface">12. API surface</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments</code></td>
+<td>Initiate payment</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/payments/:id</code></td>
+<td>Status</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments/:id/reconcile</code></td>
+<td>Attach statement match</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments/:id/reverse</code></td>
+<td>Reverse with reason</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments/:id/refund</code></td>
+<td>Issue refund</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments/consent</code></td>
+<td>Create auto-debit consent</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/v1/payments/consent/:id</code></td>
+<td>Revoke consent</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/payments/webhook/:rail</code></td>
+<td>PSP callback (signed)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-security">13. Security</h2>
+<ul>
+<li>Webhooks must be signature-verified per rail.</li>
+<li>Idempotency key required on <code>POST /v1/payments</code>.</li>
+<li>All amounts stored as integers (paisa) to avoid float drift.</li>
+<li>Payer bank/MFS account numbers are stored encrypted; only last 4 digits displayed.</li>
+</ul>
+<h2 id="14-acceptance-criteria">14. Acceptance criteria</h2>
+<ul>
+<li>[ ] A bKash payment can be initiated, reconciled by TrxID, and produce a receipt.</li>
+<li>[ ] A cash payment requires a collector + witness log before a receipt is issued.</li>
+<li>[ ] A partial payment leaves a visible balance.</li>
+<li>[ ] An overpayment creates a credit balance.</li>
+<li>[ ] No API endpoint exists that can lock a door or cut a meter.</li>
+<li>[ ] A failed auto-debit stops after 3 attempts.</li>
+<li>[ ] A refund to a third party is rejected without a signed direction.</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

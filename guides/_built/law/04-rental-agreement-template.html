@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>GRIHOSTiOS — RESIDENTIAL RENTAL AGREEMENT (Bangladesh) — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>GRIHOSTiOS — RESIDENTIAL RENTAL AGREEMENT (Bangladesh)</h1>
+    <span class="g-coll-tag">Law &amp; Compliance</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: ../lcgc/04_RENTAL_AGREEMENT_TEMPLATE.md</p>
+  <article class="g-doc">
+<h1 id="grihostios-residential-rental-agreement-bangladesh">GRIHOSTiOS — RESIDENTIAL RENTAL AGREEMENT (Bangladesh)</h1>
+<h3 id="_1">গৃহস্থী ওএস — আবাসিক ভাড়া চুক্তিপত্র</h3>
+<blockquote>
+<p><strong>Document code:</strong> GRI-AGR-RES-v1.0 · <strong>Umbrella:</strong> grihosti.xyz
+<strong>Language rule:</strong> Bangla text is the operative version; English is a translation for reference. In case of conflict, <strong>Bangla prevails</strong>.
+<strong>Status:</strong> TEMPLATE — must be stamped (Stamp Act 1899) and, for terms over one year, registered (Registration Act 1908 s. 17). Counsel review required before first use.
+<strong>Placeholders:</strong> <code>[  ]</code> = fill by hand or by the GrihostiOS <code>ENG-AGR</code> engine.</p>
+</blockquote>
+<hr>
+<h2 id="part-a-parties">PART A — PARTIES (পক্ষগণ)</h2>
+<p><strong>A1. LESSOR / বাড়িওয়ালা (First Party)</strong>
+| Field | Entry |
+|---|---|
+| Full name / পূর্ণ নাম | [ ] |
+| Father's / mother's / husband's name / পিতা-মাতা-স্বামীর নাম | [ ] |
+| National ID (masked) / জাতীয় পরিচয়পত্র | [ ] |
+| Permanent address / স্থায়ী ঠিকানা | [ ] |
+| Mobile / মোবাইল | [ ] |
+| e-TIN (if any) | [ ] |</p>
+<p><strong>A2. LESSEE / ভাড়াটিয়া (Second Party)</strong>
+| Field | Entry |
+|---|---|
+| Full name / পূর্ণ নাম | [ ] |
+| Father's / mother's / husband's name | [ ] |
+| National ID (masked) | [ ] |
+| Permanent address | [ ] |
+| Mobile | [ ] |
+| Employer / profession / পেশা | [ ] |
+| e-TIN (if any) | [ ] |</p>
+<p><strong>A3. OWNER DISCLOSURE / মালিক প্রকাশ</strong>
+☐ The Lessor is the owner of record (khatiyan / dag / mutation no. [ ]) and signs in that capacity.
+☐ The Lessor is an <strong>authorised agent</strong> of the owner [name, NID], holding a registered Power of Attorney dated [ ] (copy annexed as <strong>Annexure D2</strong>). The Lessee has seen the Power of Attorney.</p>
+<p><strong>A4. GUARANTOR / জামিনদার (optional, required where Lessee is a company or has no local reference)</strong>
+Name [ ] · NID [ ] · Address [ ] · Mobile [ ] — guarantees rent and obligations under clause 23.</p>
+<p><strong>A5. MANAGING AGENT / পরিচালনাকারী প্রতিনিধি (GrihostiOS on-ground manager)</strong>
+Firm [ ] · Representative name &amp; ID [ ] · The Lessee acknowledges that rent may be paid to, and notices served on, this agent as the Lessor's agent (Contract Act 1872 ss. 230, 238).</p>
+<hr>
+<h2 id="part-b-premises">PART B — PREMISES (সম্পত্তি)</h2>
+<p><strong>B1. Description</strong>
+| Field | Entry |
+|---|---|
+| Full address / পূর্ণ ঠিকানা | [ ] |
+| District / Upazila / জেলা / উপজেলা | [ ] |
+| Holding / Road / House / Flat no. | [ ] |
+| Type (flat / house / room / shop) | [ ] |
+| Floor / Unit | [ ] |
+| Covered area | [ ] sq ft |
+| Mouza / JL / Dag / Khatiyan | [ ] |
+| Accompanied facilities (parking / [ ] ) | [ ] |</p>
+<p><strong>B2. Included items</strong> — see <strong>Annexure A (Inventory)</strong> with condition notes and photographs, signed by both parties at handover.</p>
+<p><strong>B3. Exclusive vs shared use</strong>
+Exclusive to Lessee: [ ]. Shared with other occupants (specify): [ ].</p>
+<hr>
+<h2 id="part-c-term-rent-money">PART C — TERM, RENT, MONEY (মেয়াদ, ভাড়া, অর্থ)</h2>
+<p><strong>C1. Term / মেয়াদ</strong>
+Commencement: [ ] · Expiry: [ ] · Duration: [ ] months.
+<em>(If duration exceeds 12 months, registration is compulsory — Registration Act 1908 s. 17(1)(d).)</em></p>
+<p><strong>C2. Monthly rent / মাসিক ভাড়া</strong>
+Amount in figures: ৳ [ ] · In words: [ ].
+Due date: the [ ]th day of each calendar month, in advance, for that month.
+First payment on: [ ].</p>
+<p><strong>C3. Payment channel / পরিশোধের মাধ্যম</strong>
+| Channel | Detail |
+|---|---|
+| Bank transfer | [bank, branch, account name, number] |
+| Mobile financial service | bKash / Nagad / Rocket — merchant no. [ ] |
+| Cash | only against a GrihostiOS receipt (<code>ENG-RCP</code>) signed by the collecting agent; <strong>no cash payment is valid without a receipt</strong> |</p>
+<p><strong>C4. Receipt / রসিদ</strong>
+The Lessor shall issue a receipt for every payment stating amount, period covered, mode, and balance. Electronic receipts carry a QR verification code and are admissible under Evidence Act 1872 s. 65B and ICT Act 2006.</p>
+<p><strong>C5. Escalation / ভাড়া বৃদ্ধি</strong>
+☐ No increase during the term.
+☐ Increase of [ ]% after every [ ] months, effective [ ], by written notice of 30 days.
+Any increase beyond this clause is void; where the Premises Rent Control Act 1991 applies, the Lessee may apply to the Rent Controller.</p>
+<p><strong>C6. Late payment / বিলম্ব মূল্য</strong>
+Grace period: [ ] days after due date. Thereafter liquidated damages of [ ]% per month on the overdue amount (Contract Act 1872 s. 74), subject to reduction by court if excessive. Damages are not a penalty and do not waive the Lessor's right to terminate for persistent default.</p>
+<p><strong>C7. Advance rent / অগ্রিম ভাড়া</strong>
+Advance of ৳ [ ] ([ ] months) is received. It is <strong>not</strong> a deposit; it is adjusted against the last [ ] months' rent, or refunded if the tenancy ends earlier, less lawful deductions.</p>
+<p><strong>C8. Security deposit / নিরাপত্তা জামানত</strong>
+Deposit of ৳ [ ] ([ ] months' rent) is received as <strong>security</strong>, not as income. It is refundable within [ ] days after vacant possession and key handover, less only:
+(a) unpaid rent and charges; (b) utility arrears on Lessee's account; (c) cost of repair of damage <strong>beyond fair wear and tear</strong>, itemised with bills/photographs.
+No deduction for fair wear and tear (TPA 1882 s. 108(b)). A settlement statement (Annexure E) is delivered with the refund or within the same period with reasons for withholding.</p>
+<p><strong>C9. Utility deposit / ইউটিলিটি জামানত</strong> (optional) ৳ [ ] — adjusted against final utility bills.</p>
+<p><strong>C10. Total move-in payable</strong> ৳ [ ] = advance + deposit + first month's rent + utility deposit.</p>
+<hr>
+<h2 id="part-d-utilities-and-charges">PART D — UTILITIES AND CHARGES (ইউটিলিটি)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Payer</th>
+<th>Meter / basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electricity</td>
+<td>Lessee</td>
+<td>Sub-meter no. [ ]; reading at handover [ ]</td>
+</tr>
+<tr>
+<td>Gas</td>
+<td>Lessee / Lessor</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Water</td>
+<td>Lessee / Lessor</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Generator / service charge</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Holding tax / rates</td>
+<td>Lessor (TPA s. 108(f)) unless [ ]</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Internet / cable</td>
+<td>Lessee</td>
+<td>Lessee's own contract</td>
+</tr>
+</tbody>
+</table>
+<p>The Lessor shall not disconnect or cause disconnection of any utility as a means of enforcing this Agreement.</p>
+<hr>
+<h2 id="part-e-repairs-and-maintenance">PART E — REPAIRS AND MAINTENANCE (মেরামত)</h2>
+<p><strong>E1. Lessor's repairs</strong> — structure, roof, external walls, main plumbing and wiring, water tank/pump, stairway, and anything required by law; performed within [ ] days of written notice (TPA s. 108(e)).
+<strong>E2. Lessee's repairs</strong> — minor day-to-day maintenance (bulbs, taps washers, drain cleaning, paint of interior at exit if agreed), cost up to ৳ [ ] per item.
+<strong>E3. Emergency</strong> — leak, electrical fault, structural danger: Lessee notifies immediately; Lessor/agent may enter under clause H3.
+<strong>E4. No set-off</strong> — Lessee shall not withhold rent for repairs unless a court order or written agreement allows it.</p>
+<hr>
+<h2 id="part-f-use-and-conduct">PART F — USE AND CONDUCT (ব্যবহার)</h2>
+<p><strong>F1. Permitted use</strong> — private residential use by the Lessee and immediate family only. No business, trade, or profession from the premises without written consent.
+<strong>F2. Occupants</strong> — Lessee, spouse, children, [ ] dependants; maximum [ ] persons.
+<strong>F3. No sub-letting</strong> — no sub-letting, lodging, or parting with possession without prior written consent (TPA s. 108(j)).
+<strong>F4. No alteration</strong> — no structural or permanent alteration without written consent (TPA s. 108(h)); consented improvements become the Lessor's on expiry with compensation only if agreed in writing beforehand.
+<strong>F5. No nuisance</strong> — no noise, odour, obstruction, or conduct disturbing neighbours (TPA s. 108(o); Penal Code s. 268/290).
+<strong>F6. No illegal use</strong> — no act contrary to law, including storage of inflammable/hazardous goods, drugs, or gambling.
+<strong>F7. Pets</strong> — ☐ permitted ☐ not permitted, subject to building rules.
+<strong>F8. House rules</strong> — the building/society rules in <strong>Annexure B</strong> are acknowledged and binding.
+<strong>F9. Insurance</strong> — Lessee insures own belongings; Lessor insures the building.</p>
+<hr>
+<h2 id="part-g-lessors-access">PART G — LESSOR'S ACCESS (প্রবেশ)</h2>
+<p><strong>G1. Inspection</strong> — on at least <strong>24 hours'</strong> written notice (SMS/e-mail/app counts), between 9:00 and 18:00, accompanied by the Lessee or a person of the Lessee's choice, by not more than two persons, logged in the GrihostiOS inspection register.
+<strong>G2. Showing the premises</strong> — during the last 30 days of the term, on 24 hours' notice, maximum [ ] visits per week.
+<strong>G3. Emergency entry</strong> — without notice only where there is fire, flood, gas leak, electrical danger, or imminent structural risk, or where the premises appear abandoned for [ ] days; entry is logged with photographs and the Lessee is informed within 24 hours.
+<strong>G4. No other entry</strong> — any other entry is a breach of quiet enjoyment (TPA s. 108(c)).</p>
+<hr>
+<h2 id="part-h-insurance-indemnity-risk">PART H — INSURANCE, INDEMNITY, RISK (ঝুঁকি)</h2>
+<p><strong>H1. Indemnity</strong> — Lessee indemnifies the Lessor against loss, damage, or liability arising from the Lessee's negligence, breach, or unlawful use, beyond fair wear and tear (Contract Act s. 124).
+<strong>H2. Accidents</strong> — the Lessor is not liable for loss of Lessee's property from causes beyond the Lessor's control, except where caused by the Lessor's negligence or failure to repair under E1.
+<strong>H3. Force majeure</strong> — neither party is liable for delay caused by events beyond reasonable control (natural disaster, government order, epidemic); rent abates proportionally if the premises become uninhabitable through no fault of either party.</p>
+<p><strong>H4. Risk in furnished units</strong> — items in Annexure A are bailed to the Lessee (Contract Act ss. 148–152); the Lessee bears the risk of loss of, or damage to, them caused by their negligence.</p>
+<hr>
+<h2 id="part-i-termination">PART I — TERMINATION (চুক্তি অবসান)</h2>
+<p><strong>I1. On expiry</strong> — the tenancy ends on the expiry date. Either party may give notice to quit not less than <strong>15 days</strong> before expiry (TPA s. 106); the Lessee shall vacate and hand over keys on the expiry date.
+<strong>I2. Early termination by Lessee</strong> — [ ] days' written notice; rent payable to the end of the notice period.
+<strong>I3. Early termination by Lessor</strong> — [ ] days' written notice, only on the grounds in I4.
+<strong>I4. Grounds for forfeiture / বাজেয়াপ্তির কারণ</strong> — the Lessor may terminate by written notice if the Lessee:
+(a) fails to pay rent for [ ] consecutive months, or [ ] times in [ ] months;
+(b) sub-lets or parts with possession without consent;
+(c) makes unauthorised structural alteration;
+(d) uses the premises for an illegal purpose;
+(e) causes nuisance after one written warning;
+(f) causes damage that renders the premises unfit;
+(g) becomes insolvent or disclaims the Lessor's title;
+(h) breaches any other express condition and fails to remedy within <strong>15 days</strong> of a written notice to remedy.
+<strong>I5. Notice to quit / নোটিশ টু কুইট</strong> — served by hand against acknowledgement, by registered post with acknowledgement due, and by SMS/e-mail to the addresses in Part N; deemed served on the date of delivery/acknowledgement, or 7 days after posting.
+<strong>I6. Waiver guard / অধিকার সংরক্ষণ</strong> — acceptance of rent after a known breach does not waive the Lessor's rights <strong>if</strong>, at the time of acceptance, the Lessor gives a written notice reserving rights (TPA s. 113). GrihostiOS auto-generates this reservation notice.
+<strong>I6a. No self-help</strong> — the Lessor shall not evict, lock out, or remove the Lessee's belongings without a court decree. Possession is recovered only by suit and execution under CPC Order XXI.
+<strong>I6b. Relief against forfeiture</strong> — the Lessee may apply to court under TPA s. 114 / SRA s. 55; the Lessor acknowledges this right.
+<strong>I6c. Holding over</strong> — if the Lessee stays after expiry without consent, they pay <strong>mesne profits</strong> at [ ]% of the last monthly rent per month until vacant possession, without creating a new tenancy.
+<strong>I6d. Surrender</strong> — either party may end the tenancy by mutual written surrender (TPA s. 111(e)).</p>
+<hr>
+<h2 id="part-j-handover-and-exit">PART J — HANDOVER AND EXIT (হস্তান্তর)</h2>
+<p><strong>J1. Move-in</strong> — joint inventory (Annexure A), meter readings, photographs, signed by both parties on [ ].
+<strong>J2. Move-out</strong> — Lessee gives [ ] days' notice of the exit date; joint inspection within [ ] days; keys handed over; final meter readings; final utility bills.
+<strong>J3. Settlement</strong> — within [ ] days of vacant possession: settlement statement (Annexure E) and refund of the balance deposit.
+<strong>J4. Abandoned goods</strong> — goods left more than [ ] days after exit are stored at the Lessee's cost for [ ] days, then disposed of after two written notices; proceeds (less costs) are paid to the Lessee.</p>
+<p><strong>J5. Exit condition</strong> — the Lessee returns the premises in the condition at entry, fair wear and tear excepted.</p>
+<hr>
+<h2 id="part-k-dispute-resolution">PART K — DISPUTE RESOLUTION (বিরোধ নিষ্পত্তি)</h2>
+<p><strong>K1. Negotiation</strong> — written notice of dispute; 15 days to resolve.
+<strong>K2. Mediation</strong> — if unresolved, mediation before [ ] within 30 days, costs shared equally.
+<strong>K3. Court</strong> — failing mediation, the dispute goes to the court(s) at [district], which have exclusive jurisdiction, subject to the Rent Controller's jurisdiction where the Premises Rent Control Act 1991 applies.
+<strong>K4. Arbitration option</strong> — ☐ (optional) Disputes (other than possession/title) go to arbitration under the Arbitration Act 2001, one arbitrator, seat [ ], language Bangla. <em>(Leave unticked where enforceability against Rent Controller jurisdiction is unverified.)</em>
+<strong>K5. Interim relief</strong> — either party may seek interim injunction from court under Arbitration Act s. 44 / SRA s. 36 regardless of K4.
+<strong>K6. Costs</strong> — the losing party pays reasonable costs.</p>
+<p><strong>K7. Continued performance</strong> — during a dispute, the Lessee continues to pay rent into [court/escrow] and the Lessor continues repairs.</p>
+<hr>
+<h2 id="part-l-notices">PART L — NOTICES (নোটিশ)</h2>
+<table>
+<thead>
+<tr>
+<th>Party</th>
+<th>Postal address</th>
+<th>Mobile (SMS)</th>
+<th>E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lessor</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Lessee</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Managing agent</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+<p>A notice is valid if sent to <strong>any one</strong> of the above and is deemed served as in I5. A party must notify change of address within 7 days.</p>
+<hr>
+<h2 id="part-m-general">PART M — GENERAL (সাধারণ)</h2>
+<p><strong>M1. Governing law</strong> — laws of Bangladesh.
+<strong>M2. Entire agreement</strong> — this document plus annexures is the entire agreement; no verbal promise is binding.
+<strong>M3. Amendments</strong> — only by written, signed addendum.
+<strong>M4. Severability</strong> — if a clause is void, the rest survives.
+<strong>M5. No waiver</strong> — failure to enforce once is not a waiver, subject to I6.
+<strong>M6. Assignment by Lessor</strong> — the Lessor may transfer the premises; the transfer binds the transferee to this lease (TPA s. 117).
+<strong>M6a. Successors</strong> — this Agreement binds heirs, executors, and assigns.
+<strong>M6b. Counterparts and e-signature</strong> — may be signed in counterparts and by electronic signature under ICT Act 2006; each counterpart is an original.</p>
+<hr>
+<h2 id="part-n-stamp-registration-execution">PART N — STAMP, REGISTRATION, EXECUTION (স্ট্যাম্প, রেজিস্ট্রেশন, স্বাক্ষর)</h2>
+<p><strong>N1. Stamp</strong> — stamp duty per Stamp Act 1899 schedule for a lease; stamp vendor/treasury reference [ ]; cost borne by [ ]. An unstamped instrument is inadmissible until stamped with penalty (Stamp Act ss. 35, 40).
+<strong>N2. Registration</strong> — required where the term exceeds one year (Registration Act 1908 s. 17(1)(d)); Sub-Registry [ ]; registration no. [ ]; date [ ].
+<strong>N3. Execution</strong> — signed in [ ] originals on [date] at [place], in the presence of the witnesses below.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lessor</th>
+<th>Lessee</th>
+<th>Guarantor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signature</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Name</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>NID</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Date</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Witnesses</strong>
+1. Name [ ] · NID [ ] · Address [ ] · Signature [ ] · Date [ ]
+2. Name [ ] · NID [ ] · Address [ ] · Signature [ ] · Date [ ]</p>
+<p><strong>GrihostiOS verification block</strong>
+Agreement ID [ ] · Hash [ ] · Verify at [ ] · Issued by [ ] · Timestamp (UTC) [ ]</p>
+<hr>
+<h2 id="annexures">ANNEXURES</h2>
+<p><strong>Annexure A — Inventory &amp; condition report</strong> (item, quantity, condition at entry, photo ref, condition at exit, deduction)
+<strong>Annexure B — House / building rules</strong>
+<strong>Annexure C — Payment schedule and receipt log</strong>
+<strong>Annexure D — Repair request log</strong>
+<strong>Annexure D2 — Power of Attorney (if agent signs)</strong>
+<strong>Annexure D3 — Title documents (khatiyan/dag/mutation)</strong>
+<strong>Annexure E — Deposit settlement statement</strong> (opening deposit, deductions with proof, refund, date, mode)
+<strong>Annexure E2 — Notice to quit / notice to remedy (forms)</strong>
+<strong>Annexure E2b — Rights-reservation notice (I6)</strong>
+<strong>Annexure F — Handover certificate</strong> (meter readings, keys, signatures)</p>
+<hr>
+<h2 id="drafting-notes-not-part-of-the-agreement">Drafting notes (not part of the Agreement)</h2>
+<ol>
+<li><strong>Why "court decree only" is written in:</strong> self-help eviction clauses are void and expose the landlord to criminal trespass/intimidation charges; writing the lawful route in makes the agreement enforceable and protects the landlord.</li>
+<li><strong>Why the waiver guard exists:</strong> TPA s. 113 — accepting rent after a known breach waives forfeiture unless rights are reserved in writing at the time of acceptance.</li>
+<li><strong>Why 15 days' notice:</strong> TPA s. 106 minimum for month-to-month tenancy; the agreement may give more, never less.</li>
+<li><strong>Why the deposit clause is narrow:</strong> blanket forfeiture is unjust enrichment; itemised deductions survive scrutiny.</li>
+<li><strong>Why arbitration is optional:</strong> enforceability against Rent Controller jurisdiction is unverified; leave unticked until counsel confirms.</li>
+<li><strong>Why Bangla prevails:</strong> the tenant must understand the instrument; a Bangla operative text removes "I didn't understand" defences.</li>
+<li><strong>Why the agent clause (A5) exists:</strong> payments to and notices on the GrihostiOS manager bind the landlord (Contract Act ss. 230, 238) — this is what makes on-ground management legally effective.</li>
+</ol>
+  </article>
+</main>
+</body>
+</html>

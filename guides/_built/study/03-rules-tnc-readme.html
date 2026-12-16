@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>rules-tnc — GrihostiOS Bangladesh Rule &amp; Term Corpus — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>rules-tnc — GrihostiOS Bangladesh Rule &amp; Term Corpus</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/03_RULES_TNC_README.md</p>
+  <article class="g-doc">
+<h1 id="rules-tnc-grihostios-bangladesh-rule-term-corpus">rules-tnc — GrihostiOS Bangladesh Rule &amp; Term Corpus</h1>
+<p>Derived from the iBilik / iBilikPlus reference corpus (<code>../IBILIK_BUSINESS_RULES_AND_TERMS.md</code>),
+re-expressed for <strong>Bangladesh law, legal practice, and market reality</strong>.</p>
+<p>Captured: 2026-10-29 · Status: DRAFT FOR LEGAL REVIEW</p>
+<hr>
+<h2 id="what-this-folder-is">What this folder is</h2>
+<p>A working rulebook for GrihostiOS. Every iBilik rule was re-tested against Bangladeshi
+statute and market practice and sorted into one of four buckets:</p>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>Meaning</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADOPT</strong></td>
+<td>Valid in Bangladesh, keep as-is or lightly adapted</td>
+<td><code>02_BUSINESS_RULES_BD.md</code></td>
+</tr>
+<tr>
+<td><strong>ADAPT</strong></td>
+<td>Concept valid, mechanics must change for BD law</td>
+<td><code>02_BUSINESS_RULES_BD.md</code></td>
+</tr>
+<tr>
+<td><strong>OPTIONAL</strong></td>
+<td>Malaysian-only or not enforceable in BD — nice to have, never a deal-breaker</td>
+<td><code>04_MALAYSIA_ONLY_OPTIONAL.md</code></td>
+</tr>
+<tr>
+<td><strong>REJECT</strong></td>
+<td>Illegal or unenforceable in Bangladesh — must not ship</td>
+<td><code>03_PROHIBITED_LANDLORD_TENANT.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="file-index">File index</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_BD_LEGAL_FRAMEWORK.md</code></td>
+<td>The statutes, regulators, and instruments GrihostiOS must respect</td>
+</tr>
+<tr>
+<td><code>02_BUSINESS_RULES_BD.md</code></td>
+<td>Full rule set, BD-converted, with rule IDs and enforcement points</td>
+</tr>
+<tr>
+<td><code>03_PROHIBITED_LANDLORD_TENANT.md</code></td>
+<td>Hard "do not do" lists for landlords and tenants</td>
+</tr>
+<tr>
+<td><code>04_MALAYSIA_ONLY_OPTIONAL.md</code></td>
+<td>Malaysia-only items → optional / better-to-have</td>
+</tr>
+<tr>
+<td><code>05_ELECTRONIC_AGREEMENT_SPEC.md</code></td>
+<td>ই-চুক্তিপত্র — electronic agreement engine</td>
+</tr>
+<tr>
+<td><code>06_ELECTRONIC_RENT_RECEIPT_SPEC.md</code></td>
+<td>ই-ভাড়া রসিদ — electronic rent receipt</td>
+</tr>
+<tr>
+<td><code>07_ELECTRONIC_RENT_PAYMENT_SPEC.md</code></td>
+<td>ই-ভাড়া পরিশোধ — electronic rent payment</td>
+</tr>
+<tr>
+<td><code>08_DEPOSIT_EXCHANGE_SPEC.md</code></td>
+<td>জামানত বিনিময় — deposit exchange &amp; escrow</td>
+</tr>
+<tr>
+<td><code>09_BUILD_BACKLOG.md</code></td>
+<td>Sequenced build plan for the four must-have modules</td>
+</tr>
+<tr>
+<td><code>blog/</code></td>
+<td>Publishable write-ups (BN + EN)</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Fillable agreement and receipt templates</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="the-four-must-haves">The four must-haves</h2>
+<p>These are non-negotiable for GrihostiOS. Everything else is optional.</p>
+<ol>
+<li><strong>Electronic Agreement</strong> — a tenancy/lease/crop-share contract that is legally usable in Bangladesh.</li>
+<li><strong>Electronic Rent Receipt</strong> — an immutable, verifiable proof of payment.</li>
+<li><strong>Electronic Rent Payment</strong> — a reconciled digital payment rail (bKash / Nagad / bank / cash-logged).</li>
+<li><strong>Deposit Exchange</strong> — a governed handover of security deposit between parties, with evidence.</li>
+</ol>
+<p>Each has a full spec in this folder.</p>
+<hr>
+<h2 id="reading-order">Reading order</h2>
+<ol>
+<li><code>01_BD_LEGAL_FRAMEWORK.md</code> — know the ground you stand on.</li>
+<li><code>03_PROHIBITED_LANDLORD_TENANT.md</code> — know what will get you sued.</li>
+<li><code>02_BUSINESS_RULES_BD.md</code> — the operating rules.</li>
+<li><code>05</code>–<code>08</code> — the four modules.</li>
+<li><code>04_MALAYSIA_ONLY_OPTIONAL.md</code> — what to skip.</li>
+</ol>
+<hr>
+<h2 id="standing-caveat">Standing caveat</h2>
+<p>This corpus is <strong>operational guidance, not legal advice</strong>. Every rule marked
+<code>⚖ VERIFY</code> must be confirmed by Bangladeshi counsel before it is enforced against a
+real party. Statutory references are given so counsel can check quickly.</p>
+  </article>
+</main>
+</body>
+</html>

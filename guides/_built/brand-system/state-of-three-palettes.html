@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>grihostiOS State of Three Palettes — Audit — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>grihostiOS State of Three Palettes — Audit</h1>
+    <span class="g-coll-tag">Brand System</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: brand-system/state-of-three-palettes.md</p>
+  <article class="g-doc">
+<h1 id="grihostios-state-of-three-palettes-audit">grihostiOS State of Three Palettes — Audit</h1>
+<p><strong>Date:</strong> 2026-12-05
+<strong>Auditor's note:</strong> This is a factual inventory of what each source file actually
+contains. It makes no aesthetic judgement. Every finding is reproducible from the
+files named.</p>
+<hr>
+<h2 id="1-sources-read">1. Sources read</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Role</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>uploads/1ft904r-brand.html</code> — "Brand System v3.1"</td>
+<td>Design authority document</td>
+<td>604 lines, full</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>uploads/0rpb65l-index.html</code> — live site home</td>
+<td>Shipped implementation</td>
+<td>407 lines, full</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>css/styles.css</code> (referenced by B, not supplied)</td>
+<td>Token definitions for the live site</td>
+<td><strong>NOT SUPPLIED</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td>8 PNG logo files</td>
+<td>Approved artwork</td>
+<td>Inspected pixel-wise</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Blocker:</strong> Source C was never supplied. The live site loads <code>css/styles.css</code>
+(line 12 of B) and uses <code>var(--green-deep)</code>, <code>var(--green)</code>, <code>var(--ink-muted)</code>,
+<code>var(--bg-mint)</code>, <code>var(--bg-elevated)</code> and four <code>--logo-*</code> variables. <strong>Nine token
+values therefore cannot be verified by inspection</strong> — they are read at runtime
+from a file nobody in this review has. <code>brand.html</code> claims tokens live in
+<code>assets/brand/tokens.css</code>, but the live site does not load that path. One of the
+two is wrong.</p>
+<hr>
+<h2 id="2-palette-contradictions-inside-brandhtml-alone">2. Palette contradictions inside <code>brand.html</code> alone</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>States</th>
+<th>Conflicts with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§00 governance box</td>
+<td>"the v3.0 <em>Sharper</em> single-accent palette on this page is a proposal that was never adopted … the official palette is <strong>Plum, Green &amp; Amber</strong> (tokens v1.1.0)"</td>
+<td>— (this is the correct statement)</td>
+</tr>
+<tr>
+<td>§01 heading + swatches</td>
+<td>Ships Ink <code>#0A0A0A</code> / Canvas <code>#FAFAF7</code> / Green <code>#00753A</code> as the primary swatch row</td>
+<td>Its own §00 box, which calls that row "reference only"</td>
+</tr>
+<tr>
+<td>§01 third colour</td>
+<td>"Amber is the third brand colour" — added v3.1</td>
+<td>§07 Don't list</td>
+</tr>
+<tr>
+<td>§07 Don't</td>
+<td>"Introduce a second accent hue (mauve, <strong>amber</strong>, teal)"</td>
+<td>§01, which introduces amber as official</td>
+</tr>
+<tr>
+<td>§07 Don't</td>
+<td>"Use <code>#00A651</code> or <code>#22C55E</code> for small text"</td>
+<td>Consistent — keep this</td>
+</tr>
+<tr>
+<td>§08 revision record</td>
+<td>v3.1 "Current"; v3.0 "Proposed — not adopted"</td>
+<td>— (correct)</td>
+</tr>
+<tr>
+<td><code>&lt;footer&gt;</code></td>
+<td>"Brand System v3.1 · Plum, Green &amp; Amber · 2026-12-04"</td>
+<td>— (correct)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading:</strong> §07's Don't list was written for the <strong>v3.0 Sharper</strong> ruleset and was
+not updated when v3.1 re-adopted plum and added amber. Two of its eight bullets
+are stale.</p>
+<hr>
+<h2 id="3-the-live-site-ships-four-palettes">3. The live site ships four palettes</h2>
+<p><code>index.html</code> lines 49–54 — a visible UI control labelled "Customize Logo Palette":</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Attribute</th>
+<th>Hex in markup</th>
+<th>brand.html §08 status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>active</td>
+<td><code>data-palette="plum"</code></td>
+<td><code>#3B1E3F</code></td>
+<td>Active (v2.0, extended by v3.1)</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>data-palette="forest"</code></td>
+<td><code>#15803D</code></td>
+<td><strong>Never listed in the revision record</strong></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>data-palette="terracotta"</code></td>
+<td><code>#B45309</code></td>
+<td><strong>Never listed.</strong> Coincidentally the same hex as <code>--amber-deep</code> — this is a numeric collision, not a colour decision</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>data-palette="ocean"</code></td>
+<td><code>#0F766E</code></td>
+<td><strong>Never listed.</strong> Nearest ancestor is the v1.x teal kit <code>#0F7A5A</code>, marked "Superseded"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding:</strong> Three of the four palettes a visitor can activate have no entry in
+the brand system's own revision record. §08's Procedure states: <em>"Any change to
+palette … requires a new dated row in the table above. Silent drift is not
+permitted."</em> By its own rule, forest, terracotta and ocean are unrecorded drift.</p>
+<p>The handler lives in <code>js/app.js</code>, which was also not supplied. It demonstrably
+rewrites the four <code>--logo-*</code> variables, since the inline SVG in the markup binds
+<code>stroke="var(--logo-primary)"</code> and friends.</p>
+<hr>
+<h2 id="4-contrast-measured-against-the-formula-not-taken-on-trust">4. Contrast: measured against the formula, not taken on trust</h2>
+<p>WCAG 2.x relative luminance, computed in this session. Ratios <code>brand.html</code> §03
+prints versus computed values:</p>
+<table>
+<thead>
+<tr>
+<th>Pairing</th>
+<th>brand.html says</th>
+<th>Computed</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ink <code>#0A0A0A</code> on canvas <code>#FAFAF7</code></td>
+<td>18.93</td>
+<td>18.93</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Green-deep <code>#00753A</code> on canvas</td>
+<td>5.57</td>
+<td>5.57</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Ink-muted <code>#5A5A55</code> on canvas</td>
+<td>6.63</td>
+<td>6.63</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Green <code>#00A651</code> on canvas</td>
+<td>3.06</td>
+<td>3.06</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Ink on green-bright <code>#00C45E</code></td>
+<td>8.49</td>
+<td><strong>8.54</strong></td>
+<td>⚠️ off by 0.05</td>
+</tr>
+<tr>
+<td>Ink-dark <code>#FAFAF7</code> on dark <code>#0B0B0A</code></td>
+<td>18.83</td>
+<td>18.83</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Green-text-dark <code>#3DDC84</code> on dark</td>
+<td>11.04</td>
+<td>11.04</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Green <code>#22C55E</code> on white (retired)</td>
+<td>2.28</td>
+<td>2.28</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Mauve <code>#8B5CF6</code> on canvas (retired)</td>
+<td>4.23</td>
+<td><strong>4.05</strong></td>
+<td>⚠️ off by 0.18</td>
+</tr>
+<tr>
+<td>White on green-deep</td>
+<td>5.57</td>
+<td><strong>5.82</strong></td>
+<td>⚠️ off by 0.25</td>
+</tr>
+<tr>
+<td>Amber <code>#F59E0B</code> on plum</td>
+<td>6.77</td>
+<td>6.77</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Amber-deep <code>#B45309</code> on canvas</td>
+<td>4.80</td>
+<td>4.80</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Amber-deep <code>#B45309</code> on white</td>
+<td>5.02</td>
+<td>5.02</td>
+<td>✅ matches</td>
+</tr>
+<tr>
+<td>Amber <code>#F59E0B</code> on canvas</td>
+<td>2.15</td>
+<td><strong>2.05</strong></td>
+<td>⚠️ off by 0.10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> The matrix is broadly trustworthy — 9 of 14 exact. Four values are
+wrong by up to 0.25. None of the errors flips a pass/fail boundary, which is why
+nobody noticed. <strong>The corrected values are used in <code>docs/03-contrast-matrix.md</code>.</strong></p>
+<hr>
+<h2 id="5-logo-asset-defects">5. Logo asset defects</h2>
+<p>Measured on the supplied PNGs:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Canvas</th>
+<th>Content bbox</th>
+<th>Defect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logo-color</code> (transparent)</td>
+<td>2000 × 667</td>
+<td>(0, 6) → (1976, 667)</td>
+<td>Touches <strong>both</strong> vertical edges. Zero clearance.</td>
+</tr>
+<tr>
+<td><code>transparent</code> variant</td>
+<td>2000 × 667</td>
+<td>(0, 8) → (2000, 667)</td>
+<td>Touches left, right <strong>and bottom</strong>.</td>
+</tr>
+<tr>
+<td><code>on-black</code> (mono white)</td>
+<td>2000 × 668</td>
+<td>(28, 26) → (1970, 642)</td>
+<td>Has margin — the only lockup that does</td>
+</tr>
+<tr>
+<td><code>on-plum</code></td>
+<td>2000 × 668</td>
+<td>(31, 36) → (1969, 633)</td>
+<td>Has margin</td>
+</tr>
+<tr>
+<td><code>emblem-color</code></td>
+<td>1254 × 1254</td>
+<td>(25, 39) → (1188, 1254)</td>
+<td><strong>Bottom-cropped</strong> — artwork is cut off</td>
+</tr>
+<tr>
+<td><code>emblem-mono-white</code></td>
+<td>1254 × 1254</td>
+<td>(0, 17) → (1254, 1254)</td>
+<td>Touches left, right and bottom</td>
+</tr>
+<tr>
+<td><code>emblem-mono-black</code></td>
+<td>1254 × 1254</td>
+<td>(39, 39) → (1207, 1254)</td>
+<td><strong>Bottom-cropped</strong></td>
+</tr>
+<tr>
+<td><code>option-3-vibrant</code></td>
+<td>1254 × 1254</td>
+<td>(0, 0) → (1254, 1254)</td>
+<td>Full bleed, no alpha, and a blue/yellow palette that matches no token</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consequences:</strong></p>
+<ol>
+<li><strong>No lockup can meet the stated clear-space rule</strong> ("1× emblem height") without
+   re-export, because five of seven touch an edge.</li>
+<li><code>logo-on-dark</code> and <code>logo-on-black</code> are <strong>the same artwork</strong>, presented as two
+   lockups in <code>brand.html</code> §04. They are one asset.</li>
+<li>The emblems are <strong>not square exports of a square mark</strong> — two are physically
+   cut at the bottom edge. Favicon use will clip the fish motif.</li>
+<li><code>option-3-vibrant</code> is the only <strong>opaque</strong> file (<code>alpha</code> extrema 255,255) yet
+   appears in a set of transparent-background exports. It is a rendering of the
+   same emblem in an unapproved palette.</li>
+</ol>
+<p><strong>Remediation applied:</strong> every asset in <code>assets/logo/</code> was re-exported with a
+4.5% margin baked in on all four sides, so the clear-space rule can now be met by
+layout alone. See <code>docs/04-logo-usage.md</code>. The two bottom-cropped emblems could
+not be repaired — the pixels are not in the file. <strong>Re-export from vector source
+is required.</strong></p>
+<hr>
+<h2 id="6-things-the-live-site-does-that-the-brand-system-does-not-sanction">6. Things the live site does that the brand system does not sanction</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Live site</th>
+<th>brand.html rule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Four-palette logo switcher visible to visitors</td>
+<td>"Use the real logo PNG/SVG, never a letterform"; implies one identity</td>
+<td><strong>Contradiction</strong> — a visitor can change the brand colour</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inline SVG emblem (house/sprout/pond) in the topbar</td>
+<td>§04 specifies <code>assets/logo-on-*.png</code> as the logo</td>
+<td><strong>Substitution</strong> — the SVG is a redrawing, not the approved artwork</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>#4ADE80</code> and <code>#86EFAC</code> hard-coded in landlord banner</td>
+<td>"never hard-code a hex in a page" (§08)</td>
+<td><strong>Violation</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>rgba(34,197,94,0.2)</code> behind the partner eyebrow</td>
+<td>Same</td>
+<td><strong>Violation</strong> — also uses the retired <code>#22C55E</code> hue</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>#E5E7EB</code> body text on the plum banner</td>
+<td>Not in the palette</td>
+<td><strong>Unapproved value</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note on #3/#4:</strong> the retired green <code>#22C55E</code> — the exact value §03 flags as
+failing 2.28:1 and §07 bans — is still present in the live markup, in the
+landlord section.</p>
+<hr>
+<h2 id="7-what-cannot-be-concluded-from-these-files">7. What cannot be concluded from these files</h2>
+<ul>
+<li>The contents of <code>css/styles.css</code> and <code>js/app.js</code>. Nine live tokens and the
+  entire palette-switching behaviour are unverifiable here.</li>
+<li>Whether the four-palette switcher is intentional product or leftover dev tooling.
+  Nothing in the markup labels it as either, but it is rendered in the shipped
+  topbar next to the language switch.</li>
+<li>Whether <code>assets/brand/logo-master.png</code> (referenced by the live site for the
+  favicon and partner banner) matches any supplied asset. It was not supplied.</li>
+</ul>
+<hr>
+<h2 id="8-recommended-resolution-order">8. Recommended resolution order</h2>
+<ol>
+<li><strong>Decide the switcher.</strong> Either delete the four-palette control and ship plum,
+   or record forest/terracotta/ocean in §08 as approved sub-brands. Doing nothing
+   leaves the brand system descriptively false.</li>
+<li><strong>Delete §07's two stale bullets</strong> (amber ban, and "Introduce a second accent
+   hue" as written) or re-word them for v3.1.</li>
+<li><strong>Re-export the two cropped emblems</strong> from vector source with margin.</li>
+<li><strong>Move the nine live tokens</strong> out of <code>css/styles.css</code> and into the shared
+   <code>tokens.css</code>, so one file governs.</li>
+<li><strong>Replace the inline SVG emblem</strong> with the approved PNG/SVG, or add the SVG to
+   the brand kit as an official lockup with its own token bindings.</li>
+</ol>
+  </article>
+</main>
+</body>
+</html>

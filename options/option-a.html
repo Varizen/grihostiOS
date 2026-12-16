@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrihostiOS Option A — Bento Glass Sanctuary | grihosti.xyz</title>
+  <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/option-a.css" />
+</head>
+<body>
+
+  <header class="pill-header">
+    <div class="pill-bar">
+      <a href="#top" class="brand-a">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="#ECFDF5" stroke="#0F172A" stroke-width="2.5" />
+          <path d="M18 22C21 13 31 9 41 12C35 16 30 20 27 25" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+          <path d="M16 33L32 20L48 33" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 31V44H43V31" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="29" y="35" width="6" height="9" rx="1.5" fill="#10B981" />
+        </svg>
+        grihosti<span>OS</span>
+      </a>
+      <nav class="nav-a">
+        <a href="#exploreA" data-i18n="navExplore">Explore Houses</a>
+        <a href="#compareA">Zero-Markup Math</a>
+        <a href="../lcgc/index.html" target="_blank">BD Law Portal ↗</a>
+        <a href="../brandcenter/brand.html" target="_blank">Brand Center ↗</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="langBtnA" class="btn-a btn-a-ghost">বাংলা</button>
+        <a href="#exploreA" class="btn-a btn-a-dark">Find a Room</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Asymmetric Bento Hero -->
+    <section class="bento-hero">
+      <div class="bento-grid">
+        <div class="bento-card bento-main">
+          <div>
+            <span style="display:inline-block;padding:6px 12px;border-radius:999px;background:var(--a-mint);color:var(--a-emerald-dark);font-size:12px;font-weight:700;" data-i18n="heroEyebrow">
+              Regenerative Co-Living • Dhaka &amp; Beyond
+            </span>
+            <h1 class="bento-title">
+              <span data-i18n="heroTitlePrefix">Live Together. Grow Together. </span>
+              <em data-i18n="heroTitleAccent">Zero Hidden Markups.</em>
+            </h1>
+            <p style="color:var(--a-muted);font-size:16px;max-width:48ch;" data-i18n="heroDesc">
+              Sunlit architectural sanctuaries with rooftop hydroponics, 1Gbps dual-ISP fiber, exact DPDC/WASA utility pass-through, and SHA-256 digital leases.
+            </p>
+          </div>
+
+          <form class="search-pill-a" id="searchA">
+            <select id="hubA">
+              <option value="all">All Hubs (Dhaka &amp; Gazipur)</option>
+              <option value="Dhanmondi">Dhanmondi &amp; Lalmatia</option>
+              <option value="Banani-Gulshan">Banani &amp; Gulshan</option>
+              <option value="Uttara">Uttara Eco-Village</option>
+              <option value="Bashundhara">Bashundhara</option>
+              <option value="Mirpur">Mirpur DOHS</option>
+              <option value="Gazipur Retreat">Gazipur Retreat</option>
+            </select>
+            <select id="typeA">
+              <option value="all">Any Format</option>
+              <option value="Shared">Shared Pod</option>
+              <option value="En-Suite">Private En-Suite</option>
+              <option value="Studio">Private Studio</option>
+              <option value="Family">Family Suite</option>
+            </select>
+            <select id="budgetA">
+              <option value="999999">Any Budget</option>
+              <option value="12000">Up to ৳12,000</option>
+              <option value="18000">Up to ৳18,000</option>
+              <option value="25000">Up to ৳25,000</option>
+            </select>
+            <button type="submit" class="btn-a btn-a-emerald">Search</button>
+          </form>
+        </div>
+
+        <div class="bento-card bento-photo">
+          <img src="../assets/rooms/hero-sanctuary.jpg" alt="Grihosti Rooftop Sanctuary" />
+          <div class="bento-photo-overlay">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#6EE7B7;">FLAGSHIP SANCTUARY</div>
+              <div style="font-weight:700;">Uttara &amp; Dhanmondi Rooftop Gardens</div>
+            </div>
+            <a href="#exploreA" class="btn-a btn-a-emerald">Explore →</a>
+          </div>
+        </div>
+
+        <div class="bento-card bento-stat">
+          <div class="bento-stat-num">142 kg</div>
+          <div style="font-weight:700;margin-top:6px;">Monthly Organic Harvest</div>
+          <p style="font-size:13px;color:var(--a-emerald-dark);margin:4px 0 0;">Shared directly with residents.</p>
+        </div>
+
+        <div class="bento-card bento-dark">
+          <div style="font-size:12px;color:#6EE7B7;font-weight:700;">STATUTORY SHIELD</div>
+          <div style="font-size:24px;font-weight:800;margin:6px 0;">0% Broker Fee</div>
+          <p style="font-size:13px;color:#94A3B8;margin:0;">14-day escrow deposit refund &amp; 24h entry notice lock.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Screen Explore + Sticky Map -->
+    <section id="exploreA" style="padding:24px 0 56px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:32px;margin:0;" data-i18n="exploreTitle">Verified Houses Ready for Move-In</h2>
+          <p style="color:var(--a-muted);margin:6px 0 0;">Click any house or map pin to open the slide-over stay builder.</p>
+        </div>
+      </div>
+
+      <div class="split-explore">
+        <div class="cards-2col" id="cardsA"></div>
+        <aside class="sticky-map-a">
+          <div style="font-weight:800;margin-bottom:10px;font-size:14px;">Interactive Hub Map</div>
+          <div class="map-canvas-a" id="mapA"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Zero-Markup Comparison -->
+    <section id="compareA" class="compare-section">
+      <div class="bento-card">
+        <h2 style="font-family:var(--font-display);margin:0 0 6px;">GrihostiOS vs. Traditional Dhaka Rentals</h2>
+        <p style="color:var(--a-muted);margin:0;">Transparent monthly math with zero middleman markups.</p>
+        <div class="compare-grid">
+          <div>
+            <strong>GrihostiOS Sanctuary (All-Inclusive)</strong>
+            <div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--a-emerald);"></div></div>
+            <p style="font-size:13px;color:var(--a-muted);">৳0 broker fee • Exact DPDC/WASA tariff • 1Gbps fiber &amp; solar UPS included • 0–1 mo escrow deposit.</p>
+          </div>
+          <div>
+            <strong>Traditional Mess / Flat Rental</strong>
+            <div class="bar-track"><div class="bar-fill" style="width:94%;background:#EF4444;"></div></div>
+            <p style="font-size:13px;color:var(--a-muted);">1-mo broker fee • 2–3 mo locked deposit • Inflated sub-meter bills • No backup power or community garden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawer">
+    <div class="drawer-panel" id="drawerBody"></div>
+  </div>
+
+  <!-- Design Option Switcher -->
+  <div class="option-switcher">
+    <span>Design:</span>
+    <a href="option-a.html" class="active">A • Bento</a>
+    <a href="option-b.html">B • Classic</a>
+    <a href="option-c.html">C • Cyber</a>
+    <a href="option-d.html">D • Eco-Clay</a>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/option-a.js"></script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>grihostiOS Brand System v3 — Sharper</title>
+<meta name="description" content="grihostiOS brand system v3 'Sharper' — tokens, typography, logo lockups, contrast matrix and do/don't rules. Bilingual Bengali + English.">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="../assets/brand/favicon.png" sizes="512x512">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand/tokens.css">
+<style>
+  .hero-brand { padding-block: var(--space-9) var(--space-8); border-bottom: 1px solid var(--rule); }
+  .hero-brand .display { max-width: 15ch; }
+  .hero-brand .display em { font-style: normal; color: var(--green-deep); }
+  .meta-line {
+    display: flex; gap: var(--space-5); flex-wrap: wrap;
+    margin-top: var(--space-6); padding-top: var(--space-5);
+    border-top: 1px solid var(--rule);
+    font-size: var(--t-small); color: var(--ink-muted);
+  }
+  .meta-line b { color: var(--ink); font-weight: 700; }
+  .bn-demo { font-size: clamp(22px,2.6vw,30px); font-weight: 600; color: var(--ink); margin-top: var(--space-5); }
+
+  /* logo swap: light asset on light canvas, reverse on dark */
+  .masthead .brand .logo-dark { display: none; }
+  [data-theme="dark"] .masthead .brand .logo-light { display: none; }
+  [data-theme="dark"] .masthead .brand .logo-dark { display: block; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="grihostiOS home">
+      <img class="logo-light" src="../assets/brand/logo-on-light.png" alt="grihostiOS">
+      <img class="logo-dark" src="../assets/brand/logo-on-dark.png" alt="grihostiOS">
+    </a>
+    <nav>
+      <a href="#palette" class="keep">Palette</a>
+      <a href="#type" class="keep">Type</a>
+      <a href="#contrast" class="keep">Contrast</a>
+      <a href="#logo">Logo</a>
+      <a href="#language">Language</a>
+      <a href="#rules">Rules</a>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</div>
+
+<header class="hero-brand">
+  <div class="wrap">
+      <div class="eyebrow">Brand System v3.1 · 2026-12-04 · Plum, Green &amp; Amber</div>
+    <h1 class="display">Sharper.<br>One green.<br><em>Nothing extra.</em></h1>
+    <p class="lede">A light-first editorial system for grihostiOS. Near-black ink on warm off-white, a single green accent with three defined jobs, hairline rules instead of shadow. Every colour pairing on this page is measured against WCAG AA.</p>
+    <p class="bn bn-demo">স্পষ্ট। সরল। এক রঙে।</p>
+
+    <div class="meta-line">
+      <div>Status <b>Proposed</b></div>
+      <div>Supersedes <b>BRAND.md §4 “Plum &amp; Green”</b></div>
+      <div>Token file <b class="mono">assets/brand/tokens.css</b></div>
+    </div>
+
+    <div class="toc">
+      <a href="#rationale"><span class="n">00</span> Why this change</a>
+      <a href="#palette"><span class="n">01</span> Palette</a>
+      <a href="#type"><span class="n">02</span> Typography</a>
+      <a href="#contrast"><span class="n">03</span> Contrast matrix</a>
+      <a href="#logo"><span class="n">04</span> Logo &amp; lockups</a>
+      <a href="#language"><span class="n">05</span> Bilingual rules</a>
+      <a href="#evidence"><span class="n">06</span> Industry evidence</a>
+      <a href="#rules"><span class="n">07</span> Do / Don’t</a>
+      <a href="#change"><span class="n">08</span> Change control</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 00 ------------------------------------------------------------ -->
+<section class="section" id="rationale">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">00 — Rationale</div>
+      <h2>Why “Plum &amp; Green” was replaced</h2>
+      <p class="lede">The previous system used four hues (plum, mauve, green, mint), 20–26px radii and 80px glow shadows. Surveyed against six operating competitors in India, the EU and the US, none of them ship that dialect.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Four hues → one</h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Stanza Living uses one mint accent. Zolo uses one blue. Blueground uses one navy. HMLET uses one purple.
+          Every surveyed competitor pairs a <b>single</b> accent with neutrals.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Glow → hairline</h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Measured radii: Stanza and Zolo cluster at <code>10px</code>; Blueground at <code>16px</code> / <code>24px</code>.
+          Shadows are 1–6px blur, not 80px.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Dark default → light first</h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Only 2 of 6 surveyed sites reference dark mode at all. Light surfaces dominate. Dark is a
+          user preference, not the default canvas.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:var(--space-6)">
+      <div class="t">Governance status — corrected v3.1</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        Three palettes previously coexisted: <code>BRAND.md</code> (plum <code>#3B1E3F</code>),
+        <code>brandcenter/guidelines.txt</code> infographic (purple <code>#6A2D8F</code>),
+        and <code>old/…/CONTRAST_AND_THEME_GUIDE.md</code> (green/gold/teal).
+        The purple and green/gold/teal variants are superseded and void. The plum palette was <b>not</b>
+        superseded: the v3.0 “Sharper” single-accent palette on this page is a proposal that was never
+        adopted, and the live site, the brand kit and the tokens all still run plum. As of v3.1 the
+        official palette is <b>Plum, Green &amp; Amber</b> (tokens v1.1.0). The Ink/Canvas swatches below
+        document the v3.0 proposal and are kept for reference only.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 ------------------------------------------------------------ -->
+<section class="section sunk" id="palette">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">01 — Palette</div>
+      <h2>Three colours, clear jobs</h2>
+      <p class="lede">The official palette is Plum, Green &amp; Amber (v3.1). Plum is the brand canvas, green is the action, amber is the harvest accent. The Ink/Canvas swatches below belong to the v3.0 “Sharper” proposal and are kept for reference only.</p>
+    </div>
+
+    <h3 style="margin-bottom:var(--space-4)">Core</h3>
+    <div class="swatch-row">
+      <div class="swatch">
+        <span class="chip" style="background:#0A0A0A"></span>
+        <div class="meta"><div class="name">Ink</div><div class="hex">#0A0A0A</div><div class="role">All headings and body text. 18.93:1 on canvas.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#FAFAF7;border-bottom:1px solid var(--rule)"></span>
+        <div class="meta"><div class="name">Canvas</div><div class="hex">#FAFAF7</div><div class="role">Page background. Warm off-white, not pure #FFF.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#00753A"></span>
+        <div class="meta"><div class="name">Green deep</div><div class="hex">#00753A</div><div class="role">Links, text accents, primary button fill. 5.57:1.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#00A651"></span>
+        <div class="meta"><div class="name">Green</div><div class="hex">#00A651</div><div class="role">Rules, badges, indicators. <b>Never small text.</b> 3.06:1.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#5A5A55"></span>
+        <div class="meta"><div class="name">Ink muted</div><div class="hex">#5A5A55</div><div class="role">Secondary copy, captions, labels. 6.63:1.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#E4E4DD;border-bottom:1px solid var(--rule)"></span>
+        <div class="meta"><div class="name">Rule</div><div class="hex">#E4E4DD</div><div class="role">Hairlines, borders, dividers. Non-text only.</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:var(--space-7);margin-bottom:var(--space-4)">Dark mode</h3>
+    <div class="swatch-row">
+      <div class="swatch">
+        <span class="chip" style="background:#0B0B0A"></span>
+        <div class="meta"><div class="name">Canvas dark</div><div class="hex">#0B0B0A</div><div class="role">Dark-mode page background.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#FAFAF7"></span>
+        <div class="meta"><div class="name">Ink dark</div><div class="hex">#FAFAF7</div><div class="role">Text on dark. 18.83:1.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#3DDC84"></span>
+        <div class="meta"><div class="name">Green text dark</div><div class="hex">#3DDC84</div><div class="role">Links and accents in dark mode. 11.04:1.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#00C45E"></span>
+        <div class="meta"><div class="name">Green bright</div><div class="hex">#00C45E</div><div class="role">Fills and badges on dark. 8.49:1.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#2A2A27"></span>
+        <div class="meta"><div class="name">Rule dark</div><div class="hex">#2A2A27</div><div class="role">Hairlines in dark mode.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#A8A8A0"></span>
+        <div class="meta"><div class="name">Muted dark</div><div class="hex">#A8A8A0</div><div class="role">Secondary copy on dark. 8.23:1.</div></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:var(--space-6)">
+      <div class="t">Rule</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        <b>Green is never used for small text.</b> Use <code>--green-deep</code> for text and
+        <code>--green</code> only for fills, rules and badges. This is the single change that most
+        improves readability over the previous system, where <code>#22C55E</code> on white measured 2.28:1.
+      </p>
+    </div>
+
+    <h3 style="margin-top:var(--space-7);margin-bottom:var(--space-4)">Third colour — added v3.1 (2026-12-04)</h3>
+    <p class="lede" style="margin-bottom:var(--space-4)">Amber is the third brand colour. It sits almost exactly between plum and green on the colour wheel (about 105° from each), so it reads as a distinct third hue rather than a tint of either. It is the colour of the wheat stalk in the GrihostiOS emblem.</p>
+    <div class="swatch-row">
+      <div class="swatch">
+        <span class="chip" style="background:#F59E0B"></span>
+        <div class="meta"><div class="name">Amber</div><div class="hex">#F59E0B</div><div class="role">Third colour / harvest. Fills, highlights, badges, wheat motif. 6.77:1 on plum, 7.82:1 on deep plum. <b>Never small text on light.</b> 2.15:1 on white.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#B45309"></span>
+        <div class="meta"><div class="name">Amber deep</div><div class="hex">#B45309</div><div class="role">Amber text and links on light surfaces. 4.80:1 on canvas, 5.02:1 on white — passes AA for body text.</div></div>
+      </div>
+      <div class="swatch">
+        <span class="chip" style="background:#FEF3C7;border-bottom:1px solid var(--rule)"></span>
+        <div class="meta"><div class="name">Amber soft</div><div class="hex">#FEF3C7</div><div class="role">Tint of amber, 14%. Highlight and warning surfaces. Non-text only.</div></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:var(--space-6)">
+      <div class="t">Rule</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        <b>Amber marks value and harvest; green marks action.</b> Use amber for wheat, yield, price, badges and
+        highlights. Keep green for the primary action and the <code>OS</code> accent. Never use amber for a
+        primary button, and never use <code>#F59E0B</code> for text on a light surface — use amber-deep.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ------------------------------------------------------------ -->
+<section class="section" id="type">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">02 — Typography</div>
+      <h2>Inter for Latin, Hind Siliguri for Bangla</h2>
+      <p class="lede">Both typefaces are unchanged from the shipped site — the change is in scale, tracking and the Bangla floor.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:var(--space-7)">
+      <div class="card">
+        <div class="eyebrow">Latin</div>
+        <h3 style="font-family:var(--font-latin)">Inter</h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Weights 400 / 500 / 600 / 700 / 800. Fallback: <code>Segoe UI</code>, system-ui, Arial.
+          Headings run <code>-.028em</code> to <code>-.042em</code> tracking.
+        </p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Bangla</div>
+        <h3 class="bn">হিন্দ শিলিগুড়ি</h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Weights 400–700. Fallback: <code>Noto Sans Bengali</code>. Line-height 1.62.
+          <b>Never letter-spaced. Never all-caps. Never below 12px.</b>
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:var(--space-3)">Scale</h3>
+    <div class="specimen">
+      <div class="k">display<br>44–92px</div>
+      <div class="v display" style="font-size:var(--t-display)">আপনার সম্পদ</div>
+    </div>
+    <div class="specimen">
+      <div class="k">h1<br>34–58px</div>
+      <div class="v" style="font-size:var(--t-h1);font-weight:800;letter-spacing:-.028em">One record, every claim</div>
+    </div>
+    <div class="specimen">
+      <div class="k">h2<br>26–40px</div>
+      <div class="v" style="font-size:var(--t-h2);font-weight:800;letter-spacing:-.028em">জমি, বাড়ি আর ফসল</div>
+    </div>
+    <div class="specimen">
+      <div class="k">h3<br>19–23px</div>
+      <div class="v" style="font-size:var(--t-h3);font-weight:800">Verified, not claimed</div>
+    </div>
+    <div class="specimen">
+      <div class="k">body<br>16.5px</div>
+      <div class="v" style="font-size:var(--t-body);color:var(--ink-muted);max-width:var(--measure)">
+        Every rent receipt, land deed and harvest settlement resolves to one verifiable record, so owner, tenant and sharecropper read the same numbers.
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="k">small<br>14px</div>
+      <div class="v" style="font-size:var(--t-small);color:var(--ink-muted)">Secondary copy and captions.</div>
+    </div>
+    <div class="specimen">
+      <div class="k">micro<br>12px</div>
+      <div class="v" style="font-size:var(--t-micro);letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--green-deep)">Eyebrow / label</div>
+    </div>
+
+    <div class="callout warn" style="margin-top:var(--space-6)">
+      <div class="t">Floor</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        Bangla must never render below <b>12px</b> on screen or <b>9pt</b> in print. Hind Siliguri
+        at small sizes loses conjunct clarity in <span class="bn">ক্ষ, জ্ঞ, ন্ত</span> clusters.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ------------------------------------------------------------ -->
+<section class="section sunk" id="contrast">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">03 — Contrast</div>
+      <h2>Measured matrix</h2>
+      <p class="lede">All values computed with the WCAG 2.x relative-luminance formula against <code>#FAFAF7</code>. AA requires 4.5:1 for body text and 3:1 for large text and UI graphics.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Pairing</th><th>Ratio</th><th>Body AA</th><th>Large AA</th><th>Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ink <code>#0A0A0A</code> on canvas</td><td class="mono">18.93</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Headings, body</td></tr>
+          <tr><td>Green deep <code>#00753A</code> on canvas</td><td class="mono">5.57</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Links, text accent</td></tr>
+          <tr><td>Ink muted <code>#5A5A55</code> on canvas</td><td class="mono">6.63</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Secondary copy</td></tr>
+          <tr><td>White on green deep</td><td class="mono">5.57</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Primary button</td></tr>
+          <tr><td>Green <code>#00A651</code> on canvas</td><td class="mono">3.06</td><td class="fail">Fail</td><td class="pass">Pass</td><td>Fills, badges only</td></tr>
+          <tr><td>Ink on green bright <code>#00C45E</code></td><td class="mono">8.49</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Badge on dark</td></tr>
+          <tr><td>Ink dark <code>#FAFAF7</code> on dark canvas</td><td class="mono">18.83</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Dark-mode body</td></tr>
+          <tr><td>Green text dark <code>#3DDC84</code> on dark</td><td class="mono">11.04</td><td class="pass">Pass</td><td class="pass">Pass</td><td>Dark-mode links</td></tr>
+          <tr><td><s>Green <code>#22C55E</code> on white</s> <em>(previous)</em></td><td class="mono">2.28</td><td class="fail">Fail</td><td class="fail">Fail</td><td>Retired</td></tr>
+          <tr><td><s>Mauve <code>#8B5CF6</code> on canvas</s> <em>(previous)</em></td><td class="mono">4.23</td><td class="fail">Fail</td><td class="pass">Pass</td><td>Retired</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:var(--space-4);font-size:var(--t-small);color:var(--ink-muted)">
+      Two pairings from the previous system failed body AA outright. Those are the ones that made the
+      site feel strained rather than bright — the palette was not too dark, the green was too light for text.
+    </p>
+  </div>
+</section>
+
+<!-- 04 ------------------------------------------------------------ -->
+<section class="section" id="logo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">04 — Logo</div>
+      <h2>Approved lockups</h2>
+      <p class="lede">The emblem is unchanged: wheat stalk, house, field and fish inside a plum-to-mauve ring. In v3 the ring is retained on assets but <b>not</b> used as a UI decoration.</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="lockup on-light"><img src="../assets/brand/logo-on-light.png" alt="grihostiOS logo on light"></div>
+        <div class="lbl" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px;text-align:center">On light · primary</div>
+      </div>
+      <div>
+        <div class="lockup on-dark"><img src="../assets/brand/logo-on-dark.png" alt="grihostiOS logo on dark"></div>
+        <div class="lbl" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px;text-align:center">On dark · reverse</div>
+      </div>
+      <div>
+        <div class="lockup on-mint"><img src="../assets/brand/logo-on-light.png" alt="grihostiOS logo on tint"></div>
+        <div class="lbl" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px;text-align:center">On tint · allowed</div>
+      </div>
+      <div>
+        <div class="lockup on-plum" style="position:relative">
+          <img src="../assets/brand/logo-on-dark.png" alt="grihostiOS logo on plum" style="max-height:40px">
+          <span style="position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFD9D9;background:#A32020;padding:4px 8px;border-radius:3px">Retired</span>
+        </div>
+        <div class="lbl" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px;text-align:center">On plum · retired canvas</div>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:var(--space-6)">
+      <div class="t">Never substitute</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        Do not set the brand as a letter in a coloured box. A gradient square with a “G” was used in an
+        earlier landing page and it is not the logo — it fails the 15&nbsp;mm minimum width and has no
+        clear space. Always use <code>assets/logo-on-*.png</code> or the emblem SVG.
+      </p>
+    </div>
+
+    <h3 style="margin-top:var(--space-7);margin-bottom:var(--space-3)">Sizing</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Context</th><th>Minimum</th><th>Clear space</th></tr></thead>
+        <tbody>
+          <tr><td>Screen — nav</td><td class="mono">120 px wide</td><td>1× emblem height</td></tr>
+          <tr><td>Screen — footer</td><td class="mono">90 px wide</td><td>1× emblem height</td></tr>
+          <tr><td>Favicon</td><td class="mono">16 px</td><td>—</td></tr>
+          <tr><td>Print — letterhead</td><td class="mono">25 mm</td><td>25% of width</td></tr>
+          <tr><td>Print — signage</td><td class="mono">60 mm</td><td>25% of width</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ------------------------------------------------------------ -->
+<section class="section sunk" id="language">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">05 — Language</div>
+      <h2>Bangla first, English alongside</h2>
+      <p class="lede">The previous system left whole sections untranslated. v3 requires every section to carry both languages, with Bangla as the primary line.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow">Order</div>
+        <h3 class="bn" style="margin-bottom:var(--space-3)">বাংলা আগে</h3>
+        <p style="font-size:var(--t-small);color:var(--ink-muted)">
+          Headline and primary copy in Bangla. English sits beneath as a secondary line, smaller and in
+          <code>--ink-muted</code>. Never the reverse on Bangladesh-facing surfaces.
+        </p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Markup</div>
+        <h3 style="margin-bottom:var(--space-3)">Semantics</h3>
+        <p style="font-size:var(--t-small);color:var(--ink-muted);margin-bottom:10px">
+          Every Bangla run carries <code>lang="bn"</code> so screen readers switch voice.
+        </p>
+        <pre style="margin:0;background:var(--canvas-sunk);border:1px solid var(--rule);border-radius:4px;padding:12px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;line-height:1.6"><code>&lt;p class="bn" lang="bn"&gt;আপনার জমি&lt;/p&gt;</code></pre>
+      </div>
+    </div>
+
+    <h3 style="margin-top:var(--space-7);margin-bottom:var(--space-3)">Coverage requirement</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Surface</th><th>Bangla</th><th>English</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Hero headline</td><td class="pass">Required</td><td>Secondary</td><td>Bangla is the display line</td></tr>
+          <tr><td>Section headings</td><td class="pass">Required</td><td>Required</td><td>Both, Bangla first</td></tr>
+          <tr><td>Feature / step copy</td><td class="pass">Required</td><td>Required</td><td>No untranslated blocks</td></tr>
+          <tr><td>Buttons &amp; CTAs</td><td class="pass">Required</td><td>—</td><td>Bangla only is acceptable</td></tr>
+          <tr><td>Legal / terms</td><td class="pass">Required</td><td>Required</td><td>Bangla governs</td></tr>
+          <tr><td>Code &amp; technical labels</td><td>—</td><td class="pass">Required</td><td>Latin only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ------------------------------------------------------------ -->
+<section class="section" id="evidence">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">06 — Evidence</div>
+      <h2>What competitors actually ship</h2>
+      <p class="lede">Observed directly from public homepages on 2026-11-06. Palettes and typefaces read from served CSS; testing tooling read from page source. Not vendor claims.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Company</th><th>Region</th><th>Palette</th><th>Typeface</th><th>Core bet</th><th>Testing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stanza Living</td><td>India</td><td><code>#60C3AD</code> <code>#232728</code></td><td>custom Font-Book</td><td>“most trusted managed living”</td><td>none found</td></tr>
+          <tr><td>Zolo</td><td>India</td><td><code>#00AEEF</code> <code>#203434</code></td><td>Poppins</td><td>“most celebrated coliving”</td><td>none found</td></tr>
+          <tr><td>Blueground</td><td>EU</td><td><code>#273656</code> <code>#486688</code></td><td>Hero New, Laca</td><td>“furnished homes, month or longer”</td><td>none found</td></tr>
+          <tr><td>Tripalink</td><td>US</td><td><code>#001229</code> <code>#374151</code></td><td>system stack</td><td>“smarter leasing”</td><td><b>Statsig + Amplitude</b></td></tr>
+          <tr><td>Outsite</td><td>Global</td><td>dark-native</td><td>—</td><td>“work anywhere”</td><td>Next.js, e-sign</td></tr>
+          <tr><td>HMLET</td><td>Japan / APAC</td><td><code>#251F42</code></td><td>—</td><td>Japanese-first headline</td><td>Next.js, 10 locales</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:var(--space-6)">
+      <div class="card">
+        <h3>What is universal</h3>
+        <ul style="margin:var(--space-3) 0 0;padding-left:18px;font-size:var(--t-small);color:var(--ink-muted);line-height:1.7">
+          <li>Exactly one accent hue, neutrals elsewhere</li>
+          <li>Radii 10–16px; pill reserved for primary CTA</li>
+          <li>Trust asserted in the H1, not only a badge</li>
+          <li>Photography of real interiors, not illustration alone</li>
+          <li>Light-first; dark mode optional</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What is not</h3>
+        <ul style="margin:var(--space-3) 0 0;padding-left:18px;font-size:var(--t-small);color:var(--ink-muted);line-height:1.7">
+          <li>Public A/B testing — only 1 of 6 runs an experiment platform</li>
+          <li>Multi-hue gradients — none observed</li>
+          <li>Glow shadows above 20px blur — none observed</li>
+          <li>Bilingual inline spans — only full locale switching</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:var(--space-6)">
+      <div class="t">Implication</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        Running structured experiments is a genuine differentiator here, not table stakes. If grihostiOS
+        instruments pricing, verification and CTA placement, it would be ahead of five of six surveyed peers.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ------------------------------------------------------------ -->
+<section class="section sunk" id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">07 — Rules</div>
+      <h2>Do / Don’t</h2>
+    </div>
+    <div class="dd">
+      <div class="col do">
+        <h4>Do</h4>
+        <ul>
+          <li>Use <code>--green-deep</code> for any green text</li>
+          <li>Keep radii at 3 / 6 / 10 / 16 px only</li>
+          <li>Use hairline <code>--rule</code> instead of shadow to separate</li>
+          <li>Ship Bangla first on every Bangladesh-facing surface</li>
+          <li>Add <code>lang="bn"</code> to every Bangla run</li>
+          <li>Test every pairing against the §03 matrix</li>
+          <li>Use the real logo PNG/SVG, never a letterform</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h4>Don’t</h4>
+        <ul>
+          <li>Use <code>#00A651</code> or <code>#22C55E</code> for small text</li>
+          <li>Introduce a second accent hue (mauve, amber, teal)</li>
+          <li>Use shadow blur above 18px</li>
+          <li>Leave a section untranslated</li>
+          <li>Letter-space or uppercase Bangla</li>
+          <li>Render Bangla below 12px</li>
+          <li>Place the logo on busy photography without a scrim</li>
+          <li>Default to a dark canvas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 ------------------------------------------------------------ -->
+<section class="section" id="change">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">08 — Change control</div>
+      <h2>Revision record</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Version</th><th>Date</th><th>Change</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">v3.1</td><td class="mono">2026-12-04</td><td><strong>Third colour added — Amber <code>#F59E0B</code></strong> (“harvest” accent: wheat, value, highlights, badges; text uses amber-deep <code>#B45309</code>). Plum and green unchanged. Palette is now Plum, Green &amp; Amber. Tokens v1.1.0.</td><td class="pass">Current</td></tr>
+          <tr><td class="mono">v3.0</td><td class="mono">2026-11-06</td><td>“Sharper” — single-accent palette, light-first, hairline elevation, Bangla-first rule</td><td>Proposed — not adopted; live site and tokens remain on the plum palette</td></tr>
+          <tr><td class="mono">v2.0</td><td class="mono">2026-10-31</td><td>“Plum &amp; Green” — four-hue palette, dark plum default</td><td>Active — extended by v3.1 (amber added)</td></tr>
+          <tr><td class="mono">v1.x</td><td class="mono">—</td><td>Teal-forward kit (<code>#0F7A5A</code>)</td><td>Superseded</td></tr>
+          <tr><td class="mono">alt</td><td class="mono">—</td><td>Purple <code>#6A2D8F</code> infographic variant</td><td>Void — never official</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:var(--space-6)">
+      <div class="t">Procedure</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        Any change to palette, typography, logo, language policy or elevation requires a new dated row in
+        the table above plus a matching entry in <code>BRAND.md</code>. Silent drift is not permitted.
+        Token values live only in <code>assets/brand/tokens.css</code> — never hard-code a hex in a page.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap row">
+    <div>
+      <strong style="color:var(--ink)">grihostiOS Brand System v3.1</strong> · Plum, Green &amp; Amber · 2026-12-04
+    </div>
+    <div>
+      <a href="../index.html">← Site</a> ·
+      <a href="../guides/_built/brand-system/brand.html">BRAND.md</a> ·
+      <a href="../assets/brand/tokens.css">tokens.css</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var stored = null;
+  try { stored = localStorage.getItem('gh_theme'); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') root.setAttribute('data-theme', stored);
+
+  function sync() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (btn) btn.textContent = dark ? '☀' : '◐';
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#0B0B0A' : '#FAFAF7');
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('gh_theme', next); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

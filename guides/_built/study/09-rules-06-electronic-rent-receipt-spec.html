@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>06 — Electronic Rent Receipt (ই-ভাড়া রসিদ) Specification — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>06 — Electronic Rent Receipt (ই-ভাড়া রসিদ) Specification</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/09_RULES_06_ELECTRONIC_RENT_RECEIPT_SPEC.md</p>
+  <article class="g-doc">
+<h1 id="06-electronic-rent-receipt-specification">06 — Electronic Rent Receipt (ই-ভাড়া রসিদ) Specification</h1>
+<p><strong>Module ID:</strong> <code>ENG-RCP</code> · <strong>Priority:</strong> P0 (must-have) · <strong>Status:</strong> SPEC</p>
+<hr>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Issue an immutable, verifiable proof of rent payment that a tenant can rely on in a dispute
+and a landlord can rely on for tax filing.</p>
+<h2 id="2-legal-basis">2. Legal basis</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Source</th>
+<th>Satisfaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proof of payment</td>
+<td>Contract Act 1872; Evidence Act 1872</td>
+<td>Signed, hashed electronic record</td>
+</tr>
+<tr>
+<td>Electronic evidence</td>
+<td>Evidence Act 1872 s. 65A–65B; ICT Act 2006</td>
+<td>Hash + audit trail + certificate</td>
+</tr>
+<tr>
+<td>Tax record</td>
+<td>Income Tax Act 2023</td>
+<td>Gross / TDS / net breakdown, TIN fields</td>
+</tr>
+<tr>
+<td>Immutability</td>
+<td>GrihostiOS rule BD-FIN-05</td>
+<td>Append-only, versioned revisions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-receipt-types">3. Receipt types</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Type</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RCP-RENT</code></td>
+<td>Rent payment</td>
+<td>Monthly/periodic rent</td>
+</tr>
+<tr>
+<td><code>RCP-ADV</code></td>
+<td>Advance rent</td>
+<td>At signing</td>
+</tr>
+<tr>
+<td><code>RCP-DEP</code></td>
+<td>Security deposit received</td>
+<td>At signing</td>
+</tr>
+<tr>
+<td><code>RCP-UDEP</code></td>
+<td>Utility deposit received</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><code>RCP-UTIL</code></td>
+<td>Utility charge</td>
+<td>Meter-based billing</td>
+</tr>
+<tr>
+<td><code>RCP-LATE</code></td>
+<td>Late fee</td>
+<td>After grace period</td>
+</tr>
+<tr>
+<td><code>RCP-REF</code></td>
+<td>Refund</td>
+<td>Deposit return or overpayment</td>
+</tr>
+<tr>
+<td><code>RCP-DED</code></td>
+<td>Deduction statement</td>
+<td>Deposit settlement</td>
+</tr>
+<tr>
+<td><code>RCP-CROP</code></td>
+<td>Crop-share settlement</td>
+<td>Season end</td>
+</tr>
+<tr>
+<td><code>RCP-ADJ</code></td>
+<td>Adjustment / revision</td>
+<td>Correction of a prior receipt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-data-model">4. Data model</h2>
+<pre><code class="language-ts">type ReceiptStatus = 'ISSUED' | 'RECONCILED' | 'SETTLED' | 'REVERSED' | 'SUPERSEDED';
+
+interface Receipt {
+  id: string;                    // STFL-RCP-YYYY-#####
+  type: 'RCP-RENT'|'RCP-ADV'|'RCP-DEP'|'RCP-UDEP'|'RCP-UTIL'
+      | 'RCP-LATE'|'RCP-REF'|'RCP-DED'|'RCP-CROP'|'RCP-ADJ';
+  status: ReceiptStatus;
+  version: number;
+  supersedesId?: string;
+
+  agreementId: string;
+  payerId: string;
+  payeeId: string;
+
+  period?: { from: string; to: string; label: string };  // e.g. &quot;October 2026&quot;
+
+  amount: {
+    currency: 'BDT';
+    gross: number;
+    tds?: number;
+    otherDeduction?: number;
+    net: number;
+  };
+
+  method: 'BKASH'|'NAGAD'|'ROCKET'|'BANK'|'CARD'|'CASH'|'CHEQUE';
+  reference?: string;            // MFS TrxID / bank ref / cheque no.
+  paidAt: string;
+  reconciledAt?: string;
+  reconciledBy?: string;
+
+  cashLog?: {                    // required when method = CASH
+    collectorName: string;
+    collectorNidMasked: string;
+    witnessName: string;
+    witnessNidMasked: string;
+    place: string;
+  };
+
+  utility?: { meterId: string; prevReading: number; currReading: number; rate: number; units: number };
+
+  crop?: { season: string; crop: string; totalYieldKg: number; sharePct: number; shareKg: number; marketRate: number };
+
+  notes?: string;
+  hash: string;                  // SHA-256 of canonical JSON
+  issuedAt: string;
+  issuedBy: string;
+}
+</code></pre>
+<h2 id="5-numbering">5. Numbering</h2>
+<p><code>STFL-RCP-{YYYY}-{#####}</code> — monotonic per tenant-year, never reused, never renumbered.
+A reversed receipt keeps its number and gains <code>status = REVERSED</code>.</p>
+<h2 id="6-immutability-rules">6. Immutability rules</h2>
+<ol>
+<li>Once <code>ISSUED</code>, no field may be edited.</li>
+<li>A correction creates a new receipt with <code>type = RCP-ADJ</code>, <code>supersedesId = original</code>, and <code>version = original.version + 1</code>.</li>
+<li>The original is marked <code>SUPERSEDED</code> but remains retrievable forever.</li>
+<li>The hash is computed over canonical JSON (sorted keys, no whitespace) and stored alongside the rendered PDF hash.</li>
+</ol>
+<h2 id="7-reconciliation">7. Reconciliation</h2>
+<pre><code>ISSUED ──(statement match)──► RECONCILED ──(funds cleared)──► SETTLED
+   │
+   └──(mismatch / bounce)──► REVERSED
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Reconciliation source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bKash / Nagad / Rocket</td>
+<td>MFS statement line by TrxID</td>
+</tr>
+<tr>
+<td>Bank</td>
+<td>BEFTN/RTGS statement line by reference</td>
+</tr>
+<tr>
+<td>Card</td>
+<td>PSP settlement report</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>Signed cash log with collector + witness</td>
+</tr>
+<tr>
+<td>Cheque</td>
+<td>Clearing confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>A receipt may not reach <code>SETTLED</code> without a reconciliation record.</p>
+<h2 id="8-rendering">8. Rendering</h2>
+<p><strong>Bangla PDF</strong> with:</p>
+<pre><code>┌──────────────────────────────────────────────┐
+│  গৃহস্থী ওএস — ভাড়া রসিদ                     │
+│  GrihostiOS — Rent Receipt                   │
+│  রসিদ নং: STFL-RCP-2026-00123                │
+├──────────────────────────────────────────────┤
+│  ভাড়াটিয়া: [name]  NID: ****-****-1234     │
+│  বাড়িওয়ালা: [name]  NID: ****-****-5678     │
+│  চুক্তি নং: STFL-AGR-2026-00042              │
+│  সময়কাল: অক্টোবর ২০২৬                       │
+├──────────────────────────────────────────────┤
+│  মোট ভাড়া:            ৳ 15,000.00           │
+│  উৎসে কর (TDS):        ৳      0.00           │
+│  অন্যান্য কর্তন:       ৳      0.00           │
+│  পরিশোধিত:             ৳ 15,000.00           │
+├──────────────────────────────────────────────┤
+│  মাধ্যম: bKash   রেফ: 9F2K1L8M               │
+│  তারিখ: ২৯ অক্টোবর ২০২৬, ০৯:১২              │
+│  অবস্থা: RECONCILED                           │
+├──────────────────────────────────────────────┤
+│  [QR]  যাচাই করুন: /verify/receipt/…         │
+│  হ্যাশ: a1b2c3d4…                            │
+└──────────────────────────────────────────────┘
+</code></pre>
+<h2 id="9-public-verification">9. Public verification</h2>
+<p><code>GET /verify/receipt/:id</code> returns:</p>
+<pre><code class="language-json">{ &quot;id&quot;: &quot;STFL-RCP-2026-00123&quot;, &quot;type&quot;: &quot;RCP-RENT&quot;, &quot;status&quot;: &quot;RECONCILED&quot;,
+  &quot;period&quot;: &quot;2026-10&quot;, &quot;amount&quot;: 15000, &quot;currency&quot;: &quot;BDT&quot;,
+  &quot;paidAt&quot;: &quot;2026-10-29T09:12:00Z&quot;, &quot;issuer&quot;: &quot;GrihostiOS&quot;, &quot;hash&quot;: &quot;a1b2…&quot; }
+</code></pre>
+<p>Amount is included only if the payer opts in. NID is never included.</p>
+<h2 id="10-tax-handling">10. Tax handling</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Receipt shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual tenant, below TDS threshold</td>
+<td>Gross = Net, TDS = 0</td>
+</tr>
+<tr>
+<td>Company tenant</td>
+<td>Gross, TDS at statutory rate, Net</td>
+</tr>
+<tr>
+<td>Landlord with TIN</td>
+<td>TIN printed on receipt</td>
+</tr>
+<tr>
+<td>Landlord without TIN</td>
+<td>Warning banner: "TIN not on file — tax compliance incomplete"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-api-surface">11. API surface</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/v1/receipts</code></td>
+<td>Issue receipt</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/receipts/:id/reconcile</code></td>
+<td>Attach reconciliation record</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/receipts/:id/reverse</code></td>
+<td>Reverse with reason</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/receipts/:id/adjust</code></td>
+<td>Create superseding adjustment</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/receipts/:id/pdf</code></td>
+<td>Render PDF</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/receipts?agreementId=</code></td>
+<td>List receipts for an agreement</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/verify/receipt/:id</code></td>
+<td>Public verification</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-acceptance-criteria">12. Acceptance criteria</h2>
+<ul>
+<li>[ ] A rent receipt can be issued, reconciled, and downloaded as a Bangla PDF.</li>
+<li>[ ] Editing an issued receipt returns <code>409 RECEIPT_IMMUTABLE</code>.</li>
+<li>[ ] A cash receipt without collector + witness is rejected (<code>422 CASH_LOG_REQUIRED</code>).</li>
+<li>[ ] A receipt cannot reach <code>SETTLED</code> without a reconciliation record.</li>
+<li>[ ] Public verification never returns a full NID.</li>
+<li>[ ] An adjustment creates a new receipt and marks the original <code>SUPERSEDED</code>.</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

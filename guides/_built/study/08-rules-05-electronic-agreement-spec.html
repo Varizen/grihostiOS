@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>05 — Electronic Agreement (ই-চুক্তিপত্র) Specification — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>05 — Electronic Agreement (ই-চুক্তিপত্র) Specification</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/08_RULES_05_ELECTRONIC_AGREEMENT_SPEC.md</p>
+  <article class="g-doc">
+<h1 id="05-electronic-agreement-specification">05 — Electronic Agreement (ই-চুক্তিপত্র) Specification</h1>
+<p><strong>Module ID:</strong> <code>ENG-AGR</code> · <strong>Priority:</strong> P0 (must-have) · <strong>Status:</strong> SPEC</p>
+<hr>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Generate a legally usable Bangladeshi tenancy, lease, or crop-share agreement that is
+written, e-signed, hash-sealed, stamp-tracked, and permanently retrievable.</p>
+<h2 id="2-legal-basis">2. Legal basis</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Source</th>
+<th>How the module satisfies it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing</td>
+<td>Contract Act 1872; TPA 1882 s. 107</td>
+<td>Structured document, immutable after signature</td>
+</tr>
+<tr>
+<td>Free consent</td>
+<td>Contract Act 1872 ss. 13–14</td>
+<td>Dual e-signature, cooling-off, no pre-filled blanks</td>
+</tr>
+<tr>
+<td>Stamp</td>
+<td>Stamp Act 1899</td>
+<td><code>stamp_reference</code> + <code>stamp_date</code> + uploaded stamped page</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>Registration Act 1908</td>
+<td><code>registration_required</code> flag + <code>registration_number</code></td>
+</tr>
+<tr>
+<td>Electronic record</td>
+<td>ICT Act 2006; Evidence Act 1872 s. 65A–65B</td>
+<td>Hash + audit trail + certificate of authenticity</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Practice</td>
+<td>Bangla primary, English secondary</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-agreement-classes">3. Agreement classes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Class</th>
+<th>Key extra fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RES</code></td>
+<td>Residential Tenancy</td>
+<td>unit, floor, rooms, furnishing, utility model</td>
+</tr>
+<tr>
+<td><code>COM</code></td>
+<td>Commercial Lease</td>
+<td>trade licence, signage, load (kW), fit-out scope</td>
+</tr>
+<tr>
+<td><code>SUB</code></td>
+<td>Residential Sublease</td>
+<td>head-lease ID, head-landlord consent</td>
+</tr>
+<tr>
+<td><code>LND</code></td>
+<td>Land-Only Lease</td>
+<td>দাগ, খতিয়ান, mouza, area (bigha/acre/decimal)</td>
+</tr>
+<tr>
+<td><code>AGR</code></td>
+<td>Agricultural Crop-Share (বর্গা/আধি)</td>
+<td>season, crop, share formula, input split, land class</td>
+</tr>
+<tr>
+<td><code>SBI</code></td>
+<td>Semi-Built / Fit-out</td>
+<td>construction scope, service charge, completion milestone</td>
+</tr>
+<tr>
+<td><code>LID</code></td>
+<td>Land + Infrastructure Development</td>
+<td>development scope, revenue share, timeline</td>
+</tr>
+<tr>
+<td><code>JVP</code></td>
+<td>Long-Term Joint Project</td>
+<td>contribution, profit split, exit terms</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-data-model">4. Data model</h2>
+<pre><code class="language-ts">type AgreementStatus =
+  | 'DRAFT' | 'PENDING_SIGNATURE' | 'SIGNED'
+  | 'STAMP_PENDING' | 'STAMPED' | 'REGISTERED'
+  | 'ACTIVE' | 'TERMINATED' | 'EXPIRED' | 'VOID';
+
+interface Agreement {
+  id: string;                    // STFL-AGR-YYYY-#####
+  version: number;               // 1, 2, 3...
+  supersedesId?: string;
+  class: 'RES'|'COM'|'SUB'|'LND'|'AGR'|'SBI'|'LID'|'JVP';
+  status: AgreementStatus;
+  language: 'bn' | 'bn+en';
+
+  lessor: PartyRef;
+  lessee: PartyRef;
+  ownerDisclosure?: PartyRef;    // when lessor is not the recorded owner
+
+  property: {
+    address: string;
+    district: string; upazila: string;
+    dagNo?: string; khatiyanNo?: string; mouza?: string;
+    areaValue?: number; areaUnit?: 'bigha'|'acre'|'decimal'|'sqft';
+    landClass?: 'HIGH'|'MED_HIGH'|'MED_LOW'|'LOW'|'VERY_LOW';
+    propertyType: 'RESIDENTIAL'|'COMMERCIAL'|'MIXED'|'AGRICULTURAL'|'SEMI_BUILT';
+  };
+
+  term: { startDate: string; endDate: string; months: number; renewable: boolean };
+
+  money: {
+    currency: 'BDT';
+    rentAmount: number;
+    rentCycle: 'MONTHLY'|'QUARTERLY'|'SEASONAL'|'ANNUAL';
+    advanceMonths: number;
+    depositMonths: number;
+    utilityDeposit?: number;
+    escalation?: { type: 'NONE'|'FIXED'|'PERCENT'; value?: number; afterMonths?: number };
+    lateFee?: { type: 'FIXED'|'PERCENT'; value: number; graceDays: number };
+    tdsApplicable: boolean;
+  };
+
+  obligations: {
+    utilityModel: 'LANDLORD_BILLED'|'SUB_METER'|'PREPAID'|'ALLOCATED';
+    maintenanceSplit: string;
+    sublettingAllowed: boolean;
+    petsAllowed: boolean;
+    alterationAllowed: boolean;
+  };
+
+  cropShare?: {
+    season: 'BORO'|'AMAN'|'AUS'|'RABI';
+    crop: string;
+    shareFormula: { landowner: number; farmer: number; input: number };
+    inputContribution: Record&lt;string, 'LANDLORD'|'FARMER'|'SHARED'&gt;;
+  };
+
+  notice: { tenantNoticeDays: number; landlordNoticeDays: number };
+
+  dispute: { forum: 'COURT'|'ARBITRATION'; arbitrationSeat?: string; thresholdBDT?: number };
+
+  stamp?: { required: boolean; reference?: string; date?: string; amountBDT?: number; fileHash?: string };
+  registration?: { required: boolean; number?: string; date?: string };
+
+  signatures: Signature[];
+  hash: string;                  // SHA-256 of canonical JSON + rendered PDF
+  createdAt: string;
+  signedAt?: string;
+}
+
+interface Signature {
+  party: 'LESSOR'|'LESSEE'|'WITNESS_1'|'WITNESS_2';
+  partyId: string;
+  method: 'ESIGN_A2I'|'OTP_ESIGN'|'DRAWN'|'WET_SCAN';
+  signedAt: string;
+  ipAddress: string;
+  deviceFingerprint: string;
+  hashAtSign: string;
+}
+</code></pre>
+<h2 id="5-clause-library">5. Clause library</h2>
+<p>Clauses are versioned and locked. A user may add clauses; they may not delete a <code>MANDATORY</code> clause.</p>
+<table>
+<thead>
+<tr>
+<th>Clause ID</th>
+<th>Title</th>
+<th>Class</th>
+<th>Lock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CL-PARTIES</code></td>
+<td>Parties &amp; capacity</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-PROPERTY</code></td>
+<td>Property description</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-TERM</code></td>
+<td>Term &amp; renewal</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-RENT</code></td>
+<td>Rent, cycle, escalation</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-ADVANCE</code></td>
+<td>Advance rent</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-DEPOSIT</code></td>
+<td>Security deposit &amp; refund</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-UTILITY</code></td>
+<td>Utility responsibility &amp; metering</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-MAINT</code></td>
+<td>Maintenance &amp; repairs</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-QUIET</code></td>
+<td>Quiet enjoyment</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-NOTICE</code></td>
+<td>Notice to quit (s.106 TPA)</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-TERM-EARLY</code></td>
+<td>Early termination</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-HANDOVER</code></td>
+<td>Handover &amp; inventory</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-DISPUTE</code></td>
+<td>Dispute forum</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-STAMP</code></td>
+<td>Stamp &amp; registration duty</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-SUBLET</code></td>
+<td>Sub-letting consent</td>
+<td>RES/COM</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-ALTER</code></td>
+<td>Alteration consent</td>
+<td>RES/COM</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-USE</code></td>
+<td>Permitted use</td>
+<td>all</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-CROPSHARE</code></td>
+<td>Share formula &amp; settlement</td>
+<td>AGR</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-INPUT</code></td>
+<td>Input contribution</td>
+<td>AGR</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-SEASON</code></td>
+<td>Season &amp; crop calendar</td>
+<td>AGR</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-FITOUT</code></td>
+<td>Fit-out scope &amp; milestone</td>
+<td>SBI/LID</td>
+<td>MANDATORY</td>
+</tr>
+<tr>
+<td><code>CL-SERVICECHARGE</code></td>
+<td>Service charge</td>
+<td>SBI/LID/COM</td>
+<td>OPTIONAL</td>
+</tr>
+<tr>
+<td><code>CL-INSURANCE</code></td>
+<td>Insurance</td>
+<td>COM/SBI</td>
+<td>OPTIONAL</td>
+</tr>
+<tr>
+<td><code>CL-PET</code></td>
+<td>Pets</td>
+<td>RES</td>
+<td>OPTIONAL</td>
+</tr>
+<tr>
+<td><code>CL-PARKING</code></td>
+<td>Parking</td>
+<td>RES/COM</td>
+<td>OPTIONAL</td>
+</tr>
+<tr>
+<td><code>CL-GUEST</code></td>
+<td>Guest &amp; occupancy limit</td>
+<td>RES</td>
+<td>OPTIONAL</td>
+</tr>
+<tr>
+<td><code>CL-REVIEW</code></td>
+<td>Review &amp; rebuttal</td>
+<td>all</td>
+<td>OPTIONAL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prohibited clauses</strong> (engine refuses to render): self-help eviction, waiver of statutory
+notice, blanket entry without notice, non-refundable "deposit", punitive penalty above ceiling,
+total ouster of court jurisdiction. See <code>03_PROHIBITED_LANDLORD_TENANT.md</code> Part D.</p>
+<h2 id="6-lifecycle">6. Lifecycle</h2>
+<pre><code>DRAFT
+  → validate (mandatory clauses, KYC, title, money fields)
+  → PENDING_SIGNATURE  (both parties notified)
+  → SIGNED             (all signatures captured, hash sealed)
+  → STAMP_PENDING      (if stamp required)
+  → STAMPED            (stamp reference recorded)
+  → REGISTERED         (if registration required)
+  → ACTIVE             (start date reached)
+  → TERMINATED | EXPIRED | VOID
+</code></pre>
+<h2 id="7-validation-gates">7. Validation gates</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Blocks transition</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G1</code></td>
+<td>DRAFT → PENDING_SIGNATURE</td>
+<td>All MANDATORY clauses present</td>
+</tr>
+<tr>
+<td><code>G2</code></td>
+<td>DRAFT → PENDING_SIGNATURE</td>
+<td>Lessor KYC verified + title/authority verified</td>
+</tr>
+<tr>
+<td><code>G3</code></td>
+<td>DRAFT → PENDING_SIGNATURE</td>
+<td>Lessee KYC verified</td>
+</tr>
+<tr>
+<td><code>G4</code></td>
+<td>DRAFT → PENDING_SIGNATURE</td>
+<td>No prohibited clause</td>
+</tr>
+<tr>
+<td><code>G5</code></td>
+<td>DRAFT → PENDING_SIGNATURE</td>
+<td>Total move-in cost computed and displayed</td>
+</tr>
+<tr>
+<td><code>G6</code></td>
+<td>PENDING_SIGNATURE → SIGNED</td>
+<td>All required signatures captured</td>
+</tr>
+<tr>
+<td><code>G7</code></td>
+<td>SIGNED → STAMPED</td>
+<td>Stamp reference + date + uploaded page</td>
+</tr>
+<tr>
+<td><code>G8</code></td>
+<td>SIGNED → REGISTERED</td>
+<td>Registration number + date</td>
+</tr>
+<tr>
+<td><code>G9</code></td>
+<td>any → ACTIVE</td>
+<td>Start date reached and deposit recorded</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-rendering">8. Rendering</h2>
+<ul>
+<li><strong>Bangla PDF</strong> (primary) + <strong>English PDF</strong> (secondary) generated from the same canonical JSON.</li>
+<li>Header: agreement ID, version, QR to public verification.</li>
+<li>Footer: page x of y, hash short-form, "generated by GrihostiOS".</li>
+<li>Signature page: name, NID (masked), timestamp, method, hash-at-sign.</li>
+<li>Annexures: inventory list, meter readings, photographs, stamp page scan.</li>
+</ul>
+<h2 id="9-immutability">9. Immutability</h2>
+<ul>
+<li>Canonical JSON is serialised with sorted keys, hashed SHA-256, and stored.</li>
+<li>Any amendment creates <code>version + 1</code> with <code>supersedesId</code>; the prior version is frozen.</li>
+<li>The PDF is regenerated from the frozen JSON and must reproduce the same hash.</li>
+</ul>
+<h2 id="10-public-verification">10. Public verification</h2>
+<p><code>GET /verify/agreement/:id</code> returns only:</p>
+<pre><code class="language-json">{ &quot;id&quot;: &quot;STFL-AGR-2026-00042&quot;, &quot;status&quot;: &quot;ACTIVE&quot;, &quot;signedAt&quot;: &quot;2026-10-29T09:12:00Z&quot;,
+  &quot;parties&quot;: { &quot;lessor&quot;: &quot;M***&quot;, &quot;lessee&quot;: &quot;R***&quot; }, &quot;hash&quot;: &quot;a1b2…&quot;, &quot;issuer&quot;: &quot;GrihostiOS&quot; }
+</code></pre>
+<p>No NID, no address, no rent amount unless the parties opt in.</p>
+<h2 id="11-api-surface">11. API surface</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/v1/agreements</code></td>
+<td>Create draft</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/v1/agreements/:id</code></td>
+<td>Update draft (pre-signature only)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/agreements/:id/validate</code></td>
+<td>Run gates G1–G5</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/agreements/:id/sign</code></td>
+<td>Capture a signature</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/agreements/:id/stamp</code></td>
+<td>Record stamp reference</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/agreements/:id/register</code></td>
+<td>Record registration</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/agreements/:id/terminate</code></td>
+<td>Terminate with reason</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/agreements/:id/pdf</code></td>
+<td>Render PDF</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/verify/agreement/:id</code></td>
+<td>Public verification</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-acceptance-criteria">12. Acceptance criteria</h2>
+<ul>
+<li>[ ] A <code>RES</code> agreement can be created, signed by both parties, and downloaded as a Bangla PDF.</li>
+<li>[ ] Attempting to delete <code>CL-NOTICE</code> returns <code>403 CLAUSE_LOCKED</code>.</li>
+<li>[ ] Attempting to add a self-help eviction clause returns <code>422 PROHIBITED_CLAUSE</code>.</li>
+<li>[ ] Amending a signed agreement produces <code>v2</code> and leaves <code>v1</code> byte-identical.</li>
+<li>[ ] Public verification never returns a full NID.</li>
+<li>[ ] An agreement without a stamp reference cannot reach <code>ACTIVE</code> when <code>stamp.required = true</code>.</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

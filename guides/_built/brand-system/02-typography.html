@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>02 — Typography — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>02 — Typography</h1>
+    <span class="g-coll-tag">Brand System</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: brand-system/02-typography.md</p>
+  <article class="g-doc">
+<h1 id="02-typography">02 — Typography</h1>
+<p><strong>grihostiOS Brand System v3.1.0</strong></p>
+<hr>
+<h2 id="the-two-faces">The two faces</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Family</th>
+<th>Weights</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin</td>
+<td><strong>Inter</strong></td>
+<td>400 / 500 / 600 / 700 / 800</td>
+<td>Open source, adjustable</td>
+</tr>
+<tr>
+<td>Bangla</td>
+<td><strong>Hind Siliguri</strong></td>
+<td>400 / 500 / 600 / 700</td>
+<td><strong>Fixed — never substitute</strong></td>
+</tr>
+<tr>
+<td>Mono</td>
+<td>system <code>ui-monospace</code></td>
+<td>—</td>
+<td>Technical labels only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bangla typography is locked.</strong> Hind Siliguri is the face. Do not explore
+alternatives, do not fall back to a system Bengali font mid-project, and do not
+apply Latin tracking to Bangla — not even while trialling a new Latin face.
+If the Latin face changes, the Bangla face does not move with it.</p>
+<h3 id="loading">Loading</h3>
+<pre><code class="language-html">&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+</code></pre>
+<p>Both faces are served from Google Fonts. For a self-hosted build, subset Inter to
+<code>latin</code> and Hind Siliguri to <code>bengali</code> — the Bangla face's full set is large.</p>
+<h3 id="fallbacks">Fallbacks</h3>
+<table>
+<thead>
+<tr>
+<th>Face</th>
+<th>Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--font-latin</code></td>
+<td><code>"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif</code></td>
+</tr>
+<tr>
+<td><code>--font-bn</code></td>
+<td><code>"Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Noto Sans Bengali</code> is the only sanctioned Bangla fallback. A system Bengali face
+on Windows or Android renders conjuncts differently enough to change line breaks.</p>
+<hr>
+<h2 id="scale">Scale</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Size</th>
+<th>Line height</th>
+<th>Tracking</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--t-display</code></td>
+<td>44 → 92px</td>
+<td>1.04</td>
+<td>−0.042em</td>
+<td>800</td>
+</tr>
+<tr>
+<td><code>--t-h1</code></td>
+<td>34 → 58px</td>
+<td>1.14</td>
+<td>−0.028em</td>
+<td>800</td>
+</tr>
+<tr>
+<td><code>--t-h2</code></td>
+<td>26 → 40px</td>
+<td>1.14</td>
+<td>−0.028em</td>
+<td>800</td>
+</tr>
+<tr>
+<td><code>--t-h3</code></td>
+<td>19 → 23px</td>
+<td>1.22</td>
+<td>0em</td>
+<td>700</td>
+</tr>
+<tr>
+<td><code>--t-body</code></td>
+<td>16.5px</td>
+<td>1.55</td>
+<td>0em</td>
+<td>400</td>
+</tr>
+<tr>
+<td><code>--t-small</code></td>
+<td>14px</td>
+<td>1.5</td>
+<td>0em</td>
+<td>400</td>
+</tr>
+<tr>
+<td><code>--t-micro</code></td>
+<td>12px</td>
+<td>1.4</td>
+<td><strong>+0.16em</strong>, uppercase</td>
+<td>750</td>
+</tr>
+</tbody>
+</table>
+<p>Display through h3 use <code>clamp()</code> so they scale with the viewport without media
+queries. Body and below are <strong>fixed</strong> — a body size that moves with the viewport
+makes long-form text unpredictable.</p>
+<h3 id="display-tracking-is-negative">Display tracking is negative</h3>
+<p>Large Latin type at −0.028em to −0.042em reads tighter and more confident. At
+body sizes the same tracking destroys legibility, so it stops at h3.</p>
+<p><strong>Never apply negative tracking to Bangla.</strong> See the guard below.</p>
+<hr>
+<h2 id="bangla-rules">Bangla rules</h2>
+<h3 id="the-floors">The floors</h3>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screen</td>
+<td><strong>12px</strong></td>
+</tr>
+<tr>
+<td>Print</td>
+<td><strong>9pt</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Below 12px, Hind Siliguri loses conjunct clarity in clusters such as
+<strong>ক্ষ, জ্ঞ, ন্ত</strong>. This is not a preference — the glyphs stop being distinguishable.</p>
+<h3 id="three-prohibitions">Three prohibitions</h3>
+<ol>
+<li><strong>Never letter-space Bangla.</strong> Tracking is a Latin device. On Bangla it
+   separates a consonant from its vowel sign and breaks the syllable.</li>
+<li><strong>Never uppercase Bangla.</strong> Bangla has no case. <code>text-transform</code> produces
+   nothing or garbage depending on the engine.</li>
+<li><strong>Never italicise Bangla.</strong> There is no true italic. A synthetic slant
+   distorts the matra line.</li>
+</ol>
+<h3 id="leading">Leading</h3>
+<p>Bangla needs more leading than Latin: <strong>1.62</strong> against Latin's 1.55. The extra
+space absorbs the taller ascenders of vowel signs above the matra line.</p>
+<p>At display sizes Bangla also needs a <strong>looser</strong> line height than Latin display —
+1.28 against 1.04 — because stacked vowel signs collide at tight leading.</p>
+<h3 id="the-guard">The guard</h3>
+<p><code>tokens.css</code> enforces all of the above on any element carrying <code>lang="bn"</code> or
+<code>class="bn"</code>:</p>
+<pre><code class="language-css">[lang=&quot;bn&quot;], .bn {
+  font-family: var(--font-bn);
+  line-height: var(--lh-bn);
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-size: max(1em, var(--t-micro));
+  word-break: keep-all;
+}
+</code></pre>
+<p><code>word-break: keep-all</code> prevents a line break inside a conjunct cluster. Without
+it, a narrow column will split <strong>ক্ত</strong> across two lines.</p>
+<h3 id="markup">Markup</h3>
+<pre><code class="language-html">&lt;p class=&quot;bn&quot; lang=&quot;bn&quot;&gt;আপনার জমি, আপনার হিসাব&lt;/p&gt;
+</code></pre>
+<p><code>lang="bn"</code> is required — screen readers switch voice on it. <code>class="bn"</code> applies
+the guard and the Bangla face. Use both.</p>
+<hr>
+<h2 id="bilingual-pairing">Bilingual pairing</h2>
+<p>When Bangla and Latin appear in the same block, they are two lines, not one
+inline run.</p>
+<pre><code class="language-html">&lt;h2 class=&quot;bn&quot; lang=&quot;bn&quot;&gt;আপনার সম্পদ&lt;/h2&gt;
+&lt;p class=&quot;en&quot;&gt;Your assets&lt;/p&gt;
+</code></pre>
+<p>Do not set a Bangla word inside an English sentence with a font switch. The two
+faces have different x-heights and the line will sit unevenly — this is why the
+surveyed competitors all use full locale switching rather than inline spans.</p>
+<hr>
+<h2 id="numerals-and-currency">Numerals and currency</h2>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Form</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bangla sentence</td>
+<td>Latin digits</td>
+<td>৳১২,০০০ is acceptable; 12,000 reads cleaner</td>
+</tr>
+<tr>
+<td>Taka amount</td>
+<td><code>৳</code> prefix, no space</td>
+<td><code>৳7,800 / mo</code></td>
+</tr>
+<tr>
+<td>Percentages</td>
+<td>Latin digits, <code>%</code> attached</td>
+<td><code>৯৯.৯%</code> or <code>99.9%</code></td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>Latin digits, ISO in technical contexts</td>
+<td><code>2026-12-05</code></td>
+</tr>
+<tr>
+<td>Code, IDs, hashes</td>
+<td><code>--font-mono</code>, never Bangla</td>
+<td><code>a3f9…</code></td>
+</tr>
+</tbody>
+</table>
+<p>Money in code uses <strong>Decimal or Numeric arithmetic, never floating point.</strong> That is
+a system rule, not a typographic one, but it surfaces first as a typographic bug —
+<code>৳7800.000000001</code>.</p>
+<hr>
+<h2 id="type-specimens">Type specimens</h2>
+<pre><code>DISPLAY     —  44–92px, Inter 800, −0.042em
+              Live Together. Grow Together.
+              বাংলা:  গৃহস্থী — সংসার, জমি, উৎপাদন
+
+H1          —  34–58px, Inter 800, −0.028em
+              Verified Houses Ready for Move-In
+              বাংলা:  যাচাই করা বাড়ি, এখনই ওঠার জন্য
+
+H2          —  26–40px, Inter 800
+              The Zero-Markup Utopian Charter
+              বাংলা:  শূন্য-মার্কআপ নীতি
+
+BODY        —  16.5px, Inter 400, measure 68ch
+              Every rent receipt and harvest settlement resolves to one record.
+              বাংলা:  প্রতিটি ভাড়ার রসিদ একটি যাচাইযোগ্য নথিতে মिलে যায়।
+
+MICRO       —  12px, +0.16em, uppercase, green-deep   [LATIN ONLY]
+              LIVE ECOSYSTEM • DHANMONDI &amp; UTTARA
+</code></pre>
+<p><strong>The micro style is Latin-only.</strong> A Bangla eyebrow is set in sentence case at
+13px, semibold, in <code>--green-deep</code> — no tracking, no uppercase.</p>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>08 — Deposit Exchange (জামানত বিনিময়) Specification — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>08 — Deposit Exchange (জামানত বিনিময়) Specification</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/11_RULES_08_DEPOSIT_EXCHANGE_SPEC.md</p>
+  <article class="g-doc">
+<h1 id="08-deposit-exchange-specification">08 — Deposit Exchange (জামানত বিনিময়) Specification</h1>
+<p><strong>Module ID:</strong> <code>ENG-DEP</code> · <strong>Priority:</strong> P0 (must-have) · <strong>Status:</strong> SPEC</p>
+<hr>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>Govern the full life of a security deposit: collection at move-in, holding during the tenancy,
+and settlement at move-out — with evidence at every step and no unilateral forfeiture.</p>
+<h2 id="2-legal-basis">2. Legal basis</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Source</th>
+<th>Satisfaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deposit is refundable</td>
+<td>Contract Act 1872; market practice</td>
+<td>Refund by default, deduction only with proof</td>
+</tr>
+<tr>
+<td>No unjust enrichment</td>
+<td>Contract Act 1872</td>
+<td>Itemised deductions with evidence</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Evidence Act 1872 s. 65A</td>
+<td>Photos, meter readings, invoices, hashes</td>
+</tr>
+<tr>
+<td>Escrow (if used)</td>
+<td>Bangladesh Bank rules</td>
+<td>Only via a licensed PSP; otherwise record-keeper mode</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-two-operating-modes">3. Two operating modes</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Who holds the money</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RECORD_KEEPER</code></td>
+<td>Landlord's own account; GrihostiOS records the handover</td>
+<td>Default — no licence required</td>
+</tr>
+<tr>
+<td><code>ESCROW</code></td>
+<td>Licensed PSP/escrow account</td>
+<td>Only where a licence or partner agreement exists</td>
+</tr>
+</tbody>
+</table>
+<p>The mode must be declared on the agreement and shown to both parties before signature.</p>
+<h2 id="4-deposit-lifecycle">4. Deposit lifecycle</h2>
+<pre><code>AGREED (in agreement)
+   │
+   ▼
+COLLECTED ──► RECEIPT ISSUED (RCP-DEP)
+   │
+   ▼
+HELD  ──(tenancy running)──► ADJUSTED? (only by signed amendment)
+   │
+   ▼
+MOVE_OUT_NOTICE
+   │
+   ▼
+INSPECTION ──► EVIDENCE PACK (photos, meter, invoices)
+   │
+   ▼
+SETTLEMENT_PROPOSED ──► ACCEPTED ──► REFUNDED (RCP-REF) + DEDUCTION STATEMENT (RCP-DED)
+   │                        │
+   │                        └──► DISPUTED ──► MEDIATION ──► ARBITRATION/COURT
+   ▼
+CLOSED
+</code></pre>
+<h2 id="5-data-model">5. Data model</h2>
+<pre><code class="language-ts">type DepositStatus =
+  | 'AGREED' | 'COLLECTED' | 'HELD' | 'MOVE_OUT_NOTICE'
+  | 'INSPECTION' | 'SETTLEMENT_PROPOSED' | 'ACCEPTED'
+  | 'DISPUTED' | 'REFUNDED' | 'CLOSED';
+
+interface Deposit {
+  id: string;                    // STFL-DEP-YYYY-#####
+  agreementId: string;
+  mode: 'RECORD_KEEPER' | 'ESCROW';
+  status: DepositStatus;
+
+  amountBDT: number;
+  collectedAt?: string;
+  collectionReceiptId?: string;  // RCP-DEP
+
+  utilityDepositBDT?: number;
+  utilityDepositReceiptId?: string;
+
+  heldBy: { partyId: string; accountMasked?: string };
+
+  moveOut?: { noticeDate: string; vacateDate: string };
+
+  inspection?: {
+    date: string;
+    inspectorId: string;
+    photos: string[];            // hashes
+    meterReadings: { meterId: string; reading: number }[];
+    notes: string;
+  };
+
+  settlement?: {
+    proposedAt: string;
+    proposedBy: string;
+    deductions: Deduction[];
+    refundAmountBDT: number;
+    acceptedAt?: string;
+    acceptedBy?: string;
+    disputeReason?: string;
+  };
+
+  refundReceiptId?: string;      // RCP-REF
+  deductionReceiptId?: string;   // RCP-DED
+  hash: string;
+}
+
+interface Deduction {
+  category: 'UNPAID_RENT'|'UTILITY'|'DAMAGE'|'CLEANING'|'MISSING_ITEM'|'OTHER';
+  description: string;
+  amountBDT: number;
+  evidence: string[];            // photo hashes, invoice hashes, meter refs
+  approved: boolean;
+}
+</code></pre>
+<h2 id="6-collection-rules">6. Collection rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEP-C1</code></td>
+<td>Deposit amount must be stated in the agreement before collection.</td>
+</tr>
+<tr>
+<td><code>DEP-C2</code></td>
+<td>Collection produces <code>RCP-DEP</code> immediately.</td>
+</tr>
+<tr>
+<td><code>DEP-C3</code></td>
+<td>Cash collection requires collector + witness log.</td>
+</tr>
+<tr>
+<td><code>DEP-C4</code></td>
+<td>Deposit is a liability, never revenue.</td>
+</tr>
+<tr>
+<td><code>DEP-C5</code></td>
+<td>Deposit may not be increased mid-term without a signed amendment.</td>
+</tr>
+<tr>
+<td><code>DEP-C6</code></td>
+<td>Utility deposit, if any, is tracked separately and refunded separately.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-settlement-rules">7. Settlement rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEP-S1</code></td>
+<td>Settlement must be proposed within <strong>7 days</strong> of vacate date.</td>
+</tr>
+<tr>
+<td><code>DEP-S2</code></td>
+<td>Refund must be paid within <strong>30 days</strong> of vacate date.</td>
+</tr>
+<tr>
+<td><code>DEP-S3</code></td>
+<td>Every deduction requires at least one evidence item.</td>
+</tr>
+<tr>
+<td><code>DEP-S4</code></td>
+<td>Ordinary wear and tear is <strong>not</strong> deductible.</td>
+</tr>
+<tr>
+<td><code>DEP-S5</code></td>
+<td>A deduction without evidence is auto-rejected by the engine.</td>
+</tr>
+<tr>
+<td><code>DEP-S6</code></td>
+<td>The tenant has <strong>7 days</strong> to accept or dispute a proposal.</td>
+</tr>
+<tr>
+<td><code>DEP-S7</code></td>
+<td>Silence for 7 days is <strong>not</strong> deemed acceptance; the engine escalates to mediation.</td>
+</tr>
+<tr>
+<td><code>DEP-S8</code></td>
+<td>A disputed deduction freezes the disputed portion only; the undisputed balance is refunded.</td>
+</tr>
+<tr>
+<td><code>DEP-S9</code></td>
+<td>Refund goes to the original payer only.</td>
+</tr>
+<tr>
+<td><code>DEP-S10</code></td>
+<td>Settlement produces both <code>RCP-REF</code> (refund) and <code>RCP-DED</code> (deduction statement).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-evidence-pack">8. Evidence pack</h2>
+<p>At inspection the engine assembles:</p>
+<ul>
+<li>Timestamped photographs (move-in vs move-out, side by side)</li>
+<li>Meter readings with photo of the meter face</li>
+<li>Invoices for repairs (with vendor name and date)</li>
+<li>Inventory checklist diff</li>
+<li>Signed handover certificate</li>
+</ul>
+<p>Each item is hashed and referenced in the settlement. The pack is downloadable as a single PDF.</p>
+<h2 id="9-dispute-path">9. Dispute path</h2>
+<pre><code>DISPUTED
+   → platform mediation (7 days)
+   → arbitration (if elected in the agreement)
+   → civil court
+</code></pre>
+<p>The platform may freeze the disputed amount in escrow (if <code>mode = ESCROW</code>) or mark it
+<code>HELD_PENDING</code> (if <code>mode = RECORD_KEEPER</code>) and instruct the landlord not to disburse it.</p>
+<h2 id="10-zero-deposit-variant">10. Zero-deposit variant</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>depositAmountBDT</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>replacementFeeBDT</code></td>
+<td>disclosed, <strong>non-refundable</strong></td>
+</tr>
+<tr>
+<td><code>damageLiability</code></td>
+<td>tenant remains liable for proven damage</td>
+</tr>
+<tr>
+<td><code>settlement</code></td>
+<td>no refund; only a damage claim if applicable</td>
+</tr>
+</tbody>
+</table>
+<p>The agreement must state clearly that the replacement fee is not a deposit.</p>
+<h2 id="11-api-surface">11. API surface</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits</code></td>
+<td>Create deposit record from agreement</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/collect</code></td>
+<td>Record collection + issue <code>RCP-DEP</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/move-out</code></td>
+<td>Record notice and vacate date</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/inspection</code></td>
+<td>Upload evidence pack</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/settle</code></td>
+<td>Propose settlement</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/accept</code></td>
+<td>Tenant accepts</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/dispute</code></td>
+<td>Tenant disputes</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/deposits/:id/refund</code></td>
+<td>Issue refund + <code>RCP-REF</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/deposits/:id/pack</code></td>
+<td>Download evidence pack PDF</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-acceptance-criteria">12. Acceptance criteria</h2>
+<ul>
+<li>[ ] A deposit can be collected and produces <code>RCP-DEP</code>.</li>
+<li>[ ] A settlement with a deduction lacking evidence is rejected (<code>422 EVIDENCE_REQUIRED</code>).</li>
+<li>[ ] A wear-and-tear deduction is rejected (<code>422 WEAR_AND_TEAR</code>).</li>
+<li>[ ] A disputed deduction refunds the undisputed balance immediately.</li>
+<li>[ ] Silence for 7 days escalates to mediation rather than auto-accepting.</li>
+<li>[ ] A zero-deposit agreement shows the replacement fee as non-refundable.</li>
+<li>[ ] Refund to a third party is blocked without a signed direction.</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

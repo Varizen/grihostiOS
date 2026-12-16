@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>01 — Palette — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>01 — Palette</h1>
+    <span class="g-coll-tag">Brand System</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: brand-system/01-palette.md</p>
+  <article class="g-doc">
+<h1 id="01-palette">01 — Palette</h1>
+<p><strong>grihostiOS Brand System v3.1.0</strong> · Plum, Green &amp; Amber</p>
+<hr>
+<h2 id="the-principle">The principle</h2>
+<p>Three colours with three jobs. Plum is the <strong>canvas</strong>, green is the <strong>action</strong>,
+amber is the <strong>harvest</strong>. Every other value on screen is a neutral.</p>
+<p>A fourth hue is a failure of the system, not a feature of it.</p>
+<hr>
+<h2 id="core-palette">Core palette</h2>
+<h3 id="plum-the-brand-canvas-3b1e3f">Plum — the brand canvas <code>#3B1E3F</code></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role</strong></td>
+<td>Large surfaces: headers, footers, brand bands, the partner banner</td>
+</tr>
+<tr>
+<td><strong>Text on it</strong></td>
+<td>White — 14.55:1</td>
+</tr>
+<tr>
+<td><strong>Never</strong></td>
+<td>For body text on light. At 12.4:1 on canvas it passes, but it pulls attention away from green and reads purple-grey at small sizes</td>
+</tr>
+<tr>
+<td><strong>Where it lives</strong></td>
+<td><code>--plum</code></td>
+</tr>
+</tbody>
+</table>
+<p>Plum is what makes a grihostiOS page recognisable from across a room. It should be
+the largest single colour after the neutrals.</p>
+<p><strong>Related values</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--plum</code></td>
+<td><code>#3B1E3F</code></td>
+<td>Standard plum surfaces</td>
+</tr>
+<tr>
+<td><code>--plum-deep</code></td>
+<td><code>#2A1530</code></td>
+<td>Footers, print bands, pressed states</td>
+</tr>
+<tr>
+<td><code>--plum-soft</code></td>
+<td><code>#F6F0F6</code></td>
+<td>8% tint — highlight surfaces, alternating rows</td>
+</tr>
+<tr>
+<td><code>--plum-ring</code></td>
+<td><code>#4A2A50</code></td>
+<td>Emblem ring gradient end. <strong>Assets only</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="green-the-action-00753a-00a651">Green — the action <code>#00753A</code> / <code>#00A651</code></h3>
+<p>Green is split into two values because one green cannot do both jobs accessibly.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Ratio on canvas</th>
+<th>Use</th>
+<th>Text allowed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--green-deep</code></td>
+<td><code>#00753A</code></td>
+<td><strong>5.57:1</strong></td>
+<td>Links, text accents, primary button fill, the "OS" in the wordmark on light</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td><code>--green</code></td>
+<td><code>#00A651</code></td>
+<td>3.06:1</td>
+<td>Rules, badges, indicator dots, progress bars, the leaf in the emblem</td>
+<td>❌ <strong>No</strong></td>
+</tr>
+<tr>
+<td><code>--green-bright</code></td>
+<td><code>#00C45E</code></td>
+<td>8.54:1 on plum</td>
+<td>Fills and badges on plum or dark surfaces</td>
+<td>Large only</td>
+</tr>
+<tr>
+<td><code>--green-text-dark</code></td>
+<td><code>#3DDC84</code></td>
+<td>11.04:1 on dark</td>
+<td>Links and accents in dark mode</td>
+<td>✅ Yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The rule that matters most: <code>--green</code> never sets text.</strong> At 3.06:1 it clears
+large-text AA but fails body AA. Anything a person reads is <code>--green-deep</code>.</p>
+<blockquote>
+<p>This is the single change that most improves readability over the previous
+system, where <code>#22C55E</code> on white measured 2.28:1 and failed both thresholds.</p>
+</blockquote>
+<hr>
+<h3 id="amber-the-harvest-f59e0b">Amber — the harvest <code>#F59E0B</code></h3>
+<p>Added in v3.1. Amber sits roughly 105° from both plum and green on the colour
+wheel, so it reads as a genuine third hue rather than a tint of either. It is the
+colour of the wheat stalk in the emblem.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Ratio</th>
+<th>Use</th>
+<th>Text allowed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--amber</code></td>
+<td><code>#F59E0B</code></td>
+<td>6.77:1 on plum · 2.05:1 on canvas</td>
+<td>Yield, value, harvest badges, the wheat motif, highlights on plum</td>
+<td>❌ <strong>Never on light</strong></td>
+</tr>
+<tr>
+<td><code>--amber-deep</code></td>
+<td><code>#B45309</code></td>
+<td>4.80:1 on canvas · 5.02:1 on white</td>
+<td>Amber <strong>text</strong> and links on light surfaces</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td><code>--amber-soft</code></td>
+<td><code>#FEF3C7</code></td>
+<td>14% tint</td>
+<td>Warning surfaces, harvest callouts</td>
+<td>Non-text only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Amber marks value; green marks action.</strong> Yield, price, crop weight, a harvest
+badge — amber. A button a person clicks — green. Do not swap them.</p>
+<p><strong>Never use amber for a primary button.</strong> Green owns action.</p>
+<hr>
+<h2 id="neutrals">Neutrals</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Ratio on canvas</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#0A0A0A</code></td>
+<td>18.93:1</td>
+<td>Headings, body text</td>
+</tr>
+<tr>
+<td><code>--ink-muted</code></td>
+<td><code>#5A5A55</code></td>
+<td>6.63:1</td>
+<td>Secondary copy, captions, labels</td>
+</tr>
+<tr>
+<td><code>--canvas</code></td>
+<td><code>#FAFAF7</code></td>
+<td>—</td>
+<td>Page background. Warm off-white, not pure white</td>
+</tr>
+<tr>
+<td><code>--canvas-sunk</code></td>
+<td><code>#F2F2EC</code></td>
+<td>—</td>
+<td>Recessed panels, table stripes</td>
+</tr>
+<tr>
+<td><code>--rule</code></td>
+<td><code>#E4E4DD</code></td>
+<td>—</td>
+<td>Hairlines, borders, dividers. <strong>Non-text only</strong></td>
+</tr>
+<tr>
+<td><code>--white</code></td>
+<td><code>#FFFFFF</code></td>
+<td>—</td>
+<td>Cards sitting on canvas, print stock</td>
+</tr>
+</tbody>
+</table>
+<p><code>--canvas</code> and <code>--white</code> are deliberately different. A card on the page is white
+against warm off-white paper; that one-step difference is the whole design.</p>
+<hr>
+<h2 id="dark-mode">Dark mode</h2>
+<p>Dark is a <strong>user preference</strong>, never the default canvas. The site ships
+<code>data-theme="light"</code> in markup and switches on an explicit action.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Light value</th>
+<th>Dark value</th>
+<th>Ratio on dark canvas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--surface-page</code></td>
+<td><code>#FAFAF7</code></td>
+<td><code>#0B0B0A</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--surface-card</code></td>
+<td><code>#FFFFFF</code></td>
+<td><code>#161614</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--surface-raised</code></td>
+<td><code>#F2F2EC</code></td>
+<td><code>#1F1F1C</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--text-primary</code></td>
+<td><code>#0A0A0A</code></td>
+<td><code>#FAFAF7</code></td>
+<td>18.83:1</td>
+</tr>
+<tr>
+<td><code>--text-secondary</code></td>
+<td><code>#5A5A55</code></td>
+<td><code>#A8A8A0</code></td>
+<td>8.23:1</td>
+</tr>
+<tr>
+<td><code>--text-link</code></td>
+<td><code>#00753A</code></td>
+<td><code>#3DDC84</code></td>
+<td>11.04:1</td>
+</tr>
+<tr>
+<td><code>--border-hairline</code></td>
+<td><code>#E4E4DD</code></td>
+<td><code>#2A2A27</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Both <code>--green-deep</code> and <code>--green</code> remap in dark mode: the first to
+<code>--green-text-dark</code>, the second to <code>--green-bright</code>. Declare them once in
+<code>tokens.css</code> and every component follows.</p>
+<p><strong>Plum does not change in dark mode.</strong> It is already dark enough to sit on <code>#0B0B0A</code>
+as a brand band.</p>
+<hr>
+<h2 id="forbidden-combinations">Forbidden combinations</h2>
+<p>These fail. Do not ship them, and do not "fix" them with a shadow or a border.</p>
+<table>
+<thead>
+<tr>
+<th>Combination</th>
+<th>Ratio</th>
+<th>Why it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#00A651</code> green as small text on canvas</td>
+<td>3.06:1</td>
+<td>Fails body AA</td>
+</tr>
+<tr>
+<td><code>#00A651</code> green as small text on white</td>
+<td>3.34:1</td>
+<td>Fails body AA</td>
+</tr>
+<tr>
+<td><code>#F59E0B</code> amber as text on canvas</td>
+<td>2.05:1</td>
+<td>Fails both thresholds</td>
+</tr>
+<tr>
+<td><code>#F59E0B</code> amber as text on white</td>
+<td>2.15:1</td>
+<td>Fails both thresholds</td>
+</tr>
+<tr>
+<td><code>#22C55E</code> on white</td>
+<td>2.28:1</td>
+<td>Retired value — fails both</td>
+</tr>
+<tr>
+<td><code>#8B5CF6</code> mauve on canvas</td>
+<td>4.05:1</td>
+<td>Retired value — fails body</td>
+</tr>
+<tr>
+<td><code>--ink-muted</code> on <code>--canvas-sunk</code></td>
+<td>6.20:1</td>
+<td>Passes — but avoid, it reads washed</td>
+</tr>
+<tr>
+<td>White on <code>--amber</code></td>
+<td>2.15:1</td>
+<td>Fails both</td>
+</tr>
+<tr>
+<td>White on <code>--green</code></td>
+<td>3.34:1</td>
+<td>Fails body AA</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="the-four-palette-question-unresolved">The four-palette question — unresolved</h2>
+<p>The shipped topbar offers visitors a <strong>"Customize Logo Palette"</strong> control with four
+swatches. Only one has a revision entry in the brand system's own change log.</p>
+<table>
+<thead>
+<tr>
+<th>Switcher</th>
+<th>Hex</th>
+<th>Recorded?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plum (active default)</td>
+<td><code>#3B1E3F</code></td>
+<td>✅ v2.0, extended v3.1</td>
+</tr>
+<tr>
+<td>forest</td>
+<td><code>#15803D</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td>terracotta</td>
+<td><code>#B45309</code></td>
+<td>❌ — numerically collides with <code>--amber-deep</code>, which is not a colour decision</td>
+</tr>
+<tr>
+<td>ocean</td>
+<td><code>#0F766E</code></td>
+<td>❌ — nearest ancestor is the retired v1.x teal <code>#0F7A5A</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>BRAND.md</code> §9 requires every palette change to carry a dated row. By that rule,
+three shipped palettes are unrecorded drift.</p>
+<p><strong>Resolve one of two ways:</strong></p>
+<ol>
+<li><strong>Remove the control.</strong> One brand, one palette. Recommended: the emblem is
+   recoloured by a visitor, which means the identity is not fixed.</li>
+<li><strong>Sanction them.</strong> Add forest, terracotta and ocean as named sub-brand palettes
+   with their own full token sets — dark-mode values, contrast matrix, logo
+   bindings — and record each in the revision log.</li>
+</ol>
+<p>Full evidence: <code>audit/state-of-three-palettes.md</code>.</p>
+  </article>
+</main>
+</body>
+</html>

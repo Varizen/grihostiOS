@@ -1,0 +1,404 @@
+{
+  "generated": "2026-12-06T04:06:12+00:00",
+  "collections": [
+    {
+      "id": "study",
+      "title": "Study & Rule Corpus",
+      "title_bn": "স্টাডি ও নিয়ম",
+      "count": 32,
+      "entries": [
+        {
+          "title": "GrihostiOS — Prompt Pack (Serial)",
+          "href": "_built/study/00-index.html",
+          "kind": "doc"
+        },
+        {
+          "title": "01 GRIHOSTIOS UNIFIED WEBAPP APK LAUNCH PROMPT",
+          "href": "_built/study/01-grihostios-unified-webapp-apk-launch-prompt.html",
+          "kind": "doc"
+        },
+        {
+          "title": "STFL Web GrihostiOS Property & Agriculture Operating Model",
+          "href": "_built/study/02-stfl-web-grihostios-model.html",
+          "kind": "doc"
+        },
+        {
+          "title": "rules-tnc — GrihostiOS Bangladesh Rule & Term Corpus",
+          "href": "_built/study/03-rules-tnc-readme.html",
+          "kind": "doc"
+        },
+        {
+          "title": "01 — Bangladesh Legal Framework for Rental & Tenancy",
+          "href": "_built/study/04-rules-01-bd-legal-framework.html",
+          "kind": "doc"
+        },
+        {
+          "title": "02 — GrihostiOS Business Rules (Bangladesh)",
+          "href": "_built/study/05-rules-02-business-rules-bd.html",
+          "kind": "doc"
+        },
+        {
+          "title": "03 — Prohibited Acts: Landlords & Tenants (Bangladesh)",
+          "href": "_built/study/06-rules-03-prohibited-landlord-tenant.html",
+          "kind": "doc"
+        },
+        {
+          "title": "04 — Malaysia-Only Items → Optional / Better-to-Have",
+          "href": "_built/study/07-rules-04-malaysia-only-optional.html",
+          "kind": "doc"
+        },
+        {
+          "title": "05 — Electronic Agreement (ই-চুক্তিপত্র) Specification",
+          "href": "_built/study/08-rules-05-electronic-agreement-spec.html",
+          "kind": "doc"
+        },
+        {
+          "title": "06 — Electronic Rent Receipt (ই-ভাড়া রসিদ) Specification",
+          "href": "_built/study/09-rules-06-electronic-rent-receipt-spec.html",
+          "kind": "doc"
+        },
+        {
+          "title": "07 — Electronic Rent Payment (ই-ভাড়া পরিশোধ) Specification",
+          "href": "_built/study/10-rules-07-electronic-rent-payment-spec.html",
+          "kind": "doc"
+        },
+        {
+          "title": "08 — Deposit Exchange (জামানত বিনিময়) Specification",
+          "href": "_built/study/11-rules-08-deposit-exchange-spec.html",
+          "kind": "doc"
+        },
+        {
+          "title": "09 — Build Backlog: The Four Must-Haves",
+          "href": "_built/study/12-rules-09-build-backlog.html",
+          "kind": "doc"
+        },
+        {
+          "title": "ভাড়া চুক্তিপত্র — টেমপ্লেট (আবাসিক)",
+          "href": "_built/study/13-template-rent-agreement-residential-bn.html",
+          "kind": "doc"
+        },
+        {
+          "title": "বর্গা / আধি চুক্তিপত্র — টেমপ্লেট",
+          "href": "_built/study/14-template-crop-share-agreement-bn.html",
+          "kind": "doc"
+        },
+        {
+          "title": "নোটিশ টু কুইট — টেমপ্লেট (স্থানান্তর আইন ১৮৮২, ধারা ১০৬)",
+          "href": "_built/study/15-template-notice-to-quit-bn.html",
+          "kind": "doc"
+        },
+        {
+          "title": "জামানত হস্তান্তর ও নিষ্পত্তি সনদ — টেমপ্লেট",
+          "href": "_built/study/16-template-deposit-handover-settlement-bn.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Rent Receipt — Template (Bilingual)",
+          "href": "_built/study/17-template-rent-receipt-bilingual.html",
+          "kind": "doc"
+        },
+        {
+          "title": "iBilik & iBilikPlus — Business Rules, Terms & Conditions (Extracted Reference)",
+          "href": "_built/study/18-ibilik-business-rules-and-terms.html",
+          "kind": "doc"
+        },
+        {
+          "title": "① Page Inventory & Bilingual Field Definitions",
+          "href": "_built/study/19-doc-01-page-inventory.html",
+          "kind": "doc"
+        },
+        {
+          "title": "② Permission Matrix — Four Roles",
+          "href": "_built/study/20-doc-02-permission-matrix.html",
+          "kind": "doc"
+        },
+        {
+          "title": "③ Yield-Repair Panel — Calculation Prototype",
+          "href": "_built/study/21-doc-03-yield-formula.html",
+          "kind": "doc"
+        },
+        {
+          "title": "④ Chatbot — Conversation Flow & Bengali Q&A",
+          "href": "_built/study/22-doc-04-chatbot-flow.html",
+          "kind": "doc"
+        },
+        {
+          "title": "⑤ Tech Stack & Phase-2 Smart-Device Plan",
+          "href": "_built/study/23-doc-05-tech-stack.html",
+          "kind": "doc"
+        },
+        {
+          "title": "⑥ 30-Day MVP Priority Ranking",
+          "href": "_built/study/24-doc-06-mvp-30-day.html",
+          "kind": "doc"
+        },
+        {
+          "title": "GrihostiOS — Canonical Brand Reference",
+          "href": "_built/study/25-brand.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Deployment",
+          "href": "_built/study/27-deploy.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Project Profile — GrihostiOS",
+          "href": "_built/study/28-project-profile.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Status — GrihostiOS",
+          "href": "_built/study/29-status.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Architecture — GrihostiOS",
+          "href": "_built/study/30-architecture.html",
+          "kind": "doc"
+        },
+        {
+          "title": "GrihostiOS Archive Manifest",
+          "href": "_built/study/31-archive-manifest.html",
+          "kind": "doc"
+        },
+        {
+          "title": "GRIHOSTIOS UNIFIED WEBAPP APK LAUNCH PROMPT",
+          "href": "_built/study/grihostios-unified-webapp-apk-launch-prompt.html",
+          "kind": "doc"
+        }
+      ]
+    },
+    {
+      "id": "product-specs",
+      "title": "Product & Technical Specs",
+      "title_bn": "পণ্য ও কারিগরি স্পেসিফিকেশন",
+      "count": 10,
+      "entries": [
+        {
+          "title": "GrihostiOS — Prompt Pack (Serial)",
+          "href": "_built/product-specs/00-index.html",
+          "kind": "doc"
+        },
+        {
+          "title": "STFL Web GrihostiOS Property & Agriculture Operating Model",
+          "href": "_built/product-specs/02-stfl-web-grihostios-model.html",
+          "kind": "doc"
+        },
+        {
+          "title": "① Page Inventory & Bilingual Field Definitions",
+          "href": "_built/product-specs/19-doc-01-page-inventory.html",
+          "kind": "doc"
+        },
+        {
+          "title": "② Permission Matrix — Four Roles",
+          "href": "_built/product-specs/20-doc-02-permission-matrix.html",
+          "kind": "doc"
+        },
+        {
+          "title": "③ Yield-Repair Panel — Calculation Prototype",
+          "href": "_built/product-specs/21-doc-03-yield-formula.html",
+          "kind": "doc"
+        },
+        {
+          "title": "⑤ Tech Stack & Phase-2 Smart-Device Plan",
+          "href": "_built/product-specs/23-doc-05-tech-stack.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Architecture — GrihostiOS",
+          "href": "_built/product-specs/30-architecture.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Third-Person Analysis: What Was Wanted vs. What Was Tried (`J:\\Refresh`)",
+          "href": "_built/product-specs/third-person-analysis-refresh.html",
+          "kind": "doc"
+        },
+        {
+          "title": "What We Actually Looked For — GrihostiOS (`grihosti.xyz`) Study Synthesis",
+          "href": "_built/product-specs/what-we-actually-looked-for.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Analysis of \"What We Wanted\" — GrihostiOS GTM Master Build Prompt",
+          "href": "_built/product-specs/what-we-wanted-analysis.html",
+          "kind": "doc"
+        }
+      ]
+    },
+    {
+      "id": "brand-system",
+      "title": "Brand System",
+      "title_bn": "ব্র্যান্ড সিস্টেম",
+      "count": 9,
+      "entries": [
+        {
+          "title": "01 — Palette",
+          "href": "_built/brand-system/01-palette.html",
+          "kind": "doc"
+        },
+        {
+          "title": "02 — Typography",
+          "href": "_built/brand-system/02-typography.html",
+          "kind": "doc"
+        },
+        {
+          "title": "03 — Contrast Matrix",
+          "href": "_built/brand-system/03-contrast-matrix.html",
+          "kind": "doc"
+        },
+        {
+          "title": "04 — Logo Usage",
+          "href": "_built/brand-system/04-logo-usage.html",
+          "kind": "doc"
+        },
+        {
+          "title": "05 — Bilingual Policy",
+          "href": "_built/brand-system/05-bilingual.html",
+          "kind": "doc"
+        },
+        {
+          "title": "06 — Accessibility",
+          "href": "_built/brand-system/06-accessibility.html",
+          "kind": "doc"
+        },
+        {
+          "title": "grihostiOS Brand System — Core Guide",
+          "href": "_built/brand-system/brand.html",
+          "kind": "doc"
+        },
+        {
+          "title": "grihostiOS Brand System — Integration Guide",
+          "href": "_built/brand-system/readme.html",
+          "kind": "doc"
+        },
+        {
+          "title": "grihostiOS State of Three Palettes — Audit",
+          "href": "_built/brand-system/state-of-three-palettes.html",
+          "kind": "doc"
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Law & Compliance",
+      "title_bn": "আইন ও কমপ্লায়েন্স",
+      "count": 8,
+      "entries": [
+        {
+          "title": "GrihostiOS — Legal, Commercial & Compliance Guidelines (Bangladesh)",
+          "href": "_built/law/00-readme.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Chapter a-1 — Rights of the Landlord (বাড়িওয়ালার অধিকার)",
+          "href": "_built/law/01-rights-of-landlord.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Chapter a-2 — Rights of the Tenant that Must Prevail (ভাড়াটিয়ার অধিকার — যা অবশ্যই প্রাধান্য পাবে)",
+          "href": "_built/law/02-rights-of-tenant.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Chapter b — Tenant Obligations & the Landlord Rights that Prevail",
+          "href": "_built/law/03-tenant-duties-landlord-rights-prevail.html",
+          "kind": "doc"
+        },
+        {
+          "title": "GRIHOSTiOS — RESIDENTIAL RENTAL AGREEMENT (Bangladesh)",
+          "href": "_built/law/04-rental-agreement-template.html",
+          "kind": "doc"
+        },
+        {
+          "title": "GrihostiOS — On-Ground Manager Standard Operating Procedure (SOP)",
+          "href": "_built/law/05-on-ground-manager-sop.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Statute Quick Reference — sections relied on in this folder",
+          "href": "_built/law/06-statute-quick-reference.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Index",
+          "href": "../lcgc/index.html",
+          "kind": "html"
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "title": "Letters & Notices",
+      "title_bn": "চিঠি ও নোটিশ",
+      "count": 1,
+      "entries": [
+        {
+          "title": "Rent demand 2026 12",
+          "href": "letters/rent-demand-2026-12.html",
+          "kind": "html"
+        }
+      ]
+    },
+    {
+      "id": "procurement",
+      "title": "Procurement",
+      "title_bn": "ক্রয়",
+      "count": 3,
+      "entries": [
+        {
+          "title": "Procurement — Sourcing & Supply-Chain Management",
+          "href": "_built/procurement/readme.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Index",
+          "href": "../procurement/index.html",
+          "kind": "html"
+        },
+        {
+          "title": "Vendor portal",
+          "href": "../procurement/vendor-portal.html",
+          "kind": "html"
+        }
+      ]
+    },
+    {
+      "id": "cfe",
+      "title": "CFE",
+      "title_bn": "সিএফই",
+      "count": 2,
+      "entries": [
+        {
+          "title": "Core Finance Engine (CFE) — grihostiOS Accounting & Treasury",
+          "href": "_built/cfe/readme.html",
+          "kind": "doc"
+        },
+        {
+          "title": "Index",
+          "href": "../cfe/index.html",
+          "kind": "html"
+        }
+      ]
+    },
+    {
+      "id": "brandcenter",
+      "title": "Brand Center Reference",
+      "title_bn": "ব্র্যান্ড সেন্টার",
+      "count": 2,
+      "entries": [
+        {
+          "title": "Guidelines",
+          "href": "_built/brandcenter/guidelines.html",
+          "kind": "doc"
+        },
+        {
+          "title": "README",
+          "href": "_built/brandcenter/readme.html",
+          "kind": "doc"
+        }
+      ]
+    }
+  ]
+}

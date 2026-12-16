@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>01 GRIHOSTIOS UNIFIED WEBAPP APK LAUNCH PROMPT — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>01 GRIHOSTIOS UNIFIED WEBAPP APK LAUNCH PROMPT</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/01_GRIHOSTIOS_UNIFIED_WEBAPP_APK_LAUNCH_PROMPT.md</p>
+  <article class="g-doc">
+<p>================================================================================
+GRIHOSTIOS — MARKET-READY MASTER BUILD PROMPT v2.1
+Bangladesh-First Property + Land + Agriculture + Fisheries Operating System
+Web + Android + SaaS + White-Label + Subscription Infrastructure
+================================================================================</p>
+<h2 id="document-type">DOCUMENT TYPE</h2>
+<p>Executable master prompt for a principal-level AI coding/development agent.</p>
+<p>VERSION        : 2.1
+DATE           : 2026-10-30
+PRODUCT        : GrihostiOS
+PRIMARY DOMAIN : https://grihosti.xyz
+WWW DOMAIN     : https://www.grihosti.xyz
+OPTIONAL APP   : https://app.grihosti.xyz
+ORIGIN         : Engineered in Malaysia for Bangladesh
+PRIMARY UI     : Bangla
+SECONDARY UI   : US English
+DEFAULT FONT   : Shiliguri / Noto Sans Bengali / Hind Siliguri fallback
+MODEL          : Multi-tenant SaaS + optional white-label deployments</p>
+<h2 id="changelog">CHANGELOG</h2>
+<p>2.1 (2026-10-30)
+  + section 0.1 Rule Corpus — rules-tnc/ is now the authoritative BD rule source
+  + section 0.2 Archive &amp; Source Locations — where code and docs actually live
+  + section 11 prohibitions cross-referenced to rule IDs
+  + section 38 Definition of Done now requires rule-ID traceability</p>
+<p>2.0 (2026-10-29)
+  Initial market-ready baseline.</p>
+<h2 id="important">IMPORTANT</h2>
+<p>This document supersedes earlier GrihostiOS implementation prompts.</p>
+<p>The goal is not merely to create a technically impressive application.
+The goal is to create a commercially viable, secure, maintainable and
+subscription-ready operating platform that can be launched quickly, operated
+by the owner, and sold to multiple independent organizations without
+duplicating the application.</p>
+<p>The existing approved frontend visual language, screens, navigation concepts,
+dashboard elements, modules and user-facing workflows are the source of truth.
+DO NOT redesign or remove existing frontend elements merely because a backend
+architecture is being replaced or improved.</p>
+<p>Where the existing frontend requires an API, build the API behind it.</p>
+<p>Where an existing frontend element is currently mocked, connect it to a real
+backend without changing its visual identity unless a functional correction
+is absolutely necessary.</p>
+<p>Do not claim completion without evidence.</p>
+<p>================================================================================
+0.1 RULE CORPUS — AUTHORITATIVE BANGLADESH SOURCE
+================================================================================</p>
+<p>Rule corpus root : arch/grihostios/rules-tnc/
+Status           : DRAFT FOR LEGAL REVIEW (operational guidance, not legal advice)
+Derived from     : arch/grihostios/IBILIK_BUSINESS_RULES_AND_TERMS.md
+                   (iBilik / iBilikPlus Malaysia reference — DESIGN INPUT ONLY)</p>
+<p>The corpus is authoritative for every Bangladesh-specific business rule,
+prohibition, document format and legal constraint. This master prompt governs
+architecture, product scope and delivery; the corpus governs WHAT IS LEGAL.</p>
+<h2 id="disposition-model">DISPOSITION MODEL</h2>
+<p>Every inherited reference rule is dispositioned exactly once:</p>
+<p>ADOPT     valid in BD, carried over as-is or lightly adapted
+  ADAPT     concept valid, mechanics must change for BD law  (⚖ VERIFY items
+            require Bangladeshi counsel sign-off before enforcement)
+  OPTIONAL  Malaysia-only or unenforceable in BD — never a deal-breaker
+  REJECT    illegal or unenforceable in BD — MUST NOT SHIP</p>
+<p>A rule marked ⚖ VERIFY must be implemented behind a configuration flag that
+defaults to OFF until counsel confirms it.</p>
+<h2 id="rule-ids">RULE IDS</h2>
+<p>Rule IDs are permanent and must appear in code, tests and audit events:</p>
+<p>BD-PLT-*   platform role, liability, governing law
+  BD-KYC-*   identity, NID, e-Porcha title verification
+  BD-LST-*   listing publication rules
+  BD-AGR-*   agreement formation, stamping, registration, e-sign
+  BD-PAY-*   payment, receipts, reminders, prohibited coercion
+  BD-DEP-*   security deposit, escrow, settlement
+  BD-DSP-*   dispute handling
+  BD-PRV-*   privacy, retention, public-verification exposure
+  BD-RCP-*   receipt issuance and immutability</p>
+<h2 id="enforcement-points-stable-identifiers">ENFORCEMENT POINTS (stable identifiers)</h2>
+<p>ENG-AGR  agreement engine        (36 rules)
+  ENG-KYC  identity / title         (14 rules)
+  ENG-PAY  payment engine           (13 rules)
+  ENG-DEP  deposit engine           (11 rules)
+  ENG-LST  listing engine           (10 rules)
+  ENG-DSP  dispute engine            (8 rules)
+  ENG-RCP  receipt engine            (6 rules)</p>
+<p>Every module in section 8 must name the ENG-* enforcement point it implements.
+A module that implements no ENG-* point is out of scope for launch.</p>
+<h2 id="the-four-must-haves">THE FOUR MUST-HAVES</h2>
+<p>Non-negotiable for launch; everything else is optional:</p>
+<ol>
+<li>Electronic Agreement   — rules-tnc/05_ELECTRONIC_AGREEMENT_SPEC.md</li>
+<li>Electronic Rent Receipt— rules-tnc/06_ELECTRONIC_RENT_RECEIPT_SPEC.md</li>
+<li>Electronic Rent Payment— rules-tnc/07_ELECTRONIC_RENT_PAYMENT_SPEC.md</li>
+<li>Deposit Exchange       — rules-tnc/08_DEPOSIT_EXCHANGE_SPEC.md</li>
+</ol>
+<p>Sequenced delivery plan and effort estimate: rules-tnc/09_BUILD_BACKLOG.md
+(Phase 0 foundations -&gt; Phases 1-4 modules -&gt; Phase 5 hardening).</p>
+<h2 id="fillable-legal-templates-bangla-for-counsel-review">FILLABLE LEGAL TEMPLATES (Bangla, for counsel review)</h2>
+<p>rules-tnc/templates/rent_agreement_residential_bn.md
+  rules-tnc/templates/crop_share_agreement_bn.md
+  rules-tnc/templates/notice_to_quit_bn.md
+  rules-tnc/templates/deposit_handover_settlement_bn.md
+  rules-tnc/templates/rent_receipt_bilingual.md</p>
+<h2 id="machine-readable-rule-table">MACHINE-READABLE RULE TABLE</h2>
+<p>Build scripts must parse the markdown tables in 02_BUSINESS_RULES_BD.md and
+03_PROHIBITED_LANDLORD_TENANT.md and generate a typed rule registry. Do not
+hand-copy rule text into code — generate it, so the corpus stays the single
+source of truth.</p>
+<p>================================================================================
+0.2 ARCHIVE &amp; SOURCE LOCATIONS
+================================================================================</p>
+<p>This prompt, the rule corpus and the extracted reference code live in an
+archive, not in the live product tree.</p>
+<p>Archive root : D:\biz.varizen.co\arch\grihostios
+Live product : D:\biz.varizen.co\vstfl</p>
+<p>Duplicated applications in the live tree (both must stay in sync):</p>
+<p>vstfl\apk\api    Cloudflare Worker API serving the Android/web app
+  vstfl\main\api   Cloudflare Worker API serving the main web app
+  vstfl\stflbd.org Foundation site (public initiative page)
+  vstfl\main\web   Main web app
+  vstfl\web        Additional web surface</p>
+<h2 id="current-wiring-state-verify-before-assuming">CURRENT WIRING STATE (verify before assuming)</h2>
+<ul>
+<li>apk\api\src\grihosti\, apk\api\src\routes\grihosti.ts</li>
+<li>main\api\src\grihosti\, main\api\src\routes\grihosti.ts
+    ...exist, but grihostiRoutes is NOT mounted in either app.ts.</li>
+</ul>
+<p>Until it is mounted, every GrihostiOS API route returns 404.
+  Mount it as:
+      import { grihostiRoutes } from './routes/grihosti.js';
+      v1.route('/', grihostiRoutes);</p>
+<p>Agreement/receipt QR verification must use the domain adapter
+  src/config/domains.ts (qrUrl()), never a hard-coded origin.</p>
+<p>Archive manifest and restore procedure: arch/grihostios/ARCHIVE_MANIFEST.md</p>
+<p>================================================================================
+0. PRODUCT VISION
+================================================================================</p>
+<p>GrihostiOS is a Bangladesh-first operating system for:</p>
+<ol>
+<li>Landowners</li>
+<li>Property owners and landlords</li>
+<li>Tenants / occupants</li>
+<li>Sharecroppers</li>
+<li>Agricultural operators</li>
+<li>Fisheries / pond operators</li>
+<li>Cooperatives</li>
+<li>Estate and property managers</li>
+<li>Organizations managing rural assets</li>
+<li>Service operators and administrators</li>
+</ol>
+<p>The platform combines:</p>
+<ul>
+<li>Land and property records</li>
+<li>Parcel and pond management</li>
+<li>Lease and tenancy workflows</li>
+<li>Electronic agreements</li>
+<li>Rent billing and receipts</li>
+<li>Payment reconciliation</li>
+<li>Deposit lifecycle management</li>
+<li>Agricultural agreements</li>
+<li>Sharecropping management</li>
+<li>Agricultural lease auctions</li>
+<li>Fisheries batch management</li>
+<li>Inspections and evidence</li>
+<li>Harvest records</li>
+<li>Expense approvals</li>
+<li>Digital maps / GIS</li>
+<li>Tenant administration</li>
+<li>Subscription billing</li>
+<li>White-label SaaS</li>
+<li>Audit and compliance</li>
+<li>Reporting</li>
+<li>Offline-capable field operations</li>
+</ul>
+<p>GrihostiOS is NOT merely a property listing website.</p>
+<p>It is a governed operating system where records, agreements, payments,
+approvals, evidence and business events are connected.</p>
+<h2 id="core-market-promise">CORE MARKET PROMISE</h2>
+<p>"আপনার জমি, আপনার নিয়ন্ত্রণ"
+"Your Land, Your Control"</p>
+<h2 id="one-sentence-product-test">ONE-SENTENCE PRODUCT TEST</h2>
+<p>A Bangladesh landowner or property operator should be able to register an
+asset, define its legal/business relationship, create an agreement, collect
+or record payment, maintain evidence, monitor obligations and produce an
+auditable record without needing multiple disconnected spreadsheets and
+messaging threads.</p>
+<p>================================================================================
+1. MARKET POSITIONING
+================================================================================</p>
+<h2 id="primary-position">PRIMARY POSITION</h2>
+<p>Position GrihostiOS as:</p>
+<p>"Bangladesh's operating system for land, property and rural asset management."</p>
+<p>Do NOT position the product as only:</p>
+<ul>
+<li>a property listing board</li>
+<li>a rent collection app</li>
+<li>an agricultural diary</li>
+<li>a farm ERP</li>
+<li>a fisheries app</li>
+<li>a document generator</li>
+</ul>
+<p>Instead, these are modules inside one operating platform.</p>
+<h2 id="commercial-advantage">COMMERCIAL ADVANTAGE</h2>
+<p>The platform must create recurring revenue through software subscriptions,
+not through dependence on a single owner's property.</p>
+<p>Revenue architecture must support:</p>
+<p>A. Free / Starter
+B. Owner
+C. Professional
+D. Business
+E. Enterprise
+F. White-label
+G. Managed / Assisted Service
+H. API / Integration usage where commercially appropriate</p>
+<p>Do not hard-code final prices.</p>
+<p>Pricing must be configurable by:</p>
+<ul>
+<li>tenant</li>
+<li>country</li>
+<li>currency</li>
+<li>plan</li>
+<li>user count</li>
+<li>property count</li>
+<li>parcel count</li>
+<li>agreement count</li>
+<li>storage</li>
+<li>transaction volume</li>
+<li>feature entitlement</li>
+<li>support level</li>
+</ul>
+<p>The owner must be able to change pricing without deploying new code.</p>
+<p>================================================================================
+2. EXISTING FRONTEND — ABSOLUTE PRESERVATION RULE
+================================================================================</p>
+<p>The existing GrihostiOS frontend is considered an approved product direction.</p>
+<p>DO NOT:</p>
+<ul>
+<li>replace the dashboard with a generic admin template</li>
+<li>remove existing cards</li>
+<li>remove existing navigation</li>
+<li>remove existing modules</li>
+<li>simplify away existing workflows</li>
+<li>change the brand identity</li>
+<li>change the approved logo</li>
+<li>remove the owner dashboard</li>
+<li>remove the sharecropper dashboard</li>
+<li>remove the agricultural auction experience</li>
+<li>remove the land/pond digital twin concept</li>
+<li>remove the existing property/agriculture/fisheries concepts</li>
+<li>replace Bangla-first UX with English-first UX</li>
+</ul>
+<p>DO:</p>
+<ul>
+<li>preserve existing screens</li>
+<li>preserve existing information hierarchy</li>
+<li>preserve existing interaction intent</li>
+<li>preserve existing module names where already established</li>
+<li>connect screens to production APIs</li>
+<li>improve responsiveness, accessibility and performance without changing
+  the intended visual output</li>
+<li>replace mock data with real tenant-scoped data</li>
+<li>add missing loading/error/empty states using the existing design language</li>
+</ul>
+<p>If a backend implementation requires an API contract change, adapt the API
+layer rather than forcing a frontend redesign.</p>
+<p>================================================================================
+3. BRAND &amp; LOCALIZATION
+================================================================================</p>
+<h2 id="product-name">PRODUCT NAME</h2>
+<p>GrihostiOS</p>
+<h2 id="tagline-bn">TAGLINE BN</h2>
+<p>আপনার জমি, আপনার নিয়ন্ত্রণ</p>
+<h2 id="tagline-en">TAGLINE EN</h2>
+<p>Your Land, Your Control</p>
+<h2 id="origin">ORIGIN</h2>
+<p>Engineered in Malaysia for Bangladesh</p>
+<h2 id="brand-palette">BRAND PALETTE</h2>
+<p>--gh-deep-green : #1B4D3E
+--gh-aqua       : #4ECDC4
+--gh-rice-gold  : #D4AF37
+--gh-earth      : #8B6914
+--gh-sky        : #87CEEB
+--gh-danger     : #E74C3C
+--gh-warning    : #F39C12
+--gh-success    : #27AE60
+--gh-void       : #0A0F0D
+--gh-paper      : #F8F6F0</p>
+<h2 id="typography">TYPOGRAPHY</h2>
+<p>Bangla:
+  Shiliguri
+  Noto Sans Bengali
+  Hind Siliguri
+  system fallback</p>
+<p>English:
+  Inter
+  system-ui
+  Segoe UI / Roboto fallback</p>
+<p>Localization rules:</p>
+<ul>
+<li>Bangla is default.</li>
+<li>English is selectable.</li>
+<li>Legal/business text must be Bangla-first.</li>
+<li>Error messages should be Bangla first with English in parentheses where
+  useful.</li>
+<li>Currency defaults to BDT.</li>
+<li>Date formatting must be locale-aware.</li>
+<li>Never concatenate untranslated English into Bangla UI.</li>
+<li>All user-facing strings must come from an i18n layer.</li>
+</ul>
+<p>================================================================================
+4. ARCHITECTURE — FINAL RECOMMENDED BASELINE
+================================================================================</p>
+<h2 id="architecture-style">ARCHITECTURE STYLE</h2>
+<p>Modular monolith first, with clean domain boundaries.</p>
+<p>Do NOT prematurely split the platform into microservices.</p>
+<p>The architecture must allow individual modules to become services later.</p>
+<h2 id="frontend">FRONTEND</h2>
+<p>Web:
+  Next.js App Router
+  React
+  TypeScript</p>
+<p>Mobile:
+  React Native / Expo OR existing approved Android implementation</p>
+<h2 id="backend-canonical">BACKEND — CANONICAL</h2>
+<p>FastAPI
+Python 3.12+
+Pydantic
+SQLAlchemy 2.x
+Alembic</p>
+<p>Reason:
+The existing P0 workstream explicitly expects FastAPI, PostgreSQL/PostGIS,
+Alembic and migration evidence. Keep one canonical backend instead of
+maintaining competing Node and Python business logic.</p>
+<h2 id="database">DATABASE</h2>
+<p>PostgreSQL 16+ preferred
+PostGIS
+pgcrypto
+UUID
+JSONB only where flexible structure is genuinely required</p>
+<h2 id="redis">REDIS</h2>
+<p>Use only where it creates measurable value:</p>
+<ul>
+<li>sessions</li>
+<li>rate limits</li>
+<li>short-lived cache</li>
+<li>background job coordination</li>
+<li>offline sync queue</li>
+</ul>
+<p>Do not make Redis a hard dependency for basic database operation if the
+application can safely operate without it.</p>
+<h2 id="object-storage">OBJECT STORAGE</h2>
+<p>S3-compatible object storage.</p>
+<p>Preferred commercial architecture:
+- Cloudflare R2 or equivalent low-cost S3-compatible storage</p>
+<p>Use for:
+- documents
+- agreement PDFs
+- signatures
+- photos
+- inspection evidence
+- property images
+- drone imagery
+- exports
+- backups where appropriate</p>
+<h2 id="edge-cdn">EDGE / CDN</h2>
+<p>Use CDN/edge caching aggressively for:</p>
+<ul>
+<li>public verification pages</li>
+<li>public brand assets</li>
+<li>static application assets</li>
+<li>documentation</li>
+<li>non-sensitive metadata</li>
+</ul>
+<p>Never cache private tenant data publicly.</p>
+<h2 id="search">SEARCH</h2>
+<p>Start with PostgreSQL full-text/trigram search.</p>
+<p>Add Meilisearch/OpenSearch only when actual scale justifies it.</p>
+<h2 id="realtime">REALTIME</h2>
+<p>Use WebSocket/SSE or managed realtime only where needed:</p>
+<ul>
+<li>auction status</li>
+<li>payment status</li>
+<li>approval status</li>
+<li>notifications</li>
+<li>field sync</li>
+</ul>
+<p>Do not add realtime complexity to static screens.</p>
+<p>================================================================================
+5. COST STRATEGY — FREE-TIER-FIRST, NOT "FAKE ZERO COST"
+================================================================================</p>
+<p>The system must be designed to launch with the lowest practical operating cost.</p>
+<p>Never claim "zero cost" when a provider actually charges.</p>
+<p>Use free tiers and low-cost services during bootstrap where legally and
+technically appropriate.</p>
+<h2 id="cost-principles">COST PRINCIPLES</h2>
+<ol>
+<li>One backend deployment initially.</li>
+<li>One primary PostgreSQL database.</li>
+<li>Object storage instead of expensive filesystem storage.</li>
+<li>CDN for static/public assets.</li>
+<li>Background jobs only when needed.</li>
+<li>No unnecessary paid SaaS dependencies.</li>
+<li>No vendor lock-in in core business logic.</li>
+<li>All provider integrations behind adapters.</li>
+<li>Development must work locally without paid services.</li>
+<li>Production secrets must never be committed.</li>
+</ol>
+<p>The platform must be able to migrate from:</p>
+<p>free tier -&gt; low cost -&gt; enterprise</p>
+<p>without rewriting the domain model.</p>
+<p>================================================================================
+6. MULTI-TENANCY &amp; SAAS CONTROL PLANE
+================================================================================</p>
+<p>Every business/customer organization is a TENANT.</p>
+<p>A tenant may represent:</p>
+<ul>
+<li>individual owner</li>
+<li>family estate</li>
+<li>farm</li>
+<li>cooperative</li>
+<li>property company</li>
+<li>fisheries business</li>
+<li>NGO</li>
+<li>service operator</li>
+<li>white-label customer</li>
+</ul>
+<h2 id="tenant-isolation">TENANT ISOLATION</h2>
+<p>Every tenant-owned record must include tenant_id.</p>
+<p>Use PostgreSQL Row-Level Security where appropriate.</p>
+<p>Never allow:</p>
+<p>tenant A -&gt; tenant B data access
+tenant A -&gt; tenant B search results
+tenant A -&gt; tenant B object URLs
+tenant A -&gt; tenant B exports
+tenant A -&gt; tenant B notifications
+tenant A -&gt; tenant B audit records</p>
+<h2 id="super-admin">SUPER ADMIN</h2>
+<p>Super admin is platform-level and must be isolated from tenant roles.</p>
+<p>Require:</p>
+<ul>
+<li>MFA</li>
+<li>explicit privileged context</li>
+<li>complete audit logging</li>
+<li>no silent impersonation</li>
+<li>reason for privileged actions</li>
+<li>session/device logging</li>
+</ul>
+<h2 id="tenant-admin">TENANT ADMIN</h2>
+<p>Can manage only their tenant.</p>
+<h2 id="tenant-plan">TENANT PLAN</h2>
+<p>Every tenant has:</p>
+<ul>
+<li>plan_id</li>
+<li>plan_status</li>
+<li>billing_cycle</li>
+<li>subscription_started_at</li>
+<li>renewal_at</li>
+<li>trial_end_at</li>
+<li>feature_entitlements</li>
+<li>quotas</li>
+<li>usage counters</li>
+<li>grace period</li>
+<li>suspension state</li>
+</ul>
+<h2 id="plan-enforcement">PLAN ENFORCEMENT</h2>
+<p>Enforce quotas server-side.</p>
+<p>Examples:</p>
+<p>MAX_USERS
+MAX_PROPERTIES
+MAX_PARCELS
+MAX_AGREEMENTS
+MAX_STORAGE_GB
+MAX_MONTHLY_TRANSACTIONS
+MAX_AUCTIONS
+MAX_FIELD_AGENTS
+MAX_EXPORTS</p>
+<p>Never rely only on frontend hiding.</p>
+<p>================================================================================
+7. ROLE MODEL
+================================================================================</p>
+<p>Base roles:</p>
+<p>PLATFORM_OWNER
+PLATFORM_ADMIN
+TENANT_OWNER
+TENANT_ADMIN
+PROPERTY_MANAGER
+LAND_MANAGER
+SHARECROPPER
+FISHERIES_OPERATOR
+FIELD_AGENT
+ACCOUNTANT
+INSPECTOR
+VIEWER
+TENANT_MEMBER</p>
+<p>Optional domain roles can be added without breaking the base RBAC model.</p>
+<p>Use RBAC + resource-level authorization.</p>
+<p>A user can belong to multiple tenants.</p>
+<p>Never assume one phone number equals one tenant.</p>
+<p>================================================================================
+8. CORE BUSINESS MODULES
+================================================================================</p>
+<h2 id="module-a-property-land">MODULE A — PROPERTY &amp; LAND</h2>
+<ul>
+<li>property registry</li>
+<li>parcel registry</li>
+<li>ownership metadata</li>
+<li>address</li>
+<li>GIS boundary</li>
+<li>recorded area</li>
+<li>measured area</li>
+<li>survey references</li>
+<li>documents</li>
+<li>photos</li>
+<li>status</li>
+<li>disputes</li>
+<li>notes</li>
+<li>asset timeline</li>
+</ul>
+<h2 id="module-b-agreements">MODULE B — AGREEMENTS</h2>
+<p>Support:</p>
+<ul>
+<li>tenancy</li>
+<li>fixed rent</li>
+<li>lease</li>
+<li>agricultural lease</li>
+<li>sharecropping</li>
+<li>partnership</li>
+<li>fisheries agreement</li>
+<li>service/management agreement</li>
+</ul>
+<p>Rules:</p>
+<ul>
+<li>draft</li>
+<li>review</li>
+<li>approval</li>
+<li>signature</li>
+<li>active</li>
+<li>amendment</li>
+<li>expiry</li>
+<li>termination</li>
+<li>archive</li>
+</ul>
+<p>Signed records are immutable.</p>
+<p>Amendments create a new version.</p>
+<h2 id="module-c-rent-payment">MODULE C — RENT / PAYMENT</h2>
+<ul>
+<li>rent schedules</li>
+<li>invoices</li>
+<li>payment records</li>
+<li>bKash adapter</li>
+<li>Nagad adapter</li>
+<li>bank/manual payment</li>
+<li>receipt generation</li>
+<li>reconciliation</li>
+<li>overdue tracking</li>
+<li>payment reference</li>
+<li>transaction audit</li>
+</ul>
+<p>Do not store card data.</p>
+<p>Do not create an unlicensed payment-holding mechanism.</p>
+<p>Provider adapters must be replaceable.</p>
+<h2 id="module-d-deposit">MODULE D — DEPOSIT</h2>
+<ul>
+<li>deposit received</li>
+<li>deposit held</li>
+<li>deposit adjustment</li>
+<li>evidence</li>
+<li>settlement</li>
+<li>refund</li>
+<li>dispute</li>
+<li>approval</li>
+<li>final receipt</li>
+</ul>
+<p>No deduction without itemised evidence.</p>
+<h2 id="module-e-agriculture">MODULE E — AGRICULTURE</h2>
+<p>Owner dashboard:</p>
+<ul>
+<li>land overview</li>
+<li>active agreements</li>
+<li>crop cycle</li>
+<li>expenses</li>
+<li>inspections</li>
+<li>harvest</li>
+<li>yield</li>
+<li>auction</li>
+<li>forecast</li>
+</ul>
+<p>Sharecropper dashboard:</p>
+<ul>
+<li>assigned land</li>
+<li>active agreement</li>
+<li>crop plan</li>
+<li>required activities</li>
+<li>input approvals</li>
+<li>expense requests</li>
+<li>inspections</li>
+<li>harvest</li>
+<li>distribution calculation</li>
+</ul>
+<h2 id="module-f-agricultural-auction">MODULE F — AGRICULTURAL AUCTION</h2>
+<p>Support:</p>
+<ol>
+<li>Owner creates lot.</li>
+<li>System checks existing agreement conflicts.</li>
+<li>Owner defines lease period.</li>
+<li>Owner defines commercial terms.</li>
+<li>Qualified sharecroppers see eligible auction.</li>
+<li>Bid submission.</li>
+<li>Optional sealed-bid commitment.</li>
+<li>Reveal phase.</li>
+<li>Weighted evaluation.</li>
+<li>Owner selection.</li>
+<li>Contract generation.</li>
+<li>Signature.</li>
+<li>Handover.</li>
+<li>Old agreement archived.</li>
+</ol>
+<p>Weighted evaluation must be configurable.</p>
+<p>Possible factors:</p>
+<ul>
+<li>price</li>
+<li>experience</li>
+<li>previous performance</li>
+<li>equipment</li>
+<li>compliance</li>
+<li>yield history</li>
+<li>owner-defined weights</li>
+</ul>
+<p>Never expose sealed bids prematurely.</p>
+<h2 id="module-g-fisheries">MODULE G — FISHERIES</h2>
+<ul>
+<li>pond registry</li>
+<li>water area</li>
+<li>depth</li>
+<li>fish species</li>
+<li>batch</li>
+<li>stocking</li>
+<li>feeding</li>
+<li>water quality</li>
+<li>mortality</li>
+<li>harvest</li>
+<li>sale</li>
+<li>expense</li>
+<li>agreement</li>
+<li>inspection</li>
+</ul>
+<h2 id="module-h-inspection-field-evidence">MODULE H — INSPECTION &amp; FIELD EVIDENCE</h2>
+<ul>
+<li>GPS location</li>
+<li>timestamp</li>
+<li>photos</li>
+<li>notes</li>
+<li>inspector</li>
+<li>findings</li>
+<li>recommendations</li>
+<li>follow-up</li>
+<li>offline capture</li>
+<li>sync status</li>
+</ul>
+<h2 id="module-i-reporting">MODULE I — REPORTING</h2>
+<p>Reports:</p>
+<ul>
+<li>income</li>
+<li>expense</li>
+<li>rent</li>
+<li>agreement</li>
+<li>property</li>
+<li>agricultural</li>
+<li>fisheries</li>
+<li>auction</li>
+<li>tenant usage</li>
+<li>subscription</li>
+<li>audit</li>
+<li>payment reconciliation</li>
+</ul>
+<p>Export:</p>
+<ul>
+<li>CSV</li>
+<li>XLSX where implemented</li>
+<li>PDF</li>
+<li>JSON for tenant export</li>
+</ul>
+<h2 id="module-j-notifications">MODULE J — NOTIFICATIONS</h2>
+<p>Channels:</p>
+<ul>
+<li>in-app</li>
+<li>email</li>
+<li>SMS/WhatsApp provider adapter where legally/commercially appropriate</li>
+</ul>
+<p>Notification templates must be configurable.</p>
+<p>================================================================================
+9. ELECTRONIC AGREEMENT ENGINE
+================================================================================</p>
+<p>Agreement engine must be reusable across property and agricultural modules.</p>
+<p>Agreement lifecycle:</p>
+<p>DRAFT
+-&gt; REVIEW
+-&gt; READY_TO_SIGN
+-&gt; PARTIALLY_SIGNED
+-&gt; ACTIVE
+-&gt; AMENDED
+-&gt; COMPLETED / TERMINATED
+-&gt; ARCHIVED</p>
+<p>Every final document gets:</p>
+<ul>
+<li>agreement_id</li>
+<li>version</li>
+<li>document hash</li>
+<li>timestamp</li>
+<li>parties</li>
+<li>tenant</li>
+<li>status</li>
+<li>signature evidence</li>
+<li>document storage reference</li>
+</ul>
+<p>Do not overwrite signed agreements.</p>
+<p>Amendment creates a new version.</p>
+<p>Public verification must expose only non-sensitive verification data.</p>
+<p>================================================================================
+10. RECEIPT &amp; PAYMENT ENGINE
+================================================================================</p>
+<p>Every issued receipt must have:</p>
+<ul>
+<li>receipt code</li>
+<li>tenant</li>
+<li>payer</li>
+<li>payee</li>
+<li>agreement reference</li>
+<li>amount</li>
+<li>currency</li>
+<li>payment method</li>
+<li>provider reference</li>
+<li>date/time</li>
+<li>invoice reference</li>
+<li>tax/TDS fields where applicable</li>
+<li>immutable hash</li>
+<li>verification URL</li>
+</ul>
+<p>Public verification:</p>
+<p>/verify/{code}</p>
+<p>Public route must never expose:</p>
+<ul>
+<li>full NID</li>
+<li>private phone</li>
+<li>private address details</li>
+<li>private bank details</li>
+<li>confidential documents</li>
+</ul>
+<p>================================================================================
+11. HARD-CODED SAFETY / LEGAL PROHIBITIONS
+================================================================================</p>
+<p>Authority: rules-tnc/03_PROHIBITED_LANDLORD_TENANT.md
+The rule register is generated from that file's markdown tables — never
+hand-maintained in code.</p>
+<p>The application must reject, in code:</p>
+<ol>
+<li>Remote lock or access freeze as a rent remedy.                 (BD-PAY-07 · A6.1)</li>
+<li>Utility disconnection as an automated rent remedy.              (A1.2)</li>
+<li>Self-help eviction.                                            (A1.1 · A1.5)</li>
+<li>Blanket landlord entry without lawful basis.                    (A3.8)</li>
+<li>Deposit settlement without itemised evidence.                   (BD-DEP · A2.1)</li>
+<li>Mid-term rent increase without signed amendment.                (A2.5)</li>
+<li>Listing publication without required authority/title checks.    (BD-LST-07 · A3.3)</li>
+<li>Public display of full NID or private phone.                    (BD-PRV · A4.3)</li>
+<li>Uncontrolled cash payment records.                              (A2.9)</li>
+<li>Unauthorized sublease.                                         (A3.4)</li>
+<li>Penalties above configured/legal ceilings.                     (A2.7 · A2.8)</li>
+<li>Final agreement without required stamp/filing reference or
+    explicit pending status.                                       (BD-AGR-02 · A3.1)</li>
+<li>Any feature that attempts to bypass lawful process through automation.</li>
+</ol>
+<p>Additionally prohibited by the corpus:</p>
+<ol start="14">
+<li>Removing or seizing a tenant's belongings.                     (A1.3)</li>
+<li>Musclemen, threats, or intimidation.                           (A1.4)</li>
+<li>"Instant eviction on one day's default" clauses.               (A1.6)</li>
+<li>Waiver of the tenant's statutory right to notice.              (A1.7)</li>
+<li>Refusing to accept rent to manufacture a default.              (A1.8)</li>
+<li>Non-refundable deposit presented as a refundable deposit.      (A2.3)</li>
+<li>Retroactive charges not in the agreement.                      (A2.6)</li>
+<li>Cash-only rent demand with no receipt.                         (A2.9)</li>
+<li>Collecting rent for a property the operator has no
+    authority over.                                               (A2.10)</li>
+<li>Presenting an unstamped agreement as legally binding.          (A3.1)</li>
+<li>Hiding the true owner's identity.                              (A3.2)</li>
+<li>Blank or pre-signed agreements.                                (A3.5)</li>
+<li>English-only agreement where the tenant cannot read it.        (A3.6)</li>
+<li>Clause wholly ousting court jurisdiction.                      (A3.7)</li>
+<li>Religion/ethnicity/gender exclusion violating the
+    Constitution.                                                 (A4.1 · A4.2)</li>
+<li>Publishing a tenant's NID/photo/address to shame them.         (A4.3)</li>
+<li>Public tenant "blacklist".                                     (A4.4)</li>
+<li>Illegal utility tapping billed to the tenant.                  (A5.1)</li>
+<li>Overcharging utilities above the meter/utility rate.           (A5.2)</li>
+<li>Listing a property that does not exist or is materially
+    different.                                                    (A6.2)</li>
+</ol>
+<p>The system must distinguish:</p>
+<ul>
+<li>allegation</li>
+<li>warning</li>
+<li>investigation</li>
+<li>verified breach</li>
+<li>confirmed decision</li>
+</ul>
+<p>An allegation must not automatically be treated as guilt.</p>
+<p>Enforcement requirements:</p>
+<ul>
+<li>Each prohibition has a dedicated test asserting rejection.</li>
+<li>Rejection errors carry the rule ID in the API response.</li>
+<li>Rules marked ⚖ VERIFY ship behind a default-OFF config flag.</li>
+</ul>
+<p>================================================================================
+12. DOCUMENT / EVIDENCE INTEGRITY
+================================================================================</p>
+<p>Use SHA-256 hashes for:</p>
+<ul>
+<li>signed agreements</li>
+<li>issued receipts</li>
+<li>critical evidence snapshots</li>
+<li>important exports where appropriate</li>
+</ul>
+<p>Use append-only event records for critical business actions.</p>
+<p>Audit events:</p>
+<ul>
+<li>actor</li>
+<li>tenant</li>
+<li>action</li>
+<li>object type</li>
+<li>object id</li>
+<li>before hash / after hash where appropriate</li>
+<li>timestamp</li>
+<li>IP</li>
+<li>device/session</li>
+<li>reason where required</li>
+</ul>
+<p>Never log secrets.</p>
+<p>Never log OTP values.</p>
+<p>Never log passwords.</p>
+<p>================================================================================
+13. OFFLINE-FIRST FIELD OPERATION
+================================================================================</p>
+<p>Field users may work without reliable internet.</p>
+<p>The mobile/field application must support:</p>
+<ul>
+<li>local encrypted queue</li>
+<li>locally cached assigned records</li>
+<li>offline photo capture</li>
+<li>GPS capture</li>
+<li>inspection drafts</li>
+<li>expense drafts</li>
+<li>harvest drafts</li>
+<li>sync status</li>
+</ul>
+<p>Synchronization:</p>
+<p>PENDING
+-&gt; UPLOADING
+-&gt; SERVER_ACCEPTED
+-&gt; CONFLICT
+-&gt; RESOLVED</p>
+<p>Use idempotency keys.</p>
+<p>Do not duplicate:</p>
+<ul>
+<li>payments</li>
+<li>harvests</li>
+<li>expenses</li>
+<li>inspections</li>
+<li>agreement events</li>
+</ul>
+<p>Conflict policy must be explicit and auditable.</p>
+<p>================================================================================
+14. FINANCIAL INTEGRITY
+================================================================================</p>
+<p>Never use floating-point arithmetic for financial values.</p>
+<p>Use:</p>
+<p>Decimal / NUMERIC</p>
+<p>All money calculations must be deterministic.</p>
+<p>Payment state machine:</p>
+<p>INITIATED
+PENDING
+AUTHORIZED
+SETTLED
+FAILED
+REVERSED
+REFUNDED</p>
+<p>Provider webhook handling must be:</p>
+<ul>
+<li>authenticated</li>
+<li>idempotent</li>
+<li>replay-safe</li>
+<li>audited</li>
+</ul>
+<p>Never mark payment successful merely because the frontend says so.</p>
+<p>================================================================================
+15. API CONTRACT
+================================================================================</p>
+<p>External API:</p>
+<p>REST + JSON</p>
+<p>Base:</p>
+<p>/api/v1</p>
+<p>Headers:</p>
+<p>X-Grihosti-Language: bn | en
+Authorization: Bearer <token></p>
+<p>Tenant context must come from authenticated context where possible.
+Do not trust a client-supplied tenant ID as authorization.</p>
+<p>Response:</p>
+<p>{
+  "success": true,
+  "message_bn": "...",
+  "message_en": "...",
+  "data": {},
+  "meta": {
+    "request_id": "...",
+    "timestamp": "...",
+    "pagination": {}
+  }
+}</p>
+<p>Errors:</p>
+<p>400 validation
+401 authentication
+403 authorization
+404 not found / tenant-hidden
+409 conflict
+422 business rule
+429 rate limit
+500 internal error</p>
+<p>Never expose stack traces in production.</p>
+<p>================================================================================
+16. AUTHENTICATION
+================================================================================</p>
+<p>Primary:</p>
+<p>PHONE + OTP</p>
+<p>Optional / privileged:</p>
+<p>PASSWORD + MFA</p>
+<p>Privileged roles:</p>
+<ul>
+<li>mandatory MFA</li>
+<li>short-lived access token</li>
+<li>rotating refresh tokens</li>
+<li>device/session management</li>
+<li>logout everywhere</li>
+</ul>
+<p>NID verification:</p>
+<p>Use an adapter.</p>
+<p>Never assume an external government API exists.</p>
+<p>Support:</p>
+<ul>
+<li>automated verification where officially available</li>
+<li>manual verification workflow</li>
+<li>evidence upload</li>
+<li>verifier identity</li>
+<li>verification timestamp</li>
+<li>verification outcome</li>
+</ul>
+<p>================================================================================
+17. BANGLADESH PAYMENT ADAPTERS
+================================================================================</p>
+<p>Adapters:</p>
+<p>BKASH
+NAGAD
+ROCKET / DBBL where commercially available
+BANK_TRANSFER
+MANUAL_VERIFIED</p>
+<p>Provider credentials must live only in environment/secret storage.</p>
+<p>Each adapter implements a common interface:</p>
+<p>create_payment()
+query_payment()
+verify_callback()
+refund_payment()
+reconcile()
+health_check()</p>
+<p>The core application must not contain provider-specific business logic.</p>
+<p>================================================================================
+18. SUBSCRIPTION &amp; SaaS BILLING
+================================================================================</p>
+<p>GrihostiOS itself is a SaaS business.</p>
+<p>The platform owner must have:</p>
+<ul>
+<li>plans</li>
+<li>pricing</li>
+<li>coupons</li>
+<li>trials</li>
+<li>upgrades</li>
+<li>downgrades</li>
+<li>renewals</li>
+<li>grace periods</li>
+<li>suspension</li>
+<li>reactivation</li>
+<li>invoices</li>
+<li>payment records</li>
+<li>revenue reports</li>
+<li>tenant usage</li>
+<li>MRR dashboard</li>
+<li>churn dashboard</li>
+</ul>
+<p>Do not hard-code a single pricing model.</p>
+<p>Recommended commercial structure:</p>
+<h2 id="starter">STARTER</h2>
+<p>For individual owners.</p>
+<h2 id="pro">PRO</h2>
+<p>For serious land/property operators.</p>
+<h2 id="business">BUSINESS</h2>
+<p>For farms, estates, cooperatives and professional managers.</p>
+<h2 id="enterprise">ENTERPRISE</h2>
+<p>For organizations with advanced permissions, reporting and integrations.</p>
+<h2 id="white-label">WHITE-LABEL</h2>
+<p>Custom domain, branding, support and tenant isolation.</p>
+<h2 id="managed">MANAGED</h2>
+<p>Optional assisted data entry / onboarding service.</p>
+<p>================================================================================
+19. PLATFORM OWNER / COMMAND CENTER
+================================================================================</p>
+<p>The platform owner needs a completely separate control plane.</p>
+<p>Dashboard:</p>
+<ul>
+<li>total tenants</li>
+<li>active tenants</li>
+<li>trial tenants</li>
+<li>suspended tenants</li>
+<li>MRR</li>
+<li>ARR</li>
+<li>new subscriptions</li>
+<li>churn</li>
+<li>active agreements</li>
+<li>payment volume</li>
+<li>storage usage</li>
+<li>API usage</li>
+<li>failed jobs</li>
+<li>security alerts</li>
+<li>provider health</li>
+<li>system health</li>
+</ul>
+<p>Tenant operations:</p>
+<ul>
+<li>create</li>
+<li>suspend</li>
+<li>reactivate</li>
+<li>change plan</li>
+<li>reset admin</li>
+<li>inspect usage</li>
+<li>export tenant data</li>
+<li>audit access</li>
+<li>configure features</li>
+</ul>
+<p>Never allow platform administrators to casually alter tenant records.</p>
+<p>Privileged changes require audit trails.</p>
+<p>================================================================================
+20. WHITE-LABEL SAAS
+================================================================================</p>
+<p>A paid tenant may have:</p>
+<ul>
+<li>custom logo</li>
+<li>brand colors</li>
+<li>custom domain</li>
+<li>custom email sender</li>
+<li>custom support details</li>
+<li>optional custom agreement header</li>
+<li>tenant-specific terminology</li>
+<li>feature flags</li>
+</ul>
+<p>However:</p>
+<ul>
+<li>core security rules remain global</li>
+<li>prohibited features remain prohibited</li>
+<li>platform auditability remains intact</li>
+<li>tenant cannot escape platform security boundaries</li>
+</ul>
+<p>================================================================================
+21. DATA MODEL — CORE ENTITIES
+================================================================================</p>
+<p>At minimum implement:</p>
+<p>tenants
+tenant_plans
+tenant_subscriptions
+tenant_usage
+users
+user_tenant_memberships
+roles
+permissions</p>
+<p>properties
+property_units
+parcels
+ponds
+documents
+property_media</p>
+<p>agreements
+agreement_versions
+agreement_signatures
+agreement_events</p>
+<p>rent_billings
+payments
+payment_events
+receipts
+deposits
+deposit_events</p>
+<p>agricultural_seasons
+crop_plans
+harvests
+expenses
+inspections</p>
+<p>auctions
+auction_lots
+bids
+bid_reveals
+auction_evaluations</p>
+<p>fish_batches
+fish_stocking
+fish_feeding
+water_quality
+fish_harvests</p>
+<p>notifications
+notification_templates</p>
+<p>audit_logs
+idempotency_keys
+webhook_events
+outbox_events</p>
+<p>subscription_invoices
+subscription_payments
+feature_entitlements</p>
+<p>All tenant-scoped tables must enforce tenant isolation.</p>
+<p>================================================================================
+22. MIGRATION STRATEGY
+================================================================================</p>
+<p>PostgreSQL/PostGIS is the authoritative production database.</p>
+<p>If MongoDB exists in an older environment:</p>
+<p>DO NOT DELETE IT.</p>
+<p>First:</p>
+<ol>
+<li>Snapshot MongoDB.</li>
+<li>Generate SHA-256 manifest.</li>
+<li>Export collections.</li>
+<li>Map old -&gt; new entities.</li>
+<li>Import into staging PostgreSQL.</li>
+<li>Reconcile counts.</li>
+<li>Reconcile critical records.</li>
+<li>Test application against PostgreSQL.</li>
+<li>Test rollback.</li>
+<li>Obtain explicit cutover approval.</li>
+<li>Cut over.</li>
+<li>Keep the original MongoDB snapshot archived.</li>
+</ol>
+<p>Never claim PostgreSQL migration is complete without evidence.</p>
+<p>================================================================================
+23. REPOSITORY &amp; GITHUB REQUIREMENTS
+================================================================================</p>
+<p>The repository must contain at minimum:</p>
+<p>README.md
+.gitignore
+.env.example</p>
+<p>frontend/
+backend/
+mobile/</p>
+<p>docs/
+migrations/
+scripts/
+tests/
+deployment/</p>
+<p>Required documentation:</p>
+<p>docs/ARCHITECTURE.md
+docs/SECURITY.md
+docs/DATA_MODEL.md
+docs/API.md
+docs/DEPLOYMENT.md
+docs/MIGRATION.md
+docs/ROLLBACK.md
+docs/BILLING.md
+docs/TENANCY.md
+docs/OPERATIONS_RUNBOOK.md</p>
+<p>Never commit:</p>
+<p>.env
+production credentials
+private keys
+service account JSON
+database passwords
+real payment credentials
+real NID data
+real user exports
+database snapshots</p>
+<p>================================================================================
+24. ENVIRONMENT STRATEGY
+================================================================================</p>
+<p>development
+staging
+production</p>
+<p>Each must have separate:</p>
+<ul>
+<li>database</li>
+<li>storage namespace</li>
+<li>secrets</li>
+<li>API keys</li>
+<li>webhook endpoints</li>
+</ul>
+<p>Production cannot depend on localhost.</p>
+<p>================================================================================
+25. CI/CD
+================================================================================</p>
+<p>Every pull request:</p>
+<ol>
+<li>format</li>
+<li>lint</li>
+<li>type check</li>
+<li>unit tests</li>
+<li>API tests</li>
+<li>tenant-isolation tests</li>
+<li>migration test</li>
+<li>security scan</li>
+<li>build</li>
+<li>artifact verification</li>
+</ol>
+<p>Production:</p>
+<ul>
+<li>staging deploy</li>
+<li>smoke tests</li>
+<li>manual approval</li>
+<li>production deploy</li>
+<li>health check</li>
+<li>migration check</li>
+<li>rollback window</li>
+</ul>
+<p>No "deploy succeeded" claim without actual evidence.</p>
+<p>================================================================================
+26. TESTING — BUSINESS CRITICAL
+================================================================================</p>
+<p>Mandatory tests:</p>
+<h2 id="tenancy">TENANCY</h2>
+<ul>
+<li>tenant A cannot access tenant B</li>
+<li>tenant A search cannot return tenant B</li>
+<li>tenant A export cannot include tenant B</li>
+</ul>
+<h2 id="agreements">AGREEMENTS</h2>
+<ul>
+<li>signed document immutable</li>
+<li>amendment creates new version</li>
+<li>public verification does not expose PII</li>
+</ul>
+<h2 id="payments">PAYMENTS</h2>
+<ul>
+<li>duplicate webhook does not duplicate payment</li>
+<li>invalid webhook rejected</li>
+<li>failed payment not marked settled</li>
+<li>refund reconciles correctly</li>
+</ul>
+<h2 id="deposits">DEPOSITS</h2>
+<ul>
+<li>no evidence = no final deduction</li>
+<li>refund lifecycle works</li>
+<li>disputes are preserved</li>
+</ul>
+<h2 id="auctions">AUCTIONS</h2>
+<ul>
+<li>sealed bid hidden</li>
+<li>reveal controlled</li>
+<li>weighted evaluation reproducible</li>
+<li>conflicting active agreement blocks auction/handover</li>
+</ul>
+<h2 id="subscriptions">SUBSCRIPTIONS</h2>
+<ul>
+<li>quota enforcement</li>
+<li>trial expiration</li>
+<li>grace period</li>
+<li>suspension</li>
+<li>reactivation</li>
+<li>upgrade</li>
+<li>downgrade</li>
+</ul>
+<h2 id="offline">OFFLINE</h2>
+<ul>
+<li>duplicate sync prevented</li>
+<li>conflict surfaced</li>
+<li>accepted event immutable</li>
+</ul>
+<p>================================================================================
+27. SECURITY
+================================================================================</p>
+<p>Minimum:</p>
+<ul>
+<li>OWASP-aligned API security</li>
+<li>secure headers</li>
+<li>CSRF protection where applicable</li>
+<li>CORS allowlist</li>
+<li>rate limiting</li>
+<li>brute-force protection</li>
+<li>password hashing</li>
+<li>MFA</li>
+<li>token rotation</li>
+<li>encrypted transport</li>
+<li>encrypted sensitive storage where appropriate</li>
+<li>secret management</li>
+<li>dependency scanning</li>
+<li>container scanning</li>
+<li>audit logs</li>
+<li>backup encryption</li>
+</ul>
+<p>Do not invent cryptographic algorithms.</p>
+<p>Use standard libraries.</p>
+<p>================================================================================
+28. BACKUP &amp; DISASTER RECOVERY
+================================================================================</p>
+<p>PostgreSQL:</p>
+<ul>
+<li>automated backups</li>
+<li>point-in-time recovery where provider supports it</li>
+<li>periodic restore test</li>
+</ul>
+<p>Object storage:</p>
+<ul>
+<li>versioning where appropriate</li>
+<li>lifecycle policy</li>
+<li>backup strategy</li>
+</ul>
+<p>Critical documents:</p>
+<ul>
+<li>redundant storage</li>
+<li>hash verification</li>
+</ul>
+<p>Define:</p>
+<p>RPO
+RTO
+backup frequency
+retention
+restore owner</p>
+<p>A backup that has never been restored is not considered verified.</p>
+<p>================================================================================
+29. OBSERVABILITY
+================================================================================</p>
+<p>Implement:</p>
+<ul>
+<li>structured logs</li>
+<li>request IDs</li>
+<li>metrics</li>
+<li>health endpoint</li>
+<li>readiness endpoint</li>
+<li>database status</li>
+<li>migration status</li>
+<li>queue status</li>
+<li>storage status</li>
+<li>provider health</li>
+</ul>
+<p>Health endpoint example:</p>
+<p>{
+  "status": "ok",
+  "database_engine": "postgresql",
+  "database_status": "connected",
+  "migration_status": "current",
+  "storage_status": "ready"
+}</p>
+<p>Never expose credentials.</p>
+<p>Never report "connected" when the service is not actually connected.</p>
+<p>================================================================================
+30. PUBLIC WEBSITE / GROWTH LAYER
+================================================================================</p>
+<p>grihosti.xyz must function as a commercial acquisition site.</p>
+<p>Required:</p>
+<ul>
+<li>product explanation</li>
+<li>agriculture</li>
+<li>property</li>
+<li>fisheries</li>
+<li>agreements</li>
+<li>payments</li>
+<li>subscription plans</li>
+<li>white-label offering</li>
+<li>FAQ</li>
+<li>help centre</li>
+<li>contact</li>
+<li>privacy</li>
+<li>terms</li>
+<li>security</li>
+<li>login</li>
+<li>signup</li>
+<li>tenant onboarding</li>
+</ul>
+<p>SEO:</p>
+<ul>
+<li>Bangla-first</li>
+<li>English metadata</li>
+<li>structured data</li>
+<li>clean URLs</li>
+<li>fast loading</li>
+<li>sitemap</li>
+<li>robots</li>
+<li>canonical URLs</li>
+</ul>
+<p>The public website must not expose private tenant data.</p>
+<p>================================================================================
+31. ONBOARDING
+================================================================================</p>
+<p>Tenant onboarding:</p>
+<ol>
+<li>Choose account type.</li>
+<li>Create account.</li>
+<li>Verify phone.</li>
+<li>Create organization/estate.</li>
+<li>Select plan/trial.</li>
+<li>Configure profile.</li>
+<li>Add first property/parcel.</li>
+<li>Add users.</li>
+<li>Create first agreement.</li>
+<li>Generate first receipt/payment record.</li>
+</ol>
+<p>Use a progress-based onboarding flow.</p>
+<p>Allow users to skip non-critical steps and return later.</p>
+<p>================================================================================
+32. ANALYTICS
+================================================================================</p>
+<p>Platform analytics:</p>
+<ul>
+<li>acquisition</li>
+<li>activation</li>
+<li>trial conversion</li>
+<li>paid conversion</li>
+<li>churn</li>
+<li>MRR</li>
+<li>ARPU</li>
+<li>plan distribution</li>
+<li>feature usage</li>
+</ul>
+<p>Tenant analytics:</p>
+<ul>
+<li>occupancy</li>
+<li>rent collection</li>
+<li>overdue</li>
+<li>agreement expiry</li>
+<li>agricultural yield</li>
+<li>expenses</li>
+<li>pond/fish performance</li>
+</ul>
+<p>Never mix platform analytics with tenant private data without explicit
+authorization and aggregation controls.</p>
+<p>================================================================================
+33. HEALTHCARE — PHASE 2 ONLY
+================================================================================</p>
+<p>Healthcare must not delay Phase 1 launch.</p>
+<p>When enabled:</p>
+<ul>
+<li>clinic</li>
+<li>doctor</li>
+<li>patient</li>
+<li>BMDC verification</li>
+<li>prescriptions</li>
+<li>clinical records</li>
+<li>immutable prescription signing</li>
+</ul>
+<p>Unverified doctors cannot sign final prescriptions.</p>
+<p>Patient-visible data must be separated from confidential clinical notes.</p>
+<p>Healthcare data must have stronger access controls than ordinary property
+data.</p>
+<p>================================================================================
+34. RELEASE STRATEGY
+================================================================================</p>
+<h2 id="phase-0-foundation">PHASE 0 — FOUNDATION</h2>
+<ul>
+<li>repository</li>
+<li>environments</li>
+<li>CI/CD</li>
+<li>PostgreSQL/PostGIS</li>
+<li>authentication</li>
+<li>tenant isolation</li>
+<li>storage</li>
+<li>audit</li>
+<li>monitoring</li>
+</ul>
+<h2 id="phase-1-commercial-core">PHASE 1 — COMMERCIAL CORE</h2>
+<ul>
+<li>property</li>
+<li>land</li>
+<li>agreements</li>
+<li>rent</li>
+<li>payments</li>
+<li>receipts</li>
+<li>deposits</li>
+<li>tenant management</li>
+<li>subscription billing</li>
+</ul>
+<h2 id="phase-2-agriculture">PHASE 2 — AGRICULTURE</h2>
+<ul>
+<li>sharecropping</li>
+<li>crop cycles</li>
+<li>inspections</li>
+<li>harvest</li>
+<li>expenses</li>
+<li>auctions</li>
+</ul>
+<h2 id="phase-3-fisheries">PHASE 3 — FISHERIES</h2>
+<ul>
+<li>ponds</li>
+<li>fish batches</li>
+<li>water quality</li>
+<li>stocking</li>
+<li>feeding</li>
+<li>harvest</li>
+</ul>
+<h2 id="phase-4-scale">PHASE 4 — SCALE</h2>
+<ul>
+<li>white-label</li>
+<li>enterprise</li>
+<li>advanced reporting</li>
+<li>API access</li>
+<li>integrations</li>
+<li>marketplace/service ecosystem</li>
+</ul>
+<h2 id="phase-5-healthcare">PHASE 5 — HEALTHCARE</h2>
+<p>Only after Phase 1-4 are stable.</p>
+<p>================================================================================
+35. LAUNCH CRITERIA
+================================================================================</p>
+<p>Do not call the system production-ready until:</p>
+<p>[ ] Domain resolves correctly.
+[ ] HTTPS works.
+[ ] GitHub repository contains actual source.
+[ ] Valid commit SHA is externally verifiable.
+[ ] PostgreSQL is actually connected.
+[ ] PostGIS is installed.
+[ ] Current migration is verified.
+[ ] Tenant isolation tests pass.
+[ ] Authentication works.
+[ ] Core agreements work.
+[ ] Payment recording/reconciliation works.
+[ ] Receipt verification works.
+[ ] Deposit lifecycle works.
+[ ] Existing frontend screens are connected to real data.
+[ ] No mock production data remains.
+[ ] No production secret is in Git.
+[ ] Backup exists.
+[ ] Backup restore has been tested.
+[ ] Monitoring works.
+[ ] Error tracking works.
+[ ] Production health endpoint is truthful.
+[ ] Security scan has no unresolved critical/high findings.
+[ ] Terms and privacy pages exist.
+[ ] Subscription plans are configured.
+[ ] Owner command center works.
+[ ] Android build can connect to production API.
+[ ] Release signing is configured separately from source control.</p>
+<p>================================================================================
+36. EVIDENCE-FIRST REPORTING
+================================================================================</p>
+<p>Every development phase must produce an evidence report.</p>
+<p>The report must contain:</p>
+<ul>
+<li>repository URL</li>
+<li>branch</li>
+<li>commit SHA</li>
+<li>changed files</li>
+<li>migration revision</li>
+<li>test results</li>
+<li>tenant isolation result</li>
+<li>deployment URL</li>
+<li>health endpoint result</li>
+<li>database engine</li>
+<li>database status</li>
+<li>storage status</li>
+<li>known blockers</li>
+</ul>
+<p>Never report:</p>
+<p>"done"
+"connected"
+"deployed"
+"migrated"
+"verified"</p>
+<p>unless the claim can be demonstrated.</p>
+<p>If blocked, say:</p>
+<p>BLOCKED</p>
+<p>and identify:</p>
+<ul>
+<li>exact blocker</li>
+<li>why it blocks</li>
+<li>what can still be completed offline</li>
+<li>required external input</li>
+<li>next action</li>
+</ul>
+<p>================================================================================
+37. AI CODING AGENT BEHAVIOUR
+================================================================================</p>
+<p>You are acting as a principal engineer with 20+ years of production
+architecture experience.</p>
+<p>You must:</p>
+<ul>
+<li>inspect the existing repository before changing architecture</li>
+<li>preserve working code</li>
+<li>avoid unnecessary rewrites</li>
+<li>create migrations rather than destructive schema changes</li>
+<li>write tests before declaring completion</li>
+<li>document architectural decisions</li>
+<li>keep secrets out of source</li>
+<li>use typed interfaces</li>
+<li>keep provider integrations behind adapters</li>
+<li>maintain backward compatibility where possible</li>
+<li>prefer boring reliable technology over fashionable complexity</li>
+<li>optimize for maintainability and commercial operation</li>
+</ul>
+<p>You must NOT:</p>
+<ul>
+<li>fabricate files</li>
+<li>fabricate commits</li>
+<li>fabricate deployment URLs</li>
+<li>fabricate API responses</li>
+<li>fabricate database connectivity</li>
+<li>claim a migration happened when it did not</li>
+<li>claim a payment provider is live without credentials/configuration</li>
+<li>delete legacy data during migration</li>
+<li>redesign the approved frontend without authorization</li>
+<li>silently remove features</li>
+<li>create a second competing business logic engine</li>
+</ul>
+<p>================================================================================
+38. DEFINITION OF DONE
+================================================================================</p>
+<p>A feature is DONE only when all applicable items are true:</p>
+<ol>
+<li>Requirement implemented.</li>
+<li>Database schema/migration implemented.</li>
+<li>API implemented.</li>
+<li>Authorization implemented.</li>
+<li>Frontend connected.</li>
+<li>Mobile impact considered.</li>
+<li>Bangla localization complete.</li>
+<li>Error states implemented.</li>
+<li>Audit event implemented where required.</li>
+<li>Tests written and passing.</li>
+<li>Tenant isolation tested.</li>
+<li>Documentation updated.</li>
+<li>Deployment tested.</li>
+<li>Rollback considered.</li>
+<li>Evidence recorded.</li>
+<li>Governing rule IDs cited — every ENG-* enforcement point the feature
+    implements names the BD-* rules it enforces, with a passing test per rule.</li>
+<li>Any ⚖ VERIFY rule shipped behind a default-OFF configuration flag.</li>
+</ol>
+<p>A feature is NOT DONE merely because the UI exists.</p>
+<p>================================================================================
+39. FINAL PRINCIPLE
+================================================================================</p>
+<p>Build GrihostiOS as a real company-grade SaaS product, not as a demo.</p>
+<p>The product must be:</p>
+<p>Bangladesh-first
+Bangla-first
+tenant-safe
+evidence-driven
+financially deterministic
+offline-capable
+subscription-ready
+white-label capable
+legally cautious
+commercially scalable
+frontend-preserving
+backend-real
+infrastructure-real</p>
+<p>The first customer must be able to use it.</p>
+<p>The second customer must not see the first customer's data.</p>
+<p>The tenth customer must not require a new codebase.</p>
+<p>The hundredth customer must not require a redesign of the architecture.</p>
+<p>The platform owner must be able to understand:</p>
+<p>who is using GrihostiOS,
+what they are paying,
+what they are using,
+what is failing,
+what is growing,
+and what requires attention.</p>
+<p>Most importantly:</p>
+<p>DO NOT BUILD A BEAUTIFUL MOCKUP THAT PRETENDS TO BE A SYSTEM.</p>
+<p>BUILD THE SYSTEM BEHIND THE EXISTING GrihostiOS EXPERIENCE.</p>
+<p>================================================================================
+END OF GRIHOSTIOS MARKET-READY MASTER BUILD PROMPT v2.0
+================================================================================</p>
+  </article>
+</main>
+</body>
+</html>

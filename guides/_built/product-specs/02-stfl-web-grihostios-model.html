@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>STFL Web GrihostiOS Property &amp; Agriculture Operating Model — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>STFL Web GrihostiOS Property &amp; Agriculture Operating Model</h1>
+    <span class="g-coll-tag">Product &amp; Technical Specs</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: product-specs/02_STFL_WEB_GRIHOSTIOS_MODEL.md</p>
+  <article class="g-doc">
+<h1 id="stfl-web-grihostios-property-agriculture-operating-model">STFL Web GrihostiOS Property &amp; Agriculture Operating Model</h1>
+<p><strong>Product Name:</strong> GrihostiOS (গৃহস্থিওএস)<br>
+<strong>Parent Platform:</strong> STFL VI (Historical Architecture Name: STFL AIO) — SohaelTasneem Foundation Unified Institutional Operating Platform<br>
+<strong>Management Console:</strong> <code>/admin/property</code><br>
+<strong>Version:</strong> 2026.10.29<br>
+<strong>Status:</strong> LOCKED &amp; IMPLEMENTED — Bangladesh Rule Corpus Integrated<br>
+<strong>Rule Corpus:</strong> <code>arch/grihostios/rules-tnc/</code> (135 rules · 69 prohibitions · 4 module specs)</p>
+<hr>
+<h2 id="1-operating-philosophy-mental-model">1. Operating Philosophy &amp; Mental Model</h2>
+<p>GrihostiOS is the institutional operating system for managing:
+- Real Estate &amp; Urban Units (Residential, Commercial, Office, Mixed-Use).
+- Semi-Built &amp; Greenfield Structures (Construction, Fit-out, Service Charges).
+- Land &amp; Agricultural Parcels (Highland to Lowland flood classifications).
+- Rural Enterprise &amp; Crop Seasons (Paddy/Rice Barga, Adhi, Revenue-Share).
+- Governed Agreements &amp; Cryptographic Rent Receipts.</p>
+<h3 id="core-user-mental-model">Core User Mental Model:</h3>
+<pre><code>SELECT (Template &amp; Property Scope)
+  ↓
+FILL (Variable Facts &amp; Contracting Parties)
+  ↓
+CHECK (Compliance Engine &amp; Conflict Audit)
+  ↓
+SIGN (Authorized Signatures &amp; Handover)
+  ↓
+RECEIVE (Immutable Cryptographic Receipt / Document)
+</code></pre>
+<h3 id="jurisdictional-stance-20261029">Jurisdictional Stance (2026.10.29)</h3>
+<p>GrihostiOS is <strong>Bangladesh-first</strong>. Every rule is tested against Bangladeshi statute and
+market practice before it ships. The Malaysian reference corpus (iBilik / iBilikPlus) is used
+as a <strong>design input only</strong> — never as a legal template.</p>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>Meaning</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADOPT</strong></td>
+<td>Valid in BD, kept as-is</td>
+<td>71</td>
+</tr>
+<tr>
+<td><strong>ADAPT</strong></td>
+<td>Concept valid, mechanics changed for BD law</td>
+<td>48</td>
+</tr>
+<tr>
+<td><strong>OPTIONAL</strong></td>
+<td>Malaysia-only or unenforceable — better to have, never a deal-breaker</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>REJECT</strong></td>
+<td>Illegal or unenforceable in BD — must not ship</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Full disposition table: <code>rules-tnc/02_BUSINESS_RULES_BD.md</code> and <code>rules-tnc/04_MALAYSIA_ONLY_OPTIONAL.md</code>.</p>
+<hr>
+<h2 id="2-agreement-template-experience-tablist-architecture">2. Agreement Template Experience (Tablist Architecture)</h2>
+<p>The agreement creation interface in GrihostiOS follows the interaction philosophy of the STFL Tablist standard:
+- <strong>Horizontal Segment Tabs:</strong> Compact, horizontally scrollable tabs for rapid switching between tenancy classes:
+  1. Residential Tenancy (<code>RES</code>)
+  2. Commercial Lease (<code>COM</code>)
+  3. Residential Sublease (<code>SUB</code>)
+  4. Land-Only Lease (<code>LND</code>)
+  5. Agricultural Crop-Share (Barga/Adhi) (<code>AGR</code>)
+  6. Semi-Built Structure &amp; Fit-out (<code>SBI</code>)
+  7. Land + Infrastructure Development (<code>LID</code>)
+  8. Long-Term Joint Project (<code>JVP</code>)
+- <strong>One Focused Template Card:</strong> Eliminates bloated multi-page forms; surfaces only active clauses and required variables.
+- <strong>Structured Information Chips:</strong> Instant status badges for Jurisdiction, Tax Status, Governing Law, and Notice Periods.
+- <strong>Governed / Locked Clauses:</strong> Statutory clauses cannot be silently overwritten by users. Special conditions prompt an explicit <code>LEGAL REVIEW REQUIRED</code> warning.</p>
+<h3 id="clause-governance-20261029">Clause Governance (2026.10.29)</h3>
+<p>The clause library holds <strong>27 clauses</strong> across the 8 classes. Each clause carries a lock level:</p>
+<table>
+<thead>
+<tr>
+<th>Lock</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MANDATORY</code></td>
+<td>Cannot be removed; deletion returns <code>403 CLAUSE_LOCKED</code></td>
+</tr>
+<tr>
+<td><code>OPTIONAL</code></td>
+<td>May be added or omitted by the parties</td>
+</tr>
+<tr>
+<td><code>PROHIBITED</code></td>
+<td>Engine refuses to render; returns <code>422 PROHIBITED_CLAUSE</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prohibited clause families</strong> (hard-blocked in the engine):
+- Self-help eviction / lock-out authority
+- Waiver of statutory notice under TPA 1882 s. 106
+- Blanket landlord entry without notice
+- "Non-refundable deposit" framing
+- Punitive penalty above the configured ceiling
+- Total ouster of court jurisdiction</p>
+<p>Spec: <code>rules-tnc/05_ELECTRONIC_AGREEMENT_SPEC.md</code> §5.</p>
+<hr>
+<h2 id="3-bangladesh-land-agricultural-productivity-classifications">3. Bangladesh Land &amp; Agricultural Productivity Classifications</h2>
+<p>GrihostiOS strictly distinguishes <strong>legal land classification</strong> from <strong>agricultural productivity classification</strong>:</p>
+<h3 id="agricultural-floodplain-productivity-classes">Agricultural Floodplain / Productivity Classes:</h3>
+<ol>
+<li><strong>High Land (উঁচু জমি):</strong> Flood-free during monsoon; suitable for year-round homestead crops, vegetables, and fruit orchards.</li>
+<li><strong>Medium High Land (মাঝারি উঁচু জমি):</strong> Inundated up to 90 cm during peak monsoon; optimal for Aus and transplanted Aman paddy.</li>
+<li><strong>Medium Low Land (মাঝারি নিচু জমি):</strong> Inundated between 90 cm – 180 cm; suitable for deep-water Aman and Boro cultivation.</li>
+<li><strong>Low Land (নিচু জমি):</strong> Inundated between 180 cm – 300 cm; dry season Boro rice and seasonal fish culture.</li>
+<li><strong>Very Low Land (অতি নিচু জমি / বিল ও হাওর):</strong> Waterlogged for more than 9 months; dry season single-crop Boro and aquaculture.</li>
+</ol>
+<h3 id="rural-revenue-share-crop-models">Rural Revenue-Share &amp; Crop Models:</h3>
+<ul>
+<li><strong>Fixed Cash Rent (নির্দিষ্ট নগদ খাজনা):</strong> Fixed monetary sum per bigha/acre per annum or season.</li>
+<li><strong>Crop Share (বর্গা / আধি / তিন ভাগ):</strong> Statutory distribution of harvested produce (e.g., Landowner 1/3, Farmer/Labor 1/3, Input/Fertilizer 1/3).</li>
+<li><strong>Revenue Share (মোট আয়ের অংশ):</strong> Percentage share of gross market auction receipts.</li>
+<li><strong>Minimum Guarantee + Share:</strong> Guaranteed baseline floor plus upside percentage.</li>
+</ul>
+<h3 id="crop-share-contract-rules-20261029">Crop-Share Contract Rules (2026.10.29)</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BD-AGR-11</code></td>
+<td>Share formula must be expressed as <strong>numbers</strong>, never "as per custom"</td>
+</tr>
+<tr>
+<td><code>BD-AGR-12</code></td>
+<td>Input contribution (seed, fertiliser, irrigation, pesticide, labour, equipment) must be assigned per party</td>
+</tr>
+<tr>
+<td><code>BD-LST-03</code></td>
+<td>Listing must declare land class before the parcel can be published</td>
+</tr>
+<tr>
+<td><code>BD-AGR-11</code></td>
+<td>Season (Boro / Aman / Aus / Rabi), crop, and measurement unit (bigha / acre / decimal / maund / kg) are mandatory fields</td>
+</tr>
+</tbody>
+</table>
+<p>Legal basis: State Acquisition and Tenancy Act 1950; Land Reforms Ordinance 1984.</p>
+<hr>
+<h2 id="4-rent-payment-cryptographic-receipt-lifecycle">4. Rent, Payment &amp; Cryptographic Receipt Lifecycle</h2>
+<pre><code>RENT DUE
+  ↓
+PAYMENT (bKash, Nagad, Rocket, Bank Wire, Card, Cash, Cheque)
+  ↓
+RECONCILIATION (Accountant &amp; Field Officer Match)
+  ↓
+SIGNED RECEIPT (STFL-RCP-YYYY-XXXXX)
+  ↓
+DOWNLOAD &amp; ARCHIVE (PDF with QR &amp; Hash Seal)
+  ↓
+PUBLIC VERIFICATION (/v/[code] or /verify/[documentId])
+</code></pre>
+<h3 id="immutable-financial-rules">Immutable Financial Rules:</h3>
+<ol>
+<li><strong>Never Mix Deposits with Revenue:</strong> Security deposits are held as balance sheet liabilities, not recognized as operational income.</li>
+<li><strong>Immutability:</strong> Once issued, an STFL receipt cannot be modified. Any billing adjustment generates an audited revision (<code>v2.0</code>) referencing the original document ID.</li>
+<li><strong>Minimal Safe Verification:</strong> Public verification confirms only: Receipt ID, Date, Amount (if authorized), Status (<code>RECONCILED</code>), and Issuer. Private tenant NIDs or contact phone numbers are never exposed.</li>
+</ol>
+<h3 id="payment-state-machine-20261029">Payment State Machine (2026.10.29)</h3>
+<pre><code>INITIATED → PENDING → RECONCILED → SETTLED → RECEIPT ISSUED
+                ↓          ↓
+             EXPIRED   DISPUTED → REVERSED
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BD-PAY-04</code></td>
+<td>A payment is <code>RECONCILED</code> only when matched to a bank/MFS statement line or a signed cash log</td>
+</tr>
+<tr>
+<td><code>BD-PAY-05</code></td>
+<td>Auto-debit requires explicit, revocable consent; max <strong>3</strong> retries per cycle</td>
+</tr>
+<tr>
+<td><code>BD-PAY-06</code></td>
+<td>Reminders at T-7, T-3, T-1, T+1, T+7, T+15</td>
+</tr>
+<tr>
+<td><code>BD-PAY-08</code></td>
+<td>Partial payment leaves a visible balance</td>
+</tr>
+<tr>
+<td><code>BD-PAY-09</code></td>
+<td>Overpayment becomes a refundable credit balance</td>
+</tr>
+<tr>
+<td><code>BD-PAY-10</code></td>
+<td>Refunds go to the original payer only</td>
+</tr>
+</tbody>
+</table>
+<p>Spec: <code>rules-tnc/07_ELECTRONIC_RENT_PAYMENT_SPEC.md</code>.</p>
+<hr>
+<h2 id="5-the-four-must-have-modules">5. The Four Must-Have Modules</h2>
+<p>These are non-negotiable. Everything else in GrihostiOS is optional.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Code</th>
+<th>Purpose</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Electronic Agreement</strong> (ই-চুক্তিপত্র)</td>
+<td><code>ENG-AGR</code></td>
+<td>Legally usable BD tenancy / lease / crop-share contract</td>
+<td><code>05_ELECTRONIC_AGREEMENT_SPEC.md</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Electronic Rent Receipt</strong> (ই-ভাড়া রসিদ)</td>
+<td><code>ENG-RCP</code></td>
+<td>Immutable, verifiable proof of payment</td>
+<td><code>06_ELECTRONIC_RENT_RECEIPT_SPEC.md</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Electronic Rent Payment</strong> (ই-ভাড়া পরিশোধ)</td>
+<td><code>ENG-PAY</code></td>
+<td>Reconciled digital payment rail</td>
+<td><code>07_ELECTRONIC_RENT_PAYMENT_SPEC.md</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Deposit Exchange</strong> (জামানত বিনিময়)</td>
+<td><code>ENG-DEP</code></td>
+<td>Governed deposit handover with evidence</td>
+<td><code>08_DEPOSIT_EXCHANGE_SPEC.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-electronic-agreement-eng-agr">5.1 Electronic Agreement — <code>ENG-AGR</code></h3>
+<ul>
+<li>8 agreement classes, 27 clauses, 9 validation gates (G1–G9).</li>
+<li>Bangla primary rendering; English secondary. Bangla prevails on conflict.</li>
+<li>Dual e-signature (OTP / drawn / a2i e-Sign), SHA-256 sealed at signature.</li>
+<li>Stamp reference and registration number are tracked fields — the platform does <strong>not</strong> replace the stamp office.</li>
+<li>Amendments create <code>v2</code> with <code>supersedesId</code>; <code>v1</code> stays byte-identical.</li>
+</ul>
+<h3 id="52-electronic-rent-receipt-eng-rcp">5.2 Electronic Rent Receipt — <code>ENG-RCP</code></h3>
+<ul>
+<li>10 receipt types: <code>RCP-RENT</code>, <code>RCP-ADV</code>, <code>RCP-DEP</code>, <code>RCP-UDEP</code>, <code>RCP-UTIL</code>, <code>RCP-LATE</code>, <code>RCP-REF</code>, <code>RCP-DED</code>, <code>RCP-CROP</code>, <code>RCP-ADJ</code>.</li>
+<li>Numbering: <code>STFL-RCP-{YYYY}-{#####}</code>, monotonic, never reused.</li>
+<li>Editing an issued receipt returns <code>409 RECEIPT_IMMUTABLE</code>.</li>
+<li>Cash receipts require collector + witness log (<code>422 CASH_LOG_REQUIRED</code> otherwise).</li>
+<li>TDS breakdown (gross / TDS / other / net) per Income Tax Act 2023.</li>
+</ul>
+<h3 id="53-electronic-rent-payment-eng-pay">5.3 Electronic Rent Payment — <code>ENG-PAY</code></h3>
+<ul>
+<li>Rails: bKash, Nagad, Rocket, bank (BEFTN/RTGS), card, cash, cheque.</li>
+<li>3-tier reconciliation: exact → probable → review queue.</li>
+<li>GrihostiOS is a <strong>merchant/aggregator</strong>, not a PSP — all rails route through a licensed provider.</li>
+<li>Idempotency key required on every <code>POST /v1/payments</code>.</li>
+</ul>
+<h3 id="54-deposit-exchange-eng-dep">5.4 Deposit Exchange — <code>ENG-DEP</code></h3>
+<ul>
+<li>Two modes: <code>RECORD_KEEPER</code> (default, no licence) and <code>ESCROW</code> (licensed partner only).</li>
+<li>Lifecycle: <code>AGREED → COLLECTED → HELD → MOVE_OUT_NOTICE → INSPECTION → SETTLEMENT_PROPOSED → ACCEPTED → REFUNDED → CLOSED</code>.</li>
+<li>Settlement proposed within <strong>7 days</strong> of vacate; refund within <strong>30 days</strong>.</li>
+<li>Every deduction needs at least one evidence item; wear-and-tear deductions are auto-rejected.</li>
+<li>Silence for 7 days escalates to mediation — it is <strong>not</strong> deemed acceptance.</li>
+</ul>
+<hr>
+<h2 id="6-prohibited-behaviours-hard-coded-blocks">6. Prohibited Behaviours (Hard-Coded Blocks)</h2>
+<p>GrihostiOS must never facilitate these. Each is enforced in code, not policy.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Prevents</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLOCK-01</code></td>
+<td>Remote lock, meter cut-off, utility disconnection</td>
+<td><code>BD-PAY-07</code>, <code>A6.1</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-02</code></td>
+<td>Self-help eviction, notice waiver, blanket entry clauses</td>
+<td><code>A1.6</code>, <code>A1.7</code>, <code>A3.8</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-03</code></td>
+<td>Deposit settlement without itemised evidence</td>
+<td><code>A2.1</code>, <code>BD-FIN-07</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-04</code></td>
+<td>Mid-term rent increase without signed amendment</td>
+<td><code>A2.5</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-05</code></td>
+<td>Listing publication without verified title/authority</td>
+<td><code>A3.2</code>, <code>A3.3</code>, <code>BD-KYC-04</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-06</code></td>
+<td>Public display of full NID or phone number</td>
+<td><code>A4.3</code>, <code>BD-PRV-04</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-07</code></td>
+<td>Cash payment without collector + witness</td>
+<td><code>A2.9</code>, <code>BD-FIN-12</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-08</code></td>
+<td>Sub-lease without head-landlord consent flag</td>
+<td><code>A3.4</code>, <code>BD-CON-07</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-09</code></td>
+<td>Penalty clauses above configured ceiling</td>
+<td><code>A2.7</code></td>
+</tr>
+<tr>
+<td><code>BLOCK-10</code></td>
+<td>Agreement finalisation without stamp reference (or explicit pending flag)</td>
+<td><code>A3.1</code>, <code>BD-AGR-02</code></td>
+</tr>
+</tbody>
+</table>
+<p>Full lists: <code>rules-tnc/03_PROHIBITED_LANDLORD_TENANT.md</code> (69 acts across landlord / tenant / both).</p>
+<h3 id="explicitly-not-built">Explicitly Not Built</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smart-lock access freeze on overdue rent</td>
+<td>Coercive; unlawful in BD</td>
+</tr>
+<tr>
+<td>Smart-meter power cut-off as a rent remedy</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Automated access restoration on payment</td>
+<td>Only meaningful with the above</td>
+</tr>
+<tr>
+<td>Distress-based recovery</td>
+<td>No operative BD equivalent</td>
+</tr>
+<tr>
+<td>Public defaulter list</td>
+<td>Defamation / privacy exposure</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7-identity-verification-trust">7. Identity, Verification &amp; Trust</h2>
+<p>GrihostiOS deliberately exceeds the Malaysian reference bar, because Bangladesh has the
+infrastructure to do so.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Requirement</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>NID verification (National Identity Registration Act 2010)</td>
+<td><code>BD-KYC-01</code></td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>Mobile OTP</td>
+<td><code>BD-KYC-02</code></td>
+</tr>
+<tr>
+<td>Uniqueness</td>
+<td>One identity, one account</td>
+<td><code>BD-KYC-03</code></td>
+</tr>
+<tr>
+<td>Title</td>
+<td>e-Porcha (খতিয়ান + দাগ), mutation record, or registered PoA</td>
+<td><code>BD-KYC-04</code></td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Non-owner lessor must upload authority document</td>
+<td><code>BD-KYC-05</code></td>
+</tr>
+<tr>
+<td>Entity</td>
+<td>TIN + trade licence + board resolution + signatory NID</td>
+<td><code>BD-KYC-07</code></td>
+</tr>
+<tr>
+<td>Display</td>
+<td>NID masked to last 4 digits, counterparty-only after signature</td>
+<td><code>BD-PRV-04</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trust badge:</strong> <code>NID ✓ + Title ✓ + Bank ✓</code> — stronger than the Malaysian "Verified Advertiser" badge.</p>
+<hr>
+<h2 id="8-legal-framework-anchors">8. Legal Framework Anchors</h2>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Governs</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premises Rent Control Act 1991</td>
+<td>Rent, standard rent, eviction grounds</td>
+<td><code>ENG-AGR</code>, <code>ENG-DSP</code></td>
+</tr>
+<tr>
+<td>Transfer of Property Act 1882 (ss. 105–117)</td>
+<td>Lease definition, notice to quit (s. 106)</td>
+<td><code>ENG-AGR</code></td>
+</tr>
+<tr>
+<td>Contract Act 1872</td>
+<td>Formation, consent, damages</td>
+<td><code>ENG-AGR</code></td>
+</tr>
+<tr>
+<td>Stamp Act 1899</td>
+<td>Stamp duty, admissibility</td>
+<td><code>ENG-AGR</code></td>
+</tr>
+<tr>
+<td>Registration Act 1908</td>
+<td>Compulsory registration threshold</td>
+<td><code>ENG-AGR</code></td>
+</tr>
+<tr>
+<td>ICT Act 2006</td>
+<td>Electronic records &amp; signatures</td>
+<td><code>ENG-AGR</code>, <code>ENG-RCP</code></td>
+</tr>
+<tr>
+<td>Evidence Act 1872 (ss. 65A–65B)</td>
+<td>Electronic evidence admissibility</td>
+<td><code>ENG-AGR</code>, <code>ENG-RCP</code></td>
+</tr>
+<tr>
+<td>Income Tax Act 2023</td>
+<td>Rental income, TDS</td>
+<td><code>ENG-RCP</code></td>
+</tr>
+<tr>
+<td>State Acquisition and Tenancy Act 1950</td>
+<td>Agricultural landlord–ryot</td>
+<td><code>ENG-AGR</code> (<code>AGR</code>)</td>
+</tr>
+<tr>
+<td>Arbitration Act 2001</td>
+<td>Contractual arbitration</td>
+<td><code>ENG-DSP</code></td>
+</tr>
+<tr>
+<td>Bangladesh Bank Payment Systems Act 2024</td>
+<td>Payment rails</td>
+<td><code>ENG-PAY</code></td>
+</tr>
+</tbody>
+</table>
+<p>Full framework: <code>rules-tnc/01_BD_LEGAL_FRAMEWORK.md</code>.</p>
+<hr>
+<h2 id="9-dispute-handling">9. Dispute Handling</h2>
+<pre><code>COMPLAINT → CASE ID → 7-day first response
+   → platform mediation (7 days)
+   → arbitration (if elected in the agreement)
+   → civil court
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BD-DSP-02</code></td>
+<td>Evidence accepted: agreement, receipts, timestamped photos, meter readings, chat logs, witness statements</td>
+</tr>
+<tr>
+<td><code>BD-DSP-04</code></td>
+<td>Platform may freeze a deposit in escrow pending resolution</td>
+</tr>
+<tr>
+<td><code>BD-DSP-05</code></td>
+<td>Platform must not adjudicate title disputes — those go to civil court</td>
+</tr>
+<tr>
+<td><code>BD-DSP-06</code></td>
+<td>Grievance officer publishes a monthly resolution summary</td>
+</tr>
+</tbody>
+</table>
+<p>Grievance officer is mandatory under the Digital Commerce Operation Guidelines 2021 (<code>BD-PLT-08</code>).</p>
+<hr>
+<h2 id="10-privacy-data">10. Privacy &amp; Data</h2>
+<p>Bangladesh has <strong>no omnibus data-protection statute</strong>. GrihostiOS voluntarily adopts
+PDPA/GDPR-grade controls — this is a strength, not a gap.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BD-PRV-04</code></td>
+<td>NID never displayed in full; last 4 digits, counterparty-only</td>
+</tr>
+<tr>
+<td><code>BD-PRV-05</code></td>
+<td>Public verification exposes only: document ID, date, amount (if authorised), status, issuer</td>
+</tr>
+<tr>
+<td><code>BD-PRV-06</code></td>
+<td>Data is not sold; disclosure limited to processors, regulators on lawful demand, courts</td>
+</tr>
+<tr>
+<td><code>BD-PRV-08</code></td>
+<td>Breach notification within <strong>72 hours</strong> of confirmation</td>
+</tr>
+<tr>
+<td><code>BD-PRV-09</code></td>
+<td>Retention: agreement &amp; receipt <strong>10 years</strong>; KYC <strong>7 years</strong> after relationship end</td>
+</tr>
+<tr>
+<td><code>BD-PRV-11</code></td>
+<td>Cookie consent banner; no third-party ad tracking without opt-in</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="11-build-sequence">11. Build Sequence</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Scope</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Foundations — canonical JSON, SHA-256, Bangla PDF, verification scaffold</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>ENG-AGR</code> — agreement engine</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ENG-RCP</code> — receipt engine</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ENG-PAY</code> — payment rails + reconciliation</td>
+<td>14</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>ENG-DEP</code> — deposit exchange</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hardening — prohibited-clause scanner, NID masking audit, idempotency, audit log</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>55</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Critical path: <code>0.1 → 1.1 → 2.1 → 3.1 → 4.1 → 5.6</code>.</p>
+<p>Full plan: <code>rules-tnc/09_BUILD_BACKLOG.md</code>.</p>
+<hr>
+<h2 id="12-documentation-map">12. Documentation Map</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule corpus index</td>
+<td><code>rules-tnc/README.md</code></td>
+</tr>
+<tr>
+<td>BD legal framework</td>
+<td><code>rules-tnc/01_BD_LEGAL_FRAMEWORK.md</code></td>
+</tr>
+<tr>
+<td>Business rules (135)</td>
+<td><code>rules-tnc/02_BUSINESS_RULES_BD.md</code></td>
+</tr>
+<tr>
+<td>Prohibited acts (69)</td>
+<td><code>rules-tnc/03_PROHIBITED_LANDLORD_TENANT.md</code></td>
+</tr>
+<tr>
+<td>Malaysia-only / optional</td>
+<td><code>rules-tnc/04_MALAYSIA_ONLY_OPTIONAL.md</code></td>
+</tr>
+<tr>
+<td>Agreement spec</td>
+<td><code>rules-tnc/05_ELECTRONIC_AGREEMENT_SPEC.md</code></td>
+</tr>
+<tr>
+<td>Receipt spec</td>
+<td><code>rules-tnc/06_ELECTRONIC_RENT_RECEIPT_SPEC.md</code></td>
+</tr>
+<tr>
+<td>Payment spec</td>
+<td><code>rules-tnc/07_ELECTRONIC_RENT_PAYMENT_SPEC.md</code></td>
+</tr>
+<tr>
+<td>Deposit spec</td>
+<td><code>rules-tnc/08_DEPOSIT_EXCHANGE_SPEC.md</code></td>
+</tr>
+<tr>
+<td>Build backlog</td>
+<td><code>rules-tnc/09_BUILD_BACKLOG.md</code></td>
+</tr>
+<tr>
+<td>Blog posts (BN + EN)</td>
+<td><code>rules-tnc/blog/</code></td>
+</tr>
+<tr>
+<td>Templates</td>
+<td><code>rules-tnc/templates/</code></td>
+</tr>
+<tr>
+<td>iBilik source corpus</td>
+<td><code>IBILIK_BUSINESS_RULES_AND_TERMS.md</code></td>
+</tr>
+<tr>
+<td>Raw iBilik captures</td>
+<td><code>ibilik-reference/</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="13-standing-caveat">13. Standing Caveat</h2>
+<p>This model is <strong>operational guidance, not legal advice</strong>. Every rule marked <code>⚖ VERIFY</code> in the
+corpus must be confirmed by Bangladeshi counsel before it is enforced against a real party.
+Statutory references are given so counsel can check quickly.</p>
+<p><strong>Open verification items:</strong>
+- Which sections of the Premises Rent Control Act 1991 still apply in target districts
+- Current stamp duty schedule for 1-year, 3-year, and 5-year leases
+- Registration threshold (term and/or value)
+- Whether an ICT Act 2006 e-signature satisfies the writing requirement for a lease
+- Whether an unstamped but e-signed agreement is admissible with penalty
+- TDS rate on rent for individual vs company tenants
+- Whether a platform may hold deposits in escrow without a PSP licence
+- Current status of the Personal Data Protection draft
+- Whether arbitration is enforceable for tenancy disputes given Rent Controller jurisdiction</p>
+  </article>
+</main>
+</body>
+</html>

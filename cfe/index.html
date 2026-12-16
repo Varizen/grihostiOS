@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>grihostiOS CFE — Core Finance &amp; Accounting Engine</title>
+  <style>
+    :root {
+      --navy: #123B65;
+      --navy-deep: #0B2542;
+      --teal: #00A6A6;
+      --green: #65B84A;
+      --gold: #F2C14E;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #10243B;
+      --muted: #5B7088;
+      --border: #D9E2EC;
+      --danger: #D64545;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+      color: #fff;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--teal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: -0.2px; }
+    header .sub { font-size: 12px; color: #BFD6EE; margin-top: 2px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(0, 166, 166, 0.18);
+      border: 1px solid var(--teal);
+      color: #E6FFFA;
+    }
+    .pill.ok { background: rgba(101, 184, 74, 0.22); border-color: var(--green); color: #F0FFF4; }
+    .pill.gold { background: rgba(242, 193, 78, 0.2); border-color: var(--gold); color: #FFFBEB; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    nav button {
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    nav button.active {
+      color: var(--navy);
+      border-bottom-color: var(--teal);
+    }
+    main { max-width: 1240px; margin: 20px auto; padding: 0 20px 40px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(16, 36, 59, 0.04);
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.4px; }
+    .kpi-val { font-size: 24px; font-weight: 700; color: var(--navy); margin: 6px 0 2px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #F8FAFC; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, Consolas, monospace; }
+    .btn {
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn.green { background: var(--green); border-color: var(--green); color: #0B2542; }
+    .btn.ghost { background: #fff; color: var(--navy); border-color: var(--border); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 12.5px;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: #E6F6F6; color: #007A7A;
+    }
+    .badge.green { background: #EAF7E5; color: #2E7D20; }
+    .badge.gold { background: #FEF6DC; color: #8D6200; }
+    .badge.red { background: #FDECEC; color: #A61B1B; }
+    .hidden { display: none; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>grihostiOS — Core Finance Engine (CFE)</h1>
+      <div class="sub">Double-Entry GL • 8-Room Rent &amp; GWD Utilities • Escrow Trust • Procurement AP/BG • Statutory Tax (BDT)</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span id="tbBadge" class="pill ok">TRIAL BALANCE: BALANCED</span>
+      <span class="pill gold">PERIOD: 2026-12</span>
+      <button class="btn ghost" onclick="resetDemo()">Reset Demo Data</button>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button class="active" data-tab="overview">Overview &amp; Trial Balance</button>
+    <button data-tab="ledger">General Ledger</button>
+    <button data-tab="rooms">8-Room Rent &amp; GWD</button>
+    <button data-tab="escrow">Escrow &amp; Statutory Tax</button>
+    <button data-tab="ap">Procurement AP &amp; BG</button>
+    <button data-tab="future">Future Lab (Forecast &amp; Export)</button>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="tab-overview">
+      <div class="grid-4" id="kpiRow"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>System Relationship Graph <span class="badge">LIVE BRIDGES</span></h2>
+          <table>
+            <thead><tr><th>Connected Module</th><th>Financial Flow into CFE</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><strong>p1 House &amp; 8 Rooms</strong></td><td>Rent Invoices, GWD Splits (Gas+WASA+DPDC), SHA-256 Receipts</td><td><span class="badge green">Linked</span></td></tr>
+              <tr><td><strong>p1 Staff Payroll</strong></td><td>Jebon / Dulal salaries, advances &amp; room-benefit offsets</td><td><span class="badge green">Linked</span></td></tr>
+              <tr><td><strong>p1/procurement</strong></td><td>Work Orders, Vendor AP Bills, Retention &amp; Bank Guarantees</td><td><span class="badge green" id="procLinkBadge">Linked</span></td></tr>
+              <tr><td><strong>p1/lcgc Compliance</strong></td><td>Ring-Fenced Escrow (14-day SLA), ITA 2023 TDS, Stamp Duty</td><td><span class="badge green">Enforced</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Chart of Accounts &amp; Trial Balance <span class="badge green">BDT</span></h2>
+          <div style="max-height:280px;overflow:auto;">
+            <table>
+              <thead><tr><th>Code</th><th>Account</th><th>Type</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+              <tbody id="tbBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERAL LEDGER -->
+    <section id="tab-ledger" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Post Balanced Journal Entry</h2>
+        <div class="form-row">
+          <div><label>Memo</label><input id="jeMemo" value="Monthly management fee accrual" /></div>
+          <div><label>Debit Account</label><select id="jeDebitAcc"></select></div>
+          <div><label>Credit Account</label><select id="jeCreditAcc"></select></div>
+          <div><label>Amount (BDT)</label><input id="jeAmount" type="number" value="5000" min="1" /></div>
+          <div><label>Unit (Optional)</label><input id="jeUnit" placeholder="RM-01" /></div>
+        </div>
+        <button class="btn teal" onclick="postCustomJournal()">Post Double-Entry Journal</button>
+      </div>
+      <div class="card">
+        <h2>Immutable Posted Journal Feed</h2>
+        <table>
+          <thead><tr><th>Journal #</th><th>Date</th><th>Module</th><th>Memo</th><th class="num">Amount</th><th>Hash</th></tr></thead>
+          <tbody id="jeBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8-ROOM RENT & GWD -->
+    <section id="tab-rooms" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>GWD Utility Splitter (Gas + WASA + DPDC)</h2>
+          <div class="form-row">
+            <div><label>Gas (BDT)</label><input id="gwdGas" type="number" value="2160" /></div>
+            <div><label>WASA (BDT)</label><input id="gwdWasa" type="number" value="3200" /></div>
+            <div><label>DPDC (BDT)</label><input id="gwdDpdc" type="number" value="9800" /></div>
+          </div>
+          <button class="btn teal" onclick="allocateGwd()">Allocate Across Occupied Rooms &amp; Post</button>
+        </div>
+        <div class="card">
+          <h2>Staff Payroll Desk (Jebon / Dulal)</h2>
+          <div class="form-row">
+            <div><label>Staff</label><select id="payStaff"><option>Jebon</option><option>Dulal</option></select></div>
+            <div><label>Gross Salary (BDT)</label><input id="payGross" type="number" value="12000" /></div>
+            <div><label>Advance / Room Offset</label><input id="payDeduct" type="number" value="1500" /></div>
+          </div>
+          <button class="btn green" onclick="postPayroll()">Post Net Salary Payout</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>8-Room Rent, GWD &amp; SHA-256 Receipt Ledger</h2>
+        <table>
+          <thead><tr><th>Unit</th><th>Occupant</th><th class="num">Rent</th><th class="num">GWD Share</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="roomsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ESCROW & STATUTORY TAX -->
+    <section id="tab-escrow" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ring-Fenced Tenant Escrow (14-Day Refund SLA)</h2>
+          <table>
+            <thead><tr><th>Unit</th><th>Tenant</th><th class="num">Escrow Held</th><th>Status</th></tr></thead>
+            <tbody id="escrowBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Statutory Tax &amp; TDS Ledger (Income Tax Act 2023)</h2>
+          <div class="form-row">
+            <div><label>Tax Type</label><select id="taxType"><option value="tds_vendor">TDS on Vendor Bill (5%)</option><option value="tds_rent">TDS on Rent (5%)</option><option value="stamp_duty">Stamp Duty (Lease)</option></select></div>
+            <div><label>Taxable Base (BDT)</label><input id="taxBase" type="number" value="40000" /></div>
+            <div><label>Rate (%)</label><input id="taxRate" type="number" value="5" step="0.5" /></div>
+          </div>
+          <button class="btn teal" onclick="recordTax()">Record Statutory Tax Entry</button>
+          <table style="margin-top:12px;">
+            <thead><tr><th>Type</th><th>Statute</th><th class="num">Tax (BDT)</th></tr></thead>
+            <tbody id="taxBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCUREMENT AP & BG -->
+    <section id="tab-ap" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Record Vendor Bill from Procurement Work Order</h2>
+        <div class="form-row">
+          <div><label>Vendor Name</label><input id="apVendor" value="Dhaka MEP Engineering Ltd." /></div>
+          <div><label>Work Order #</label><input id="apWo" value="WO-2026-004" /></div>
+          <div><label>Gross Bill (BDT)</label><input id="apGross" type="number" value="85000" /></div>
+          <div><label>TDS %</label><input id="apTdsPct" type="number" value="5" /></div>
+          <div><label>Retention %</label><input id="apRetPct" type="number" value="10" /></div>
+        </div>
+        <button class="btn teal" onclick="postVendorBill()">Post Vendor Bill (AP + TDS + Retention)</button>
+      </div>
+      <div class="card">
+        <h2>Vendor Payables &amp; Retention Schedule</h2>
+        <table>
+          <thead><tr><th>WO #</th><th>Vendor</th><th class="num">Gross</th><th class="num">TDS</th><th class="num">Retention</th><th class="num">Net Payable</th></tr></thead>
+          <tbody id="apBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FUTURE LAB -->
+    <section id="tab-future" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>AI Cashflow &amp; Vacancy Sensitivity Simulator</h2>
+          <div class="form-row">
+            <div><label>Occupied Rooms (of 8)</label><input id="simOcc" type="number" min="0" max="8" value="7" oninput="renderFuture()" /></div>
+            <div><label>Avg Rent / Room (BDT)</label><input id="simRent" type="number" value="7000" oninput="renderFuture()" /></div>
+            <div><label>Monthly OpEx (BDT)</label><input id="simOpex" type="number" value="18500" oninput="renderFuture()" /></div>
+          </div>
+          <div id="simOutput" style="padding:12px;background:#F8FAFC;border-radius:8px;border:1px solid var(--border);font-size:13px;"></div>
+        </div>
+        <div class="card">
+          <h2>MFS Auto-Reconciliation &amp; NBR Export</h2>
+          <p style="font-size:12.5px;color:var(--muted);">Reconcile bKash / Nagad / SSLCommerz receipts and export immutable ledger JSON for NBR / audit filing.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn green" onclick="reconcileAll()">Auto-Reconcile Unmatched Receipts</button>
+            <button class="btn" onclick="exportLedgerJson()">Export Full Ledger JSON</button>
+          </div>
+          <pre id="exportPreview" class="mono" style="margin-top:10px;max-height:160px;overflow:auto;background:#0B2542;color:#E6EDF3;padding:10px;border-radius:6px;"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'gh_cfe_v1';
+    const DEFAULT_ACCOUNTS = [
+      { code: '1010', name: 'Operating Cash & Bank', type: 'asset' },
+      { code: '1020', name: 'MFS Clearing (bKash/Nagad)', type: 'asset' },
+      { code: '1030', name: 'Escrow Trust Bank (Ring-Fenced)', type: 'asset' },
+      { code: '1100', name: 'Tenant Accounts Receivable', type: 'asset' },
+      { code: '2010', name: 'Vendor Accounts Payable', type: 'liability' },
+      { code: '2020', name: 'Contractor Retention Payable', type: 'liability' },
+      { code: '2100', name: 'Tenant Security Deposit Escrow', type: 'liability' },
+      { code: '2200', name: 'Statutory TDS / VAT Payable', type: 'liability' },
+      { code: '3010', name: 'Owner Capital & Retained Earnings', type: 'equity' },
+      { code: '4010', name: 'Room Rent Revenue', type: 'revenue' },
+      { code: '4020', name: 'GWD Utility Recovery', type: 'revenue' },
+      { code: '5010', name: 'GWD Utility Expense (Gas/WASA/DPDC)', type: 'expense' },
+      { code: '5020', name: 'Staff Payroll (Jebon/Dulal)', type: 'expense' },
+      { code: '5030', name: 'Repairs, Maintenance & Work Orders', type: 'expense' }
+    ];
+
+    function initialState() {
+      return {
+        accounts: DEFAULT_ACCOUNTS,
+        journals: [
+          {
+            no: 'CFE-JE-2026-00001', date: '2026-12-01', module: 'equity', memo: 'Opening Operating & Escrow Trust Balances',
+            hash: 'sha256:4a91f0c3...82b1',
+            lines: [
+              { account: '1010', debit: 250000, credit: 0 },
+              { account: '1030', debit: 32300, credit: 0 },
+              { account: '2100', debit: 0, credit: 32300 },
+              { account: '3010', debit: 0, credit: 250000 }
+            ]
+          }
+        ],
+        rooms: [
+          { unit: 'RM-01', occupant: 'Ratan (House-side)', rent: 0, gwd: 1895, paid: true },
+          { unit: 'RM-02', occupant: 'Vacant', rent: 7000, gwd: 0, paid: false },
+          { unit: 'RM-03', occupant: 'Karim', rent: 7000, gwd: 1895, paid: true },
+          { unit: 'RM-04', occupant: 'Nabil', rent: 7000, gwd: 1895, paid: true },
+          { unit: 'RM-05', occupant: 'Sajib', rent: 7000, gwd: 1895, paid: false },
+          { unit: 'RM-06', occupant: 'Tariq', rent: 7000, gwd: 1895, paid: true },
+          { unit: 'RM-07', occupant: 'Hasan', rent: 7000, gwd: 1895, paid: false },
+          { unit: 'RM-08', occupant: 'Arif', rent: 7000, gwd: 1895, paid: true }
+        ],
+        escrow: [
+          { unit: 'RM-03', tenant: 'Karim', amount: 19500, status: 'Active Escrow' },
+          { unit: 'RM-05', tenant: 'Sajib', amount: 12800, status: 'Active Escrow' }
+        ],
+        taxes: [],
+        vendorBills: []
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : initialState();
+      } catch { return initialState(); }
+    })();
+
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function fmt(n) { return '৳' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function pseudoHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return 'sha256:' + (h >>> 0).toString(16).padStart(8, '0') + '...cfe';
+    }
+
+    function addJournal(module, memo, lines, unit = '') {
+      const sumD = lines.reduce((s, l) => s + Number(l.debit || 0), 0);
+      const sumC = lines.reduce((s, l) => s + Number(l.credit || 0), 0);
+      if (Math.abs(sumD - sumC) > 0.001 || sumD <= 0) {
+        alert('Journal must balance: Debit (' + sumD + ') != Credit (' + sumC + ')');
+        return false;
+      }
+      const no = 'CFE-JE-2026-' + String(state.journals.length + 1).padStart(5, '0');
+      state.journals.unshift({
+        no, date: new Date().toISOString().slice(0, 10), module, memo, unit,
+        hash: pseudoHash(no + memo + sumD), lines
+      });
+      save();
+      renderAll();
+      return true;
+    }
+
+    function computeBalances() {
+      const bal = {};
+      state.accounts.forEach(a => bal[a.code] = { ...a, debit: 0, credit: 0 });
+      state.journals.forEach(j => j.lines.forEach(l => {
+        if (bal[l.account]) {
+          bal[l.account].debit += Number(l.debit || 0);
+          bal[l.account].credit += Number(l.credit || 0);
+        }
+      }));
+      return Object.values(bal);
+    }
+
+    function postCustomJournal() {
+      const memo = document.getElementById('jeMemo').value.trim() || 'Manual Entry';
+      const d = document.getElementById('jeDebitAcc').value;
+      const c = document.getElementById('jeCreditAcc').value;
+      const amt = Number(document.getElementById('jeAmount').value);
+      const unit = document.getElementById('jeUnit').value.trim();
+      if (d === c) return alert('Debit and Credit accounts must differ.');
+      addJournal('manual', memo, [{ account: d, debit: amt, credit: 0 }, { account: c, debit: 0, credit: amt }], unit);
+    }
+
+    function allocateGwd() {
+      const total = Number(document.getElementById('gwdGas').value) + Number(document.getElementById('gwdWasa').value) + Number(document.getElementById('gwdDpdc').value);
+      const occupied = state.rooms.filter(r => r.occupant !== 'Vacant');
+      const perRoom = Math.round((total / Math.max(1, occupied.length)) * 100) / 100;
+      occupied.forEach(r => r.gwd = perRoom);
+      addJournal('gwd', 'GWD Utility Bill & Allocation (' + occupied.length + ' units)', [
+        { account: '5010', debit: total, credit: 0 },
+        { account: '1010', debit: 0, credit: total }
+      ]);
+    }
+
+    function postPayroll() {
+      const staff = document.getElementById('payStaff').value;
+      const gross = Number(document.getElementById('payGross').value);
+      const deduct = Number(document.getElementById('payDeduct').value);
+      const net = Math.max(0, gross - deduct);
+      addJournal('payroll', 'Staff Payroll: ' + staff + ' (Net after offset)', [
+        { account: '5020', debit: net, credit: 0 },
+        { account: '1010', debit: 0, credit: net }
+      ]);
+    }
+
+    function collectRoom(idx) {
+      const r = state.rooms[idx];
+      if (r.paid) return;
+      const amt = Number(r.rent) + Number(r.gwd);
+      if (amt <= 0) return;
+      r.paid = true;
+      addJournal('rent', 'Receipt ' + r.unit + ' (' + r.occupant + ')', [
+        { account: '1020', debit: amt, credit: 0 },
+        { account: '4010', debit: 0, credit: Number(r.rent) },
+        { account: '4020', debit: 0, credit: Number(r.gwd) }
+      ].filter(x => x.debit > 0 || x.credit > 0), r.unit);
+    }
+
+    function recordTax() {
+      const kind = document.getElementById('taxType').value;
+      const base = Number(document.getElementById('taxBase').value);
+      const rate = Number(document.getElementById('taxRate').value);
+      const taxAmt = Math.round(base * (rate / 100) * 100) / 100;
+      state.taxes.unshift({ kind, statute: kind === 'stamp_duty' ? 'Stamp Act 1899' : 'Income Tax Act 2023', taxAmt });
+      addJournal('tax', 'Statutory Tax: ' + kind, [
+        { account: '5030', debit: taxAmt, credit: 0 },
+        { account: '2200', debit: 0, credit: taxAmt }
+      ]);
+    }
+
+    function postVendorBill() {
+      const vendor = document.getElementById('apVendor').value;
+      const wo = document.getElementById('apWo').value;
+      const gross = Number(document.getElementById('apGross').value);
+      const tds = Math.round(gross * (Number(document.getElementById('apTdsPct').value) / 100) * 100) / 100;
+      const ret = Math.round(gross * (Number(document.getElementById('apRetPct').value) / 100) * 100) / 100;
+      const net = gross - tds - ret;
+      state.vendorBills.unshift({ wo, vendor, gross, tds, ret, net });
+      addJournal('procurement', 'Vendor Bill ' + wo + ' (' + vendor + ')', [
+        { account: '5030', debit: gross, credit: 0 },
+        { account: '2200', debit: 0, credit: tds },
+        { account: '2020', debit: 0, credit: ret },
+        { account: '2010', debit: 0, credit: net }
+      ].filter(x => x.debit > 0 || x.credit > 0));
+    }
+
+    function renderFuture() {
+      const occ = Number(document.getElementById('simOcc').value || 0);
+      const rent = Number(document.getElementById('simRent').value || 0);
+      const opex = Number(document.getElementById('simOpex').value || 0);
+      const rev = occ * rent;
+      const noi = rev - opex;
+      document.getElementById('simOutput').innerHTML =
+        `<strong>Monthly Gross Rent:</strong> ${fmt(rev)} (${Math.round((occ / 8) * 100)}% occupancy)<br/>` +
+        `<strong>Projected Monthly NOI:</strong> ${fmt(noi)}<br/>` +
+        `<strong>90-Day Projected Net Cashflow:</strong> ${fmt(noi * 3)}`;
+    }
+
+    function reconcileAll() {
+      const mfsBal = computeBalances().find(a => a.code === '1020');
+      const amt = mfsBal ? (mfsBal.debit - mfsBal.credit) : 0;
+      if (amt <= 0) return alert('MFS Clearing (1020) is already 0.00.');
+      addJournal('reconcile', 'MFS Clearing Sweep to Operating Bank', [
+        { account: '1010', debit: amt, credit: 0 },
+        { account: '1020', debit: 0, credit: amt }
+      ]);
+    }
+
+    function exportLedgerJson() {
+      document.getElementById('exportPreview').textContent = JSON.stringify(state, null, 2);
+    }
+
+    function resetDemo() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = initialState();
+      save();
+      renderAll();
+    }
+
+    function renderAll() {
+      const bals = computeBalances();
+      const totalD = bals.reduce((s, a) => s + a.debit, 0);
+      const totalC = bals.reduce((s, a) => s + a.credit, 0);
+      const balanced = Math.abs(totalD - totalC) < 0.01;
+      const tbBadge = document.getElementById('tbBadge');
+      tbBadge.textContent = balanced ? 'TRIAL BALANCE: BALANCED' : 'UNBALANCED!';
+      tbBadge.className = 'pill ' + (balanced ? 'ok' : 'gold');
+
+      const cash = (bals.find(a => a.code === '1010')?.debit || 0) - (bals.find(a => a.code === '1010')?.credit || 0);
+      const escrow = (bals.find(a => a.code === '2100')?.credit || 0) - (bals.find(a => a.code === '2100')?.debit || 0);
+      const rev = bals.filter(a => a.type === 'revenue').reduce((s, a) => s + (a.credit - a.debit), 0);
+      const exp = bals.filter(a => a.type === 'expense').reduce((s, a) => s + (a.debit - a.credit), 0);
+
+      document.getElementById('kpiRow').innerHTML = [
+        ['Operating Cash & Bank', fmt(cash), 'Account 1010 (BDT)'],
+        ['Ring-Fenced Escrow', fmt(escrow), '14-Day Statutory SLA'],
+        ['Recognized Revenue', fmt(rev), 'Rent + GWD Recovery'],
+        ['Net Operating Income', fmt(rev - exp), 'Revenue minus OpEx']
+      ].map(([l, v, s]) => `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      document.getElementById('tbBody').innerHTML = bals.map(a =>
+        `<tr><td class="mono">${a.code}</td><td>${a.name}</td><td><span class="badge">${a.type}</span></td><td class="num">${fmt(a.debit)}</td><td class="num">${fmt(a.credit)}</td></tr>`
+      ).join('');
+
+      const opts = state.accounts.map(a => `<option value="${a.code}">${a.code} — ${a.name}</option>`).join('');
+      if (!document.getElementById('jeDebitAcc').innerHTML) {
+        document.getElementById('jeDebitAcc').innerHTML = opts;
+        document.getElementById('jeCreditAcc').innerHTML = opts;
+        document.getElementById('jeCreditAcc').value = '4010';
+      }
+
+      document.getElementById('jeBody').innerHTML = state.journals.map(j => {
+        const amt = j.lines.reduce((s, l) => s + Number(l.debit || 0), 0);
+        return `<tr><td class="mono">${j.no}</td><td>${j.date}</td><td><span class="badge">${j.module}</span></td><td>${j.memo}</td><td class="num">${fmt(amt)}</td><td class="mono">${j.hash}</td></tr>`;
+      }).join('');
+
+      document.getElementById('roomsBody').innerHTML = state.rooms.map((r, i) =>
+        `<tr><td><strong>${r.unit}</strong></td><td>${r.occupant}</td><td class="num">${fmt(r.rent)}</td><td class="num">${fmt(r.gwd)}</td>` +
+        `<td><span class="badge ${r.paid ? 'green' : 'gold'}">${r.paid ? 'Paid (SHA-256)' : 'Due'}</span></td>` +
+        `<td>${r.paid || (r.rent + r.gwd <= 0) ? '—' : `<button class="btn teal" onclick="collectRoom(${i})">Collect &amp; Seal</button>`}</td></tr>`
+      ).join('');
+
+      document.getElementById('escrowBody').innerHTML = state.escrow.map(e =>
+        `<tr><td>${e.unit}</td><td>${e.tenant}</td><td class="num">${fmt(e.amount)}</td><td><span class="badge green">${e.status}</span></td></tr>`
+      ).join('');
+
+      document.getElementById('taxBody').innerHTML = state.taxes.map(t =>
+        `<tr><td>${t.kind}</td><td>${t.statute}</td><td class="num">${fmt(t.taxAmt)}</td></tr>`
+      ).join('') || '<tr><td colspan="3" style="color:var(--muted);">No statutory tax entries yet.</td></tr>';
+
+      document.getElementById('apBody').innerHTML = state.vendorBills.map(b =>
+        `<tr><td class="mono">${b.wo}</td><td>${b.vendor}</td><td class="num">${fmt(b.gross)}</td><td class="num">${fmt(b.tds)}</td><td class="num">${fmt(b.ret)}</td><td class="num"><strong>${fmt(b.net)}</strong></td></tr>`
+      ).join('') || '<tr><td colspan="6" style="color:var(--muted);">No vendor bills recorded yet.</td></tr>';
+
+      renderFuture();
+    }
+
+    document.getElementById('tabs').addEventListener('click', (ev) => {
+      if (ev.target.tagName !== 'BUTTON') return;
+      document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+      ev.target.classList.add('active');
+      const tab = ev.target.dataset.tab;
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

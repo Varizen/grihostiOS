@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>বর্গা / আধি চুক্তিপত্র — টেমপ্লেট — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>বর্গা / আধি চুক্তিপত্র — টেমপ্লেট</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/14_TEMPLATE_crop_share_agreement_bn.md</p>
+  <article class="g-doc">
+<h1 id="_1">বর্গা / আধি চুক্তিপত্র — টেমপ্লেট</h1>
+<blockquote>
+<p><strong>টেমপ্লেট নোট:</strong> <code>ENG-AGR</code> ইঞ্জিনের <code>AGR</code> শ্রেণি। ভাগের হার সংখ্যায় লিখতে হবে —
+"প্রথা অনুযায়ী" লেখা যাবে না।</p>
+</blockquote>
+<hr>
+<p><strong>চুক্তি নং:</strong> <code>{{agreementId}}</code> · <strong>সংস্করণ:</strong> <code>{{version}}</code></p>
+<h2 id="_2">১. পক্ষগণ</h2>
+<p><strong>জমিদার (প্রথম পক্ষ):</strong>
+নাম: <code>{{lessor.name}}</code> · NID: <code>{{lessor.nidMasked}}</code>
+ঠিকানা: <code>{{lessor.address}}</code> · মোবাইল: <code>{{lessor.phone}}</code></p>
+<p><strong>কৃষক / বর্গাদার (দ্বিতীয় পক্ষ):</strong>
+নাম: <code>{{lessee.name}}</code> · NID: <code>{{lessee.nidMasked}}</code>
+ঠিকানা: <code>{{lessee.address}}</code> · মোবাইল: <code>{{lessee.phone}}</code></p>
+<h2 id="_3">২. জমির বিবরণ</h2>
+<p>মৌজা: <code>{{property.mouza}}</code>
+দাগ নং: <code>{{property.dagNo}}</code>
+খতিয়ান নং: <code>{{property.khatiyanNo}}</code>
+জেলা: <code>{{property.district}}</code> · উপজেলা: <code>{{property.upazila}}</code>
+আয়তন: <code>{{property.areaValue}} {{property.areaUnit}}</code>
+জমির শ্রেণি: <code>{{property.landClass}}</code></p>
+<p><code>{{#if property.landClass == 'HIGH'}}</code>
+উঁচু জমি — বর্ষায় প্লাবিত হয় না। সারা বছর সবজি ও ফল চাষ উপযোগী।
+<code>{{/if}}</code>
+<code>{{#if property.landClass == 'MED_HIGH'}}</code>
+মাঝারি উঁচু — বর্ষায় ৯০ সেমি পর্যন্ত প্লাবিত। আউশ ও আমন উপযোগী।
+<code>{{/if}}</code>
+<code>{{#if property.landClass == 'MED_LOW'}}</code>
+মাঝারি নিচু — ৯০–১৮০ সেমি প্লাবিত। গভীর পানির আমন ও বোরো উপযোগী।
+<code>{{/if}}</code>
+<code>{{#if property.landClass == 'LOW'}}</code>
+নিচু — ১৮০–৩০০ সেমি প্লাবিত। শুকনো মৌসুমে বোরো ও মাছ চাষ।
+<code>{{/if}}</code>
+<code>{{#if property.landClass == 'VERY_LOW'}}</code>
+অতি নিচু (বিল/হাওর) — বছরে একটি ফসল।
+<code>{{/if}}</code></p>
+<h2 id="_4">৩. মৌসুম ও ফসল</h2>
+<p>মৌসুম: <code>{{cropShare.season}}</code>
+ফসল: <code>{{cropShare.crop}}</code>
+চুক্তির মেয়াদ: <code>{{term.startDate}}</code> থেকে <code>{{term.endDate}}</code></p>
+<h2 id="_5">৪. ভাগের হার</h2>
+<table>
+<thead>
+<tr>
+<th>পক্ষ</th>
+<th>অংশ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>জমিদার</td>
+<td><code>{{cropShare.shareFormula.landowner}}</code></td>
+</tr>
+<tr>
+<td>কৃষক</td>
+<td><code>{{cropShare.shareFormula.farmer}}</code></td>
+</tr>
+<tr>
+<td>উপকরণ</td>
+<td><code>{{cropShare.shareFormula.input}}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>মোট = ১.০ (১০০%)</strong> — ভগ্নাংশের যোগফল অবশ্যই সম্পূর্ণ হতে হবে।</p>
+<h2 id="_6">৫. উপকরণের দায়িত্ব</h2>
+<table>
+<thead>
+<tr>
+<th>উপকরণ</th>
+<th>দায়িত্ব</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>বীজ</td>
+<td><code>{{cropShare.inputContribution.seed}}</code></td>
+</tr>
+<tr>
+<td>সার</td>
+<td><code>{{cropShare.inputContribution.fertilizer}}</code></td>
+</tr>
+<tr>
+<td>সেচ</td>
+<td><code>{{cropShare.inputContribution.irrigation}}</code></td>
+</tr>
+<tr>
+<td>কীটনাশক</td>
+<td><code>{{cropShare.inputContribution.pesticide}}</code></td>
+</tr>
+<tr>
+<td>শ্রম</td>
+<td><code>{{cropShare.inputContribution.labour}}</code></td>
+</tr>
+<tr>
+<td>যন্ত্রপাতি</td>
+<td><code>{{cropShare.inputContribution.equipment}}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>নিয়ম:</strong> কোনো পক্ষ নিজের দায়িত্বের বাইরে খরচ করলে তা আগে লিখিতভাবে জানাতে হবে;
+অন্যথায় পরে ভাগের হিসাবে যোগ হবে না।</p>
+<h2 id="_7">৬. ফসল তোলা ও ভাগ</h2>
+<ol start="১">
+<li>ফসল তোলার সময় উভয় পক্ষ বা তাদের প্রতিনিধি উপস্থিত থাকবেন।</li>
+<li>উৎপাদন সাক্ষীর উপস্থিতিতে মাপা হবে।</li>
+<li>ওজন লিখিতভাবে রেকর্ড করা হবে।</li>
+<li>চুক্তি অনুযায়ী ভাগ করা হবে।</li>
+<li>প্রত্যেকের অংশের জন্য রসিদ তৈরি হবে।</li>
+</ol>
+<p>ভাগ সম্পন্ন করার সময়সীমা: ফসল তোলার <code>{{cropShare.settlementDays}}</code> দিনের মধ্যে।</p>
+<p>পরিমাপের একক: <code>{{cropShare.unit}}</code></p>
+<h2 id="_8">৭. জমির ব্যবহার</h2>
+<p>অনুমোদিত ব্যবহার: কৃষি চাষ
+নিষিদ্ধ: জমির প্রকৃতি পরিবর্তন, মাটি কাটা, অনুমতি ছাড়া অন্যকে বর্গা দেওয়া,
+অকৃষি স্থাপনা নির্মাণ।</p>
+<h2 id="_9">৮. ক্ষতিপূরণ</h2>
+<p>কোনো পক্ষ চুক্তি ভঙ্গ করলে ক্ষতিগ্রস্ত পক্ষ ক্ষতিপূরণ দাবি করতে পারবে।
+জমির ক্ষতি হলে জমিদার প্রমাণসহ ক্ষতিপূরণ দাবি করতে পারবেন।</p>
+<h2 id="_10">৯. নোটিশ</h2>
+<p>চুক্তি শেষ করতে <code>{{notice.tenantNoticeDays}}</code> দিনের লিখিত নোটিশ প্রয়োজন।
+ফসল কাটার আগে কোনো পক্ষ একতরফাভাবে চুক্তি শেষ করতে পারবে না।</p>
+<h2 id="_11">১০. বিরোধ নিষ্পত্তি</h2>
+<p>প্রথমে স্থানীয় মধ্যস্থতা (ইউনিয়ন পরিষদ / সালিশ), তারপর <code>{{dispute.forum}}</code>।</p>
+<h2 id="_12">১১. স্ট্যাম্প</h2>
+<p>স্ট্যাম্প প্রয়োজন: <code>{{stamp.required}}</code>
+স্ট্যাম্প রেফারেন্স: <code>{{stamp.reference}}</code></p>
+<h2 id="_13">১২. স্বাক্ষর</h2>
+<p><strong>জমিদার</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<p><strong>কৃষক</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<p><strong>সাক্ষী ১</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<p><strong>সাক্ষী ২</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<hr>
+<p><strong>চুক্তি আইডি:</strong> <code>{{agreementId}}</code>
+<strong>হ্যাশ:</strong> <code>{{hash}}</code>
+<strong>যাচাই:</strong> <code>{{verifyUrl}}</code></p>
+  </article>
+</main>
+</body>
+</html>

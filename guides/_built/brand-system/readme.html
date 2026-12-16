@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>grihostiOS Brand System — Integration Guide — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>grihostiOS Brand System — Integration Guide</h1>
+    <span class="g-coll-tag">Brand System</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: brand-system/README.md</p>
+  <article class="g-doc">
+<h1 id="grihostios-brand-system-integration-guide">grihostiOS Brand System — Integration Guide</h1>
+<p>Everything needed to show this on screen and to onboard the people who will use it.</p>
+<hr>
+<h2 id="1-what-this-is">1. What this is</h2>
+<p>A complete, hand-built brand system for grihostiOS (grihosti.xyz) — the co-living
+initiative. It covers the palette, typography, logo, elevation, language policy
+and accessibility in provision, and ships working CSS plus a browsable brand book.</p>
+<p><strong>Palette:</strong> Plum, Green &amp; Amber · <strong>Version:</strong> v3.1.0 · <strong>Effective:</strong> 2026-12-05</p>
+<hr>
+<h2 id="2-two-ways-to-view-it">2. Two ways to view it</h2>
+<h3 id="a-as-a-file-no-server-needed">A. As a file — no server needed</h3>
+<p>Open <code>examples/brand-book.html</code> by double-clicking it. It renders the whole system
+with the tokens applied, and works offline: the token CSS and logo artwork are
+referenced by relative path, so nothing is fetched from the network.</p>
+<p>For the component inventory, open <code>examples/components.html</code> the same way.</p>
+<h3 id="b-on-the-web-if-you-deploy-it">B. On the web — if you deploy it</h3>
+<p>Put this folder anywhere on <code>grihosti.xyz</code> — for example <code>grihosti.xyz/brand/</code> —
+and the two <code>examples/</code> pages become a live brand portal. Paths inside the examples
+are relative (<code>../tokens/tokens.css</code>, <code>../assets/logo/gh-lockup-color.png</code>), so the
+folder can sit at any depth.</p>
+<p><strong>If you deploy it, two sources will both claim authority.</strong> Decide which and note
+it in <code>BRAND.md</code> §9. The existing live page is <code>u/brandcenter/brand.html</code>.</p>
+<hr>
+<h2 id="3-use-it-in-the-live-site-five-changes">3. Use it in the live site — five changes</h2>
+<p>The live site currently loads <code>css/styles.css</code> and defines its own tokens there.
+To adopt this system:</p>
+<h3 id="change-1-link-the-shared-tokens">Change 1 — link the shared tokens</h3>
+<p>Add above the existing stylesheet in <code>index.html</code>:</p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;css/components.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;css/styles.css&quot;&gt;   &lt;!-- keep, but delete its :root block --&gt;
+</code></pre>
+<p>Then <strong>delete the <code>:root { }</code> token block from <code>css/styles.css</code></strong>, so one file owns
+colour. Nothing else in <code>styles.css</code> needs to change on day one — the variable names
+are the same.</p>
+<h3 id="change-2-the-nine-live-tokens-are-already-supplied">Change 2 — the nine live tokens are already supplied</h3>
+<p>The live site consumes these. All nine exist in <code>tokens.css</code> with the same names:</p>
+<table>
+<thead>
+<tr>
+<th>Live variable</th>
+<th>Provided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--green-deep</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>--green</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>--ink-muted</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>--bg-mint</code></td>
+<td><code>--plum-soft</code> — <strong>rename in markup, or keep an alias (below)</strong></td>
+</tr>
+<tr>
+<td><code>--bg-elevated</code></td>
+<td><code>--surface-raised</code> — same</td>
+</tr>
+<tr>
+<td><code>--logo-primary</code></td>
+<td>✅ bound to plum</td>
+</tr>
+<tr>
+<td><code>--logo-leaf</code></td>
+<td>✅ bound to green</td>
+</tr>
+<tr>
+<td><code>--logo-accent</code></td>
+<td>✅ bound to amber</td>
+</tr>
+<tr>
+<td><code>--logo-water</code></td>
+<td>✅ bound to green-deep</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zero-breakage path:</strong> append these two lines to <code>tokens.css</code> while you migrate,
+then remove them once the names are updated:</p>
+<pre><code class="language-css">:root {
+  --bg-mint:     var(--plum-soft);
+  --bg-elevated: var(--surface-raised);
+}
+</code></pre>
+<h3 id="change-3-decide-the-four-palette-switcher">Change 3 — decide the four-palette switcher</h3>
+<p><code>index.html</code> lines 49–54 render a "Customize Logo Palette" control with four
+swatches. Only plum has a revision entry. <strong>This is the open decision in
+<code>BRAND.md</code> §9.</strong></p>
+<ul>
+<li><strong>Remove it</strong> (recommended for a single brand identity): delete the
+  <code>.logo-theme-bar</code> block and its handler in <code>js/app.js</code>.</li>
+<li><strong>Keep it</strong> (if the four are deliberate sub-brands): add forest, terracotta and
+  ocean to the revision record with token sets, and mark them in the UI as themes.</li>
+</ul>
+<p>Leaving it unrecorded is the only option that is actually wrong.</p>
+<h3 id="change-4-replace-the-inline-svg-emblem">Change 4 — replace the inline SVG emblem</h3>
+<p><code>index.html</code> draws the emblem as inline SVG in the topbar (house, sprout, pond).
+<code>brand.html</code> §04 specifies the PNG/SVG exports as the logo. Two fixes:</p>
+<ul>
+<li><strong>Prefer:</strong> use <code>assets/logo/gh-emblem-color.png</code> at 40–44px height, or
+  <code>gh-lockup-color.png</code> at 120px+ for the full lockup.</li>
+<li><strong>Or:</strong> promote the SVG to a sanctioned lockup and list it in
+  <code>docs/04-logo-usage.md</code>. It is a redrawing, so it needs its own approval row.</li>
+</ul>
+<h3 id="change-5-replace-five-hard-coded-hex-values">Change 5 — replace five hard-coded hex values</h3>
+<p><code>index.html</code> contains unapproved values. Each has a token replacement:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Current</th>
+<th>Replace with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>315</td>
+<td><code>background:rgba(34,197,94,0.2);color:#86EFAC;</code></td>
+<td><code>background:rgba(0,166,81,.22);color:var(--green-text-dark);</code></td>
+</tr>
+<tr>
+<td>317</td>
+<td><code>color:#E5E7EB</code> on plum</td>
+<td><code>color:rgba(255,255,255,.86)</code></td>
+</tr>
+<tr>
+<td>339</td>
+<td><code>color:#4ADE80</code></td>
+<td><code>color:var(--green-bright)</code></td>
+</tr>
+<tr>
+<td>352</td>
+<td><code>color:var(--green)</code> on the <code>OS</code> in <code>grihostiOS</code></td>
+<td><code>var(--green-bright)</code> on plum, <code>var(--green-deep)</code> on light</td>
+</tr>
+<tr>
+<td>321</td>
+<td><code>background:#fff</code> behind the seal</td>
+<td><code>background:var(--white)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>#22C55E</code> — the value <code>brand.html</code> §03 flags as failing at 2.28:1 and §07 bans by
+name — is still live in line 315. That single change is the highest-value edit in
+this whole list.</p>
+<hr>
+<h2 id="4-the-visual-identity-in-one-paragraph">4. The visual identity in one paragraph</h2>
+<p>grihostiOS looks like a printed prospectus, not a SaaS dashboard. Plum carries the
+structure — headers, footers, brand bands. Green does one thing: it marks the action
+a person takes. Amber does one thing: it marks what they gain — yield, harvest,
+value, a badge worth reading. Everything else is warm off-white paper, near-black
+ink, and a hairline rule. There is no gradient, no glow, and nothing is more than
+28px away from the page.</p>
+<hr>
+<h2 id="5-onboarding-what-each-person-needs">5. Onboarding — what each person needs</h2>
+<h3 id="a-developer">A developer</h3>
+<ol>
+<li>Read <code>BRAND.md</code> §0 and §7. That is the whole discipline.</li>
+<li>Link <code>tokens/tokens.css</code>, then never write a hex again.</li>
+<li>Copy component markup from <code>examples/components.html</code>.</li>
+<li>Before shipping any new pairing, check it against <code>docs/03-contrast-matrix.md</code>.</li>
+</ol>
+<h3 id="a-designer">A designer</h3>
+<ol>
+<li>Import <code>tokens/tokens.json</code> into Figma (a token importer plugin reads this schema).</li>
+<li>Use only the four radii and three elevations.</li>
+<li>Bangla type is locked: Hind Siliguri. Do not propose alternatives.</li>
+<li>Read <code>docs/04-logo-usage.md</code> before placing the logo.</li>
+</ol>
+<h3 id="a-writer-or-content-editor">A writer or content editor</h3>
+<ol>
+<li>Read <code>docs/05-bilingual.md</code>. Bangla is the primary line, not a translation pass.</li>
+<li>Never uppercase or letter-space Bangla text.</li>
+<li>Buttons ship Bangla-only when space is tight; everything else carries both.</li>
+</ol>
+<h3 id="a-partner-or-agency">A partner or agency</h3>
+<ol>
+<li><code>examples/brand-book.html</code> is the whole system on one page. Send that link.</li>
+<li><code>audit/state-of-three-palettes.md</code> explains what changed and why, factually,
+   without editorialising.</li>
+<li>Logos are in <code>assets/logo/</code>. Do not recolor them.</li>
+</ol>
+<hr>
+<h2 id="6-what-still-needs-doing">6. What still needs doing</h2>
+<p>Ordered by what unblocks the most.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Why it matters</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Decide the four-palette switcher</strong></td>
+<td>The system cannot be true while three shipped palettes are unrecorded</td>
+<td>One decision</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Re-export two cropped emblems from vector</strong></td>
+<td><code>gh-emblem-color</code> and <code>gh-emblem-mono-black</code> are physically cut at the bottom edge — the pixels are not in the files</td>
+<td>Needs vector source</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Extract the nine live tokens into <code>tokens.css</code></strong></td>
+<td>Two files currently define colour</td>
+<td>~1 hour</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Fix the five hard-coded hexes</strong></td>
+<td>One of them is the banned <code>#22C55E</code></td>
+<td>~30 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Reconcile <code>u/brandcenter/brand.html</code> with this</strong></td>
+<td>Two brand pages will otherwise disagree</td>
+<td>~2 hours</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Supply the vector logo source</strong></td>
+<td>Enables SVG, print and app-icon master exports</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Item 2 is a hard blocker for print.</strong> At 25mm letterhead minimum, a lockup cut at
+the bottom edge shows the cut.</p>
+<hr>
+<h2 id="7-files-at-a-glance">7. Files at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BRAND.md</code></td>
+<td>The complete written system — start here</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>This file</td>
+</tr>
+<tr>
+<td><code>tokens/tokens.css</code></td>
+<td>Source of truth for every value</td>
+</tr>
+<tr>
+<td><code>tokens/tokens.json</code></td>
+<td>Same values, machine-readable</td>
+</tr>
+<tr>
+<td><code>css/components.css</code></td>
+<td>Component layer, hand-written</td>
+</tr>
+<tr>
+<td><code>docs/01-palette.md</code></td>
+<td>Colour roles and forbidden uses</td>
+</tr>
+<tr>
+<td><code>docs/02-typography.md</code></td>
+<td>Latin and Bangla rules</td>
+</tr>
+<tr>
+<td><code>docs/03-contrast-matrix.md</code></td>
+<td>Every pairing, computed</td>
+</tr>
+<tr>
+<td><code>docs/04-logo-usage.md</code></td>
+<td>Lockups, clear space, misuse</td>
+</tr>
+<tr>
+<td><code>docs/05-bilingual.md</code></td>
+<td>Bangla-first policy</td>
+</tr>
+<tr>
+<td><code>docs/06-accessibility.md</code></td>
+<td>WCAG targets and checklist</td>
+</tr>
+<tr>
+<td><code>examples/brand-book.html</code></td>
+<td>The system, rendered</td>
+</tr>
+<tr>
+<td><code>examples/components.html</code></td>
+<td>Component inventory</td>
+</tr>
+<tr>
+<td><code>assets/logo/</code></td>
+<td>Seven normalised exports</td>
+</tr>
+<tr>
+<td><code>audit/state-of-three-palettes.md</code></td>
+<td>Audit of the old files</td>
+</tr>
+</tbody>
+</table>
+  </article>
+</main>
+</body>
+</html>

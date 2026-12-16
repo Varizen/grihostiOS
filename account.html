@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-palette="plum-forest">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Center — GrihostiOS (গৃহস্থী) | grihosti.xyz</title>
+  <link rel="icon" type="image/png" href="assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Baloo Da 2 restricted to the Bangla digit block (U+09E6–09EF) only -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
+  <link rel="stylesheet" href="css/p1.css" />
+  <link rel="stylesheet" href="css/account.css" />
+</head>
+
+<body class="account-page">
+
+  <!-- Minimal header — this page is a door, not a destination -->
+  <header class="acct-header">
+    <a href="index.html" class="acct-brand" aria-label="GrihostiOS Home">
+      <img id="mainLogoImg" src="assets/brand/dark-text-logo-on-light.png" alt="GrihostiOS" />
+    </a>
+    <div class="acct-header-tools">
+      <button type="button" id="langBtn" class="btn btn-outline btn-sm">EN</button>
+      <button type="button" id="themeBtn" class="btn-icon" aria-label="Toggle theme">☾</button>
+      <a href="index.html" class="acct-back" data-i18n="acctBack">← Back to site</a>
+    </div>
+  </header>
+
+  <main class="acct-main">
+
+    <div class="acct-intro">
+      <span class="eyebrow" data-i18n="acctEyebrow">ACCOUNT CENTER • RESIDENT OS</span>
+      <h1 class="acct-title" data-i18n="acctTitle">Your Account</h1>
+      <p class="acct-sub" data-i18n="acctSub">Sign in to manage your tenancy, agreements, utility ledger and rent receipts — or register a new account.</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="acct-tabs" role="tablist">
+      <button type="button" class="acct-tab active" data-acct-tab="signin" role="tab" aria-selected="true"
+        data-i18n="acctTabSignIn">Sign In</button>
+      <button type="button" class="acct-tab" data-acct-tab="register" role="tab" aria-selected="false"
+        data-i18n="acctTabRegister">Registration</button>
+    </div>
+
+    <!-- ===================== SIGN IN ===================== -->
+    <section class="acct-panel active" data-acct-panel="signin">
+      <form id="loginForm" class="acct-form" novalidate>
+        <label class="reg-field">
+          <span data-i18n="regRole">Your Role</span>
+          <select id="loginRole" required>
+            <option value="" selected data-i18n="regRolePick">Select your role</option>
+            <option value="landlord" data-i18n="roleLandlord">Landlord</option>
+            <option value="tenant" data-i18n="roleTenant">Tenant</option>
+            <option value="agent" data-i18n="roleAgent">Agent</option>
+            <option value="guest" data-i18n="roleGuest">Guest</option>
+            <option value="partner" data-i18n="rolePartner">Partner</option>
+          </select>
+        </label>
+
+        <label class="reg-field">
+          <span data-i18n="regMobile">Mobile Number</span>
+          <input type="tel" id="loginMobile" required autocomplete="tel" placeholder="+880 1XXX-XXXXXX" />
+        </label>
+
+        <label class="reg-field">
+          <span data-i18n="loginPin">PIN / OTP</span>
+          <input type="password" id="loginPin" required inputmode="numeric" maxlength="4" placeholder="••••" />
+        </label>
+
+        <p class="reg-msg" id="loginMsg" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-green acct-submit" data-i18n="footSignIn">Sign In →</button>
+
+        <p class="acct-switch">
+          <span data-i18n="acctNoAccount">No account yet?</span>
+          <button type="button" class="acct-link" data-acct-goto="register" data-i18n="acctTabRegister">Registration</button>
+        </p>
+      </form>
+    </section>
+
+    <!-- ===================== REGISTER ===================== -->
+    <section class="acct-panel" data-acct-panel="register">
+      <form id="registerForm" class="acct-form" novalidate>
+        <div class="reg-grid">
+          <label class="reg-field">
+            <span data-i18n="regName">Full Name</span>
+            <input type="text" id="regName" required autocomplete="name" placeholder="e.g. Rahim Uddin" data-i18n-ph="regNamePh" />
+          </label>
+          <label class="reg-field">
+            <span data-i18n="regMobile">Mobile Number</span>
+            <input type="tel" id="regMobile" required autocomplete="tel" placeholder="+880 1XXX-XXXXXX" />
+          </label>
+        </div>
+
+        <div class="reg-grid">
+          <label class="reg-field">
+            <span data-i18n="regEmail">Email</span>
+            <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com" data-i18n-ph="regEmailPh" />
+          </label>
+          <label class="reg-field">
+            <span data-i18n="regNid">National ID (NID)</span>
+            <input type="text" id="regNid" inputmode="numeric" placeholder="10 or 17 digits" data-i18n-ph="regNidPh" />
+          </label>
+        </div>
+
+        <label class="reg-field">
+          <span data-i18n="regRole">Your Role</span>
+          <select id="regRole" required>
+            <option value="" selected data-i18n="regRolePick">Select your role</option>
+            <option value="landlord" data-i18n="roleLandlord">Landlord</option>
+            <option value="tenant" data-i18n="roleTenant">Tenant</option>
+            <option value="agent" data-i18n="roleAgent">Agent</option>
+            <option value="guest" data-i18n="roleGuest">Guest</option>
+            <option value="partner" data-i18n="rolePartner">Partner</option>
+          </select>
+        </label>
+        <p class="reg-note" data-i18n="regInternalNote">Staff positions are not self-registered — SohaelTasneem Foundation provisions them through the Intranet.</p>
+
+        <div class="reg-grid">
+          <label class="reg-field">
+            <span data-i18n="regPin">PIN (4 digits)</span>
+            <input type="password" id="regPin" required inputmode="numeric" maxlength="4" placeholder="••••" />
+          </label>
+          <label class="reg-field">
+            <span data-i18n="regPinConfirm">Confirm PIN</span>
+            <input type="password" id="regPinConfirm" required inputmode="numeric" maxlength="4" placeholder="••••" />
+          </label>
+        </div>
+
+        <label class="reg-terms">
+          <input type="checkbox" id="regTerms" required />
+          <span data-i18n="regTerms">I accept the Premise Rent Control Act 1991 and ICT Act 2006 terms.</span>
+        </label>
+
+        <p class="reg-approval" data-i18n="regApproval">
+          This submission is subject to post-fill-up approval by the administrative channel. Your account stays pending
+          until an administrator verifies your details.
+        </p>
+
+        <p class="reg-msg" id="regMsg" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-register acct-submit" data-i18n="regSubmit">Submit for Approval →</button>
+
+        <p class="acct-switch">
+          <span data-i18n="acctHaveAccount">Already registered?</span>
+          <button type="button" class="acct-link" data-acct-goto="signin" data-i18n="acctTabSignIn">Sign In</button>
+        </p>
+      </form>
+    </section>
+
+    <!-- Staff console is NOT linked from the public site. The Console is
+         protected by Cloudflare Access and served from its own hostname. -->
+
+  </main>
+
+  <footer class="acct-footer">
+    <span>© 2026 GrihostiOS (গৃহস্থী ওএস) • grihosti.xyz • SohaelTasneem Foundation - a non-profit company</span>
+  </footer>
+
+  <script src="js/p1-data.js"></script>
+  <script src="js/account.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+grihostiOS Brand System & Production Manual — Inventory / ইনভেন্টরি
+The manual actually covers 16 major modules, plus production specifications, templates, assets, and implementation guidance.
+#	English	বাংলা	What it covers / কী কী অন্তর্ভুক্ত
+01	Logo System & Usage	লোগো সিস্টেম ও ব্যবহার	Primary, reverse, monochrome, photo-use, icon-only logo; approved backgrounds and combinations
+02	Logo Size & Clear Space	লোগোর আকার ও স্পেসিং	Minimum size, recommended size, clear-space rules, placement, scaling
+03	Color System	রঙ ব্যবস্থা	Primary/secondary colors, neutrals, functional colors, HEX/RGB/CMYK references, combinations
+04	Typography System	টাইপোগ্রাফি ব্যবস্থা	Anek Bangla Condensed, Hind Siliguri, Inter; weights, hierarchy, usage
+05	Type Scale — Print & Digital	টাইপ স্কেল — প্রিন্ট ও ডিজিটাল	H1/H2/H3, display, body, caption sizes; print/digital sizing
+06	Grid, Margin & Safe Area	গ্রিড, মার্জিন ও সেফ এরিয়া	Column grid, margins, gutters, spacing system, safe zones, alignment
+07	Iconography System	আইকনোগ্রাফি ব্যবস্থা	Home, community, production, food, room, electricity, water, documents, garden, recycling etc.; icon style and usage
+08	Graphic & Illustration Style	গ্রাফিক ও ইলাস্ট্রেশন স্টাইল	Character style, community scenes, architecture, gardens, production, illustration rules and do/don'ts
+09	Stationery System	স্টেশনারি সিস্টেম	Letterhead, business card, envelope, folder, forms, official correspondence
+10	ID & Uniform	পরিচয়পত্র ও ইউনিফর্ম	Resident/staff IDs, lanyard, polo shirts, caps, uniform branding
+11	Site Signage & Wayfinding	সাইট সাইনেজ ও পথনির্দেশ	Entrance signs, directional signs, room signs, block signs, facility signs, arrows, mounting
+12	Billboard & OOH	বিলবোর্ড ও আউটডোর	Billboard, hoarding, roadside signage, outdoor campaign layouts, viewing-distance considerations
+13	Documents & Forms	ডকুমেন্ট ও ফর্ম	Tenancy agreement, advance/deposit receipt, utility bill, payment receipt, notices and operational forms
+14	Packaging & Merchandise	প্যাকেজিং ও মার্চেন্ডাইজ	Product labels, jars, bottles, bags, tote bags, mugs, bottles and branded merchandise
+15	Vehicle Branding	যানবাহন ব্র্যান্ডিং	Van/panel van, motorcycle, delivery/service vehicles, logo placement and wrap zones
+16	Digital Applications & Media Sizes	ডিজিটাল অ্যাপ্লিকেশন ও মিডিয়া সাইজ	Website, app, dashboard, Facebook/Instagram, Stories/Reels, LinkedIn, YouTube and digital advertising formats
+
+
+Production layer / প্রোডাকশন স্তর
+Beyond the 16 modules, the system also defines:
+- Print specifications / প্রিন্ট স্পেসিফিকেশন
+  - 300 DPI
+  - CMYK/RGB
+  - bleed
+  - safe margin
+  - paper/material guidance
+- Digital specifications / ডিজিটাল স্পেসিফিকেশন
+  - pixel dimensions
+  - responsive sizes
+  - social-media ratios
+  - screen/UI applications
+- Physical dimensions / বাস্তব মাপ
+  - mm
+  - cm
+  - inch
+  - ft
+  - recommended working size
+  - finished size
+  - safe area
+- Materials & fabrication / উপকরণ ও নির্মাণ
+  - signboard materials
+  - printing
+  - vinyl
+  - acrylic
+  - metal
+  - fabric
+  - garment application
+  - finishing recommendations
+Tangible application inventory / বাস্তব ব্যবহারের ইনভেন্টরি
+It therefore covers applications such as:
+
+Corporate
+- Logo
+- Business card
+- Letterhead
+- Envelope
+- Folder
+- Official documents
+Community / Property
+- Entrance signage
+- Building/block signage
+- Room signage
+- Wayfinding
+- Facility signage
+- Resident ID
+- Staff ID
+Operations
+- Tenancy agreement
+- Rent/advance documentation
+- Utility bill
+- Payment receipt
+- Notices
+- Forms
+People / Uniform
+- Polo
+- Cap
+- Lanyard
+- ID card
+Outdoor
+- Billboard
+- Hoarding
+- Entrance board
+- Roadside signage
+- Directional signage
+Product / Production
+- Product labels
+- Jars
+- Bottles
+- Bags
+- Packaging
+- Merchandise
+Transport
+- Van
+- Motorcycle
+- Delivery/service vehicles
+Digital
+- Website hero
+- Website UI
+- Resident dashboard
+- Mobile/app screens
+- Facebook
+- Instagram
+- Stories/Reels
+- LinkedIn
+- YouTube
+- Digital advertisements
+Final deliverable inventory / চূড়ান্ত ডেলিভারেবল
+A complete implementation package should contain:
+1. Brand Guide PDF / ব্র্যান্ড গাইড PDF
+2. Editable SVG/AI source / এডিটেবল সোর্স
+3. High-resolution PNG assets / HD PNG
+4. Logo asset pack / লোগো প্যাক
+5. Icon library / আইকন লাইব্রেরি
+6. Illustration library / ইলাস্ট্রেশন লাইব্রেরি
+7. Typography specification / ফন্ট স্পেসিফিকেশন
+8. Color specification / কালার স্পেসিফিকেশন
+9. Print templates / প্রিন্ট টেমপ্লেট
+10. Digital templates / ডিজিটাল টেমপ্লেট
+11. Signage templates / সাইনেজ টেমপ্লেট
+12. Document templates / ডকুমেন্ট টেমপ্লেট
+13. Packaging templates / প্যাকেজিং টেমপ্লেট
+14. Vehicle branding templates / ভেহিকল ব্র্যান্ডিং টেমপ্লেট
+15. Production/fabrication specifications / উৎপাদন ও ফ্যাব্রিকেশন স্পেসিফিকেশন
+16. Implementation checklist / বাস্তবায়ন চেকলিস্ট
+In short: this isn't merely a logo/brand guide. It is intended to be a complete brand-to-production system — from logo → font → color → icon → document → resident ID → uniform → building signage → billboard → packaging → vehicle → website/app → social media → actual manufacturing specifications.

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>Procurement — Sourcing &amp; Supply-Chain Management — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>Procurement — Sourcing &amp; Supply-Chain Management</h1>
+    <span class="g-coll-tag">Procurement</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: ../procurement/README.md</p>
+  <article class="g-doc">
+<h1 id="procurement-sourcing-supply-chain-management">Procurement — Sourcing &amp; Supply-Chain Management</h1>
+<p>Internal procurement system for grihostiOS: vendor registration, staged RFQ
+submission, evaluation, normalization, award and contract.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal console</td>
+<td><span class="g-ref" title="not published in this library"><code>index.html</code></span></td>
+</tr>
+<tr>
+<td>Vendor portal</td>
+<td><span class="g-ref" title="not published in this library"><code>vendor-portal.html</code></span></td>
+</tr>
+<tr>
+<td>Database schema</td>
+<td><span class="g-ref" title="not published in this library"><code>db/schema.sql</code></span></td>
+</tr>
+<tr>
+<td>Live paths</td>
+<td><code>/procurement/</code> and <code>/procurement/vendor-portal.html</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="the-three-parts">The three parts</h2>
+<h3 id="part-1-vendor-master-qualification">Part 1 — Vendor master &amp; qualification</h3>
+<p>Free registration anchored on a <strong>Bangladeshi mobile number</strong> (<code>+8801XXXXXXXXX</code>),
+verified by OTP. No licence or certificate is required to register.</p>
+<p>A <strong>company incorporated less than 5 years ago</strong> may still register, but only
+under the special condition: a written justification and a named approver are
+mandatory, and the vendor is flagged <code>conditional</code> until procurement reviews it.
+The database enforces this with a <code>CHECK</code> constraint, not just UI validation.</p>
+<p>A <strong>brochure</strong> is the only expected upload. Trade licence, ISO certificates,
+audited financials and work-order history are all optional attachments.</p>
+<h3 id="part-2-rfq-and-staged-submission">Part 2 — RFQ and staged submission</h3>
+<p>Four submission levels:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Stage</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B-0</strong></td>
+<td>Pre-submission alignment</td>
+<td>Pre-bid meeting; clarifications issued to all bidders equally</td>
+</tr>
+<tr>
+<td><strong>B-1</strong></td>
+<td>Signed NDA</td>
+<td>Submitted on day 1 of the RFQ; unlocks the technical zone</td>
+</tr>
+<tr>
+<td><strong>B-2</strong></td>
+<td>Technical proposal</td>
+<td>Templated; one-shot; immutable after submit</td>
+</tr>
+<tr>
+<td><strong>B-3</strong></td>
+<td>Commercial proposal</td>
+<td>Templated; held separately from technical</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resubmission is blocked by design.</strong> A submitted round cannot be edited. Round
+2 or 3 only opens when procurement toggles it in the backend — the vendor portal
+reads that flag and either shows the form or a locked panel.</p>
+<h3 id="part-3-evaluation-normalization-award">Part 3 — Evaluation, normalization, award</h3>
+<ol>
+<li><strong>Evaluation</strong> — weighted technical criteria (T1–T5) scored per submission.
+   Commercial score = lowest price ÷ this price × 100. Combined = technical × 70%
+   + commercial × 30%. Ranking is computed live.</li>
+<li><strong>Normalization ×2</strong> — two minuted bilateral rounds. Scope must not change;
+   only understanding is aligned.</li>
+<li><strong>Technical lock</strong> — final locking of technical understanding. Multi-pass
+   allowed; a scope hash is recorded.</li>
+<li><strong>Final commercial</strong> — price submitted after the technical lock.</li>
+<li><strong>Award</strong> — single winner per RFQ, gated on all of the above.</li>
+<li><strong>Agreement</strong> — signed contract with number and effective date.</li>
+<li><strong>Work order</strong> — issued after signing, with value and completion date.</li>
+<li><strong>Bank guarantee</strong> — performance/advance BG in the employer's favour. This is
+   the instrument the vendor can pledge to a bank as security for working-capital
+   finance.</li>
+</ol>
+<hr>
+<h2 id="standards-mapping">Standards mapping</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>International practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendor registration</td>
+<td>MDB eligibility screening; UNGM registration</td>
+</tr>
+<tr>
+<td>B-0 alignment</td>
+<td>World Bank / ADB pre-bid conference</td>
+</tr>
+<tr>
+<td>B-1 NDA</td>
+<td>Standard commercial practice; FIDIC confidentiality</td>
+</tr>
+<tr>
+<td>B-2 / B-3 split</td>
+<td><strong>Two-envelope / two-stage bidding</strong> (World Bank, FIDIC)</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>MDB rated criteria; ISO 37001 controls</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>FIDIC / MDB clarification phase</td>
+</tr>
+<tr>
+<td>Technical lock</td>
+<td>FIDIC Cl. 13 variation discipline</td>
+</tr>
+<tr>
+<td>Final commercial</td>
+<td>Best and final offer (BAFO)</td>
+</tr>
+<tr>
+<td>Award</td>
+<td>MDB notification of award</td>
+</tr>
+<tr>
+<td>Agreement</td>
+<td>FIDIC Short Form / Red Book</td>
+</tr>
+<tr>
+<td>Bank guarantee</td>
+<td>FIDIC Cl. 4.2 performance security</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>ISO 37001 anti-bribery; ISO 9001 traceability</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>two-envelope principle</strong> is the core control: technical and commercial
+submissions are held separately, and price is only opened after the technical
+evaluation is complete. This prevents price from influencing technical judgement.</p>
+<hr>
+<h2 id="data-model">Data model</h2>
+<p><code>db/schema.sql</code> is PostgreSQL 15+ and is split into the same three parts.</p>
+<p>Key design decisions:</p>
+<ul>
+<li><strong>Submissions are immutable.</strong> A new round inserts a new row keyed by
+  <code>(rfq_id, vendor_id, stage, round_no)</code>.</li>
+<li><strong>Round control is a table</strong>, not a column — <code>submission_rounds.is_open</code> is the
+  single source of truth the vendor portal reads.</li>
+<li><strong>Money is <code>NUMERIC(18,2)</code></strong>, never float.</li>
+<li><strong><code>audit_log</code> is append-only</strong> for ISO 37001 traceability.</li>
+<li><strong><code>v_vendor_rfq_gate</code></strong> computes exactly what a vendor may do next, so the
+  portal and the API cannot disagree.</li>
+<li><strong><code>v_rfq_comparison</code></strong> gives inter-vendor comparison per stage and round.</li>
+</ul>
+<hr>
+<h2 id="demo-behaviour">Demo behaviour</h2>
+<p>Both pages share <code>localStorage</code> under the key <code>gh_procurement_v1</code>, so a vendor
+registered in the portal appears immediately in the internal console and vice
+versa. The OTP is fixed at <code>123456</code> for the demo.</p>
+<p>To reset: clear <code>gh_procurement_v1</code> and <code>gh_vendor_session</code> from localStorage.</p>
+<h2 id="production-notes">Production notes</h2>
+<p>The static pages are a working prototype of the workflow. For production:</p>
+<ul>
+<li>Replace <code>localStorage</code> with the PostgreSQL schema via an API.</li>
+<li>Move file uploads to R2/S3 and store only the object key plus SHA-256.</li>
+<li>Send real OTPs through a Bangladeshi SMS gateway.</li>
+<li>Enforce the gates server-side — the client checks are UX only.</li>
+<li>Add authentication and role separation (vendor, evaluator, procurement officer,
+  approver).</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

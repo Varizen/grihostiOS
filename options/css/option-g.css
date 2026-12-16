@@ -1,0 +1,54 @@
+﻿/* ==========================================================================
+   Option G â€” Atmospheric Sanctuary Cinema (Quiet Luxury Hospitality)
+   Obsidian Charcoal + Warm Parchment + Champagne Gold
+   ========================================================================== */
+:root {
+  --g-bg: #141413;
+  --g-surface: #1D1C1A;
+  --g-ink: #EAE4DA;
+  --g-muted: #9E9689;
+  --g-gold: #C5A059;
+  --g-border: rgba(234, 228, 218, 0.12);
+  --font-serif: 'Cormorant Garamond', 'Hind Siliguri', Georgia, serif;
+  --font-sans: 'Inter', 'Hind Siliguri', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--g-bg); color: var(--g-ink); font-family: var(--font-sans); line-height: 1.6; }
+.wrap-g { max-width: 1220px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+
+.g-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  padding: 20px 32px; display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(to bottom, rgba(20,20,19,0.88), transparent);
+}
+.g-brand { font-family: var(--font-serif); font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g-ink); text-decoration: none; }
+.g-btn {
+  padding: 10px 22px; border: 1px solid var(--g-gold); background: transparent; color: var(--g-gold);
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: 0.25s;
+}
+.g-btn:hover { background: var(--g-gold); color: var(--g-bg); }
+
+.g-hero {
+  position: relative; min-height: 82vh; display: flex; align-items: flex-end; padding-bottom: 64px;
+  background: url('../../assets/rooms/hero-sanctuary.jpg') center/cover no-repeat;
+}
+.g-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, #141413 8%, rgba(20,20,19,0.45) 55%, rgba(20,20,19,0.6) 100%);
+}
+.g-hero-content { position: relative; z-index: 2; max-width: 720px; }
+.g-hero h1 { font-family: var(--font-serif); font-size: clamp(42px, 6vw, 76px); font-weight: 500; line-height: 1.02; margin: 12px 0 18px; }
+.g-hero h1 em { font-style: italic; color: var(--g-gold); }
+
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 32px; padding: 56px 0 96px; }
+.g-card { border-bottom: 1px solid var(--g-border); padding-bottom: 24px; display: flex; flex-direction: column; }
+.g-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px; filter: contrast(1.03); }
+.g-card h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 500; margin: 4px 0 8px; }
+
+.option-switcher {
+  position: fixed; bottom: 18px; left: 20px; z-index: 90;
+  background: rgba(20, 20, 19, 0.92); border: 1px solid var(--g-border); color: var(--g-ink);
+  padding: 6px; border-radius: 999px; display: flex; gap: 4px; font-size: 11px; font-weight: 600;
+}
+.option-switcher a { padding: 5px 10px; border-radius: 999px; color: var(--g-muted); text-decoration: none; }
+.option-switcher a.active { background: var(--g-gold); color: var(--g-bg); }

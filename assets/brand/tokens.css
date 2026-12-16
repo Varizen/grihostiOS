@@ -1,0 +1,198 @@
+/* ==========================================================================
+   grihostiOS Brand System — tokens.css
+   Version: v3.1.0  ·  Palette: Plum, Green & Amber
+   Effective: 2026-12-05
+   Owner: SohaelTasneem Foundation / GrihostiOS
+   --------------------------------------------------------------------------
+   RULE: This file is the single source of truth for every colour, size,
+   radius and shadow value in the grihostiOS estate. Never hard-code a hex
+   in a page. If a value is missing here, add it here first — then use it.
+
+   Verified: every contrast figure in docs/03-contrast-matrix.md is computed
+   from the values below with the WCAG 2.x relative-luminance formula.
+   ========================================================================== */
+
+/* --- 1. Palette ---------------------------------------------------------- */
+:root {
+  /* Canvas & ink */
+  --plum:              #3B1E3F;   /* Brand canvas. The GrihostiOS colour.     */
+  --plum-deep:         #2A1530;   /* Darker plum for footers, bands, print.   */
+  --plum-soft:         #F6F0F6;   /* 8% plum tint. Highlight surfaces only.   */
+  --plum-ring:         #4A2A50;   /* Emblem ring gradient end (assets only).  */
+
+  --ink:               #0A0A0A;   /* Headings and body text.       18.93:1    */
+  --ink-muted:         #5A5A55;   /* Secondary copy, captions.      6.63:1    */
+  --canvas:            #FAFAF7;   /* Page background. Warm off-white.         */
+  --canvas-sunk:       #F2F2EC;   /* Recessed panels, table stripes.          */
+  --rule:              #E4E4DD;   /* Hairlines, borders. Non-text only.       */
+  --white:             #FFFFFF;   /* True white. Cards on canvas, print.      */
+
+  /* Green — the action colour */
+  --green-deep:        #00753A;   /* Text, links, primary button fill. 5.57:1 */
+  --green:             #00A651;   /* Rules, badges, indicators. NEVER text.   */
+  --green-bright:      #00C45E;   /* Fills and badges on plum/dark. 8.54:1    */
+  --green-text-dark:   #3DDC84;   /* Links and accents in dark mode. 11.04:1  */
+
+  /* Amber — the harvest colour (v3.1) */
+  --amber:             #F59E0B;   /* Wheat, yield, value, badges. NOT text.   */
+  --amber-deep:        #B45309;   /* Amber TEXT on light surfaces.   4.80:1   */
+  --amber-soft:        #FEF3C7;   /* 14% amber tint. Warning surfaces.        */
+
+  /* Semantic */
+  --danger:            #A32020;
+  --danger-soft:       #FFD9D9;
+  --success:           #00753A;
+
+  /* --- 2. Semantic surface aliases -------------------------------------- */
+  --surface-page:      var(--canvas);
+  --surface-card:      var(--white);
+  --surface-raised:    var(--canvas-sunk);
+  --surface-brand:     var(--plum);
+  --text-primary:      var(--ink);
+  --text-secondary:    var(--ink-muted);
+  --text-on-brand:     var(--white);
+  --text-link:         var(--green-deep);
+  --border-hairline:   var(--rule);
+
+  /* --- 3. Logo token bindings ------------------------------------------- */
+  /* The live site's inline SVG emblem reads these four. Keep them bound so
+     the SVG and the PNG exports never drift apart.                          */
+  --logo-primary:      var(--plum);         /* House roof, walls, ring       */
+  --logo-leaf:         var(--green);        /* Sprout / leaf arc, door       */
+  --logo-accent:       var(--amber);        /* Wheat highlight stroke        */
+  --logo-water:        var(--green-deep);   /* Pond / wave line              */
+
+  /* --- 4. Typography ----------------------------------------------------- */
+  --font-latin:        "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-bn:           "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono:         ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fw-regular:        400;
+  --fw-medium:         500;
+  --fw-semibold:       600;
+  --fw-bold:           700;
+  --fw-black:          800;
+
+  /* Fluid scale — clamp(min, preferred, max) */
+  --t-display:         clamp(44px, 6.2vw, 92px);
+  --t-h1:              clamp(34px, 3.6vw, 58px);
+  --t-h2:              clamp(26px, 2.4vw, 40px);
+  --t-h3:              clamp(19px, 1.5vw, 23px);
+  --t-body:            16.5px;
+  --t-small:           14px;
+  --t-micro:           12px;      /* Absolute floor. Nothing smaller.        */
+  --t-print-floor-bn:  9pt;       /* Bangla print floor.                     */
+
+  --lh-display:        1.04;
+  --lh-heading:        1.14;
+  --lh-body:           1.55;
+  --lh-bn:             1.62;      /* Bangla needs more leading than Latin.   */
+
+  --track-display:     -0.042em;
+  --track-heading:     -0.028em;
+  --track-body:        0em;
+  --track-micro:       0.16em;    /* Latin micro-labels only. NEVER Bangla.  */
+
+  --measure:           68ch;
+  --measure-tight:     52ch;
+
+  /* --- 5. Space ---------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 30px;
+  --space-7: 42px;
+  --space-8: 58px;
+  --space-9: 80px;
+
+  /* --- 6. Radius — four values, no more --------------------------------- */
+  --r-sm:   3px;    /* Badges, tags, tiny chips                              */
+  --r-md:   6px;    /* Inputs, buttons                                       */
+  --r-lg:  10px;    /* Cards, panels                                         */
+  --r-xl:  16px;    /* Heroes, modals, media frames                          */
+  --r-pill: 999px;  /* Primary CTA and filter chips ONLY                     */
+
+  /* --- 7. Elevation — hairline first, shadow second --------------------- */
+  --shadow-none:  none;
+  --shadow-card:  0 1px 2px rgba(10,10,10,.05), 0 1px 1px rgba(10,10,10,.04);
+  --shadow-lift:  0 4px 10px rgba(10,10,10,.07);
+  --shadow-modal: 0 12px 28px rgba(10,10,10,.16);   /* Ceiling. Never past. */
+
+  /* --- 8. Motion --------------------------------------------------------- */
+  --ease-out:   cubic-bezier(.22,.61,.36,1);
+  --dur-fast:   120ms;
+  --dur-base:   200ms;
+  --dur-slow:   320ms;
+
+  --z-base:     1;
+  --z-dropdown: 40;
+  --z-sticky:   60;
+  --z-modal:   100;
+  --z-toast:   120;
+}
+
+/* --- 9. Dark mode -------------------------------------------------------
+   Dark is a user preference, never the default canvas. The site ships
+   data-theme="light" in markup and switches on an explicit user action.    */
+:root[data-theme="dark"] {
+  --surface-page:      #0B0B0A;
+  --surface-card:      #161614;
+  --surface-raised:    #1F1F1C;
+  --surface-brand:     var(--plum);
+  --text-primary:      #FAFAF7;   /* 18.83:1 on dark canvas                  */
+  --text-secondary:    #A8A8A0;   /*  8.23:1 on dark canvas                  */
+  --text-link:         var(--green-text-dark);
+  --border-hairline:   #2A2A27;
+
+  --ink:               #FAFAF7;
+  --ink-muted:         #A8A8A0;
+  --canvas:            #0B0B0A;
+  --canvas-sunk:       #1F1F1C;
+  --rule:              #2A2A27;
+  --white:             #161614;
+
+  --green-deep:        var(--green-text-dark);  /* remap text-green on dark */
+  --green:             var(--green-bright);     /* remap fills on dark      */
+
+  --shadow-card:  0 1px 2px rgba(0,0,0,.5);
+  --shadow-lift:  0 4px 10px rgba(0,0,0,.55);
+  --shadow-modal: 0 12px 28px rgba(0,0,0,.7);
+}
+
+/* --- 10. Bangla guard ---------------------------------------------------
+   Every Bangla run carries lang="bn". These rules enforce the typographic
+   floor so a template author cannot break it by accident.                  */
+[lang="bn"], .bn {
+  font-family: var(--font-bn);
+  line-height: var(--lh-bn);
+  letter-spacing: normal !important;     /* Never letter-space Bangla          */
+  text-transform: none !important;       /* Never uppercase Bangla             */
+  font-size: max(1em, var(--t-micro));   /* Never below 12px                   */
+  font-feature-settings: normal;
+  word-break: keep-all;                  /* Do not split conjuncts             */
+}
+
+/* --- 11. Reduced motion ------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- 12. Contrast guard -------------------------------------------------
+   A runtime tripwire for developers: if someone sets small text in
+   --green or --amber, the browser flags it in DevTools.                    */
+@media (min-width: 0px) {
+  [style*="color:var(--green)"],
+  [style*="color: var(--green)"],
+  [style*="color:var(--amber)"],
+  [style*="color: var(--amber)"] {
+    outline: 1px dashed rgba(163,32,32,.5);
+  }
+}

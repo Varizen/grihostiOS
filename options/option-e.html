@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrihostiOS Option E — Spatial Canvas OS | grihosti.xyz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/option-e.css" />
+</head>
+<body>
+  <header class="e-topbar">
+    <a href="index.html" class="e-brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <rect x="2" y="2" width="28" height="28" rx="8" fill="#4F46E5"/>
+        <path d="M8 17L16 10L24 17V23H8V17Z" stroke="#84CC16" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      grihosti.spatial
+    </a>
+    <div class="e-filters" id="eFilters">
+      <button type="button" class="e-pill active" data-hub="all">All Hubs</button>
+      <button type="button" class="e-pill" data-hub="Dhanmondi">Dhanmondi</button>
+      <button type="button" class="e-pill" data-hub="Banani-Gulshan">Banani</button>
+      <button type="button" class="e-pill" data-hub="Uttara">Uttara</button>
+      <button type="button" class="e-pill" data-hub="Gazipur Retreat">Gazipur</button>
+    </div>
+    <a href="index.html" style="font-size:12px;font-weight:700;color:var(--e-indigo);text-decoration:none;">All 7 Options ↗</a>
+  </header>
+
+  <main class="e-workspace">
+    <aside class="e-sidebar" id="eList"></aside>
+    <section class="e-canvas" id="eCanvas">
+      <div class="e-grid-bg"></div>
+      <div style="position:absolute;top:16px;left:16px;background:rgba(255,255,255,0.9);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--e-border);">
+        Spatial Hub Explorer • Click any node
+      </div>
+    </section>
+    <aside class="e-inspector" id="eInspector"></aside>
+  </main>
+
+  <div class="option-switcher">
+    <a href="option-a.html">A</a>
+    <a href="option-b.html">B</a>
+    <a href="option-c.html">C</a>
+    <a href="option-d.html">D</a>
+    <a href="option-e.html" class="active">E • Spatial</a>
+    <a href="option-f.html">F • Swiss</a>
+    <a href="option-g.html">G • Cinema</a>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      const houses = window.GRIHOSTI_DATA.houses;
+      let activeHub = "all";
+      let selectedId = houses[0].id;
+      const fmt = (n) => "৳" + Number(n).toLocaleString("en-IN");
+
+      function render() {
+        const list = houses.filter((h) => activeHub === "all" || h.hub === activeHub);
+        if (!list.some((h) => h.id === selectedId) && list[0]) selectedId = list[0].id;
+
+        document.getElementById("eList").innerHTML = list.map((h) => `
+          <div class="e-item ${h.id === selectedId ? "active" : ""}" data-id="${h.id}">
+            <img src="${h.image}" alt="${h.name}" />
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--e-indigo);">${h.hub}</div>
+              <div style="font-size:13px;font-weight:700;line-height:1.25;">${h.name}</div>
+              <div style="font-size:12px;color:var(--e-muted);margin-top:4px;">${fmt(h.price)}/mo • Eco ${h.ecoScore}</div>
+            </div>
+          </div>
+        `).join("");
+
+        const canvas = document.getElementById("eCanvas");
+        canvas.querySelectorAll(".e-node").forEach((n) => n.remove());
+        list.forEach((h) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "e-node " + (h.id === selectedId ? "active" : "");
+          btn.style.left = h.mapPos.x + "%";
+          btn.style.top = h.mapPos.y + "%";
+          btn.textContent = `${h.hub} ${fmt(h.price)}`;
+          btn.onclick = () => { selectedId = h.id; render(); };
+          canvas.appendChild(btn);
+        });
+
+        const cur = houses.find((h) => h.id === selectedId) || list[0];
+        if (!cur) return;
+        document.getElementById("eInspector").innerHTML = `
+          <img src="${cur.image}" alt="${cur.name}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:14px;" />
+          <span style="font-size:11px;font-weight:800;color:var(--e-indigo);text-transform:uppercase;">${cur.hub} • ${cur.bedsLeft} beds open</span>
+          <h2 style="margin:6px 0;font-size:20px;">${cur.name}</h2>
+          <p style="font-size:13px;color:var(--e-muted);margin:0 0 14px;">${cur.vibe}</p>
+          <div style="background:var(--e-bg);border:1px solid var(--e-border);border-radius:12px;padding:12px;font-size:13px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Base Rent</span><strong>${fmt(cur.price)}</strong></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Exact DPDC/WASA/Fiber</span><strong>${fmt(cur.utilityCap)}</strong></div>
+            <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid var(--e-border);"><strong>All-Inclusive</strong><strong style="color:var(--e-indigo);">${fmt(cur.price + cur.utilityCap)}</strong></div>
+          </div>
+          <div style="font-size:12px;background:#ECFCCB;color:#365314;padding:10px;border-radius:10px;margin-bottom:14px;font-weight:600;">
+            🌱 ${cur.harvestPerk}
+          </div>
+          <button type="button" class="e-btn" onclick="alert('Spatial Booking Drafted: GRI-E-${Math.floor(1000+Math.random()*9000)} for ${cur.name}')">
+            Reserve Instant Digital Lease
+          </button>
+        `;
+      }
+
+      document.getElementById("eFilters").addEventListener("click", (e) => {
+        const b = e.target.closest(".e-pill");
+        if (!b) return;
+        activeHub = b.dataset.hub;
+        document.querySelectorAll(".e-pill").forEach((p) => p.classList.toggle("active", p === b));
+        render();
+      });
+      document.getElementById("eList").addEventListener("click", (e) => {
+        const it = e.target.closest(".e-item");
+        if (it) { selectedId = it.dataset.id; render(); }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

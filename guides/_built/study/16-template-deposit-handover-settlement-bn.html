@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>জামানত হস্তান্তর ও নিষ্পত্তি সনদ — টেমপ্লেট — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>জামানত হস্তান্তর ও নিষ্পত্তি সনদ — টেমপ্লেট</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/16_TEMPLATE_deposit_handover_settlement_bn.md</p>
+  <article class="g-doc">
+<h1 id="_1">জামানত হস্তান্তর ও নিষ্পত্তি সনদ — টেমপ্লেট</h1>
+<blockquote>
+<p><strong>টেমপ্লেট নোট:</strong> <code>ENG-DEP</code> মডিউলের ভিত্তি। প্রবেশ ও প্রস্থান — দুই পর্যায়ে ব্যবহৃত।</p>
+</blockquote>
+<hr>
+<p><strong>সনদ নং:</strong> <code>{{depositId}}</code> · <strong>চুক্তি নং:</strong> <code>{{agreementId}}</code></p>
+<h2 id="_2">১. পক্ষগণ</h2>
+<p><strong>বাড়িওয়ালা:</strong> <code>{{lessor.name}}</code> · NID: <code>{{lessor.nidMasked}}</code>
+<strong>ভাড়াটিয়া:</strong> <code>{{lessee.name}}</code> · NID: <code>{{lessee.nidMasked}}</code></p>
+<h2 id="_3">২. সম্পত্তি</h2>
+<p>ঠিকানা: <code>{{property.address}}</code>
+ইউনিট: <code>{{property.unit}}</code></p>
+<h2 id="_4">৩. জামানতের বিবরণ</h2>
+<table>
+<thead>
+<tr>
+<th>খাত</th>
+<th>পরিমাণ (৳)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>নিরাপত্তা জামানত</td>
+<td><code>{{deposit.amountBDT}}</code></td>
+</tr>
+<tr>
+<td>ইউটিলিটি জামানত</td>
+<td><code>{{deposit.utilityDepositBDT}}</code></td>
+</tr>
+<tr>
+<td><strong>মোট</strong></td>
+<td><code>{{deposit.totalBDT}}</code></td>
+</tr>
+</tbody>
+</table>
+<p>সংরক্ষণ মোড: <code>{{deposit.mode}}</code>
+<code>{{#if deposit.mode == 'ESCROW'}}</code> এস্ক্রো প্রদানকারী: <code>{{deposit.escrowProvider}}</code> <code>{{/if}}</code></p>
+<h2 id="_5">৪. হস্তান্তরের রেকর্ড (প্রবেশ)</h2>
+<p>তারিখ: <code>{{deposit.collectedAt}}</code>
+মাধ্যম: <code>{{deposit.collectionMethod}}</code>
+রেফারেন্স: <code>{{deposit.collectionReference}}</code>
+রসিদ নং: <code>{{deposit.collectionReceiptId}}</code></p>
+<p><code>{{#if deposit.cashLog}}</code>
+নগদ সংগ্রহকারী: <code>{{deposit.cashLog.collectorName}}</code>
+সাক্ষী: <code>{{deposit.cashLog.witnessName}}</code>
+স্থান: <code>{{deposit.cashLog.place}}</code>
+<code>{{/if}}</code></p>
+<h2 id="_6">৫. প্রবেশকালীন অবস্থা</h2>
+<p>মিটার রিডিং:</p>
+<table>
+<thead>
+<tr>
+<th>মিটার</th>
+<th>রিডিং</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>বিদ্যুৎ</td>
+<td><code>{{inspection.electricity}}</code></td>
+</tr>
+<tr>
+<td>পানি</td>
+<td><code>{{inspection.water}}</code></td>
+</tr>
+<tr>
+<td>গ্যাস</td>
+<td><code>{{inspection.gas}}</code></td>
+</tr>
+</tbody>
+</table>
+<p>ছবি সংযুক্ত: <code>{{inspection.photoCount}}</code> টি (হ্যাশ সংরক্ষিত)
+ইনভেন্টরি তালিকা: সংযুক্ত</p>
+<h2 id="_7">৬. প্রস্থানকালীন অবস্থা</h2>
+<p>খালি করার তারিখ: <code>{{deposit.moveOut.vacateDate}}</code>
+পরিদর্শনের তারিখ: <code>{{deposit.inspection.date}}</code>
+পরিদর্শক: <code>{{deposit.inspection.inspectorId}}</code></p>
+<p>মিটার রিডিং:</p>
+<table>
+<thead>
+<tr>
+<th>মিটার</th>
+<th>প্রবেশ</th>
+<th>প্রস্থান</th>
+<th>ব্যবহার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>বিদ্যুৎ</td>
+<td><code>{{inspection.electricity}}</code></td>
+<td><code>{{exit.electricity}}</code></td>
+<td><code>{{exit.electricityUse}}</code></td>
+</tr>
+<tr>
+<td>পানি</td>
+<td><code>{{inspection.water}}</code></td>
+<td><code>{{exit.water}}</code></td>
+<td><code>{{exit.waterUse}}</code></td>
+</tr>
+<tr>
+<td>গ্যাস</td>
+<td><code>{{inspection.gas}}</code></td>
+<td><code>{{exit.gas}}</code></td>
+<td><code>{{exit.gasUse}}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">৭. কর্তনের হিসাব</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>খাত</th>
+<th>বিবরণ</th>
+<th>পরিমাণ (৳)</th>
+<th>প্রমাণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>{{ded.1.category}}</code></td>
+<td><code>{{ded.1.description}}</code></td>
+<td><code>{{ded.1.amount}}</code></td>
+<td><code>{{ded.1.evidence}}</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>{{ded.2.category}}</code></td>
+<td><code>{{ded.2.description}}</code></td>
+<td><code>{{ded.2.amount}}</code></td>
+<td><code>{{ded.2.evidence}}</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>{{ded.3.category}}</code></td>
+<td><code>{{ded.3.description}}</code></td>
+<td><code>{{ded.3.amount}}</code></td>
+<td><code>{{ded.3.evidence}}</code></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>মোট কর্তন</strong></td>
+<td></td>
+<td><strong><code>{{ded.total}}</code></strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>নিয়ম:</strong> প্রতিটি কর্তনের জন্য অন্তত একটি প্রমাণ (ছবি / ইনভয়েস / মিটার রিডিং) আবশ্যক।
+প্রমাণ ছাড়া কর্তন স্বয়ংক্রিয়ভাবে বাতিল হবে।</p>
+<h2 id="_9">৮. ফেরতের হিসাব</h2>
+<p>মোট জামানত: ৳ <code>{{deposit.totalBDT}}</code>
+মোট কর্তন: ৳ <code>{{ded.total}}</code>
+<strong>ফেরতযোগ্য:</strong> ৳ <code>{{settlement.refundAmountBDT}}</code></p>
+<p>ফেরতের মাধ্যম: <code>{{settlement.refundMethod}}</code>
+ফেরতের রেফারেন্স: <code>{{settlement.refundReference}}</code>
+ফেরতের তারিখ: <code>{{settlement.refundedAt}}</code>
+রসিদ নং: <code>{{deposit.refundReceiptId}}</code></p>
+<h2 id="_10">৯. বাদ দেওয়া যাবে না</h2>
+<ul>
+<li>সাধারণ ময়লা ও পুরনো হয়ে যাওয়া (wear and tear)</li>
+<li>প্রবেশের আগে থেকেই থাকা ক্ষতি</li>
+<li>চুক্তিতে না থাকা কোনো চার্জ</li>
+<li>প্রমাণ ছাড়া কোনো দাবি</li>
+</ul>
+<h2 id="_11">১০. স্বীকারোক্তি</h2>
+<p><strong>বাড়িওয়ালা স্বীকার করছেন:</strong>
+১. উপরোক্ত হিসাব সঠিক ও সম্পূর্ণ।
+২. প্রতিটি কর্তনের প্রমাণ সংরক্ষিত আছে।
+৩. ফেরতযোগ্য অর্থ নির্ধারিত সময়ের মধ্যে পরিশোধ করা হয়েছে।</p>
+<p><strong>ভাড়াটিয়া স্বীকার করছেন:</strong>
+১. সম্পত্তি খালি করে হস্তান্তর করা হয়েছে।
+২. উপরোক্ত ফেরতের হিসাব গ্রহণ করা হয়েছে।
+<code>{{#if disputed}}</code>
+৩. <strong>আপত্তি:</strong> নিম্নলিখিত খাতে আপত্তি জানানো হচ্ছে — <code>{{disputeReason}}</code>
+<code>{{/if}}</code></p>
+<h2 id="_12">১১. স্বাক্ষর</h2>
+<p><strong>বাড়িওয়ালা</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<p><strong>ভাড়াটিয়া</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<p><strong>সাক্ষী</strong>
+নাম: ______________________ স্বাক্ষর: ____________ তারিখ: __________</p>
+<hr>
+<p><strong>সনদ আইডি:</strong> <code>{{depositId}}</code>
+<strong>হ্যাশ:</strong> <code>{{hash}}</code>
+<strong>যাচাই:</strong> <code>{{verifyUrl}}</code></p>
+  </article>
+</main>
+</body>
+</html>

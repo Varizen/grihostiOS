@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>① Page Inventory &amp; Bilingual Field Definitions — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>① Page Inventory &amp; Bilingual Field Definitions</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/19_DOC_01_PAGE_INVENTORY.md</p>
+  <article class="g-doc">
+<h1 id="1-page-inventory-bilingual-field-definitions">① Page Inventory &amp; Bilingual Field Definitions</h1>
+<p><strong>GrihoSti OS</strong> — co-living platform for semi-commercial complexes.
+Bengali is the default locale (no URL prefix). English lives under <code>/en/</code>.</p>
+<blockquote>
+<p><strong>Localization rule.</strong> Every content field is stored twice — <code>*_bn</code> and <code>*_en</code> —
+and paired manually by an editor. No machine translation in the content path.
+UI chrome (buttons, labels, errors) lives in i18n key files, not the database.</p>
+</blockquote>
+<hr>
+<h2 id="locale-url-map">Locale &amp; URL map</h2>
+<table>
+<thead>
+<tr>
+<th>Locale</th>
+<th>URL pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bengali (default)</td>
+<td><code>/{path}</code></td>
+<td><code>/khoji</code></td>
+</tr>
+<tr>
+<td>English</td>
+<td><code>/en/{path}</code></td>
+<td><code>/en/find-a-place</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>hreflang</code> pairs are emitted on every page. Language choice persists in
+<code>gh_lang</code> cookie (1 year) and <code>users.locale</code> once signed in.</p>
+<hr>
+<h2 id="public-pages-no-login">Public pages (no login)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>BN path</th>
+<th>EN path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Home</td>
+<td><code>/</code></td>
+<td><code>/en/</code></td>
+<td>Entry, dual CTA, chatbot widget</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Find a Place</td>
+<td><code>/khoji</code></td>
+<td><code>/en/find-a-place</code></td>
+<td>Listing search &amp; filters</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Listing detail</td>
+<td><code>/khoji/{slug}</code></td>
+<td><code>/en/find-a-place/{slug}</code></td>
+<td>Unit page + honest condition notes</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Complex / zone</td>
+<td><code>/complex/{slug}</code></td>
+<td><code>/en/complex/{slug}</code></td>
+<td>All units in one complex</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>How it works</td>
+<td><code>/kivabe</code></td>
+<td><code>/en/how-it-works</code></td>
+<td>Fees, deposit, lease explained</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Become a Partner</td>
+<td><code>/partner</code></td>
+<td><code>/en/partner</code></td>
+<td>3-way intake chooser</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Partner — Landlord</td>
+<td><code>/partner/landlord</code></td>
+<td><code>/en/partner/landlord</code></td>
+<td>Application form</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Partner — Organizer</td>
+<td><code>/partner/organizer</code></td>
+<td><code>/en/partner/organizer</code></td>
+<td>Application form</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Partner — Provider</td>
+<td><code>/partner/provider</code></td>
+<td><code>/en/partner/provider</code></td>
+<td>Application form</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Events (public)</td>
+<td><code>/events</code></td>
+<td><code>/en/events</code></td>
+<td>Upcoming public events</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>FAQ</td>
+<td><code>/faq</code></td>
+<td><code>/en/faq</code></td>
+<td>Static, feeds chatbot</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>Legal</td>
+<td><code>/legal/{doc}</code></td>
+<td><code>/en/legal/{doc}</code></td>
+<td>Terms, privacy, refund</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p1-home">P1 — Home</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hero_kicker_bn/en</code></td>
+<td>ঘর খুঁজছেন?</td>
+<td>Looking for a place?</td>
+<td>string(60)</td>
+</tr>
+<tr>
+<td><code>hero_title_bn/en</code></td>
+<td>আপনার মতো ঘর, আপনার মতো সময়ে</td>
+<td>A room that fits your life</td>
+<td>string(90)</td>
+</tr>
+<tr>
+<td><code>hero_sub_bn/en</code></td>
+<td>মাসিক ভাড়ায় শেয়ার্ড লিভিং — লুকানো খরচ নেই</td>
+<td>Monthly co-living — no hidden costs</td>
+<td>string(180)</td>
+</tr>
+<tr>
+<td><code>cta_primary_bn/en</code></td>
+<td>ঘর খুঁজুন</td>
+<td>Find a place</td>
+<td>string(30)</td>
+</tr>
+<tr>
+<td><code>cta_secondary_bn/en</code></td>
+<td>পার্টনার হোন</td>
+<td>Become a partner</td>
+<td>string(30)</td>
+</tr>
+<tr>
+<td><code>trust_1..3_bn/en</code></td>
+<td>যাচাইকৃত ইউনিট / স্বচ্ছ খরচ / বাংলায় সাপোর্ট</td>
+<td>Verified units / Transparent costs / Bengali support</td>
+<td>string(60)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p3-listing-detail-the-trust-page">P3 — Listing detail (the trust page)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title_bn/en</code></td>
+<td>স্টিএফএল হাউস — সিঙ্গেল রুম</td>
+<td>STFL House — Single room</td>
+<td>string(90)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>complex_name_bn/en</code></td>
+<td>স্টিএফএল কমপ্লেক্স</td>
+<td>STFL Complex</td>
+<td>string(90)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>zone_bn/en</code></td>
+<td>মিরপুর ১১</td>
+<td>Mirpur 11</td>
+<td>string(60)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>room_type</code></td>
+<td>single / double / shared_bed</td>
+<td>—</td>
+<td>enum</td>
+<td><strong>mandatory</strong></td>
+</tr>
+<tr>
+<td><code>bed_type</code></td>
+<td>single / double / bunk</td>
+<td>—</td>
+<td>enum</td>
+<td><strong>mandatory</strong> (iBilik parity)</td>
+</tr>
+<tr>
+<td><code>bath</code></td>
+<td>attached / shared</td>
+<td>—</td>
+<td>enum</td>
+<td><strong>mandatory</strong></td>
+</tr>
+<tr>
+<td><code>aircond</code></td>
+<td>yes / no</td>
+<td>—</td>
+<td>bool</td>
+<td><strong>mandatory</strong></td>
+</tr>
+<tr>
+<td><code>window</code></td>
+<td>yes / no</td>
+<td>—</td>
+<td>bool</td>
+<td><strong>mandatory</strong></td>
+</tr>
+<tr>
+<td><code>preferred_gender</code></td>
+<td>any / male / female</td>
+<td>—</td>
+<td>enum</td>
+<td><strong>mandatory</strong> (iBilik parity)</td>
+</tr>
+<tr>
+<td><code>rent_monthly</code></td>
+<td>—</td>
+<td>—</td>
+<td>int (BDT)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>deposit</code></td>
+<td>—</td>
+<td>—</td>
+<td>int (BDT)</td>
+<td>0 allowed</td>
+</tr>
+<tr>
+<td><code>service_fee</code></td>
+<td>—</td>
+<td>—</td>
+<td>int (BDT)</td>
+<td>shown separately</td>
+</tr>
+<tr>
+<td><code>available_from</code></td>
+<td>—</td>
+<td>—</td>
+<td>date</td>
+<td></td>
+</tr>
+<tr>
+<td><code>min_stay_months</code></td>
+<td>—</td>
+<td>—</td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td><code>amenities[]</code></td>
+<td>—</td>
+<td>—</td>
+<td>enum[]</td>
+<td>AC, WiFi, laundry, cooking</td>
+</tr>
+<tr>
+<td><code>condition_power_bn/en</code></td>
+<td>বিদ্যুৎ লাইন ৩ কিলোওয়াট</td>
+<td>Power capacity 3 kW</td>
+<td>string(120)</td>
+<td><strong>honest note</strong></td>
+</tr>
+<tr>
+<td><code>condition_water_bn/en</code></td>
+<td>পানির চাপ কম — বুস্টার পাম্প লাগানো হয়েছে</td>
+<td>Low water pressure — booster pump installed</td>
+<td>string(120)</td>
+<td><strong>honest note</strong></td>
+</tr>
+<tr>
+<td><code>condition_internet_bn/en</code></td>
+<td>ফাইবার ২০ Mbps</td>
+<td>Fibre 20 Mbps</td>
+<td>string(120)</td>
+<td><strong>honest note</strong></td>
+</tr>
+<tr>
+<td><code>condition_noise_bn/en</code></td>
+<td>রাস্তার পাশে — রাতে শব্দ থাকে</td>
+<td>Roadside — some night noise</td>
+<td>string(120)</td>
+<td><strong>honest note</strong></td>
+</tr>
+<tr>
+<td><code>house_rules_bn/en</code></td>
+<td>ধূমপান নিষেধ, অতিথি ১০টার পর নয়</td>
+<td>No smoking, no guests after 10pm</td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td><code>remediation_bn/en</code></td>
+<td>পাম্প কাজ শেষ: ১৫ ডিসেম্বর</td>
+<td>Pump work completes: 15 Dec</td>
+<td>string(120)</td>
+<td>pairs with a defect</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Design principle.</strong> <code>condition_*</code> fields are <strong>required</strong>, not optional. A
+listing cannot publish with them empty. This is the trust mechanism for
+technically difficult units.</p>
+</blockquote>
+<hr>
+<h2 id="authenticated-pages">Authenticated pages</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>BN path</th>
+<th>EN path</th>
+<th>Roles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Sign up / Log in</td>
+<td><code>/dhoka</code></td>
+<td><code>/en/auth</code></td>
+<td>all</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Verify identity</td>
+<td><code>/verify</code></td>
+<td><code>/en/verify</code></td>
+<td>tenant, landlord</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Booking checkout</td>
+<td><code>/booking/{id}</code></td>
+<td><code>/en/booking/{id}</code></td>
+<td>tenant</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>My stays</td>
+<td><code>/amar-thaka</code></td>
+<td><code>/en/my-stays</code></td>
+<td>tenant</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Community feed</td>
+<td><code>/community</code></td>
+<td><code>/en/community</code></td>
+<td>tenant, organizer</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Event detail + RSVP</td>
+<td><code>/events/{id}</code></td>
+<td><code>/en/events/{id}</code></td>
+<td>tenant, organizer</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Messages</td>
+<td><code>/messages</code></td>
+<td><code>/en/messages</code></td>
+<td>all</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Tenant profile</td>
+<td><code>/profile</code></td>
+<td><code>/en/profile</code></td>
+<td>tenant</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a3-booking-checkout">A3 — Booking checkout</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lease_term_months</code></td>
+<td>১ / ৩ / ৬ / ১২ মাস</td>
+<td>1 / 3 / 6 / 12 months</td>
+<td>enum</td>
+</tr>
+<tr>
+<td><code>move_in_date</code></td>
+<td>—</td>
+<td>—</td>
+<td>date</td>
+</tr>
+<tr>
+<td><code>rent_label</code></td>
+<td>মাসিক ভাড়া</td>
+<td>Monthly rent</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>deposit_label</code></td>
+<td>জামানত</td>
+<td>Security deposit</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>service_fee_label</code></td>
+<td>সার্ভিস চার্জ</td>
+<td>Service fee</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>total_due_now_label</code></td>
+<td>এখন দিতে হবে</td>
+<td>Due now</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>deferred_label</code></td>
+<td>পরে দিতে হবে</td>
+<td>Due before move-in</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>pay_now</code></td>
+<td>এখনই দিন</td>
+<td>Pay now</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>pay_later</code></td>
+<td>পরে দেব</td>
+<td>Pay later</td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>payment_method_bn/en</code></td>
+<td>বিকাশ / নগদ / কার্ড</td>
+<td>bKash / Nagad / Card</td>
+<td>enum</td>
+</tr>
+<tr>
+<td><code>esign_consent_bn/en</code></td>
+<td>আমি শর্তাবলি পড়েছি ও সম্মত আছি</td>
+<td>I have read and agree to the terms</td>
+<td>bool</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a5-community-feed">A5 — Community feed</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+<th>Privacy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>display_name</code></td>
+<td>প্রথম নাম</td>
+<td>First name</td>
+<td>string(30)</td>
+<td><strong>first name only</strong></td>
+</tr>
+<tr>
+<td><code>occupation_bn/en</code></td>
+<td>পেশা</td>
+<td>Occupation</td>
+<td>string(60)</td>
+<td>public</td>
+</tr>
+<tr>
+<td><code>interest_tags[]</code></td>
+<td>আগ্রহ</td>
+<td>Interests</td>
+<td>enum[]</td>
+<td>public</td>
+</tr>
+<tr>
+<td><code>post_body_bn/en</code></td>
+<td>—</td>
+<td>—</td>
+<td>text(500)</td>
+<td>public to residents</td>
+</tr>
+<tr>
+<td><code>post_image</code></td>
+<td>—</td>
+<td>—</td>
+<td>file</td>
+<td>public to residents</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Never exposed:</strong> full legal name, exact age, unit number, phone, email.
+Age may be shown as a band (<code>25–34</code>) if the resident opts in.</p>
+</blockquote>
+<hr>
+<h2 id="landlord-pages">Landlord pages</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>BN path</th>
+<th>EN path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Landlord dashboard</td>
+<td><code>/landlord</code></td>
+<td><code>/en/landlord</code></td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Yield-repair panel</td>
+<td><code>/landlord/yield</code></td>
+<td><code>/en/landlord/yield</code></td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Property &amp; unit manager</td>
+<td><code>/landlord/properties</code></td>
+<td><code>/en/landlord/properties</code></td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Settlement statements</td>
+<td><code>/landlord/settlements</code></td>
+<td><code>/en/landlord/settlements</code></td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Maintenance requests</td>
+<td><code>/landlord/maintenance</code></td>
+<td><code>/en/landlord/maintenance</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="l2-yield-repair-panel">L2 — Yield-repair panel</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>area_sqft</code></td>
+<td>আয়তন (বর্গফুট)</td>
+<td>Area (sq ft)</td>
+<td>int</td>
+</tr>
+<tr>
+<td><code>current_vacancy_pct</code></td>
+<td>বর্তমান খালি (%)</td>
+<td>Current vacancy (%)</td>
+<td>int 0–100</td>
+</tr>
+<tr>
+<td><code>traditional_rent</code></td>
+<td>এখনকার ভাড়া</td>
+<td>Current rent</td>
+<td>int BDT</td>
+</tr>
+<tr>
+<td><code>retrofit_cost</code></td>
+<td>রেট্রোফিট খরচ</td>
+<td>Retrofit cost</td>
+<td>int BDT</td>
+</tr>
+<tr>
+<td><code>target_room_count</code></td>
+<td>কত রুম হবে</td>
+<td>Target room count</td>
+<td>int</td>
+</tr>
+<tr>
+<td><code>out_room_rent</code></td>
+<td>প্রতি রুম ভাড়া (আনুমানিক)</td>
+<td>Est. rent per room</td>
+<td>int BDT</td>
+</tr>
+<tr>
+<td><code>out_occupancy</code></td>
+<td>সম্ভাব্য দখল</td>
+<td>Projected occupancy</td>
+<td>pct</td>
+</tr>
+<tr>
+<td><code>out_gross</code></td>
+<td>মাসিক মোট আয়</td>
+<td>Monthly gross income</td>
+<td>int BDT</td>
+</tr>
+<tr>
+<td><code>out_net_yield</code></td>
+<td>নিট ইল্ড</td>
+<td>Net yield</td>
+<td>pct</td>
+</tr>
+<tr>
+<td><code>out_payback_months</code></td>
+<td>কত মাসে খরচ উঠবে</td>
+<td>Payback period</td>
+<td>int months</td>
+</tr>
+</tbody>
+</table>
+<h3 id="l4-settlement-statement-per-payment">L4 — Settlement statement (per payment)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gross_rent</code></td>
+<td>মোট ভাড়া</td>
+<td>Gross rent</td>
+</tr>
+<tr>
+<td><code>platform_fee</code></td>
+<td>প্ল্যাটফর্ম ফি</td>
+<td>Platform fee</td>
+</tr>
+<tr>
+<td><code>maintenance_cost</code></td>
+<td>রক্ষণাবেক্ষণ</td>
+<td>Maintenance</td>
+</tr>
+<tr>
+<td><code>vacancy_loss</code></td>
+<td>খালি থাকার ক্ষতি</td>
+<td>Vacancy loss</td>
+</tr>
+<tr>
+<td><code>net_payout</code></td>
+<td>আপনার প্রাপ্য</td>
+<td>Your payout</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td>সময়কাল</td>
+<td>Period</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>পরিশোধিত / অপেক্ষমাণ</td>
+<td>Paid / Pending</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="organizer-pages">Organizer pages</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>BN path</th>
+<th>EN path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td>Organizer dashboard</td>
+<td><code>/organizer</code></td>
+<td><code>/en/organizer</code></td>
+</tr>
+<tr>
+<td>O2</td>
+<td>Create / edit event</td>
+<td><code>/organizer/events/new</code></td>
+<td><code>/en/organizer/events/new</code></td>
+</tr>
+<tr>
+<td>O3</td>
+<td>RSVP list</td>
+<td><code>/organizer/events/{id}/rsvp</code></td>
+<td><code>/en/organizer/events/{id}/rsvp</code></td>
+</tr>
+<tr>
+<td>O4</td>
+<td>Venue slot booking</td>
+<td><code>/organizer/venues</code></td>
+<td><code>/en/organizer/venues</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="o2-event-form">O2 — Event form</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event_title_bn/en</code></td>
+<td>—</td>
+<td>—</td>
+<td>string(90)</td>
+</tr>
+<tr>
+<td><code>event_desc_bn/en</code></td>
+<td>—</td>
+<td>—</td>
+<td>text(1000)</td>
+</tr>
+<tr>
+<td><code>event_type</code></td>
+<td>কর্মশালা / আড্ডা / স্কিল-শেয়ার / বাজার</td>
+<td>Workshop / Meetup / Skill-share / Market</td>
+<td>enum</td>
+</tr>
+<tr>
+<td><code>venue_id</code></td>
+<td>—</td>
+<td>—</td>
+<td>fk</td>
+</tr>
+<tr>
+<td><code>starts_at</code> / <code>ends_at</code></td>
+<td>—</td>
+<td>—</td>
+<td>datetime</td>
+</tr>
+<tr>
+<td><code>capacity</code></td>
+<td>আসন সংখ্যা</td>
+<td>Capacity</td>
+<td>int</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>ফি (০ = ফ্রি)</td>
+<td>Price (0 = free)</td>
+<td>int BDT</td>
+</tr>
+<tr>
+<td><code>cover_image</code></td>
+<td>—</td>
+<td>—</td>
+<td>file</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="service-provider-pages">Service provider pages</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>BN path</th>
+<th>EN path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Provider dashboard</td>
+<td><code>/provider</code></td>
+<td><code>/en/provider</code></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Service catalogue</td>
+<td><code>/provider/services</code></td>
+<td><code>/en/provider/services</code></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Order inbox</td>
+<td><code>/provider/orders</code></td>
+<td><code>/en/provider/orders</code></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Coverage zones</td>
+<td><code>/provider/zones</code></td>
+<td><code>/en/provider/zones</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="s2-service-item">S2 — Service item</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>BN</th>
+<th>EN</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>service_name_bn/en</code></td>
+<td>—</td>
+<td>—</td>
+<td>string(90)</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>পরিষ্কার / মেরামত / ইন্টারনেট / শিফটিং</td>
+<td>Cleaning / Repairs / Internet / Moving</td>
+<td>enum (4 only at launch)</td>
+</tr>
+<tr>
+<td><code>pricing_model</code></td>
+<td>প্রতি কাজ / ঘণ্টা</td>
+<td>Per job / Hourly</td>
+<td>enum</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>—</td>
+<td>—</td>
+<td>int BDT</td>
+</tr>
+<tr>
+<td><code>coverage_zone_ids[]</code></td>
+<td>—</td>
+<td>—</td>
+<td>fk[]</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="admin-pages">Admin pages</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>BN path</th>
+<th>EN path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1</td>
+<td>Admin dashboard</td>
+<td><code>/admin</code></td>
+<td><code>/en/admin</code></td>
+</tr>
+<tr>
+<td>X2</td>
+<td>Partner review queue</td>
+<td><code>/admin/applications</code></td>
+<td><code>/en/admin/applications</code></td>
+</tr>
+<tr>
+<td>X3</td>
+<td>Listing moderation</td>
+<td><code>/admin/listings</code></td>
+<td><code>/en/admin/listings</code></td>
+</tr>
+<tr>
+<td>X4</td>
+<td>Booking disputes</td>
+<td><code>/admin/disputes</code></td>
+<td><code>/en/admin/disputes</code></td>
+</tr>
+<tr>
+<td>X5</td>
+<td>Event approval</td>
+<td><code>/admin/events</code></td>
+<td><code>/en/admin/events</code></td>
+</tr>
+<tr>
+<td>X6</td>
+<td>Provider vetting</td>
+<td><code>/admin/providers</code></td>
+<td><code>/en/admin/providers</code></td>
+</tr>
+<tr>
+<td>X7</td>
+<td>Fee settlement</td>
+<td><code>/admin/settlements</code></td>
+<td><code>/en/admin/settlements</code></td>
+</tr>
+<tr>
+<td>X8</td>
+<td>Bilingual content</td>
+<td><code>/admin/content</code></td>
+<td><code>/en/admin/content</code></td>
+</tr>
+<tr>
+<td>X9</td>
+<td>Chatbot analytics</td>
+<td><code>/admin/chatbot</code></td>
+<td><code>/en/admin/chatbot</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="x1-dashboard-metrics">X1 — Dashboard metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>BN</th>
+<th>EN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>occupancy_overall</code></td>
+<td>সার্বিক দখল</td>
+<td>Overall occupancy</td>
+</tr>
+<tr>
+<td><code>yield_ranking</code></td>
+<td>সম্পত্তি অনুযায়ী ইল্ড</td>
+<td>Yield by property</td>
+</tr>
+<tr>
+<td><code>renewal_rate</code></td>
+<td>নবায়ন হার</td>
+<td>Tenant renewal rate</td>
+</tr>
+<tr>
+<td><code>chatbot_top_questions</code></td>
+<td>বেশি জিজ্ঞাসিত প্রশ্ন</td>
+<td>Top chatbot questions</td>
+</tr>
+<tr>
+<td><code>community_index</code></td>
+<td>কমিউনিটি সক্রিয়তা</td>
+<td>Community activity index</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="i18n-key-file-shape">i18n key file shape</h2>
+<pre><code class="language-json">{
+  &quot;nav.find_place&quot;: { &quot;bn&quot;: &quot;ঘর খুঁজুন&quot;, &quot;en&quot;: &quot;Find a place&quot; },
+  &quot;nav.partner&quot;:    { &quot;bn&quot;: &quot;পার্টনার হোন&quot;, &quot;en&quot;: &quot;Become a partner&quot; },
+  &quot;booking.pay_now&quot;:{ &quot;bn&quot;: &quot;এখনই দিন&quot;, &quot;en&quot;: &quot;Pay now&quot; },
+  &quot;error.required&quot;: { &quot;bn&quot;: &quot;এই ঘরটি পূরণ করুন&quot;, &quot;en&quot;: &quot;This field is required&quot; }
+}
+</code></pre>
+<p>Content tables carry <code>*_bn</code> / <code>*_en</code> columns; UI strings never enter the database.</p>
+  </article>
+</main>
+</body>
+</html>

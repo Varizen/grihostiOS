@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrihostiOS Co-Living (গৃহস্থী) — Modern Utopian Living | grihosti.xyz</title>
+  <meta name="description" content="Modern utopian co-living initiative by GrihostiOS (grihosti.xyz). Zero-markup utilities, rooftop hydroponics, verified roommates, and cryptographically signed leases." />
+  <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-lockup" aria-label="GrihostiOS Co-Living Home">
+        <!-- Adaptive GrihostiOS Emblem (House + Sprout/Leaf + Pond/Fish) -->
+        <svg class="brand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="var(--bg-mint)" stroke="var(--logo-primary)" stroke-width="2.5" />
+          <!-- Sprout / Rice Leaf Arc -->
+          <path d="M18 22C21 13 31 9 41 12C35 16 30 20 27 25" stroke="var(--logo-leaf)" stroke-width="3" stroke-linecap="round" />
+          <path d="M23 15C26 11 32 9 37 10" stroke="var(--logo-accent)" stroke-width="2.2" stroke-linecap="round" />
+          <!-- House Roof & Walls -->
+          <path d="M16 33L32 20L48 33" stroke="var(--logo-primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 31V44H43V31" stroke="var(--logo-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="29" y="35" width="6" height="9" rx="1.5" fill="var(--logo-leaf)" />
+          <!-- Pond / Wave -->
+          <path d="M14 48C20 45 26 51 32 48C38 45 44 51 50 48" stroke="var(--logo-water)" stroke-width="2.8" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-name">grihosti<span>OS</span></span>
+          <span class="brand-tag" data-i18n="brandTag">Utopian Co-Living • grihosti.xyz</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#explore" data-i18n="navExplore">Explore Houses</a>
+        <a href="#match" data-i18n="navMatch">Roommate Match</a>
+        <a href="#commons" data-i18n="navCommons">Utopian Commons</a>
+        <a href="#transparency" data-i18n="navTransparency">Zero-Markup Charter</a>
+        <a href="#portal" data-i18n="navPortal">Resident OS</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Logo Color Customizer -->
+        <div class="logo-theme-bar" title="Customize Logo Palette">
+          <span>Logo</span>
+          <button class="swatch-btn active" data-palette="plum" style="background:#3B1E3F" aria-label="Plum & Green"></button>
+          <button class="swatch-btn" data-palette="forest" style="background:#15803D" aria-label="Botanical Forest"></button>
+          <button class="swatch-btn" data-palette="terracotta" style="background:#B45309" aria-label="Terracotta Sun"></button>
+          <button class="swatch-btn" data-palette="ocean" style="background:#0F766E" aria-label="Teal Sanctuary"></button>
+        </div>
+
+        <!-- Bilingual Toggle -->
+        <div class="lang-pill" role="group" aria-label="Language switch">
+          <button type="button" class="active" data-lang="en">EN</button>
+          <button type="button" data-lang="bn">বাংলা</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="themeToggle" class="btn-icon" aria-label="Toggle dark mode" title="Toggle Light/Dark">
+          <span id="themeIcon">☾</span>
+        </button>
+
+        <!-- Saved Shortlist -->
+        <button type="button" id="savedFilterBtn" class="btn-icon saved-badge" aria-label="Saved houses" title="View Saved Houses">
+          ♥ <span class="saved-count" id="savedCount">0</span>
+        </button>
+
+        <a href="#explore" class="btn btn-primary btn-sm" data-i18n="bookTourBtn">Inspect &amp; Book</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow" data-i18n="heroEyebrow">Regenerative Co-Living • Dhaka &amp; Beyond</span>
+            <h1 class="hero-title">
+              <span data-i18n="heroTitlePrefix">Live Together. Grow Together. </span>
+              <span class="accent" data-i18n="heroTitleAccent">Zero Hidden Markups.</span>
+            </h1>
+            <p class="hero-desc" data-i18n="heroDesc">
+              Inspired by the best of global co-living (iBilik+, Cohabs, Outsite, Habyt) and rooted in GrihostiOS Home + Land + Production. Move into sunlit, solar-backed sanctuaries with rooftop hydroponics, exact-tariff utilities, and cryptographically verified leases.
+            </p>
+            <div class="trust-strip">
+              <span class="trust-item"><span class="trust-dot"></span><span data-i18n="trust1">0% Broker Fee</span></span>
+              <span class="trust-item"><span class="trust-dot"></span><span data-i18n="trust2">Exact DPDC / WASA Tariffs</span></span>
+              <span class="trust-item"><span class="trust-dot"></span><span data-i18n="trust3">Rooftop Hydroponics &amp; Solar</span></span>
+              <span class="trust-item"><span class="trust-dot"></span><span data-i18n="trust4">24h Entry Notice Guarantee</span></span>
+              <span class="trust-item"><span class="trust-dot"></span><span data-i18n="trust5">SHA-256 Digital Lease</span></span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="../assets/rooms/hero-sanctuary.jpg" alt="GrihostiOS Sunlit Rooftop Co-Living Sanctuary" />
+            <div class="hero-floating-card">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--green-deep);">LIVE ECOSYSTEM • DHANMONDI &amp; UTTARA</div>
+                <div style="font-size:15px;font-weight:800;">142 kg/mo Rooftop Greens • 99.9% Solar Uptime</div>
+              </div>
+              <a href="#commons" class="btn btn-plum btn-sm">Explore</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- iBilik+ Inspired Instant Search Dock -->
+        <form class="search-dock" id="searchForm">
+          <div class="search-field">
+            <label for="searchHub" data-i18n="searchHubLabel">Neighborhood / Hub</label>
+            <select id="searchHub">
+              <option value="all">All Hubs (Dhaka &amp; Gazipur)</option>
+              <option value="Dhanmondi">Dhanmondi &amp; Lalmatia</option>
+              <option value="Banani-Gulshan">Banani, Gulshan &amp; Mohakhali</option>
+              <option value="Uttara">Uttara Eco-Village (MRT)</option>
+              <option value="Bashundhara">Bashundhara Scholar Commons</option>
+              <option value="Mirpur">Mirpur DOHS Botanical</option>
+              <option value="Gazipur Retreat">Gazipur Permaculture Retreat</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="searchType" data-i18n="searchTypeLabel">Living Format</label>
+            <select id="searchType">
+              <option value="all">Any Format (Pod, En-Suite, Studio)</option>
+              <option value="Shared">Shared Pod / Twin</option>
+              <option value="En-Suite">Private En-Suite Room</option>
+              <option value="Studio">Private Studio</option>
+              <option value="Family">Family &amp; Elder Wing</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="searchBudget" data-i18n="searchBudgetLabel">Max Monthly Budget</label>
+            <select id="searchBudget">
+              <option value="999999">Any Budget (৳7,800 – ৳32,000+)</option>
+              <option value="10000">Up to ৳10,000 / mo</option>
+              <option value="15000">Up to ৳15,000 / mo</option>
+              <option value="20000">Up to ৳20,000 / mo</option>
+              <option value="30000">Up to ৳30,000 / mo</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="searchBtn">Find My Sanctuary</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Explore Houses Section -->
+    <section id="explore" class="section">
+      <div class="container">
+        <span class="eyebrow" data-i18n="exploreEyebrow">Curated Co-Living Sanctuaries</span>
+        <h2 class="section-title" data-i18n="exploreTitle">Verified Houses Ready for Move-In</h2>
+        <p class="section-sub" data-i18n="exploreSub">
+          Every home includes 1Gbps dual-ISP fiber, weekly housekeeping, solar UPS backup, and fresh rooftop greens — with statutory deposit protection.
+        </p>
+
+        <div class="explore-toolbar">
+          <div class="chip-row" id="filterChips">
+            <button type="button" class="chip active" data-filter="all">All Houses</button>
+            <button type="button" class="chip" data-filter="zero-deposit">Zero-Deposit Eligible</button>
+            <button type="button" class="chip" data-filter="female">Female-Only Wing</button>
+            <button type="button" class="chip" data-filter="pet">Pet-Friendly</button>
+            <button type="button" class="chip" data-filter="farm">Rooftop Farm / Permaculture</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" id="mapToggleBtn" class="btn btn-outline btn-sm">
+              🗺️ <span data-i18n="toggleMap">Map View</span>
+            </button>
+            <select id="sortSelect" class="sort-select" aria-label="Sort houses">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="eco">Highest Eco-Score</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Interactive Map View -->
+        <div class="map-panel" id="mapPanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong>Dhaka &amp; Gazipur Co-Living Hubs (Click a pin to inspect)</strong>
+            <span style="font-size:12px;color:var(--ink-muted);" id="mapStatus">8 active sanctuaries</span>
+          </div>
+          <div class="dhaka-map-canvas" id="dhakaMap">
+            <div class="map-grid-lines"></div>
+            <div class="map-river"></div>
+            <!-- Pins injected by JS -->
+          </div>
+        </div>
+
+        <!-- Houses Grid -->
+        <div class="houses-grid" id="housesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Roommate Compatibility Matcher -->
+    <section id="match" class="section" style="background:var(--bg-elevated);">
+      <div class="container">
+        <span class="eyebrow" data-i18n="matchEyebrow">Community Harmony</span>
+        <h2 class="section-title" data-i18n="matchTitle">Find Your Ideal Housemates First</h2>
+        <p class="section-sub" data-i18n="matchSub">
+          Dial in your daily rhythm, work focus, and eco-habits. Our compatibility engine pairs you with verified residents and matching Grihosti Houses.
+        </p>
+
+        <div class="matcher-layout">
+          <div class="matcher-controls">
+            <div class="slider-row">
+              <div class="slider-head"><span>Sleep Rhythm</span><span id="valSleep">30%</span></div>
+              <input type="range" id="rangeSleep" min="0" max="100" value="30" />
+              <div class="slider-ends"><span>Early Bird (6 AM)</span><span>Night Owl (1 AM)</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Work Style</span><span id="valWork">35%</span></div>
+              <input type="range" id="rangeWork" min="0" max="100" value="35" />
+              <div class="slider-ends"><span>Remote Deep Focus</span><span>Campus / Office</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Social Energy</span><span id="valSocial">60%</span></div>
+              <input type="range" id="rangeSocial" min="0" max="100" value="60" />
+              <div class="slider-ends"><span>Quiet Sanctuary</span><span>Community Dinners</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Kitchen &amp; Food</span><span id="valFood">25%</span></div>
+              <input type="range" id="rangeFood" min="0" max="100" value="25" />
+              <div class="slider-ends"><span>Plant-Forward Co-Cook</span><span>Independent</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Eco &amp; Minimalism</span><span id="valTidy">25%</span></div>
+              <input type="range" id="rangeTidy" min="0" max="100" value="25" />
+              <div class="slider-ends"><span>Zero-Waste Zen</span><span>Relaxed</span></div>
+            </div>
+          </div>
+
+          <div class="matcher-results">
+            <h3 style="margin-top:0;margin-bottom:14px;">Top Compatible Housemates</h3>
+            <div id="mateList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utopian Commons & Community Events -->
+    <section id="commons" class="section">
+      <div class="container">
+        <span class="eyebrow" data-i18n="commonsEyebrow">Home + Land + Production</span>
+        <h2 class="section-title" data-i18n="commonsTitle">More Than a Room — A Living Ecosystem</h2>
+        <p class="section-sub" data-i18n="commonsSub">
+          Every Grihosti sanctuary blends urban comfort with micro-agriculture, clean energy, and shared creative commons.
+        </p>
+
+        <div class="commons-tabs" id="commonsTabs">
+          <button type="button" class="chip active" data-pillar="hydroponics">🌱 Rooftop Hydroponics &amp; Aquaponics</button>
+          <button type="button" class="chip" data-pillar="solar">☀️ Solar Micro-Grid &amp; Rainwater</button>
+          <button type="button" class="chip" data-pillar="coworking">💻 1Gbps Coworking &amp; Kitchen</button>
+        </div>
+
+        <div class="commons-panel" id="commonsPanel"></div>
+
+        <h3 style="margin-top:42px;margin-bottom:6px;">Upcoming Community Gatherings</h3>
+        <p style="margin:0;color:var(--ink-muted);font-size:14px;">Open to all Grihosti residents &amp; visiting guests.</p>
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Zero-Markup Charter & BD Law Safeguards -->
+    <section id="transparency" class="section" style="background:var(--bg-elevated);">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+          <div>
+            <span class="eyebrow" data-i18n="transparencyEyebrow">Airtight Resident Protection</span>
+            <h2 class="section-title" data-i18n="transparencyTitle">The Zero-Markup Utopian Charter</h2>
+            <p class="section-sub" data-i18n="transparencySub">
+              Built on Bangladesh's Premise Rent Control Act 1991 &amp; ICT Act 2006. No arbitrary utility markups, no illegal lockouts, and 14-day escrow deposit refunds.
+            </p>
+          </div>
+          <a href="../lcgc/index.html" class="btn btn-plum" target="_blank" rel="noopener">
+            Read Full Legal &amp; Compliance Portal ↗
+          </a>
+        </div>
+
+        <div class="transparency-grid" id="safeguardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Resident OS Interactive Preview -->
+    <section id="portal" class="section">
+      <div class="container">
+        <span class="eyebrow" data-i18n="portalEyebrow">Interactive Preview</span>
+        <h2 class="section-title" data-i18n="portalTitle">GrihostiOS Resident Operating System</h2>
+        <p class="section-sub" data-i18n="portalSub">
+          Test the live resident experience: smart-lock digital keys, bKash/Nagad rent payment, immutable SHA-256 receipts, and harvest credits.
+        </p>
+
+        <div class="portal-shell">
+          <div class="portal-nav" id="portalNav">
+            <button type="button" class="portal-nav-btn active" data-tab="key">🔑 Digital Key &amp; Wi-Fi</button>
+            <button type="button" class="portal-nav-btn" data-tab="pay">💳 Rent &amp; SHA-256 Receipt</button>
+            <button type="button" class="portal-nav-btn" data-tab="notice">🛡️ 24h Notice &amp; Care</button>
+            <button type="button" class="portal-nav-btn" data-tab="harvest">🥬 Harvest Credits</button>
+          </div>
+          <div class="portal-body" id="portalBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landlord / Building Partner Estimator -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="landlord-banner">
+          <div>
+            <span class="eyebrow" style="background:rgba(34,197,94,0.2);color:#86EFAC;" data-i18n="landlordEyebrow">For Property &amp; Land Partners</span>
+            <h2 class="section-title" style="color:#fff;" data-i18n="landlordTitle">Transform Your Building into a Utopian Co-Living Hub</h2>
+            <p style="color:#E5E7EB;margin:0 0 20px;" data-i18n="landlordSub">
+              Earn predictable, higher net yields with zero tenant-management headaches. We handle design fit-out, rooftop farming, digital leases, and automated rent collection.
+            </p>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <img src="../assets/brand/logo-master.png" alt="GrihostiOS Master Seal" style="height:44px;background:#fff;padding:4px 10px;border-radius:10px;" />
+              <a href="../brandcenter/brand.html" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);background:transparent;">Brand System ↗</a>
+            </div>
+          </div>
+
+          <div class="landlord-calc">
+            <h3 style="margin-top:0;margin-bottom:14px;">Partner Net-Yield Estimator</h3>
+            <label for="partnerHub">Property Location</label>
+            <select id="partnerHub">
+              <option value="16500">Dhanmondi / Lalmatia</option>
+              <option value="19500">Banani / Gulshan</option>
+              <option value="11000">Uttara / Mirpur</option>
+              <option value="10500">Gazipur / Peri-Urban Land</option>
+            </select>
+            <label for="partnerRooms">Available Rooms / Pods: <strong id="partnerRoomsVal">12</strong></label>
+            <input type="range" id="partnerRooms" min="4" max="40" value="12" />
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,0.18);">
+              <span>Projected Monthly Gross</span>
+              <strong style="font-size:24px;color:#4ADE80;" id="partnerYieldOut">৳1,98,000 / mo</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size:18px;">grihosti<span style="color:var(--green);">OS</span> Co-Living</strong>
+          <p style="font-size:13px;color:var(--ink-muted);margin:10px 0 0;">
+            Home • Land • Production. A modern utopian co-living initiative under grihosti.xyz &amp; STFL VI.
+          </p>
+        </div>
+        <div>
+          <h4>Sanctuaries</h4>
+          <ul>
+            <li><a href="#explore">Dhanmondi &amp; Lalmatia</a></li>
+            <li><a href="#explore">Banani &amp; Gulshan</a></li>
+            <li><a href="#explore">Uttara Eco-Village</a></li>
+            <li><a href="#explore">Gazipur Permaculture</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="#match">Roommate Matcher</a></li>
+            <li><a href="#commons">Rooftop Hydroponics</a></li>
+            <li><a href="#portal">Resident OS Portal</a></li>
+            <li><a href="../brandcenter/brand.html">Brand Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Governance &amp; Law</h4>
+          <ul>
+            <li><a href="../lcgc/index.html">Legal &amp; Compliance Portal</a></li>
+            <li><a href="#transparency">Zero-Markup Utility Charter</a></li>
+            <li><a href="#transparency">14-Day Escrow Refund Policy</a></li>
+            <li><a href="#transparency">24h Notice Guarantee</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GrihostiOS (গৃহস্থী ওএস) • grihosti.xyz</span>
+        <span>Built for Bangladesh • 100% Statutory Compliant (Premise Rent Control Act 1991 &amp; ICT Act 2006)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Room Inspector & Instant Booking Modal -->
+  <div class="modal-backdrop" id="houseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="btn-icon modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

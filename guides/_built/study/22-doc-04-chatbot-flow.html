@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>④ Chatbot — Conversation Flow &amp; Bengali Q&amp;A — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>④ Chatbot — Conversation Flow &amp; Bengali Q&amp;A</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/22_DOC_04_CHATBOT_FLOW.md</p>
+  <article class="g-doc">
+<h1 id="4-chatbot-conversation-flow-bengali-qa">④ Chatbot — Conversation Flow &amp; Bengali Q&amp;A</h1>
+<p><strong>Free tier, no LLM.</strong> A rule engine + keyword matching handles the traffic
+funnel. Complex queries escalate to a human or a form. Target: <strong>&gt;90% of
+questions answered at zero token cost.</strong></p>
+<hr>
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-mermaid">graph TD
+  A[User message] --&gt; B{Language detect}
+  B --&gt;|Bengali script| BN[BN intent match]
+  B --&gt;|Latin script| EN[EN intent match]
+  BN --&gt; C{Intent found?}
+  EN --&gt; C
+  C --&gt;|yes| D[Slot fill from listing DB]
+  C --&gt;|no| E{Fuzzy match &gt; 0.6?}
+  E --&gt;|yes| D
+  E --&gt;|no| F[Fallback: escalate]
+  D --&gt; G[Template render]
+  G --&gt; H[Reply + quick-reply chips]
+  F --&gt; I[Human handoff / contact form]
+</code></pre>
+<p><strong>Tiers</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Handles</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Exact + fuzzy FAQ match (~60 entries)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Intent router (~40 intents, keyword + regex)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Slot templates — reads listing DB, fills numbers</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Human escalation / form</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>No LLM at launch. Tier 3 is a form, not a model.</p>
+<hr>
+<h2 id="intent-map">Intent map</h2>
+<table>
+<thead>
+<tr>
+<th>Intent</th>
+<th>Trigger keywords (BN)</th>
+<th>Trigger keywords (EN)</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>greet</code></td>
+<td>হ্যালো, আসসালামু, হাই</td>
+<td>hi, hello</td>
+<td>Greeting + 4 chips</td>
+</tr>
+<tr>
+<td><code>find_place</code></td>
+<td>ঘর, রুম, থাকব, ভাড়া</td>
+<td>room, place, rent</td>
+<td>Ask budget → zone → results</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>কত, ভাড়া কত, খরচ</td>
+<td>price, cost, how much</td>
+<td>Explain rent + deposit + fee</td>
+</tr>
+<tr>
+<td><code>deposit</code></td>
+<td>জামানত, অগ্রিম, ডিপোজিট</td>
+<td>deposit, advance</td>
+<td>Explain deposit policy</td>
+</tr>
+<tr>
+<td><code>fees</code></td>
+<td>সার্ভিস চার্জ, ফি, কমিশন</td>
+<td>fee, commission</td>
+<td>Explain platform fee</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>কোথায়, এলাকা, মিরপুর</td>
+<td>where, area, location</td>
+<td>Ask zone</td>
+</tr>
+<tr>
+<td><code>amenities</code></td>
+<td>এসি, ওয়াইফাই, রান্না</td>
+<td>ac, wifi, cooking</td>
+<td>Filter by amenity</td>
+</tr>
+<tr>
+<td><code>gender</code></td>
+<td>ছেলে, মেয়ে, পরিবার</td>
+<td>male, female, family</td>
+<td>Explain gender preference</td>
+</tr>
+<tr>
+<td><code>condition</code></td>
+<td>সমস্যা, পানি, বিদ্যুৎ</td>
+<td>problem, water, power</td>
+<td>Explain honest notes</td>
+</tr>
+<tr>
+<td><code>lease_term</code></td>
+<td>কত মাস, চুক্তি</td>
+<td>how long, contract</td>
+<td>Explain 1/3/6/12</td>
+</tr>
+<tr>
+<td><code>payment</code></td>
+<td>বিকাশ, নগদ, কার্ড</td>
+<td>bkash, nagad, card</td>
+<td>List payment methods</td>
+</tr>
+<tr>
+<td><code>partner</code></td>
+<td>পার্টনার, বাড়িওয়ালা</td>
+<td>partner, landlord</td>
+<td>Route to /partner</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>সার্ভিস, মিস্ত্রি, ক্লিনিং</td>
+<td>service, repair, cleaning</td>
+<td>Route to provider intake</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>ইভেন্ট, আড্ডা, কর্মশালা</td>
+<td>event, workshop</td>
+<td>Show upcoming events</td>
+</tr>
+<tr>
+<td><code>human</code></td>
+<td>মানুষ, কথা বলতে</td>
+<td>human, agent, talk</td>
+<td>Escalate</td>
+</tr>
+<tr>
+<td><code>fallback</code></td>
+<td>—</td>
+<td>—</td>
+<td>Contact form</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="conversation-flow-find_place">Conversation flow — <code>find_place</code></h2>
+<pre><code>Bot:  আসসালামু আলাইকুম! ঘর খুঁজতে সাহায্য করতে পারি।
+      [ঘর খুঁজছি] [ভাড়া কত] [পার্টনার হোন] [কথা বলুন]
+
+User: ঘর খুঁজছি
+Bot:  কোন এলাকায় থাকতে চান?
+      [মিরপুর] [উত্তরা] [মোহাম্মদপুর] [অন্য এলাকা]
+
+User: মিরপুর
+Bot:  মাসিক বাজেট কত?
+      [১০ হাজারের নিচে] [১০–১৫ হাজার] [১৫–২০ হাজার] [২০ হাজারের বেশি]
+
+User: ১০–১৫ হাজার
+Bot:  মিরপুরে ১০–১৫ হাজারে ৪টি রুম পেয়েছি।
+      • স্টিএফএল হাউস — সিঙ্গেল, এসি, ৳১২,৫০০
+      • গ্রিন ভিউ — ডাবল, ৳১৩,০০০
+      [সব দেখুন] [একটা সম্পর্কে জানুন]
+</code></pre>
+<hr>
+<h2 id="10-bengali-qa-pairs">10 Bengali Q&amp;A pairs</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>প্রশ্ন (BN)</th>
+<th>উত্তর (BN)</th>
+<th>EN gloss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ভাড়া কত?</td>
+<td>মাসিক ভাড়া রুম অনুযায়ী ৬,৫০০ থেকে ১৫,০০০ টাকা। প্রতিটি লিস্টিংয়ে ভাড়া, জামানত আর সার্ভিস চার্জ আলাদা করে লেখা থাকে।</td>
+<td>Rent ranges 6,500–15,000/month; rent, deposit and service fee are always shown separately.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>জামানত কত লাগবে?</td>
+<td>সাধারণত এক মাসের ভাড়া। কিছু বাড়িওয়ালা জামানত ছাড়াও দেন — লিস্টিংয়ে "জামানত নেই" লেখা থাকলে বুঝবেন।</td>
+<td>Usually one month's rent. Some landlords offer zero-deposit — look for the "no deposit" badge.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>সার্ভিস চার্জ কী?</td>
+<td>প্ল্যাটফর্ম চালানোর জন্য মাসিক ভাড়ার ১২%। এতে চুক্তি, রসিদ, সাপোর্ট আর পেমেন্ট সব ধরা আছে।</td>
+<td>12% of monthly rent, covering contracts, receipts, support and payments.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>বিকাশে টাকা দিতে পারব?</td>
+<td>হ্যাঁ। বিকাশ, নগদ আর যেকোনো কার্ড দিয়ে পেমেন্ট করতে পারবেন।</td>
+<td>Yes — bKash, Nagad, or any card.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>পানির চাপ কম কেন?</td>
+<td>কিছু ইউনিটে পানির চাপ কম ছিল। আমরা বুস্টার পাম্প বসিয়েছি — কাজ শেষ হওয়ার তারিখ লিস্টিংয়ে লেখা আছে।</td>
+<td>Some units had low pressure; booster pumps installed, completion date shown on the listing.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>বিদ্যুৎ বিল কীভাবে ভাগ হয়?</td>
+<td>স্মার্ট মিটার থাকলে যার যত ব্যবহার তার বিল। না থাকলে শেয়ার অনুযায়ী ভাগ হয় — লিস্টিংয়ে কোনটা তা লেখা থাকে।</td>
+<td>Smart meters bill actual usage; otherwise split by share — stated on the listing.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ছেলেরা থাকতে পারবে?</td>
+<td>প্রতিটি রুমে "পছন্দের লিঙ্গ" লেখা থাকে — ছেলে, মেয়ে বা যে কেউ। ফিল্টার দিয়ে দেখতে পারবেন।</td>
+<td>Each room states preferred gender — male, female or any. Filter to see.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>কত মাসের চুক্তি?</td>
+<td>১, ৩, ৬ বা ১২ মাস। কম সময়ের চুক্তিতে মাসিক ভাড়া কিছুটা বেশি হতে পারে।</td>
+<td>1, 3, 6 or 12 months; shorter terms may cost slightly more.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>বাড়িওয়ালা হতে চাই</td>
+<td>দারুণ! "পার্টনার হোন" থেকে বাড়িওয়ালা ফর্মটি পূরণ করুন। আমরা ২ কর্মদিবসে যোগাযোগ করব।</td>
+<td>Great — fill the landlord form under "Become a partner"; we reply within 2 working days.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>মিস্ত্রি দরকার</td>
+<td>অ্যাপ থেকে সার্ভিস বুক করতে পারবেন — পরিষ্কার, মেরামত, ইন্টারনেট, শিফটিং। লগইন করে "সার্ভিস" দেখুন।</td>
+<td>Book in-app: cleaning, repairs, internet, moving. Log in and open Services.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="fallback-escalation">Fallback &amp; escalation</h2>
+<pre><code>Bot:  এই প্রশ্নটার উত্তর আমার কাছে নেই। দুটি উপায় আছে —
+      [ফর্মে লিখুন] [মানুষের সাথে কথা বলুন]
+</code></pre>
+<ul>
+<li><strong>Form</strong> — name, phone, question. Creates a <code>support_tickets</code> row.</li>
+<li><strong>Human</strong> — routes to WhatsApp Business during 10:00–19:00, else queues.</li>
+<li>Every fallback is logged with the raw text so the FAQ can be extended weekly.</li>
+</ul>
+<hr>
+<h2 id="analytics-feeds-admin-x9">Analytics (feeds admin X9)</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top 20 unmatched queries</td>
+<td>Weekly FAQ expansion backlog</td>
+</tr>
+<tr>
+<td>Intent distribution</td>
+<td>Tells you what the market actually asks</td>
+</tr>
+<tr>
+<td>Drop-off point per flow</td>
+<td>Where the funnel leaks</td>
+</tr>
+<tr>
+<td>Escalation rate</td>
+<td>Target &lt; 10%</td>
+</tr>
+<tr>
+<td>Language split</td>
+<td>Validates Bengali-first assumption</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="implementation-notes">Implementation notes</h2>
+<ul>
+<li><strong>Language detect by Unicode range</strong> — Bengali block <code>U+0980–U+09FF</code>. No model.</li>
+<li><strong>Fuzzy match</strong> — trigram similarity ≥ 0.6 against the FAQ corpus.</li>
+<li><strong>Slot filling</strong> — budget and zone are stored in session, so a follow-up
+  "মিরপুরে কত?" reuses the zone without asking again.</li>
+<li><strong>No login required.</strong> Session keyed by cookie; history kept 30 days.</li>
+<li><strong>Rate limit</strong> — 30 messages/hour per session to stop scraping.</li>
+<li><strong>Every reply is a template.</strong> No generative text, so no hallucinated prices.
+  Prices always come from the listing DB, never from the bot's own words.</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

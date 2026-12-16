@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>grihostiOS Brand System — Core Guide — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>grihostiOS Brand System — Core Guide</h1>
+    <span class="g-coll-tag">Brand System</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: brand-system/BRAND.md</p>
+  <article class="g-doc">
+<h1 id="grihostios-brand-system-core-guide">grihostiOS Brand System — Core Guide</h1>
+<p><strong>Version</strong> v3.2.0 · <strong>Effective</strong> 2026-12-06 · <strong>Palette</strong> Plum, Green &amp; Amber
+<strong>Owner</strong> SohaelTasneem Foundation / grihostiOS · <strong>Domain</strong> grihosti.xyz</p>
+<hr>
+<h2 id="0a-name-and-tagline-canonical">0a. Name and tagline — canonical</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Canonical form</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brand name</td>
+<td><strong>grihostiOS</strong></td>
+<td>Lowercase <code>g</code>, capital <code>OS</code>. Never <code>GrihostiOS</code>.</td>
+</tr>
+<tr>
+<td>Entity name</td>
+<td><strong>grihostiOS Operating System</strong></td>
+<td>Used where the legal/entity name is needed</td>
+</tr>
+<tr>
+<td>Bangla name</td>
+<td><strong>গৃহস্থী</strong></td>
+<td>Never translated further</td>
+</tr>
+<tr>
+<td>Tagline (Bangla)</td>
+<td><strong>সহজে, এক সাথে</strong></td>
+<td>The only approved Bangla tagline</td>
+</tr>
+<tr>
+<td>Tagline (English)</td>
+<td><strong>Modern Co-Living</strong></td>
+<td>Secondary, sits after the Bangla line</td>
+</tr>
+<tr>
+<td>Full lockup line</td>
+<td><strong>সহজে, এক সাথে · Modern Co-Living</strong></td>
+<td>Bangla first, English after a middot</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Retired:</strong> <code>সহজে থাকার ঠিকানা</code> — do not use. Replaced by <code>সহজে, এক সাথে</code>.</p>
+<hr>
+<h2 id="0b-standard-document-footer-line">0b. Standard document footer line</h2>
+<p>Every grihostiOS-issued document (letters, notices, receipts, statements) carries
+this line in the footer, right-aligned:</p>
+<blockquote>
+<p><strong>এই পত্রটি ইলেক্ট্রনিক্যালি সাইনড বা কম্পিউটার-স্বাক্ষরিত ও সম্পূর্ণ বৈধ।</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Placement</td>
+<td>Footer, right block</td>
+</tr>
+<tr>
+<td>Font</td>
+<td><code>--font-bn</code> (Hind Siliguri), 10px</td>
+</tr>
+<tr>
+<td>Colour</td>
+<td><code>rgba(255,255,255,.92)</code> on the plum footer band</td>
+</tr>
+<tr>
+<td>Retired</td>
+<td><code>এই পত্রটি কম্পিউটার জেনারেটেড; স্বাক্ষর ছাড়াও বৈধ।</code> — do not use</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="0-how-to-use-this-package">0. How to use this package</h2>
+<pre><code>grihostios-brand-system/
+├── BRAND.md                    ← you are here; the complete written system
+├── README.md                   ← quick start
+├── tokens/
+│   ├── tokens.css              ← THE source of truth. Link this. Never hard-code.
+│   └── tokens.json             ← same values for Figma / build pipelines
+├── css/
+│   └── components.css          ← hand-built component layer
+├── docs/
+│   ├── 01-palette.md           ← colour, roles, forbidden uses
+│   ├── 02-typography.md        ← Latin + Bangla rules, scale, floors
+│   ├── 03-contrast-matrix.md   ← every pairing, computed, with pass/fail
+│   ├── 04-logo-usage.md        ← lockups, clear space, minimums, misuse
+│   ├── 05-bilingual.md         ← Bangla-first policy + copy patterns
+│   └── 06-accessibility.md     ← WCAG targets, focus, motion, test checklist
+├── examples/
+│   ├── brand-book.html         ← the whole system, rendered and browsable
+│   └── components.html         ← every component in every state
+├── assets/logo/                ← 7 normalised exports + @1x/2x rasters
+└── audit/
+    └── state-of-three-palettes.md  ← what the old files actually said
+</code></pre>
+<p>Link order in a page:</p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;css/components.css&quot;&gt;
+</code></pre>
+<h3 id="the-one-rule-that-prevents-most-drift">The one rule that prevents most drift</h3>
+<blockquote>
+<p><strong>No hex value appears in a page.</strong> Every colour, radius, shadow and size comes
+from <code>tokens/tokens.css</code>. If a value you need is missing, add it to the token
+file first, then use it. This is §08's own Procedure, restated.</p>
+</blockquote>
+<hr>
+<h2 id="1-palette-three-colours-three-jobs">1. Palette — three colours, three jobs</h2>
+<p>The system is <strong>plum canvas, green action, amber harvest</strong>. Nothing else.</p>
+<table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Hex</th>
+<th>Job</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plum</strong></td>
+<td><code>#3B1E3F</code></td>
+<td>The brand canvas</td>
+<td>Large surfaces, headers, brand bands. Not for text.</td>
+</tr>
+<tr>
+<td><strong>Green deep</strong></td>
+<td><code>#00753A</code></td>
+<td>The action</td>
+<td>Text, links, primary button fill, "OS" accent.</td>
+</tr>
+<tr>
+<td><strong>Amber</strong></td>
+<td><code>#F59E0B</code></td>
+<td>The harvest</td>
+<td>Yield, value, badges, the wheat motif. Never text on light.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plum is the canvas, not the accent.</strong> The live site's topbar, footer bands,
+partner banner and hero accents all belong to plum. Green is what a user <em>does</em>;
+amber is what they <em>gain</em>.</p>
+<p>Full detail, tints, dark-mode values and forbidden combinations: <code>docs/01-palette.md</code>.</p>
+<h3 id="two-rules-that-carry-the-most-weight">Two rules that carry the most weight</h3>
+<ol>
+<li><strong><code>#00A651</code> never sets text.</strong> It measures 3.06:1 on canvas — passes large-text
+   AA, fails body AA. Use <code>--green-deep</code> for anything a person reads.</li>
+<li><strong><code>#F59E0B</code> never sets text on a light surface.</strong> It measures 2.05:1. Use
+   <code>--amber-deep</code> (<code>#B45309</code>, 4.80:1) for amber words.</li>
+</ol>
+<hr>
+<h2 id="2-typography">2. Typography</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Family</th>
+<th>Weights</th>
+<th>Fixed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin</td>
+<td><strong>Inter</strong></td>
+<td>400 / 500 / 600 / 700 / 800</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Bangla</td>
+<td><strong>Hind Siliguri</strong></td>
+<td>400 / 500 / 600 / 700</td>
+<td><strong>Yes — never substitute</strong></td>
+</tr>
+<tr>
+<td>Mono</td>
+<td>system ui-monospace</td>
+<td>—</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Bangla type is locked. Do not explore alternatives, do not fall back to a system
+Bengali face while a Latin face is being trialled, and do not apply Latin
+tracking to Bangla. See <code>docs/02-typography.md</code>.</p>
+<p><strong>Bangla floors:</strong> 12px on screen, 9pt in print. Below that, Hind Siliguri loses
+conjunct clarity in clusters like ক্ষ, জ্ঞ, ন্ত.</p>
+<hr>
+<h2 id="3-elevation-hairline-first">3. Elevation — hairline first</h2>
+<p>Separate with a 1px <code>--rule</code> line, not a shadow. Shadows exist only for genuinely
+floating surfaces, and blur never exceeds 28px. The previous system's 80px glow
+shadows are retired.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Use</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>Default. Use a hairline.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--shadow-card</code></td>
+<td>Cards on canvas</td>
+<td>0 1px 2px + 0 1px 1px</td>
+</tr>
+<tr>
+<td><code>--shadow-lift</code></td>
+<td>Popovers, hover lift</td>
+<td>0 4px 10px</td>
+</tr>
+<tr>
+<td><code>--shadow-modal</code></td>
+<td>Modals, toasts</td>
+<td>0 12px 28px — ceiling</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-radius-five-values">4. Radius — five values</h2>
+<p><code>3px</code> badges · <code>6px</code> inputs and buttons · <code>10px</code> cards · <code>16px</code> heroes and modals ·
+<code>999px</code> <strong>pill, reserved for the primary CTA and filter chips only</strong>.</p>
+<p>No other radius may appear. The retired 20–26px range is gone.</p>
+<hr>
+<h2 id="5-logo">5. Logo</h2>
+<p>The approved identity is the <strong>wheat-stalk, house, field and fish</strong> emblem with the
+<code>grihostiOS</code> wordmark. Seven exports live in <code>assets/logo/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light surfaces</td>
+<td><code>gh-lockup-color.png</code></td>
+</tr>
+<tr>
+<td>Plum or dark surfaces</td>
+<td><code>gh-lockup-mono-white.png</code></td>
+</tr>
+<tr>
+<td>Plum band (pre-composited)</td>
+<td><code>gh-lockup-on-plum.png</code></td>
+</tr>
+<tr>
+<td>App icon, favicon, avatar</td>
+<td><code>gh-emblem-color.png</code></td>
+</tr>
+<tr>
+<td>Single-colour on dark</td>
+<td><code>gh-emblem-mono-white.png</code></td>
+</tr>
+<tr>
+<td>Single-colour on light</td>
+<td><code>gh-emblem-mono-black.png</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never</strong> set the brand as a letter in a coloured box, recolor the emblem outside
+the four token bindings, or place a lockup on busy photography without a scrim.</p>
+<p>Clear space, minimum sizes and misuse list: <code>docs/04-logo-usage.md</code>.</p>
+<hr>
+<h2 id="6-bangla-first-english-alongside">6. Bangla first, English alongside</h2>
+<p>Bangla is the primary line on every Bangladesh-facing surface. English is a
+switch, not the default. Every Bangla run carries <code>lang="bn"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Bangla</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hero headline</td>
+<td>Required — the display line</td>
+<td>Secondary</td>
+</tr>
+<tr>
+<td>Section headings</td>
+<td>Required</td>
+<td>Required, beneath</td>
+</tr>
+<tr>
+<td>Buttons and CTAs</td>
+<td>Required</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>Legal and terms</td>
+<td>Required — Bangla governs</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Code and technical labels</td>
+<td>—</td>
+<td>Required, Latin only</td>
+</tr>
+</tbody>
+</table>
+<p>Copy patterns, tone rules and the switch implementation: <code>docs/05-bilingual.md</code>.</p>
+<hr>
+<h2 id="7-do-dont">7. Do / Don't</h2>
+<h3 id="do">Do</h3>
+<ul>
+<li>Use <code>--green-deep</code> for any green text.</li>
+<li>Keep radii to <code>3 / 6 / 10 / 16 / pill</code>.</li>
+<li>Separate with a hairline rule before reaching for a shadow.</li>
+<li>Ship Bangla first on every Bangladesh-facing surface.</li>
+<li>Add <code>lang="bn"</code> to every Bangla run.</li>
+<li>Test every pairing against <code>docs/03-contrast-matrix.md</code>.</li>
+<li>Use the real logo export, never a letterform.</li>
+<li>Reach for amber when the subject is yield, value or harvest.</li>
+</ul>
+<h3 id="dont">Don't</h3>
+<ul>
+<li><strong>Use <code>#00A651</code> or <code>#22C55E</code> for small text.</strong></li>
+<li><strong>Use <code>#F59E0B</code> for text on a light surface.</strong></li>
+<li>Introduce a <strong>fourth</strong> hue. (Plum, green and amber are the three.)</li>
+<li>Use shadow blur above 28px.</li>
+<li>Leave a section untranslated.</li>
+<li>Letter-space or uppercase Bangla.</li>
+<li>Render Bangla below 12px.</li>
+<li>Place the logo on busy photography without a scrim.</li>
+<li>Default to a dark canvas.</li>
+<li>Change the logo's colours from a visitor-facing control.</li>
+</ul>
+<blockquote>
+<p><strong>Correction to <code>brand.html</code> §07.</strong> The shipped Don't list bans amber by name and
+bans "a second accent hue" outright. Both bullets were written for the v3.0
+<em>Sharper</em> ruleset and contradict that same file's v3.1 statement that amber is
+the official third colour. <strong>The corrected list is above.</strong> Replace §07 on the
+live brand page with this one.</p>
+</blockquote>
+<hr>
+<h2 id="8-language-guard-config-change-required">8. Language guard — config change required</h2>
+<p>The live site tags every translatable node with <code>data-i18n</code> keys, and the switcher
+loads both EN and বাংলা. Verified finding: the hero heading is split into
+<code>heroTitlePrefix</code> + <code>heroTitleAccent</code>, so the string a visitor changes may not
+contain the words being swapped.</p>
+<p>Ensure the i18n dictionary's <code>heroTitleAccent</code> renders <strong>inside</strong> the H1's accent
+span, and that no Bangla string sits in a node the Bangla guard cannot reach.</p>
+<hr>
+<h2 id="9-change-control">9. Change control</h2>
+<p>Any change to <strong>palette, typography, logo, language policy or elevation</strong> requires
+a new dated row in the revision record below, plus a matching entry in this file.
+Token values live only in <code>tokens/tokens.css</code>.</p>
+<h3 id="revision-record">Revision record</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>v3.1.0</strong></td>
+<td>2026-12-05</td>
+<td>Brand system packaged. Palette restated as <strong>Plum, Green &amp; Amber</strong>. §07 corrected. Contrast values recomputed. Logo exports normalised with clear space.</td>
+<td><strong>Current</strong></td>
+</tr>
+<tr>
+<td>v3.1</td>
+<td>2026-12-04</td>
+<td>Amber <code>#F59E0B</code> added as third colour; amber-deep for text. Tokens v1.1.0.</td>
+<td>Merged into v3.1.0</td>
+</tr>
+<tr>
+<td>v3.0</td>
+<td>2026-11-06</td>
+<td>"Sharper" — single-accent palette, light-first, hairline elevation.</td>
+<td>Proposed — never adopted</td>
+</tr>
+<tr>
+<td>v2.0</td>
+<td>2026-10-31</td>
+<td>"Plum &amp; Green" — four hues, dark plum default.</td>
+<td>Extended by v3.1</td>
+</tr>
+<tr>
+<td>v1.x</td>
+<td>—</td>
+<td>Teal-forward kit <code>#0F7A5A</code>.</td>
+<td>Superseded</td>
+</tr>
+<tr>
+<td>alt</td>
+<td>—</td>
+<td>Purple <code>#6A2D8F</code> infographic variant.</td>
+<td>Void — never official</td>
+</tr>
+</tbody>
+</table>
+<h3 id="unrecorded-palettes-found-in-the-live-site-decide">Unrecorded palettes found in the live site — decide</h3>
+<p>The shipped topbar offers visitors four logo palettes. Only one has a revision
+entry.</p>
+<table>
+<thead>
+<tr>
+<th>Switcher option</th>
+<th>Hex</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plum (active)</td>
+<td><code>#3B1E3F</code></td>
+<td>✅ v2.0</td>
+</tr>
+<tr>
+<td>forest</td>
+<td><code>#15803D</code></td>
+<td>❌ not recorded</td>
+</tr>
+<tr>
+<td>terracotta</td>
+<td><code>#B45309</code></td>
+<td>❌ not recorded</td>
+</tr>
+<tr>
+<td>ocean</td>
+<td><code>#0F766E</code></td>
+<td>❌ not recorded (teal ancestor retired)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>This is the one open decision that blocks the system being true.</strong> Either remove
+the switcher and ship plum only, or add the three as approved sub-brand palettes
+with their own token sets. Reviewed in <code>audit/state-of-three-palettes.md</code>.</p>
+  </article>
+</main>
+</body>
+</html>

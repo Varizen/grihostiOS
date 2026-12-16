@@ -1,0 +1,65 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build deploy bundle
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist
+
+          # The repository tree IS the publishable payload. Copy everything
+          # except VCS metadata, CI config, and any non-publishable folders.
+          # Nested paths (css/, js/, assets/rooms/, guides/_built/, ...) must be
+          # preserved, so this is a recursive copy rather than a flat one.
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='dist/' \
+            --exclude='_tools/' \
+            --exclude='_archive/' \
+            --exclude='_private/' \
+            --exclude='_deploy/' \
+            --exclude='node_modules/' \
+            --exclude='.wrangler/' \
+            --exclude='desktop.ini' \
+            --exclude='Thumbs.db' \
+            --exclude='.DS_Store' \
+            --exclude='*.md' \
+            ./ dist/
+
+          # Guard: nothing from the excluded folders may reach the edge.
+          for bad in _tools _archive _private _deploy; do
+            if [ -e "dist/$bad" ]; then
+              echo "REFUSING: $bad leaked into the deploy bundle" >&2
+              exit 1
+            fi
+          done
+
+          echo "Bundle contents:"
+          find dist -type f | sort
+          echo "Total files: $(find dist -type f | wc -l)"
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.156.2"
+          command: pages deploy dist --project-name=grihosti-xyz --branch=main

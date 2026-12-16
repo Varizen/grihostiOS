@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>GrihostiOS Archive Manifest — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>GrihostiOS Archive Manifest</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/31_ARCHIVE_MANIFEST.md</p>
+  <article class="g-doc">
+<h1 id="grihostios-archive-manifest">GrihostiOS Archive Manifest</h1>
+<p>Archived: 2026-10-29
+Source root: <code>D:\biz.varizen.co\vstfl</code>
+Archive root: <code>D:\biz.varizen.co\arch\grihostios</code></p>
+<p>All paths below are preserved relative to <code>vstfl\</code> so the tree can be restored by
+copying <code>arch\grihostios\*</code> back over <code>vstfl\</code>.</p>
+<h2 id="moved-artifacts-20">Moved artifacts (20)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Original path (under <code>vstfl\</code>)</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>grihostios\</code></td>
+<td>empty placeholder folder</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>projects\grihostios\</code></td>
+<td>project workspace (docs only)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>apk\api\src\grihosti\</code></td>
+<td>engine, templates, types</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>apk\api\src\routes\grihosti.ts</code></td>
+<td>API routes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>apk\api\test\grihosti.test.ts</code></td>
+<td>tests</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>apk\api\migrations\0003_grihostios.sql</code></td>
+<td>migration</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>apk\api\migrations\0003_grihostios.down.sql</code></td>
+<td>rollback</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>main\api\src\grihosti\</code></td>
+<td>engine, templates, types</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>main\api\src\routes\grihosti.ts</code></td>
+<td>API routes</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>main\api\test\grihosti.test.ts</code></td>
+<td>tests</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>main\api\migrations\0003_grihostios.sql</code></td>
+<td>migration</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>main\api\migrations\0003_grihostios.down.sql</code></td>
+<td>rollback</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>stflbd.org\src\app\initiatives\grihostios\</code></td>
+<td>public initiative page</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>brandcenter\assets\vector\grihostios-logo.svg</code></td>
+<td>brand asset</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>stflbd.org\public\media\grihostios-logo.svg</code></td>
+<td>served asset</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>main\web\public\media\grihostios-logo.svg</code></td>
+<td>served asset</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>STFL_WEB_GRIHOSTIOS_MODEL.md</code></td>
+<td>canonical doc</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>stflbd.org\docs\STFL_WEB_GRIHOSTIOS_MODEL.md</code></td>
+<td>doc copy</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>main\web\docs\STFL_WEB_GRIHOSTIOS_MODEL.md</code></td>
+<td>doc copy</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>portfolio\project-index\grihostios.md</code></td>
+<td>portfolio index</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unwiring-changes-applied-so-builds-stay-green">Unwiring changes applied (so builds stay green)</h2>
+<blockquote>
+<p><strong>Status 2026-10-30: RE-WIRED.</strong> <code>grihostiRoutes</code> is mounted again in both
+<code>apk/api/src/app.ts</code> and <code>main/api/src/app.ts</code>. The historical list below is
+kept for audit; only the API routes have been restored and the <code>stflbd.org</code>
+UI entries remain unwired.</p>
+</blockquote>
+<ul>
+<li><code>apk/api/src/app.ts</code>, <code>main/api/src/app.ts</code> — removed <code>grihostiRoutes</code> import and <code>v1.route('/', grihostiRoutes)</code>.</li>
+<li><code>stflbd.org/src/lib/initiativesRegistry.ts</code>, <code>main/web/src/lib/initiativesRegistry.ts</code> — removed the <code>STFL-PRJ-2026-0001</code> / <code>grihostios</code> entry from <code>PUBLICATION_APPROVED_INITIATIVES</code>.</li>
+<li><code>stflbd.org/components/{Navigation,Footer}.tsx</code>, <code>main/web/components/{Navigation,Footer}.tsx</code>, <code>web/components/{Navigation,Footer}.tsx</code> — removed <code>/initiatives/grihostios</code> links.</li>
+<li><code>stflbd.org/src/app/page.tsx</code> — removed the GrihostiOS initiative card and the <code>/admin/property</code> quick-access chip.</li>
+<li><code>stflbd.org/src/app/brandcenter/page.tsx</code> — removed the GrihostiOS mark entry.</li>
+<li><code>stflbd.org/scripts/validate-docs.mjs</code>, <code>main/web/scripts/validate-docs.mjs</code> — removed <code>STFL_WEB_GRIHOSTIOS_MODEL.md</code> from the canonical doc list.</li>
+<li><code>stflbd.org/scripts/generate_initiative_assets.js</code>, <code>main/web/scripts/generate_initiative_assets.js</code> — removed the GrihostiOS SVG block and its write call.</li>
+<li>Registries pruned: <code>portfolio/registry/{projects,domains}.json</code>, <code>brandcenter/registry/assets.json</code>, <code>STFL_PROJECT_REGISTRY.json</code>, <code>STFL_ECOSYSTEM_ASSET_REGISTER.json</code>, <code>STFL_VI_DOCUMENT_REGISTRY.json</code>, <code>STFL_VI_DOCUMENTATION_GRAPH.json</code>, <code>STFL_VI_DOCUMENTATION_INVENTORY.json</code>, plus the <code>stflbd.org/docs</code> and <code>main/web/docs</code> copies.</li>
+</ul>
+<h2 id="intentionally-left-in-place">Intentionally left in place</h2>
+<ul>
+<li><code>stflbd.org/src/app/admin/property/page.tsx</code> and <code>web/src/app/admin/property/page.tsx</code> — the Property Management Console is one of the 18 governed admin consoles wired through <code>CONSOLES_CATALOG</code>; removing it would break the admin hub.</li>
+<li><code>portfolio/.control/*.json</code> — historical baseline/dependency snapshots; they are audit records, not live wiring.</li>
+<li><code>.open-next/</code> build output — regenerates on next build.</li>
+<li>Prose mentions in <code>roadmap</code>, <code>verify</code>, <code>signup</code>, <code>AppLandingPage</code>, and the AEV registry entry — copy only, no broken links.</li>
+</ul>
+<h2 id="verification-log-2026-10-30">Verification log (2026-10-30)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archive copies vs live <code>vstfl</code> tree</td>
+<td>Identical for all present files</td>
+</tr>
+<tr>
+<td><code>apk/api</code> vs <code>main/api</code> grihosti code</td>
+<td><strong>Drift fixed</strong> — <code>apk</code> had stale <code>AppError.badRequest</code> and a hard-coded <code>https://stflbd.app/v/</code> QR origin; both now use <code>AppError.invalidRequest</code> and the <code>qrUrl()</code> domain adapter from <code>src/config/domains.ts</code></td>
+</tr>
+<tr>
+<td><code>apk/api/src/config/domains.ts</code></td>
+<td><strong>Was missing</strong> in <code>apk</code>; added (copy of <code>main</code>)</td>
+</tr>
+<tr>
+<td><code>grihostiRoutes</code> mounted</td>
+<td>Restored in both <code>app.ts</code> files</td>
+</tr>
+<tr>
+<td><code>npx vitest run test/grihosti.test.ts</code> (apk)</td>
+<td>19/20 pass. The 1 failure (<code>/grihosti/overview</code>) needs PostgreSQL at <code>127.0.0.1:5433</code>; <code>ECONNREFUSED</code>. Environment limitation, not a code defect</td>
+</tr>
+<tr>
+<td><code>npx tsc --noEmit</code> (apk)</td>
+<td>65 errors, all pre-existing in <code>src/routes/demo.ts</code> and <code>test/demo_environment.test.ts</code>. Zero errors in <code>grihosti</code> or <code>domains</code> files</td>
+</tr>
+</tbody>
+</table>
+<h2 id="known-gaps-all-closed-2026-10-30">Known gaps (all closed 2026-10-30)</h2>
+<ul>
+<li><code>main/web/public/media/grihostios-logo.svg</code> was listed in the moved table but
+  absent from the archive — <strong>restored</strong> from the live file.</li>
+<li><code>STFL_WEB_GRIHOSTIOS_MODEL.md</code> in the archive is the 2026-10-29 version, but
+  the live copies were still the 2026-10-16 version — <strong>synced outward</strong> to
+  <code>vstfl</code>, <code>stflbd.org/docs</code> and <code>main/web/docs</code>.</li>
+<li>Master prompt was still v2.0 and did not reference <code>rules-tnc/</code> — <strong>bumped to
+  v2.1</strong> with sections 0.1 (Rule Corpus) and 0.2 (Archive &amp; Source Locations).</li>
+</ul>
+<h2 id="restore-procedure">Restore procedure</h2>
+<ol>
+<li>Copy <code>arch\grihostios\*</code> back over <code>vstfl\</code> preserving structure.</li>
+<li>Re-add the <code>grihostiRoutes</code> import and <code>v1.route('/', grihostiRoutes)</code> line in both <code>app.ts</code> files.</li>
+<li>Re-add the <code>grihostios</code> entry to <code>PUBLICATION_APPROVED_INITIATIVES</code> in both <code>initiativesRegistry.ts</code> files.</li>
+<li>Re-add nav/footer links, the landing card, brandcenter mark, doc-list entry, and asset-generator block.</li>
+<li>Re-add the registry JSON entries (project, domain, asset, doc registry/graph/inventory).</li>
+<li>Run <code>node tools/validate-portfolio.mjs</code> and the per-app <code>type-check</code> / <code>test</code> scripts.</li>
+</ol>
+  </article>
+</main>
+</body>
+</html>

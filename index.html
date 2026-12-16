@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-palette="plum-forest">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrihostiOS P1 (গৃহস্থী) — Modern Co-Living Platform | grihosti.xyz</title>
+  <link rel="icon" type="image/png" href="assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Baloo Da 2, restricted to the Bangla digit block (U+09E6–09EF) only.
+       Declared with a unicode-range so the browser uses it for Bangla numerals
+       and falls through to the normal stack for every other character. -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
+  <link rel="stylesheet" href="css/p1.css" />
+</head>
+
+<body>
+
+  <!-- Floating Pill Header -->
+  <header class="pill-header">
+    <div class="pill-bar">
+      <a href="#top" class="brand" aria-label="GrihostiOS Home">
+        <img id="mainLogoImg" src="assets/brand/dark-text-logo-on-light.png" alt="GrihostiOS"
+          style="height:40px;width:auto;display:block;border-radius:8px;" />
+      </a>
+      <div class="pill-center">
+        <div class="palette-bar" id="paletteBar" title="4 Universal Color Standards">
+          <button type="button" class="pal-dot active" data-pal="plum-forest"
+            style="background:linear-gradient(135deg,#3B1E3F,#16A34A);" aria-label="Plum & Forest"></button>
+          <button type="button" class="pal-dot" data-pal="emerald-cobalt"
+            style="background:linear-gradient(135deg,#0F172A,#059669);" aria-label="Emerald & Cobalt"></button>
+          <button type="button" class="pal-dot" data-pal="terracotta-sage"
+            style="background:linear-gradient(135deg,#243528,#C86D51);" aria-label="Terracotta & Sage"></button>
+          <button type="button" class="pal-dot" data-pal="obsidian-gold"
+            style="background:linear-gradient(135deg,#1C1917,#B4842D);" aria-label="Obsidian & Gold"></button>
+        </div>
+        <select id="logoSelect" aria-label="Change main logo" title="Brandcenter Logo Changer"
+          style="padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--elevated);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;">
+          <option value="logo-on-light.png">Logo: Brand Light</option>
+          <option value="logo-on-dark.png">Logo: Brand Dark</option>
+          <option value="logo-master.png">Logo: Master Seal</option>
+          <option value="colored-text-logo-on-light.png">Logo: Colored Text</option>
+          <option value="dark-text-logo-on-light.png">Logo: Dark Text</option>
+          <option value="light-text-logo-on-light.png">Logo: Light Text</option>
+          <option value="light-emblem-logo-on-light.png">Logo: Mono Emblem</option>
+          <option value="light-emblem2-logo-on-light.png">Logo: White Emblem</option>
+        </select>
+        <button type="button" id="langBtn" class="btn btn-outline btn-sm">EN</button>
+        <button type="button" id="themeBtn" class="btn-icon" aria-label="Toggle theme">☾</button>
+        <a href="#explore" class="btn btn-green btn-sm nav-find" data-i18n="findBtn">ঘর খুঁজুন</a>
+        <button type="button" id="headerLoginBtn" class="btn btn-outline btn-sm header-login" data-i18n="headerLogin">লগইন</button>
+      </div>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu"
+        aria-controls="navPanel" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Off-canvas navigation (the six links that used to sit inline) -->
+  <div class="nav-scrim" id="navScrim" hidden></div>
+  <aside class="nav-panel" id="navPanel" aria-hidden="true" aria-label="Site navigation">
+    <div class="nav-panel-head">
+      <span class="nav-panel-title" data-i18n="navMenu">Menu</span>
+      <button type="button" class="nav-close" id="navClose" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#explore" data-i18n="navExplore">ঘর খুঁজুন</a>
+      <a href="#match" data-i18n="navMatch">রুমমেট ম্যাচ</a>
+      <a href="#yield" data-i18n="navYield">লভ্যাংশ হিসাব</a>
+      <a href="#rural-ecosystem" data-i18n="navRural">খামার ও উৎপাদন</a>
+      <a href="#portal" data-i18n="navPortal">রেসিডেন্ট ওএস</a>
+      <a href="lcgc/index.html" target="_blank" data-i18n="navLaw">আইনি সনদ ↗</a>
+    </nav>
+    <div class="nav-panel-foot">
+      <a href="#explore" class="btn btn-green" data-i18n="findBtn">ঘর খুঁজুন</a>
+    </div>
+  </aside>
+
+  <main id="top" class="wrap">
+    <!-- Bento Hero -->
+    <section class="bento-hero">
+      <div class="bento-grid">
+        <div class="bento-card bento-main">
+          <div>
+            <span class="eyebrow" data-i18n="heroEyebrow">গৃহস্থী কো-লিভিং • বাংলা-প্রথম প্ল্যাটফর্ম</span>
+            <h1 class="hero-h1">
+              <span data-i18n="heroH1Pre">আপনার মতো ঘর, </span>
+              <em data-i18n="heroH1Accent">লুকানো খরচ ছাড়াই।</em>
+            </h1>
+            <p class="sec-sub" data-i18n="heroSub">
+              মাসিক ভাড়ায় যাচাইকৃত শেয়ার্ড লিভিং — প্রতিটি ইউনিটে বাস্তব বিদ্যুৎ/পানি/ইন্টারনেট অবস্থা, সরকারি ট্যারিফ
+              এবং SHA-256 ডিজিটাল চুক্তি।
+            </p>
+          </div>
+
+          <form class="search-dock" id="searchForm">
+            <select id="fZone">
+              <option value="all">All Zones / সব এলাকা</option>
+              <option value="Dhanmondi">Dhanmondi / ধানমন্ডি</option>
+              <option value="Banani-Gulshan">Banani-Gulshan / বনানী</option>
+              <option value="Uttara">Uttara / উত্তরা</option>
+              <option value="Bashundhara">Bashundhara / বসুন্ধরা</option>
+              <option value="Mirpur">Mirpur 11 / মিরপুর</option>
+              <option value="Gazipur Retreat">Gazipur / গাজীপুর</option>
+            </select>
+            <select id="fType">
+              <option value="all">Any Room / সব ধরন</option>
+              <option value="single">Single Room / সিঙ্গেল</option>
+              <option value="double">Double Room / ডাবল</option>
+              <option value="shared_bed">Shared Bed / শেয়ার্ড</option>
+            </select>
+            <select id="fBudget">
+              <option value="999999">Any Budget / সব বাজেট</option>
+              <option value="10000">Up to ৳10,000</option>
+              <option value="15000">Up to ৳15,000</option>
+              <option value="20000">Up to ৳20,000</option>
+            </select>
+            <button type="submit" class="btn btn-green" data-i18n="findBtn">ঘর খুঁজুন</button>
+          </form>
+        </div>
+
+        <div class="bento-card bento-photo">
+          <img src="assets/rooms/studio-suite.jpg" alt="Grihosti Rooftop Sanctuary" />
+          <div class="bento-photo-cap">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#86EFAC;" data-i18n="bentoHonestyTag">MANDATORY HONESTY (P3)</div>
+              <div style="font-weight:700;font-size:14px;" data-i18n="bentoHonestyText">Every unit discloses real Power, Water, Fibre &amp; Noise
+              </div>
+            </div>
+            <a href="#explore" class="btn btn-green btn-sm" data-i18n="bentoExplore">Explore →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Screen Explore + Sticky Map -->
+    <section id="explore" class="section">
+      <h2 class="sec-title" data-i18n="exploreTitle">যাচাইকৃত ইউনিটসমূহ (বাস্তব তথ্যসহ)</h2>
+      <p class="sec-sub" data-i18n="exploreSub">প্রতিটি তালিকায় বিদ্যুৎ, পানি, ইন্টারনেট ও শব্দের সৎ অবস্থা উল্লেখ করা
+        বাধ্যতামূলক।</p>
+
+      <div class="chip-row" id="quickChips">
+        <button type="button" class="chip active" data-chip="all" data-i18n="chipAll">All Units</button>
+        <button type="button" class="chip" data-chip="zero" data-i18n="chipZero">Zero-Deposit (৳0)</button>
+        <button type="button" class="chip" data-chip="female" data-i18n="chipFemale">Female Preferred</button>
+      </div>
+
+      <div class="split-explore">
+        <div class="cards-grid" id="cardsGrid"></div>
+        <aside class="sticky-map">
+          <div style="font-weight:800;font-size:14px;margin-bottom:10px;" data-i18n="mapTitle">Dhaka &amp; Gazipur Hub Map</div>
+          <div class="map-canvas" id="mapCanvas"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Roommate Matcher + Resident OS -->
+    <section id="match" class="section">
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="sec-title" style="font-size:26px;" data-i18n="matchTitle">রুমমেট সামঞ্জস্য যাচাই</h2>
+          <label style="font-size:12px;font-weight:700;" data-i18n="matchSleep">Sleep Rhythm (Early ↔ Night Owl)</label>
+          <input type="range" id="rSleep" min="0" max="100" value="30" style="width:100%;margin-bottom:10px;" />
+          <label style="font-size:12px;font-weight:700;" data-i18n="matchWork">Work Focus (Remote ↔ Office)</label>
+          <input type="range" id="rWork" min="0" max="100" value="35" style="width:100%;margin-bottom:10px;" />
+          <label style="font-size:12px;font-weight:700;" data-i18n="matchSocial">Social Energy (Quiet ↔ Community)</label>
+          <input type="range" id="rSoc" min="0" max="100" value="55" style="width:100%;margin-bottom:16px;" />
+          <div id="matesOut"></div>
+        </div>
+
+        <div id="portal" class="panel">
+          <h2 class="sec-title" style="font-size:26px;" data-i18n="portalTitle">GrihostiOS Resident Portal</h2>
+          <div class="chip-row" id="portalTabs" style="margin:12px 0;">
+            <button type="button" class="chip active" data-ptab="key" data-i18n="portalKey">🔑 Digital Key</button>
+            <button type="button" class="chip" data-ptab="pay" data-i18n="portalPay">💳 bKash / Receipt</button>
+            <button type="button" class="chip" data-ptab="notice" data-i18n="portalNotice">🛡️ 24h Notice</button>
+          </div>
+          <div id="portalBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landlord Yield-Repair Panel (21_DOC_03_YIELD_FORMULA.md) -->
+    <section id="yield" class="section">
+      <div class="yield-banner">
+        <div>
+          <span class="eyebrow">21_DOC_03 • YIELD-REPAIR ENGINE</span>
+          <h2 class="sec-title" data-i18n="yieldTitle">বাড়িওয়ালাদের জন্য: ইয়েল্ড-রিপেয়ার প্যানেল</h2>
+          <p class="sec-sub" data-i18n="yieldSub">
+            See in Taka whether retrofitting an under-yielding unit into Grihosti co-living beats your traditional
+            lease.
+          </p>
+          <div class="yield-note">
+            <span data-i18n="yieldFormula">Formula:</span> <code>Y = ((I₁ - I₀) × 12 / C) × 100</code>
+          </div>
+        </div>
+
+        <div>
+          <div class="yield-inputs">
+            <div><label data-i18n="yieldR0">Traditional Rent R₀ (৳/mo)</label><input type="number" id="yR0" value="18000" /></div>
+            <div><label data-i18n="yieldV0">Current Vacancy V₀ (%)</label><input type="number" id="yV0" value="35" /></div>
+            <div><label data-i18n="yieldC">Retrofit Capital C (৳)</label><input type="number" id="yC" value="240000" /></div>
+            <div><label data-i18n="yieldN">Target Rooms (n)</label><input type="number" id="yN" value="6" /></div>
+            <div><label data-i18n="yieldR">Est. Rent/Room r (৳)</label><input type="number" id="yR" value="6500" /></div>
+            <div><label data-i18n="yieldU">Occupancy u (%)</label><input type="number" id="yU" value="85" /></div>
+            <div><label data-i18n="yieldF">Platform Fee f (%)</label><input type="number" id="yF" value="12" /></div>
+            <div><label data-i18n="yieldM">Maintenance m (%)</label><input type="number" id="yM" value="6" /></div>
+          </div>
+          <div class="yield-outputs">
+            <div class="y-stat"><strong id="outI0">৳11,700</strong><span data-i18n="yieldI0">Current Net (I₀)</span></div>
+            <div class="y-stat"><strong id="outI1">৳27,183</strong><span data-i18n="yieldI1">Co-Living Net (I₁)</span></div>
+            <div class="y-stat"><strong id="outY">77.4%</strong><span data-i18n="yieldY">Annual Retrofit ROI (Y)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Integrated Agriculture, Fisheries & Livestock Master Plan -->
+    <section id="rural-ecosystem" class="section">
+      <span class="eyebrow" data-i18n="ruralEyebrow">গৃহস্থী ওএস • সমন্বিত কৃষি, মৎস্য ও প্রাণিসম্পদ
+        মাস্টারপ্ল্যান</span>
+      <h2 class="sec-title" data-i18n="ruralTitle">টেকসই গ্রামীণ উৎপাদন ইকোসিস্টেম</h2>
+      <p class="sec-sub" data-i18n="ruralSub">
+        প্রতিটি ইঞ্চি জমির সুনির্দিষ্ট উৎপাদনশীল ব্যবহার — কৃষি, মৎস্য, গবাদিপশু ও সার্কুলার বায়োসিকিউরিটি সমন্বিত
+        মাস্টারপ্ল্যান।
+      </p>
+
+      <div class="eco-master-grid">
+        <div class="master-map-box">
+          <div class="zone-note">
+            <strong data-i18n="ruralMapTitle">Interactive Site Master Plan (Click a Zone)</strong>
+            <div class="range">
+              <span><span data-i18n="ruralEstateSize">Estate Size</span>: <strong id="acresVal">10 Acres (30.3 Bigha)</strong></span>
+              <input type="range" id="estateAcres" min="2" max="50" value="10" style="width:110px;" />
+            </div>
+          </div>
+
+          <div class="zone-map" id="zoneMap">
+            <button type="button" class="zone-tile z-agri active" data-zone="agri">
+              <span class="zone-pct">38%</span>
+              <div><strong data-i18n="zoneAgriTitle">1. Agriculture &amp; Crops</strong>
+                <div style="font-size:11px;" data-i18n="zoneAgriSub">Staples, Veg, Nursery, Compost</div>
+              </div>
+              <span class="zone-meta"><span data-i18n="zoneAllocLabel">Allocated</span>: <b data-zone-area="agri">3.80 ac</b> · 8 <span data-i18n="zoneStreamsLabel">workstreams</span></span>
+            </button>
+            <button type="button" class="zone-tile z-fish" data-zone="fish">
+              <span class="zone-pct">24%</span>
+              <div><strong data-i18n="zoneFishTitle">2. Fisheries &amp; Hatchery</strong>
+                <div style="font-size:11px;" data-i18n="zoneFishSub">Ponds, Fingerlings, Cold Chain</div>
+              </div>
+              <span class="zone-meta"><span data-i18n="zoneAllocLabel">Allocated</span>: <b data-zone-area="fish">2.40 ac</b> · 9 <span data-i18n="zoneStreamsLabel">workstreams</span></span>
+            </button>
+            <button type="button" class="zone-tile z-live" data-zone="live">
+              <span class="zone-pct">18%</span>
+              <div><strong data-i18n="zoneLiveTitle">3. Cattle &amp; Dairy</strong>
+                <div style="font-size:11px;" data-i18n="zoneLiveSub">Dairy, Beef, Biogas, Vet Bay</div>
+              </div>
+              <span class="zone-meta"><span data-i18n="zoneAllocLabel">Allocated</span>: <b data-zone-area="live">1.80 ac</b> · 10 <span data-i18n="zoneStreamsLabel">workstreams</span></span>
+            </button>
+            <button type="button" class="zone-tile z-infra" data-zone="infra">
+              <span class="zone-pct">12% + 8%</span>
+              <div><strong data-i18n="zoneInfraTitle">4. Shared Infrastructure, Solar Micro-Grid &amp; Expansion Reserve</strong>
+                <div style="font-size:11px;" data-i18n="zoneInfraSub">Admin, Worker Housing, Workshop, Reservoir, Roads, Gatehouse</div>
+              </div>
+              <span class="zone-meta"><span data-i18n="zoneAllocLabel">Allocated</span>: <b data-zone-area="infra">2.00 ac</b> · 11 <span data-i18n="zoneStreamsLabel">workstreams</span></span>
+            </button>
+          </div>
+
+          <div class="circular-strip" id="circularStrip"></div>
+        </div>
+
+        <div class="zone-detail-card" id="ruralDetail"></div>
+      </div>
+
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th data-i18n="schedSector">Sector / Zone</th>
+              <th data-i18n="schedShare">Share</th>
+              <th data-i18n="schedArea">Allocated Area</th>
+              <th data-i18n="schedPurpose">Primary Productive Purpose</th>
+              <th data-i18n="schedBuffer">Topography &amp; Biosecurity Buffer</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SohaelTasneem Foundation House — Room Map, Money Flow & Tenant Desk (Gated Behind Login) -->
+    <section id="stfl-house" class="section stfl-gated">
+      <span class="eyebrow" data-i18n="stflEyebrow">SohaelTasneem Foundation House • 173 East Ullon Road, West Rampura, Dhaka 1219</span>
+      <h2 class="sec-title" data-i18n="stflTitle">Room Map, Money Flow &amp; Tenant Desk</h2>
+      <p class="sec-sub" data-i18n="stflSub">
+        Live 8-room corridor floorplan, GWD utility build (Gas + WASA + DPDC), Jebon/Dulal salary adjustments, and
+        per-room agreements, receipts &amp; audit log.
+      </p>
+
+      <div class="stfl-kpis">
+        <div class="stfl-kpi"><span>Original / gross potential</span><strong>Tk 56,000</strong><small>8 × 7,000</small>
+        </div>
+        <div class="stfl-kpi"><span>Vacancy + bills + maintenance</span><strong style="color:#DC2626;">Tk
+            9,750</strong><small>7,000 + 750 + 2,000</small></div>
+        <div class="stfl-kpi"><span>After all expenses</span><strong style="color:var(--green);">Tk
+            46,250</strong><small>Source figure</small></div>
+        <div class="stfl-kpi"><span>At actual (r5, r4, r6)</span><strong style="color:#0284C7;">Tk
+            10,210</strong><small>Cash into house</small></div>
+        <div class="stfl-kpi"><span>Derived gap</span><strong style="color:#DC2626;">Tk 36,040</strong><small>46,250 −
+            10,210</small></div>
+      </div>
+
+      <div class="stfl-map-layout">
+        <div class="corridor-map">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;">
+            <strong>8-Room Corridor Map (Click any room)</strong>
+            <span style="color:var(--muted);">GWD = Gas 463 + WASA 433 + DPDC 999 = <strong>Tk 1,895</strong></span>
+          </div>
+          <div class="corridor-rooms" id="stflCorridor"></div>
+        </div>
+
+        <div class="stfl-detail" id="stflDetail"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3 style="margin:0 0 10px;">Book of Rules · SohaelTasneem Foundation House</h3>
+          <div style="display:grid;gap:8px;" id="stflRulesList"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0 0 10px;">Utility GWD, Salary &amp; Landlord Notification Log</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:12px;">
+            <div style="background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--border);">
+              <strong>Jebon Salary</strong>
+              <div>25,000 · Actual 10,210 · Diff 14,790</div>
+            </div>
+            <div style="background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--border);">
+              <strong>Dulal Salary / Adj.</strong>
+              <div>3 rooms · −21,000 / −5,685 · Adj. −28,000</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="stflLandlordEmail" type="email" placeholder="landlord@example.com"
+              style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;" />
+            <button type="button" id="stflSaveEmail" class="btn btn-green btn-sm">Save Email</button>
+            <span id="stflEmailSaved" style="font-size:11px;color:var(--green);font-weight:700;"></span>
+          </div>
+          <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="stflAutoEmail" checked /> Open mailto notification on each room action
+          </label>
+
+          <div class="stfl-log" id="stflNotifLog"></div>
+          <button type="button" id="stflClearLog" class="btn btn-outline btn-sm" style="margin-top:8px;">Clear
+            Log</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen 6-Column Tile-Type Footer + Integrated Login Screen -->
+  <footer class="p1-footer">
+    <div class="p1-footer-inner">
+      <!-- Public account entry — one door only. Sign-in and registration live on
+           the dedicated account page; staff access is signposted there, not here. -->
+      <div class="footer-login-tile" id="accountCenter">
+        <div>
+          <span class="eyebrow" style="background:rgba(74,222,128,0.16);color:#4ADE80;" data-i18n="footLoginTag">ACCOUNT CENTER • SohaelTasneem Foundation &amp; RESIDENT OS</span>
+          <h3 style="font-family:var(--font-display);font-size:22px;margin:8px 0 4px;color:#fff;" data-i18n="footLoginTitle">Account Center</h3>
+          <p id="accountStatusText" style="font-size:13px;color:#CBD5E1;margin:0;" data-i18n="footLoginSub">Sign in to manage your tenancy, agreements, utility ledger and rent receipts.</p>
+        </div>
+        <div class="footer-login-actions footer-login-actions--public">
+          <button type="button" id="footerSignInBtn" class="btn btn-green" data-i18n="footSignIn">Sign In →</button>
+        </div>
+      </div>
+
+      <!-- Unified Footer Panel — single surface, no separate tiles -->
+      <div class="p1-footer-grid">
+        <div class="footer-brand">
+          <p class="footer-brand-copy">
+            <span data-i18n="footBrandCopy">Home • Land • Production. Bangladesh-first unified co-living &amp; regenerative rural production OS under</span>
+            <strong>grihosti.xyz</strong>.
+          </p>
+          <span class="eyebrow footer-badge" data-i18n="footBadge">Zero-Markup • BD Law</span>
+          <!-- logo anchors the bottom-left corner of the tile -->
+          <img id="footerLogoImg" src="assets/brand/logo-white.png" alt="GrihostiOS" class="footer-logo" />
+        </div>
+
+        <nav class="footer-col" aria-label="Co-Living Hubs">
+          <h4 data-i18n="footHubs">Co-Living Hubs</h4>
+          <ul>
+            <li><a href="#explore">Dhanmondi Lakeview</a></li>
+            <li><a href="#explore">Banani &amp; Gulshan</a></li>
+            <li><a href="#explore">Uttara Sector-11</a></li>
+            <li><a href="#explore">Bashundhara Commons</a></li>
+            <li><a href="#explore">Mirpur 11 DOHS</a></li>
+            <li><a href="#explore">Gazipur Retreat</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resident OS">
+          <h4 data-i18n="footOS">Resident OS</h4>
+          <ul>
+            <li><a href="#explore" data-i18n="footFindPlace">Find a Place</a></li>
+            <li><a href="#match" data-i18n="footRoommate">Roommate Matcher</a></li>
+            <li><a href="#portal" data-i18n="footDigitalKey">Digital Key &amp; Wi-Fi</a></li>
+            <li><a href="#portal" data-i18n="footReceipts">bKash / Nagad Receipts</a></li>
+            <li><a href="#portal" data-i18n="footNoticeLog">24h Entry Notice Log</a></li>
+            <li><button type="button" onclick="document.getElementById('chatBox').classList.add('open')" data-i18n="footHelpBot">Grihosti Help Bot</button></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Agri and Eco-Estate">
+          <h4 data-i18n="footAgri">Agri &amp; Eco-Estate</h4>
+          <ul>
+            <li><a href="#rural-ecosystem" data-i18n="footMasterPlan">Interactive Master Plan</a></li>
+            <li><a href="#rural-ecosystem" data-i18n="footAgri38">Agriculture &amp; Crops (38%)</a></li>
+            <li><a href="#rural-ecosystem" data-i18n="footFish24">Fisheries &amp; Hatchery (24%)</a></li>
+            <li><a href="#rural-ecosystem" data-i18n="footCattle18">Cattle &amp; Dairy (18%)</a></li>
+            <li><a href="#rural-ecosystem" data-i18n="footBioLoop">Circular Bio-Loop</a></li>
+            <li><a href="#rural-ecosystem" data-i18n="footLandUse">Land-Use Schedule</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Partners and Desk">
+          <h4 data-i18n="footPartners">Partners &amp; Desk</h4>
+          <ul>
+            <li><a href="#yield" data-i18n="footYieldPanel">Yield-Repair Panel</a></li>
+            <li><a href="#accountCenter" data-i18n="footAccountLogin">Account Center Login</a></li>
+            <li><a href="brandcenter/brand.html" target="_blank" data-i18n="footBrandCenter">Brand Center ↗</a></li>
+            <li><a href="options/index.html" target="_blank" data-i18n="footDesignOptions">Design Options (A–G) ↗</a></li>
+            <li><a href="guides/index.html" target="_blank" data-i18n="footProductSpecs">Product Specs ↗</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Governance and Law">
+          <h4 data-i18n="footLaw">Governance &amp; Law</h4>
+          <ul>
+            <li><a href="lcgc/index.html" target="_blank" data-i18n="footLawCompliance">BD Law &amp; Compliance ↗</a></li>
+            <li><a href="#explore" data-i18n="footConditionNotes">Mandatory Condition Notes</a></li>
+            <li><a href="#yield" data-i18n="footTariffLock">DPDC / WASA Tariff Lock</a></li>
+            <li><a href="#portal" data-i18n="footEscrowRefund">14-Day Escrow Refund</a></li>
+            <li><a href="#portal" data-i18n="footNoticeProtect">30-Day Notice Protection</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="p1-footer-bottom">
+        <span>© 2026 GrihostiOS (গৃহস্থী ওএস) • grihosti.xyz • SohaelTasneem Foundation - a non-profit company</span>
+        <span data-i18n="footBuilt">Built for Bangladesh • Premise Rent Control Act 1991 &amp; ICT Act 2006 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Checkout Drawer (A3) -->
+  <div class="drawer-backdrop" id="drawer">
+    <div class="drawer-panel" id="drawerBody"></div>
+  </div>
+
+  <!-- Sign-in and registration live on account.html — the public page carries no
+       account forms, so a visitor never sees a role list or a staff door. -->
+
+  <!-- Zero-Token Rule-Engine Chatbot (22_DOC_04) -->
+  <button type="button" class="chat-fab" id="chatFab">💬 Grihosti Help</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <span>Grihosti Assistant (Zero-Token)</span>
+      <button type="button" id="chatClose"
+        style="background:none;border:none;color:inherit;cursor:pointer;font-weight:800;">✕</button>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="msg-bot">স্বাগতম! নিচের প্রশ্নগুলোতে ক্লিক করে তাৎক্ষণিক উত্তর পান।</div>
+    </div>
+    <div class="chat-q" id="chatChips"></div>
+  </div>
+
+  <script src="js/p1-data.js"></script>
+  <script src="js/p1-app.js"></script>
+  <script src="js/p1-stfl-house.js"></script>
+</body>
+
+</html>

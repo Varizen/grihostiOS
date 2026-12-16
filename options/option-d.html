@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrihostiOS Option D — Warm Terracotta Eco-Village | grihosti.xyz</title>
+  <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/option-d.css" />
+</head>
+<body>
+
+  <header class="header-d">
+    <div class="wrap header-d-inner">
+      <a href="#top" class="brand-d">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="#EAE1D5" stroke="#243528" stroke-width="2.5" />
+          <path d="M18 22C21 13 31 9 41 12C35 16 30 20 27 25" stroke="#C86D51" stroke-width="3" stroke-linecap="round" />
+          <path d="M16 33L32 20L48 33" stroke="#243528" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M21 31V44H43V31" stroke="#243528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="29" y="35" width="6" height="9" rx="1.5" fill="#C86D51" />
+        </svg>
+        grihosti<span>OS</span>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="../lcgc/index.html" target="_blank" class="btn-d">BD Law ↗</a>
+        <button type="button" id="langD" class="btn-d">বাংলা</button>
+        <a href="#housesD" class="btn-d btn-d-clay">Explore Sanctuaries</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero-d">
+      <div>
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--d-clay);">
+          Kinfolk Living • Home + Land + Production
+        </span>
+        <h1>Slow Mornings, <em>Shared Harvests,</em> Honest Rent.</h1>
+        <p style="color:var(--d-muted);font-size:17px;max-width:48ch;margin:0 0 24px;" data-i18n="heroDesc">
+          Warm, sunlit co-living homes across Dhaka &amp; Gazipur where rooftop gardens, fiber coworking, and zero-markup statutory leases come together.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#housesD" class="btn-d btn-d-sage">Browse 8 Sanctuaries</a>
+          <a href="../brandcenter/brand.html" target="_blank" class="btn-d">Brand System ↗</a>
+        </div>
+      </div>
+      <div class="arch-frame">
+        <img src="../assets/rooms/studio-suite.jpg" alt="Warm sunlit co-living studio" />
+      </div>
+    </section>
+
+    <section class="rituals">
+      <div class="ritual-card"><div class="ritual-num">01</div><strong>Morning Harvest</strong><p style="font-size:13px;color:var(--d-muted);margin:6px 0 0;">Pick fresh basil, lettuce &amp; herbs from the rooftop hydroponic deck.</p></div>
+      <div class="ritual-card"><div class="ritual-num">02</div><strong>Solar Deep-Work</strong><p style="font-size:13px;color:var(--d-muted);margin:6px 0 0;">1Gbps dual-ISP fiber backed by solar LiFePO4 banks — zero drops.</p></div>
+      <div class="ritual-card"><div class="ritual-num">03</div><strong>Courtyard Dinners</strong><p style="font-size:13px;color:var(--d-muted);margin:6px 0 0;">Weekly community tables with verified, compatible housemates.</p></div>
+      <div class="ritual-card"><div class="ritual-num">04</div><strong>Zero-Markup Charter</strong><p style="font-size:13px;color:var(--d-muted);margin:6px 0 0;">Exact DPDC/WASA tariffs, 0% broker fee &amp; 14-day escrow refund.</p></div>
+    </section>
+
+    <section id="housesD" style="padding-bottom:84px;">
+      <h2 style="font-family:var(--font-serif);font-size:34px;color:var(--d-sage);margin:0;">Choose Your Neighborhood Vibe</h2>
+      <div class="vibe-tabs" id="vibeTabs">
+        <button type="button" class="vibe-tab active" data-hub="all">All Neighborhoods</button>
+        <button type="button" class="vibe-tab" data-hub="Dhanmondi">Dhanmondi &amp; Lalmatia</button>
+        <button type="button" class="vibe-tab" data-hub="Banani-Gulshan">Banani &amp; Gulshan</button>
+        <button type="button" class="vibe-tab" data-hub="Uttara">Uttara Eco-Village</button>
+        <button type="button" class="vibe-tab" data-hub="Bashundhara">Bashundhara</button>
+        <button type="button" class="vibe-tab" data-hub="Gazipur Retreat">Gazipur Retreat</button>
+      </div>
+      <div class="grid-d" id="gridD"></div>
+    </section>
+  </main>
+
+  <div class="modal-d" id="modalD">
+    <div class="modal-d-box" id="modalDBody"></div>
+  </div>
+
+  <div class="option-switcher">
+    <span>Design:</span>
+    <a href="option-a.html">A • Bento</a>
+    <a href="option-b.html">B • Classic</a>
+    <a href="option-c.html">C • Cyber</a>
+    <a href="option-d.html" class="active">D • Eco-Clay</a>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/option-d.js"></script>
+</body>
+</html>

@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Replacement Invoice Declaration — Console | SohaelTasneem Foundation</title>
+  <link rel="icon" type="image/x-icon" href="../assets/stfl/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
+  <link rel="stylesheet" href="../css/console.css" />
+  <style>
+    /* ==================================================================
+       Replacement Invoice Declaration — GHS/FIN/RI-01
+       Register: Console R2. Governed by brandcenter/governance/.
+       Typography follows typography.md §1 and localization.md §3.
+       ================================================================== */
+
+    .ri-wrap { max-width: 900px; margin: 0 auto; padding: 22px 20px 70px; }
+
+    /* ---------- Masthead ---------- */
+    .ri-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--c-hair-strong);
+      margin-bottom: 16px;
+    }
+
+    .ri-kicker {
+      font-family: var(--c-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--tangerine);
+      margin-bottom: 6px;
+    }
+
+    .ri-title {
+      font-family: var(--c-en);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin: 0 0 4px;
+      color: var(--c-ink);
+    }
+
+    .ri-sub {
+      color: var(--c-muted);
+      font-size: 12px;
+      margin: 0;
+      max-width: 560px;
+      line-height: 1.55;
+    }
+
+    .ri-meta {
+      text-align: right;
+      font-family: var(--c-mono);
+      font-size: 10px;
+      color: var(--c-dim);
+      line-height: 1.8;
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .ri-meta b { color: var(--c-ink); font-weight: 500; }
+
+    /* ---------- Warning ---------- */
+    .ri-warn {
+      border: 1px solid rgba(239, 68, 68, .4);
+      border-left: 3px solid var(--c-danger);
+      background: rgba(239, 68, 68, .07);
+      border-radius: var(--c-r);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .ri-warn h2 {
+      font-family: var(--c-en);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--c-danger);
+      margin: 0 0 6px;
+    }
+
+    .ri-warn p { margin: 0 0 5px; }
+    .ri-warn p:last-child { margin-bottom: 0; }
+    .ri-warn b { color: #FCA5A5; }
+
+    /* ---------- Sections ---------- */
+    .ri-sec {
+      border: 1px solid var(--c-hair);
+      border-radius: var(--c-r-lg);
+      background: var(--c-raise);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .ri-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      background: var(--c-sink);
+      border-bottom: 1px solid var(--c-hair);
+    }
+
+    .ri-sec-num {
+      flex: 0 0 20px;
+      height: 20px;
+      border-radius: var(--c-r);
+      background: rgba(255, 107, 53, .14);
+      border: 1px solid rgba(255, 107, 53, .32);
+      color: var(--tangerine);
+      font-family: var(--c-mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .ri-sec-head h3 {
+      font-family: var(--c-en);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: .01em;
+      color: var(--c-ink);
+    }
+
+    .ri-sec-note {
+      margin-left: auto;
+      font-family: var(--c-mono);
+      font-size: 9.5px;
+      color: var(--c-dim);
+      text-align: right;
+      letter-spacing: .04em;
+    }
+
+    .ri-sec-body { padding: 14px; }
+
+    /* ---------- Fields ---------- */
+    .ri-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .ri-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ri-grid .span2 { grid-column: span 2; }
+    .ri-grid .span3 { grid-column: span 3; }
+
+    .ri-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+    .ri-field > label,
+    .ri-field > .ri-label {
+      font-family: var(--c-en);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--c-muted);
+      letter-spacing: .01em;
+    }
+
+    .ri-field .req { color: var(--c-danger); font-weight: 800; }
+
+    .ri-field input[type="text"],
+    .ri-field input[type="date"],
+    .ri-field input[type="number"],
+    .ri-field input[type="tel"],
+    .ri-field select,
+    .ri-field textarea {
+      width: 100%;
+      background: var(--c-ground);
+      border: 1px solid var(--c-hair-strong);
+      border-radius: var(--c-r);
+      color: var(--c-ink);
+      font-family: var(--c-en);
+      font-size: 12.5px;
+      padding: 7px 9px;
+      line-height: 1.4;
+      transition: border-color var(--c-t), box-shadow var(--c-t);
+    }
+
+    .ri-field textarea { resize: vertical; min-height: 58px; }
+
+    .ri-field input:focus,
+    .ri-field select:focus,
+    .ri-field textarea:focus {
+      outline: none;
+      border-color: var(--tangerine);
+      box-shadow: 0 0 0 2px rgba(255, 107, 53, .18);
+    }
+
+    .ri-field.is-bad input,
+    .ri-field.is-bad select,
+    .ri-field.is-bad textarea {
+      border-color: var(--c-danger);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, .16);
+    }
+
+    .ri-hint { font-family: var(--c-en); font-size: 10px; color: var(--c-dim); line-height: 1.45; }
+
+    .ri-err {
+      font-family: var(--c-en);
+      font-size: 10px;
+      color: var(--c-danger);
+      font-weight: 600;
+      display: none;
+    }
+
+    .ri-field.is-bad .ri-err { display: block; }
+
+    /* ---------- Options ---------- */
+    .ri-opts { display: flex; flex-direction: column; gap: 6px; }
+
+    .ri-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--c-hair);
+      border-radius: var(--c-r);
+      background: var(--c-ground);
+      cursor: pointer;
+      font-family: var(--c-en);
+      font-size: 12px;
+      line-height: 1.45;
+      transition: border-color var(--c-t), background var(--c-t);
+    }
+
+    .ri-opt:hover { border-color: var(--c-hair-strong); }
+
+    .ri-opt input { margin: 2px 0 0; accent-color: var(--tangerine); flex: 0 0 auto; }
+
+    .ri-opt:has(input:checked) {
+      border-color: rgba(255, 107, 53, .5);
+      background: rgba(255, 107, 53, .08);
+    }
+
+    .ri-opt.is-bad { border-color: var(--c-danger); }
+
+    .ri-opt-t { font-weight: 600; display: block; }
+    .ri-opt-d { color: var(--c-dim); font-size: 10.5px; display: block; }
+
+    /* ---------- Table ---------- */
+    .ri-table-wrap { overflow-x: auto; }
+
+    table.ri-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--c-en);
+      font-size: 11.5px;
+      min-width: 700px;
+    }
+
+    table.ri-table th {
+      text-align: left;
+      font-family: var(--c-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-dim);
+      padding: 7px 7px;
+      border-bottom: 1px solid var(--c-hair-strong);
+      white-space: nowrap;
+    }
+
+    table.ri-table td {
+      padding: 4px 5px;
+      border-bottom: 1px solid var(--c-hair);
+      vertical-align: top;
+    }
+
+    table.ri-table input,
+    table.ri-table select {
+      width: 100%;
+      background: var(--c-ground);
+      border: 1px solid var(--c-hair-strong);
+      border-radius: var(--c-r);
+      color: var(--c-ink);
+      font-family: var(--c-en);
+      font-size: 11.5px;
+      padding: 5px 6px;
+    }
+
+    table.ri-table input:focus,
+    table.ri-table select:focus {
+      outline: none;
+      border-color: var(--tangerine);
+      box-shadow: 0 0 0 2px rgba(255, 107, 53, .18);
+    }
+
+    table.ri-table td.amt input { text-align: right; font-variant-numeric: tabular-nums; }
+
+    table.ri-table tfoot td { border-bottom: none; padding-top: 9px; font-weight: 700; }
+
+    .ri-total-label {
+      text-align: right;
+      font-family: var(--c-mono);
+      color: var(--c-dim);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .ri-total-val {
+      text-align: right;
+      font-family: var(--c-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--tangerine);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ri-row-del {
+      background: transparent;
+      border: 1px solid var(--c-hair-strong);
+      color: var(--c-dim);
+      border-radius: var(--c-r);
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .ri-row-del:hover { color: var(--c-danger); border-color: var(--c-danger); }
+
+    .ri-add {
+      margin-top: 9px;
+      background: transparent;
+      border: 1px dashed var(--c-hair-strong);
+      color: var(--c-muted);
+      border-radius: var(--c-r);
+      padding: 6px 13px;
+      font-family: var(--c-en);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .ri-add:hover { color: var(--tangerine); border-color: var(--tangerine); }
+
+    /* ---------- Declaration ---------- */
+    .ri-decl {
+      background: var(--c-ground);
+      border: 1px solid var(--c-hair-strong);
+      border-radius: var(--c-r);
+      padding: 13px 15px;
+      font-family: var(--c-en);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .ri-decl ol { margin: 0; padding-left: 18px; }
+    .ri-decl li { margin-bottom: 7px; }
+    .ri-decl li:last-child { margin-bottom: 0; }
+    .ri-decl b { color: #FCA5A5; }
+
+    .ri-ack {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border: 1.5px solid rgba(239, 68, 68, .45);
+      background: rgba(239, 68, 68, .07);
+      border-radius: var(--c-r);
+      font-family: var(--c-en);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+
+    .ri-ack input { margin: 2px 0 0; accent-color: var(--c-danger); flex: 0 0 auto; width: 15px; height: 15px; }
+
+    .ri-ack.is-bad { border-color: var(--c-danger); box-shadow: 0 0 0 2px rgba(239, 68, 68, .18); }
+
+    /* ---------- Signatures ---------- */
+    .ri-signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .ri-sign {
+      border: 1px solid var(--c-hair);
+      border-radius: var(--c-r);
+      padding: 11px 12px;
+      background: var(--c-ground);
+    }
+
+    .ri-sign h4 {
+      font-family: var(--c-en);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-dim);
+      margin: 0 0 9px;
+    }
+
+    .ri-sign .ri-line {
+      border-bottom: 1px solid var(--c-hair-strong);
+      height: 30px;
+      margin-bottom: 4px;
+    }
+
+    .ri-sign .ri-line-cap {
+      font-family: var(--c-en);
+      font-size: 9.5px;
+      color: var(--c-dim);
+      margin-bottom: 8px;
+    }
+
+    .ri-sign .ri-line-cap:last-child { margin-bottom: 0; }
+
+    /* ---------- Office use ---------- */
+    .ri-office {
+      border: 1px dashed var(--c-hair-strong);
+      background: repeating-linear-gradient(135deg,
+          rgba(255, 255, 255, .012) 0 9px,
+          transparent 9px 18px);
+    }
+
+    .ri-office .ri-sec-head { background: transparent; }
+
+    /* ---------- Actions ---------- */
+    .ri-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--c-hair-strong);
+    }
+
+    .ri-btn {
+      font-family: var(--c-en);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--c-r);
+      padding: 9px 18px;
+      border: 1px solid transparent;
+      letter-spacing: .01em;
+    }
+
+    .ri-btn-primary { background: var(--tangerine); color: #1A0A02; border-color: var(--tangerine); }
+    .ri-btn-primary:hover { filter: brightness(1.08); }
+
+    .ri-btn-ghost { background: transparent; color: var(--c-ink); border-color: var(--c-hair-strong); }
+    .ri-btn-ghost:hover { border-color: var(--tangerine); color: var(--tangerine); }
+
+    .ri-status { font-family: var(--c-en); font-size: 11.5px; font-weight: 600; margin-left: auto; }
+    .ri-status.bad { color: var(--c-danger); }
+    .ri-status.good { color: var(--c-ok); }
+
+    /* ---------- Integrity ---------- */
+    .ri-integrity {
+      margin-top: 16px;
+      padding: 10px 13px;
+      border: 1px solid var(--c-hair);
+      border-radius: var(--c-r);
+      background: var(--c-raise);
+      font-family: var(--c-mono);
+      font-size: 9.5px;
+      color: var(--c-dim);
+      line-height: 1.7;
+      word-break: break-all;
+    }
+
+    .ri-integrity b { color: var(--c-ink); font-weight: 500; }
+    .ri-integrity code { color: var(--neon); }
+
+    /* ==================================================================
+       BANGLADESH TYPOGRAPHY — localization.md §3, typography.md §1
+       Bangla headings: Hind Siliguri. Bangla body: Noto Sans Bengali.
+       No letter-spacing, no uppercase, no italic on Bangla.
+       ================================================================== */
+    :lang(bn) .ri-title,
+    :lang(bn) .ri-sec-head h3,
+    :lang(bn) .ri-sign h4,
+    :lang(bn) .ri-warn h2 {
+      font-family: var(--c-bn-head);
+      letter-spacing: normal;
+      text-transform: none;
+      line-height: 1.45;
+    }
+
+    :lang(bn) .ri-sub,
+    :lang(bn) .ri-warn,
+    :lang(bn) .ri-field > label,
+    :lang(bn) .ri-field > .ri-label,
+    :lang(bn) .ri-opt,
+    :lang(bn) .ri-decl,
+    :lang(bn) .ri-ack,
+    :lang(bn) .ri-hint,
+    :lang(bn) .ri-err,
+    :lang(bn) .ri-sign .ri-line-cap,
+    :lang(bn) .ri-field input,
+    :lang(bn) .ri-field select,
+    :lang(bn) .ri-field textarea,
+    :lang(bn) table.ri-table input,
+    :lang(bn) table.ri-table select {
+      font-family: var(--c-bn-body);
+      letter-spacing: normal;
+      line-height: 1.75;
+    }
+
+    :lang(bn) .ri-opt-t { line-height: 1.6; }
+    :lang(bn) .ri-opt-d { line-height: 1.7; }
+
+    /* Bangla prose keeps Bangla numerals; data columns stay Latin for alignment */
+    :lang(bn) .ri-total-label,
+    :lang(bn) .ri-sec-note,
+    :lang(bn) .ri-kicker,
+    :lang(bn) .ri-meta,
+    :lang(bn) table.ri-table th,
+    :lang(bn) .ri-integrity {
+      font-family: var(--c-mono);
+      letter-spacing: .06em;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .ri-grid, .ri-grid.three { grid-template-columns: 1fr; }
+      .ri-grid .span2, .ri-grid .span3 { grid-column: span 1; }
+      .ri-signs { grid-template-columns: 1fr; }
+      .ri-head { flex-direction: column; }
+      .ri-meta { text-align: left; }
+    }
+
+    /* ---------- Print ----------
+       The shell (app-bar, app-rail, app-foot, page ground) is handled by the
+       shared print layer in console.css. Only form-specific paper rules live
+       here: surfaces, borders, and the ink colours of the form itself. */
+    @media print {
+      .ri-wrap { max-width: none; padding: 0; }
+
+      /* form chrome that must not print */
+      .ri-actions, .ri-add, .ri-row-del, .ri-integrity { display: none !important; }
+
+      /* surfaces flip to paper */
+      .ri-sec, .ri-sign, .ri-decl, .ri-opt, .ri-ack, .ri-office {
+        background: #FFFFFF !important;
+        border-color: #999999 !important;
+        break-inside: avoid;
+      }
+
+      .ri-sec-head {
+        background: #F2F2F2 !important;
+        border-color: #999999 !important;
+      }
+
+      /* inputs become ruled boxes, not dark wells */
+      .ri-field input, .ri-field select, .ri-field textarea,
+      table.ri-table input, table.ri-table select {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-color: #999999 !important;
+      }
+
+      /* the legal warning keeps its weight on paper */
+      .ri-warn {
+        border-color: #B00000 !important;
+        background: #FFF5F5 !important;
+      }
+      .ri-warn h2, .ri-warn b { color: #B00000 !important; }
+      .ri-decl b { color: #B00000 !important; }
+      .ri-ack {
+        border-color: #B00000 !important;
+        background: #FFF5F5 !important;
+      }
+
+      /* ink hierarchy */
+      .ri-title, .ri-sec-head h3, .ri-sign h4 { color: #000000 !important; }
+      .ri-sub, .ri-meta, .ri-hint, .ri-field > label, .ri-field > .ri-label,
+      .ri-sec-note, .ri-sign .ri-line-cap { color: #444444 !important; }
+
+      .ri-total-val, .ri-kicker { color: #000000 !important; }
+      .ri-sec-num {
+        color: #B00000 !important;
+        border-color: #B00000 !important;
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== ICON SPRITE ==================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="c-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4V4.6C4 4.26863 4.26863 4 4.6 4H9.4C9.73137 4 10 4.26863 10 4.6V9.4C10 9.73137 9.73137 10 9.4 10H4.6C4.26863 10 4 9.73137 4 9.4Z"/><path d="M4 19.4V14.6C4 14.2686 4.26863 14 4.6 14H9.4C9.73137 14 10 14.2686 10 14.6V19.4C10 19.7314 9.73137 20 9.4 20H4.6C4.26863 20 4 19.7314 4 19.4Z"/><path d="M14 9.4V4.6C14 4.26863 14.2686 4 14.6 4H19.4C19.7314 4 20 4.26863 20 4.6V9.4C20 9.73137 19.7314 10 19.4 10H14.6C14.2686 10 14 9.73137 14 9.4Z"/><path d="M14 19.4V14.6C14 14.2686 14.2686 14 14.6 14H19.4C19.7314 14 20 14.2686 20 14.6V19.4C20 19.7314 19.7314 20 19.4 20H14.6C14.2686 20 14 19.7314 14 19.4Z"/></symbol>
+    <symbol id="c-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12.5L10 15.5L17 8.5"/><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></symbol>
+    <symbol id="c-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V5C5 3.89543 5.89543 3 7 3H18.4C18.7314 3 19 3.26863 19 3.6V21"/><path d="M9 7L15 7"/><path d="M6.5 15L19 15"/><path d="M6.5 18L19 18"/><path d="M6.5 21L19 21"/><path d="M6.5 18C5.5 18 5 17.3284 5 16.5C5 15.6716 5.5 15 6.5 15"/><path d="M6.5 21C5.5 21 5 20.3284 5 19.5C5 18.6716 5.5 18 6.5 18"/></symbol>
+    <symbol id="c-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21.4V2.6C4 2.26863 4.26863 2 4.6 2H16.2515C16.4106 2 16.5632 2.06321 16.6757 2.17574L19.8243 5.32426C19.9368 5.43679 20 5.5894 20 5.74853V21.4C20 21.7314 19.7314 22 19.4 22H4.6C4.26863 22 4 21.7314 4 21.4Z"/><path d="M8 10L16 10"/><path d="M8 18L16 18"/><path d="M8 14L12 14"/><path d="M16 2V5.4C16 5.73137 16.2686 6 16.6 6H20"/></symbol>
+    <symbol id="c-translate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5H9M16 5H13.5M9 5L13.5 5M9 5V3M13.5 5C12.6795 7.73513 10.9612 10.3206 9 12.5929M4 17.5C5.58541 16.1411 7.376 14.4744 9 12.5929M9 12.5929C8 11.5 6.4 9.3 6 8.5M9 12.5929L12 15.5"/><path d="M13.5 21L14.6429 18M21.5 21L20.3571 18M14.6429 18L17.5 10.5L20.3571 18M14.6429 18H20.3571"/></symbol>
+    <symbol id="c-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M3 12L10.5 4.5M3 12L10.5 19.5"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- ==================== APP BAR ==================== -->
+    <header class="app-bar">
+      <div class="app-bar-left">
+        <img src="../assets/stfl/stfl-mark-white.png" alt="SohaelTasneem Foundation" class="app-mark" />
+        <span class="app-register" data-i18n="registerName">CONSOLE</span>
+        <span class="app-divider"></span>
+        <span class="app-role" data-i18n="formCode">GHS/FIN/RI-01</span>
+      </div>
+      <div class="app-bar-right">
+        <span class="app-live"><i aria-hidden="true"></i><span data-i18n="liveLabel">LIVE</span></span>
+        <span class="app-clock" id="appClock">—</span>
+        <button type="button" class="app-btn" id="langBtn" aria-label="Switch language">
+          <svg aria-hidden="true"><use href="#c-translate"></use></svg>
+          <span class="app-btn__text">বাংলা</span>
+        </button>
+        <a class="app-btn app-btn--out" href="../index.html">
+          <svg aria-hidden="true"><use href="#c-arrow-left"></use></svg>
+          <span class="app-btn__text" data-i18n="backToConsole">Console</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="app-body">
+
+      <!-- ==================== RAIL ==================== -->
+      <nav class="app-rail" aria-label="Modules">
+        <span class="rail-label" data-i18n="railLabel">Modules</span>
+
+        <a class="app-tab" href="../index.html">
+          <svg aria-hidden="true"><use href="#c-grid"></use></svg>
+          <span data-i18n="tabOverview">Overview</span>
+        </a>
+
+        <a class="app-tab" href="../index.html">
+          <svg aria-hidden="true"><use href="#c-check-circle"></use></svg>
+          <span data-i18n="tabApprovals">Approvals</span>
+        </a>
+
+        <a class="app-tab" href="../index.html">
+          <svg aria-hidden="true"><use href="#c-book"></use></svg>
+          <span data-i18n="tabRules">Rules &amp; Policy</span>
+        </a>
+
+        <a class="app-tab active" href="replacement-invoice.html" aria-current="page">
+          <svg aria-hidden="true"><use href="#c-page"></use></svg>
+          <span data-i18n="tabReplacement">Replacement Invoice</span>
+        </a>
+
+        <div class="rail-foot">
+          <span class="rail-foot__label" data-i18n="railFootLabel">Register</span>
+          <span class="rail-foot__value">R2 · Console</span>
+          <span class="rail-foot__label" data-i18n="railFootScope">Scope</span>
+          <span class="rail-foot__value" data-i18n="railFootScopeValue">Internal only</span>
+        </div>
+      </nav>
+
+      <!-- ==================== MAIN ==================== -->
+      <main class="app-main">
+        <div class="ri-wrap">
+
+          <!-- Masthead -->
+          <header class="ri-head">
+            <div>
+              <div class="ri-kicker" data-i18n="formKicker">Finance · Audit Evidence</div>
+              <h1 class="ri-title" data-i18n="formTitle">Replacement Invoice Declaration</h1>
+              <p class="ri-sub" data-i18n="formSub">
+                Used when the original bill or invoice is lost, damaged, or was never issued.
+                This form is the only accepted substitute for a missing source document.
+              </p>
+            </div>
+            <div class="ri-meta">
+              <div><span data-i18n="metaForm">Form</span> <b>GHS/FIN/RI-01</b></div>
+              <div><span data-i18n="metaRev">Revision</span> <b>1.0</b></div>
+              <div><span data-i18n="metaIssued">Issued</span> <b>2026-12-06</b></div>
+              <div><span data-i18n="metaDeclId">Declaration ID</span> <b id="declId">—</b></div>
+            </div>
+          </header>
+
+          <!-- Warning -->
+          <div class="ri-warn">
+            <h2 data-i18n="warnTitle">Legal Notice — Read Before Completing</h2>
+            <p data-i18n="warn1">
+              This declaration is a sworn statement of fact and will be retained as audit evidence
+              under ISA 500 (Audit Evidence) and ISA 240 (Fraud). It is admissible in any proceeding.
+            </p>
+            <p data-i18n="warn2">
+              Knowingly making a false statement in this form is forgery under the Penal Code 1860
+              (ss. 463, 467, 468) and cheating under s. 420, and is punishable by imprisonment.
+              A false declaration will result in immediate termination of tenancy, forfeiture of any
+              adjustment claimed, recovery of the full amount with interest, and referral to law enforcement.
+            </p>
+            <p data-i18n="warn3">
+              One declaration per expense. Filing a second declaration for the same expense is treated
+              as deliberate misrepresentation. Every submission is logged with a timestamp and a content hash.
+            </p>
+          </div>
+
+          <form id="riForm" novalidate>
+
+            <!-- A -->
+            <section class="ri-sec">
+              <div class="ri-sec-head">
+                <span class="ri-sec-num">A</span>
+                <h3 data-i18n="secA">Claimant Particulars</h3>
+                <span class="ri-sec-note" data-i18n="secANote">All fields mandatory</span>
+              </div>
+              <div class="ri-sec-body">
+                <div class="ri-grid">
+                  <div class="ri-field">
+                    <label for="cName"><span data-i18n="fName">Full name</span> <span class="req">*</span></label>
+                    <input type="text" id="cName" required data-ph="phName" placeholder="As per tenancy agreement" />
+                    <span class="ri-err" data-i18n="errRequired">Required</span>
+                  </div>
+                  <div class="ri-field">
+                    <label for="cRoom"><span data-i18n="fRoom">Room number</span> <span class="req">*</span></label>
+                    <input type="text" id="cRoom" required data-ph="phRoom" placeholder="e.g. 1, 2, 4, 5" />
+                    <span class="ri-err" data-i18n="errRequired">Required</span>
+                  </div>
+                  <div class="ri-field">
+                    <label for="cMobile"><span data-i18n="fMobile">Mobile</span> <span class="req">*</span></label>
+                    <input type="tel" id="cMobile" required data-ph="phMobile" placeholder="01XXXXXXXXX" />
+                    <span class="ri-err" data-i18n="errMobile">Enter a valid mobile number</span>
+                  </div>
+                  <div class="ri-field">
+                    <label for="cNid"><span data-i18n="fNid">National ID</span> <span class="req">*</span></label>
+                    <input type="text" id="cNid" required data-ph="phNid" placeholder="10 or 17 digits" />
+                    <span class="ri-err" data-i18n="errRequired">Required</span>
+                  </div>
+                  <div class="ri-field span2">
+                    <label for="cTenancy"><span data-i18n="fTenancy">Tenancy start date</span> <span class="req">*</span></label>
+                    <input type="date" id="cTenancy" required />
+                    <span class="ri-err" data-i18n="errRequired">Required</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- B -->
+            <section class="ri-sec">
+              <div class="ri-sec-head">
+                <span class="ri-sec-num">B</span>
+                <h3 data-i18n="secB">Status of the Original Document</h3>
+                <span class="ri-sec-note" data-i18n="secBNote">Select exactly one</span>
+              </div>
+              <div class="ri-sec-body">
+                <div class="ri-field" id="fReason">
+                  <span class="ri-label"><span data-i18n="fReason">Reason the original is unavailable</span> <span class="req">*</span></span>
+                  <div class="ri-opts">
+                    <label class="ri-opt">
+                      <input type="radio" name="reason" value="never-issued" required />
+                      <span><span class="ri-opt-t" data-i18n="rNever">Never issued</span>
+                        <span class="ri-opt-d" data-i18n="rNeverD">The vendor did not provide a bill at the time of the work.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="radio" name="reason" value="lost" />
+                      <span><span class="ri-opt-t" data-i18n="rLost">Lost</span>
+                        <span class="ri-opt-d" data-i18n="rLostD">Requires a General Diary (GD) reference below.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="radio" name="reason" value="damaged" />
+                      <span><span class="ri-opt-t" data-i18n="rDamaged">Damaged or illegible</span>
+                        <span class="ri-opt-d" data-i18n="rDamagedD">Attach the damaged original if any part is readable.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="radio" name="reason" value="seized" />
+                      <span><span class="ri-opt-t" data-i18n="rSeized">Seized or held by a third party</span>
+                        <span class="ri-opt-d" data-i18n="rSeizedD">Name the authority or party holding it.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="radio" name="reason" value="other" />
+                      <span><span class="ri-opt-t" data-i18n="rOther">Other</span>
+                        <span class="ri-opt-d" data-i18n="rOtherD">Explain fully below.</span></span>
+                    </label>
+                  </div>
+                  <span class="ri-err" data-i18n="errReason">Select a reason</span>
+                </div>
+
+                <div class="ri-grid" style="margin-top:12px">
+                  <div class="ri-field span2">
+                    <label for="bExplain"><span data-i18n="fExplain">Full explanation</span> <span class="req">*</span></label>
+                    <textarea id="bExplain" required data-ph="phExplain"
+                      placeholder="State what happened, when, and who was present. Minimum 40 characters."></textarea>
+                    <span class="ri-hint" data-i18n="hExplain">Minimum 40 characters. Vague explanations are rejected.</span>
+                    <span class="ri-err" data-i18n="errExplain">Minimum 40 characters required</span>
+                  </div>
+                  <div class="ri-field">
+                    <label for="bGd"><span data-i18n="fGd">GD reference</span> <span class="ri-hint" style="display:inline" data-i18n="fGdOpt">(if lost)</span></label>
+                    <input type="text" id="bGd" data-ph="phGd" placeholder="GD no. and police station" />
+                    <span class="ri-err" data-i18n="errGd">Required when the reason is “Lost”</span>
+                  </div>
+                  <div class="ri-field">
+                    <label for="bPrior"><span data-i18n="fPrior">Prior replacement filed?</span> <span class="req">*</span></label>
+                    <select id="bPrior" required>
+                      <option value="" data-i18n="optSelect">Select…</option>
+                      <option value="no" data-i18n="priorNo">No — this is the first</option>
+                      <option value="yes" data-i18n="priorYes">Yes — a replacement was filed before</option>
+                    </select>
+                    <span class="ri-hint" data-i18n="hPrior">“Yes” blocks submission. Contact Finance directly.</span>
+                    <span class="ri-err" data-i18n="errRequired">Required</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- C -->
+            <section class="ri-sec">
+              <div class="ri-sec-head">
+                <span class="ri-sec-num">C</span>
+                <h3 data-i18n="secC">Expense Particulars</h3>
+                <span class="ri-sec-note" data-i18n="secCNote">Itemise every line — lump sums are rejected</span>
+              </div>
+              <div class="ri-sec-body">
+                <div class="ri-table-wrap">
+                  <table class="ri-table" id="expTable">
+                    <thead>
+                      <tr>
+                        <th style="width:105px" data-i18n="thDate">Date</th>
+                        <th style="width:145px" data-i18n="thVendor">Vendor / Contractor</th>
+                        <th data-i18n="thDesc">Description of work or goods</th>
+                        <th style="width:125px" data-i18n="thCat">Category</th>
+                        <th style="width:95px" data-i18n="thAmount">Amount (৳)</th>
+                        <th style="width:30px"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="expBody"></tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="4" class="ri-total-label" data-i18n="totalLabel">Total claimed</td>
+                        <td class="ri-total-val" id="expTotal">0</td>
+                        <td></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <button type="button" class="ri-add" id="addRow" data-i18n="addRow">+ Add expense line</button>
+                <p class="ri-hint" style="margin-top:9px" data-i18n="hTable">
+                  Each line must be a single, identifiable expense. Combining unrelated items into one
+                  line invalidates the declaration.
+                </p>
+              </div>
+            </section>
+
+            <!-- D -->
+            <section class="ri-sec">
+              <div class="ri-sec-head">
+                <span class="ri-sec-num">D</span>
+                <h3 data-i18n="secD">Supporting Evidence Attached</h3>
+                <span class="ri-sec-note" data-i18n="secDNote">Minimum two items required</span>
+              </div>
+              <div class="ri-sec-body">
+                <div class="ri-field" id="fEvidence">
+                  <span class="ri-label"><span data-i18n="fEvidence">Tick every item you are attaching</span> <span class="req">*</span></span>
+                  <div class="ri-opts">
+                    <label class="ri-opt">
+                      <input type="checkbox" name="evidence" value="vendor-letter" />
+                      <span><span class="ri-opt-t" data-i18n="evVendor">Vendor certification letter</span>
+                        <span class="ri-opt-d" data-i18n="evVendorD">Signed by the vendor, stating the amount and the work done.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="checkbox" name="evidence" value="bank-proof" />
+                      <span><span class="ri-opt-t" data-i18n="evBank">Bank or bKash payment proof</span>
+                        <span class="ri-opt-d" data-i18n="evBankD">Transaction ID, statement, or screenshot showing the transfer.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="checkbox" name="evidence" value="photos" />
+                      <span><span class="ri-opt-t" data-i18n="evPhotos">Photographs of the completed work</span>
+                        <span class="ri-opt-d" data-i18n="evPhotosD">Dated, showing the before and after condition.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="checkbox" name="evidence" value="quotation" />
+                      <span><span class="ri-opt-t" data-i18n="evQuote">Quotation or estimate</span>
+                        <span class="ri-opt-d" data-i18n="evQuoteD">Obtained before the work commenced.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="checkbox" name="evidence" value="witness" />
+                      <span><span class="ri-opt-t" data-i18n="evWitness">Witness statement</span>
+                        <span class="ri-opt-d" data-i18n="evWitnessD">A signed statement from a person who saw the work.</span></span>
+                    </label>
+                    <label class="ri-opt">
+                      <input type="checkbox" name="evidence" value="material" />
+                      <span><span class="ri-opt-t" data-i18n="evMaterial">Material purchase receipt</span>
+                        <span class="ri-opt-d" data-i18n="evMaterialD">Receipt from the hardware or supply shop.</span></span>
+                    </label>
+                  </div>
+                  <span class="ri-err" data-i18n="errEvidence">Select at least two items of evidence</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- E -->
+            <section class="ri-sec">
+              <div class="ri-sec-head">
+                <span class="ri-sec-num">E</span>
+                <h3 data-i18n="secE">Declaration and Attestation</h3>
+                <span class="ri-sec-note" data-i18n="secENote">Signed by hand after printing</span>
+              </div>
+              <div class="ri-sec-body">
+                <div class="ri-decl">
+                  <ol>
+                    <li data-i18n="decl1">I declare that the original bill or invoice for the expense described in Section C does not exist in my possession, for the reason stated in Section B, and that I have made a genuine and complete effort to locate it.</li>
+                    <li data-i18n="decl2">I declare that the amounts stated in Section C are true, correct, and have actually been paid by me, and that no part of this expense has been, or will be, claimed from any other source, insurer, or person.</li>
+                    <li data-i18n="decl3">I declare that I have not filed, and will not file, any other declaration in respect of the same expense, whether with grihostiOS or any other party.</li>
+                    <li data-i18n="decl4">I understand that this declaration will be relied upon as audit evidence, that it is retained for a minimum of seven years, and that it may be disclosed to auditors, regulators, or a court.</li>
+                    <li data-i18n="decl5">I understand that a false statement in this form constitutes forgery under the Penal Code 1860 (ss. 463, 467, 468) and cheating under s. 420, and that grihostiOS will pursue criminal prosecution and civil recovery without further notice.</li>
+                    <li data-i18n="decl6">I authorise grihostiOS to verify this declaration with the vendor named in Section C and with any third party whose records may confirm or contradict it.</li>
+                  </ol>
+                </div>
+
+                <label class="ri-ack" id="ackBox">
+                  <input type="checkbox" id="ack" required />
+                  <span data-i18n="ackText">
+                    I have read and understood every declaration above and affirm them to be true.
+                    I understand that a false declaration carries both criminal and civil consequences.
+                  </span>
+                </label>
+
+                <div class="ri-signs" style="margin-top:14px">
+                  <div class="ri-sign">
+                    <h4 data-i18n="sig1">1. Claimant</h4>
+                    <div class="ri-line"></div>
+                    <div class="ri-line-cap" data-i18n="sigSignature">Signature</div>
+                    <div class="ri-line"></div>
+                    <div class="ri-line-cap" data-i18n="sigNameDate">Name &amp; date</div>
+                  </div>
+                  <div class="ri-sign">
+                    <h4 data-i18n="sig2">2. Witness</h4>
+                    <div class="ri-line"></div>
+                    <div class="ri-line-cap" data-i18n="sigSignature">Signature</div>
+                    <div class="ri-line"></div>
+                    <div class="ri-line-cap" data-i18n="sigNameNidDate">Name, NID &amp; date</div>
+                  </div>
+                  <div class="ri-sign">
+                    <h4 data-i18n="sig3">3. Property Manager</h4>
+                    <div class="ri-line"></div>
+                    <div class="ri-line-cap" data-i18n="sigSignature">Signature</div>
+                    <div class="ri-line"></div>
+                    <div class="ri-line-cap" data-i18n="sigNameStaffDate">Name, Staff ID &amp; date</div>
+                  </div>
+                </div>
+
+                <p class="ri-hint" style="margin-top:11px" data-i18n="hSign">
+                  All three signatures are mandatory. A declaration missing any signature is void and
+                  will be returned unprocessed. The witness must not be a member of the claimant's household.
+                </p>
+              </div>
+            </section>
+
+            <!-- F -->
+            <section class="ri-sec ri-office">
+              <div class="ri-sec-head">
+                <span class="ri-sec-num">F</span>
+                <h3 data-i18n="secF">For Office Use Only</h3>
+                <span class="ri-sec-note" data-i18n="secFNote">Do not write in this section</span>
+              </div>
+              <div class="ri-sec-body">
+                <div class="ri-grid three">
+                  <div class="ri-field">
+                    <label for="oReceived" data-i18n="oReceived">Received by</label>
+                    <input type="text" id="oReceived" data-ph="phStaff" placeholder="Name / Staff ID" />
+                  </div>
+                  <div class="ri-field">
+                    <label for="oDate" data-i18n="oDate">Date received</label>
+                    <input type="date" id="oDate" />
+                  </div>
+                  <div class="ri-field">
+                    <label for="oVoucher" data-i18n="oVoucher">Voucher no.</label>
+                    <input type="text" id="oVoucher" data-ph="phVoucher" placeholder="GHS/VCH/…" />
+                  </div>
+                  <div class="ri-field">
+                    <label for="oVerified" data-i18n="oVerified">Verified by (Finance)</label>
+                    <input type="text" id="oVerified" data-ph="phStaff" placeholder="Name / Staff ID" />
+                  </div>
+                  <div class="ri-field">
+                    <label for="oApproved" data-i18n="oApproved">Approved by</label>
+                    <input type="text" id="oApproved" data-ph="phStaff" placeholder="Name / Staff ID" />
+                  </div>
+                  <div class="ri-field">
+                    <label for="oAmount" data-i18n="oAmount">Amount allowed (৳)</label>
+                    <input type="number" id="oAmount" min="0" step="0.01" placeholder="0.00" />
+                  </div>
+                  <div class="ri-field span3">
+                    <label for="oRemarks" data-i18n="oRemarks">Verification remarks</label>
+                    <textarea id="oRemarks" data-ph="phRemarks"
+                      placeholder="Vendor contacted? Records matched? Any discrepancy?"></textarea>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="ri-actions">
+              <button type="button" class="ri-btn ri-btn-primary" id="btnValidate" data-i18n="btnValidate">Validate &amp; Print</button>
+              <button type="button" class="ri-btn ri-btn-ghost" id="btnReset" data-i18n="btnReset">Clear form</button>
+              <span class="ri-status" id="riStatus"></span>
+            </div>
+
+            <div class="ri-integrity" id="integrity">
+              <b data-i18n="intTitle">Integrity record.</b>
+              <span data-i18n="intIdLabel">Declaration ID</span> <code id="intId">—</code> ·
+              <span data-i18n="intTimeLabel">Generated</span> <code id="intTime">—</code> ·
+              <span data-i18n="intHashLabel">Content hash</span> <code id="intHash">—</code>
+              <br />
+              <span data-i18n="intNote">
+                Print this form, sign it by hand in all three places, scan it, and submit the scan
+                through the Console. A digital-only submission is not accepted. Alongside the
+                digital submission, the signed hard copy must be filed with the office within
+                3 working days, and the acknowledgement receipt must be kept by you.
+              </span>
+            </div>
+
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <footer class="app-foot">
+      <span data-i18n="footEnv">SohaelTasneem Foundation — Internal Environment</span>
+      <span class="app-foot__mid" data-i18n="footRegister">Register R2 · Console · not indexed</span>
+      <span data-i18n="footLaw">Premise Rent Control Act 1991 · ICT Act 2006</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================================================================
+         BILINGUAL DICTIONARY — localization.md §2
+         Bangla and English are full parallel versions, not summaries.
+         ================================================================ */
+      var I18N = {
+        en: {
+          registerName: 'CONSOLE', liveLabel: 'LIVE', backToConsole: 'Console',
+          railLabel: 'Modules', tabOverview: 'Overview', tabApprovals: 'Approvals',
+          tabRules: 'Rules & Policy', tabReplacement: 'Replacement Invoice',
+          railFootLabel: 'Register', railFootScope: 'Scope', railFootScopeValue: 'Internal only',
+          footEnv: 'SohaelTasneem Foundation — Internal Environment',
+          footRegister: 'Register R2 · Console · not indexed',
+          footLaw: 'Premise Rent Control Act 1991 · ICT Act 2006',
+
+          formCode: 'GHS/FIN/RI-01',
+          formKicker: 'Finance · Audit Evidence',
+          formTitle: 'Replacement Invoice Declaration',
+          formSub: 'Used when the original bill or invoice is lost, damaged, or was never issued. This form is the only accepted substitute for a missing source document.',
+          metaForm: 'Form', metaRev: 'Revision', metaIssued: 'Issued', metaDeclId: 'Declaration ID',
+
+          warnTitle: 'Legal Notice — Read Before Completing',
+          warn1: 'This declaration is a sworn statement of fact and will be retained as audit evidence under ISA 500 (Audit Evidence) and ISA 240 (Fraud). It is admissible in any proceeding.',
+          warn2: 'Knowingly making a false statement in this form is forgery under the Penal Code 1860 (ss. 463, 467, 468) and cheating under s. 420, and is punishable by imprisonment. A false declaration will result in immediate termination of tenancy, forfeiture of any adjustment claimed, recovery of the full amount with interest, and referral to law enforcement.',
+          warn3: 'One declaration per expense. Filing a second declaration for the same expense is treated as deliberate misrepresentation. Every submission is logged with a timestamp and a content hash.',
+
+          secA: 'Claimant Particulars', secANote: 'All fields mandatory',
+          secB: 'Status of the Original Document', secBNote: 'Select exactly one',
+          secC: 'Expense Particulars', secCNote: 'Itemise every line — lump sums are rejected',
+          secD: 'Supporting Evidence Attached', secDNote: 'Minimum two items required',
+          secE: 'Declaration and Attestation', secENote: 'Signed by hand after printing',
+          secF: 'For Office Use Only', secFNote: 'Do not write in this section',
+
+          fName: 'Full name', fRoom: 'Room number', fMobile: 'Mobile', fNid: 'National ID',
+          fTenancy: 'Tenancy start date',
+          phName: 'As per tenancy agreement', phRoom: 'e.g. 1, 2, 4, 5',
+          phMobile: '01XXXXXXXXX', phNid: '10 or 17 digits',
+
+          fReason: 'Reason the original is unavailable',
+          rNever: 'Never issued', rNeverD: 'The vendor did not provide a bill at the time of the work.',
+          rLost: 'Lost', rLostD: 'Requires a General Diary (GD) reference below.',
+          rDamaged: 'Damaged or illegible', rDamagedD: 'Attach the damaged original if any part is readable.',
+          rSeized: 'Seized or held by a third party', rSeizedD: 'Name the authority or party holding it.',
+          rOther: 'Other', rOtherD: 'Explain fully below.',
+
+          fExplain: 'Full explanation', phExplain: 'State what happened, when, and who was present. Minimum 40 characters.',
+          hExplain: 'Minimum 40 characters. Vague explanations are rejected.',
+          fGd: 'GD reference', fGdOpt: '(if lost)', phGd: 'GD no. and police station',
+          fPrior: 'Prior replacement filed?', optSelect: 'Select…',
+          priorNo: 'No — this is the first', priorYes: 'Yes — a replacement was filed before',
+          hPrior: '“Yes” blocks submission. Contact Finance directly.',
+
+          thDate: 'Date', thVendor: 'Vendor / Contractor', thDesc: 'Description of work or goods',
+          thCat: 'Category', thAmount: 'Amount (৳)', totalLabel: 'Total claimed',
+          addRow: '+ Add expense line',
+          hTable: 'Each line must be a single, identifiable expense. Combining unrelated items into one line invalidates the declaration.',
+
+          catCapital: 'Capital maintenance', catStructural: 'Structural repair', catElectrical: 'Electrical',
+          catPlumbing: 'Plumbing', catPainting: 'Painting', catFixtures: 'Fixtures & fittings', catOther: 'Other',
+
+          fEvidence: 'Tick every item you are attaching',
+          evVendor: 'Vendor certification letter', evVendorD: 'Signed by the vendor, stating the amount and the work done.',
+          evBank: 'Bank or bKash payment proof', evBankD: 'Transaction ID, statement, or screenshot showing the transfer.',
+          evPhotos: 'Photographs of the completed work', evPhotosD: 'Dated, showing the before and after condition.',
+          evQuote: 'Quotation or estimate', evQuoteD: 'Obtained before the work commenced.',
+          evWitness: 'Witness statement', evWitnessD: 'A signed statement from a person who saw the work.',
+          evMaterial: 'Material purchase receipt', evMaterialD: 'Receipt from the hardware or supply shop.',
+
+          decl1: 'I declare that the original bill or invoice for the expense described in Section C does not exist in my possession, for the reason stated in Section B, and that I have made a genuine and complete effort to locate it.',
+          decl2: 'I declare that the amounts stated in Section C are true, correct, and have actually been paid by me, and that no part of this expense has been, or will be, claimed from any other source, insurer, or person.',
+          decl3: 'I declare that I have not filed, and will not file, any other declaration in respect of the same expense, whether with grihostiOS or any other party.',
+          decl4: 'I understand that this declaration will be relied upon as audit evidence, that it is retained for a minimum of seven years, and that it may be disclosed to auditors, regulators, or a court.',
+          decl5: 'I understand that a false statement in this form constitutes forgery under the Penal Code 1860 (ss. 463, 467, 468) and cheating under s. 420, and that grihostiOS will pursue criminal prosecution and civil recovery without further notice.',
+          decl6: 'I authorise grihostiOS to verify this declaration with the vendor named in Section C and with any third party whose records may confirm or contradict it.',
+          ackText: 'I have read and understood every declaration above and affirm them to be true. I understand that a false declaration carries both criminal and civil consequences.',
+
+          sig1: '1. Claimant', sig2: '2. Witness', sig3: '3. Property Manager',
+          sigSignature: 'Signature', sigNameDate: 'Name & date',
+          sigNameNidDate: 'Name, NID & date', sigNameStaffDate: 'Name, Staff ID & date',
+          hSign: 'All three signatures are mandatory. A declaration missing any signature is void and will be returned unprocessed. The witness must not be a member of the claimant\'s household.',
+
+          oReceived: 'Received by', oDate: 'Date received', oVoucher: 'Voucher no.',
+          oVerified: 'Verified by (Finance)', oApproved: 'Approved by', oAmount: 'Amount allowed (৳)',
+          oRemarks: 'Verification remarks', phStaff: 'Name / Staff ID', phVoucher: 'GHS/VCH/…',
+          phRemarks: 'Vendor contacted? Records matched? Any discrepancy?',
+
+          btnValidate: 'Validate & Print', btnReset: 'Clear form',
+          intTitle: 'Integrity record.', intIdLabel: 'Declaration ID', intTimeLabel: 'Generated',
+          intHashLabel: 'Content hash',
+          intNote: 'Print this form, sign it by hand in all three places, scan it, and submit the scan through the Console. A digital-only submission is not accepted. Alongside the digital submission, the signed hard copy must be filed with the office within 3 working days, and the acknowledgement receipt must be kept by you.',
+
+          errRequired: 'Required', errMobile: 'Enter a valid mobile number',
+          errReason: 'Select a reason', errExplain: 'Minimum 40 characters required',
+          errGd: 'Required when the reason is “Lost”', errEvidence: 'Select at least two items of evidence',
+          errLines: 'At least one complete expense line is required',
+          errAck: 'You must accept the declaration',
+          statusBad: 'issue(s) — see highlighted fields',
+          statusGood: 'Valid — printing',
+          confirmReset: 'Clear every entry on this form? This cannot be undone.',
+          hashPending: 'computed on print'
+        },
+
+        bn: {
+          registerName: 'কনসোল', liveLabel: 'লাইভ', backToConsole: 'কনসোল',
+          railLabel: 'মডিউল', tabOverview: 'সারসংক্ষেপ', tabApprovals: 'অনুমোদন',
+          tabRules: 'নিয়ম ও নীতি', tabReplacement: 'প্রতিস্থাপন ইনভয়েস',
+          railFootLabel: 'রেজিস্টার', railFootScope: 'পরিধি', railFootScopeValue: 'শুধু অভ্যন্তরীণ',
+          footEnv: 'সোহেলতাসনীম ফাউন্ডেশন — অভ্যন্তরীণ পরিবেশ',
+          footRegister: 'রেজিস্টার R2 · কনসোল · ইনডেক্সবিহীন',
+          footLaw: 'প্রিমাইজ ভাড়া নিয়ন্ত্রণ আইন ১৯৯১ · আইসিটি আইন ২০০৬',
+
+          formCode: 'GHS/FIN/RI-01',
+          formKicker: 'ফিন্যান্স · অডিট প্রমাণ',
+          formTitle: 'প্রতিস্থাপন ইনভয়েস ঘোষণাপত্র',
+          formSub: 'মূল বিল বা ইনভয়েস হারানো, নষ্ট বা কখনো ইস্যু না করা হলে এই ফর্মটি ব্যবহার করতে হবে। অনুপস্থিত মূল দলিলের একমাত্র গ্রহণযোগ্য বিকল্প এই ঘোষণাপত্র।',
+          metaForm: 'ফর্ম', metaRev: 'সংস্করণ', metaIssued: 'ইস্যু', metaDeclId: 'ঘোষণা আইডি',
+
+          warnTitle: 'আইনি নোটিশ — পূরণের আগে পড়ুন',
+          warn1: 'এই ঘোষণাপত্রটি একটি শপথবদ্ধ সত্যায়ন এবং ISA 500 (অডিট প্রমাণ) ও ISA 240 (জালিয়াতি) অনুযায়ী অডিট প্রমাণ হিসেবে সংরক্ষণ করা হবে। এটি যেকোনো কার্যক্রমে গ্রহণযোগ্য।',
+          warn2: 'এই ফর্মে জেনেশুনে মিথ্যা বিবৃতি দেওয়া দণ্ডবিধি ১৮৬০ (ধারা ৪৬৩, ৪৬৭, ৪৬৮) অনুযায়ী জালিয়াতি এবং ধারা ৪২০ অনুযায়ী প্রতারণা, যা কারাদণ্ডে দণ্ডনীয়। মিথ্যা ঘোষণার ফলে তাৎক্ষণিকভাবে ভাড়াটিয়া বাতিল, দাবিকৃত সমন্বয় বাজেয়াপ্ত, সুদসহ সম্পূর্ণ অর্থ আদায় এবং আইন প্রয়োগকারী সংস্থার কাছে রেফারেল হবে।',
+          warn3: 'প্রতি খরচের জন্য একটি ঘোষণাপত্র। একই খরচের জন্য দ্বিতীয় ঘোষণাপত্র দাখিল করা ইচ্ছাকৃত মিথ্যাচার হিসেবে গণ্য হবে। প্রতিটি দাখিলের সময় ও কনটেন্ট হ্যাশ লগ করা হয়।',
+
+          secA: 'দাবিদারের বিবরণ', secANote: 'সকল ঘর আবশ্যক',
+          secB: 'মূল দলিলের অবস্থা', secBNote: 'একটি নির্বাচন করুন',
+          secC: 'খরচের বিবরণ', secCNote: 'প্রতিটি লাইন আলাদা করুন — এককালীন অঙ্ক গ্রহণযোগ্য নয়',
+          secD: 'সংযুক্ত সহায়ক প্রমাণ', secDNote: 'সর্বনিম্ন দুইটি আবশ্যক',
+          secE: 'ঘোষণা ও সত্যায়ন', secENote: 'প্রিন্টের পর হাতে স্বাক্ষর করুন',
+          secF: 'শুধুমাত্র অফিসের ব্যবহারের জন্য', secFNote: 'এই অংশে লিখবেন না',
+
+          fName: 'পূর্ণ নাম', fRoom: 'কক্ষ নং', fMobile: 'মোবাইল', fNid: 'জাতীয় পরিচয়পত্র',
+          fTenancy: 'ভাড়াটিয়া শুরুর তারিখ',
+          phName: 'ভাড়া চুক্তি অনুযায়ী', phRoom: 'যেমন ১, ২, ৪, ৫',
+          phMobile: '০১XXXXXXXXX', phNid: '১০ বা ১৭ সংখ্যা',
+
+          fReason: 'মূল দলিল অনুপলব্ধ হওয়ার কারণ',
+          rNever: 'কখনো ইস্যু করা হয়নি', rNeverD: 'কাজের সময় বিক্রেতা কোনো বিল দেননি।',
+          rLost: 'হারিয়ে গেছে', rLostD: 'নিচে জিডি (সাধারণ ডায়েরি) নম্বর আবশ্যক।',
+          rDamaged: 'নষ্ট বা অপাঠ্য', rDamagedD: 'আংশিক পাঠযোগ্য হলে ক্ষতিগ্রস্ত মূল কপি সংযুক্ত করুন।',
+          rSeized: 'জব্দ বা তৃতীয় পক্ষের হেফাজতে', rSeizedD: 'যে কর্তৃপক্ষ বা পক্ষ হেফাজতে রেখেছে তার নাম লিখুন।',
+          rOther: 'অন্যান্য', rOtherD: 'নিচে বিস্তারিত ব্যাখ্যা করুন।',
+
+          fExplain: 'বিস্তারিত ব্যাখ্যা', phExplain: 'কী ঘটেছে, কখন ঘটেছে এবং কে উপস্থিত ছিল তা লিখুন। সর্বনিম্ন ৪০ অক্ষর।',
+          hExplain: 'সর্বনিম্ন ৪০ অক্ষর। অস্পষ্ট ব্যাখ্যা গ্রহণ করা হয় না।',
+          fGd: 'জিডি নম্বর', fGdOpt: '(হারানো হলে)', phGd: 'জিডি নং ও থানার নাম',
+          fPrior: 'আগে কি প্রতিস্থাপন দাখিল করেছেন?', optSelect: 'নির্বাচন করুন…',
+          priorNo: 'না — এটি প্রথম', priorYes: 'হ্যাঁ — আগে প্রতিস্থাপন দাখিল করা হয়েছে',
+          hPrior: '“হ্যাঁ” দাখিল বন্ধ করবে। সরাসরি ফিন্যান্সে যোগাযোগ করুন।',
+
+          thDate: 'তারিখ', thVendor: 'বিক্রেতা / ঠিকাদার', thDesc: 'কাজ বা মালামালের বিবরণ',
+          thCat: 'শ্রেণি', thAmount: 'পরিমাণ (৳)', totalLabel: 'মোট দাবি',
+          addRow: '+ খরচের লাইন যোগ করুন',
+          hTable: 'প্রতিটি লাইন একটি স্বতন্ত্র, শনাক্তযোগ্য খরচ হতে হবে। সম্পর্কহীন বিষয় এক লাইনে মিলিয়ে দিলে ঘোষণাপত্র বাতিল হবে।',
+
+          catCapital: 'ক্যাপিটাল মেইনটেন্যান্স', catStructural: 'কাঠামোগত মেরামত', catElectrical: 'বৈদ্যুতিক',
+          catPlumbing: 'প্লাম্বিং', catPainting: 'রং', catFixtures: 'ফিটিংস ও ফিক্সচার', catOther: 'অন্যান্য',
+
+          fEvidence: 'যে যে প্রমাণ সংযুক্ত করছেন তা টিক দিন',
+          evVendor: 'বিক্রেতার প্রত্যয়নপত্র', evVendorD: 'বিক্রেতা স্বাক্ষরিত, যাতে পরিমাণ ও সম্পাদিত কাজ উল্লেখ থাকবে।',
+          evBank: 'ব্যাংক বা বিকাশ পেমেন্ট প্রমাণ', evBankD: 'লেনদেন আইডি, স্টেটমেন্ট বা স্ক্রিনশট।',
+          evPhotos: 'সম্পাদিত কাজের ছবি', evPhotosD: 'তারিখযুক্ত, আগের ও পরের অবস্থা দেখায়।',
+          evQuote: 'কোটেশন বা প্রাক্কলন', evQuoteD: 'কাজ শুরুর আগে সংগৃহীত।',
+          evWitness: 'সাক্ষীর বক্তব্য', evWitnessD: 'কাজ প্রত্যক্ষ করেছেন এমন ব্যক্তির স্বাক্ষরিত বিবৃতি।',
+          evMaterial: 'মালামাল ক্রয়ের রসিদ', evMaterialD: 'হার্ডওয়্যার বা সরবরাহ দোকানের রসিদ।',
+
+          decl1: 'আমি ঘোষণা করছি যে অংশ গ-এ বর্ণিত খরচের মূল বিল বা ইনভয়েস অংশ খ-এ উল্লিখিত কারণে আমার হেফাজতে নেই এবং তা খুঁজে বের করার জন্য আমি আন্তরিক ও পূর্ণ প্রচেষ্টা করেছি।',
+          decl2: 'আমি ঘোষণা করছি যে অংশ গ-এ উল্লিখিত অঙ্কগুলো সত্য, সঠিক এবং আমি প্রকৃতপক্ষে পরিশোধ করেছি, এবং এই খরচের কোনো অংশ অন্য কোনো উৎস, বিমাকারী বা ব্যক্তির কাছে দাবি করা হয়নি বা হবে না।',
+          decl3: 'আমি ঘোষণা করছি যে একই খরচের জন্য আমি অন্য কোনো ঘোষণাপত্র দাখিল করিনি এবং করব না, তা grihostiOS বা অন্য কোনো পক্ষের কাছে হোক।',
+          decl4: 'আমি বুঝেছি যে এই ঘোষণাপত্র অডিট প্রমাণ হিসেবে ব্যবহৃত হবে, সর্বনিম্ন সাত বছর সংরক্ষিত থাকবে এবং নিরীক্ষক, নিয়ন্ত্রক বা আদালতের কাছে প্রকাশ করা হতে পারে।',
+          decl5: 'আমি বুঝেছি যে এই ফর্মে মিথ্যা বিবৃতি দণ্ডবিধি ১৮৬০ (ধারা ৪৬৩, ৪৬৭, ৪৬৮) অনুযায়ী জালিয়াতি এবং ধারা ৪২০ অনুযায়ী প্রতারণা, এবং grihostiOS আর কোনো নোটিশ ছাড়াই ফৌজদারি মামলা ও দেওয়ানি আদায়ের ব্যবস্থা নেবে।',
+          decl6: 'আমি grihostiOS-কে অনুমোদন দিচ্ছি যে তারা অংশ গ-এ উল্লিখিত বিক্রেতা এবং যে কোনো তৃতীয় পক্ষের সাথে এই ঘোষণাপত্র যাচাই করতে পারে।',
+          ackText: 'আমি উপরের সকল ঘোষণা পড়েছি, বুঝেছি এবং সত্য বলে স্বীকার করছি। আমি জানি যে মিথ্যা ঘোষণা দিলে ফৌজদারি ও দেওয়ানি উভয়ভাবে ব্যবস্থা নেওয়া হবে।',
+
+          sig1: '১. দাবিদার', sig2: '২. সাক্ষী', sig3: '৩. প্রপার্টি ম্যানেজার',
+          sigSignature: 'স্বাক্ষর', sigNameDate: 'নাম ও তারিখ',
+          sigNameNidDate: 'নাম, এনআইডি ও তারিখ', sigNameStaffDate: 'নাম, স্টাফ আইডি ও তারিখ',
+          hSign: 'তিনটি স্বাক্ষরই আবশ্যক। কোনো স্বাক্ষর অনুপস্থিত থাকলে ঘোষণাপত্র বাতিল এবং প্রক্রিয়াবিহীন ফেরত দেওয়া হবে। সাক্ষী দাবিদারের পরিবারের সদস্য হতে পারবেন না।',
+
+          oReceived: 'গ্রহণকারী', oDate: 'গ্রহণের তারিখ', oVoucher: 'ভাউচার নং',
+          oVerified: 'যাচাইকারী (ফিন্যান্স)', oApproved: 'অনুমোদনকারী', oAmount: 'অনুমোদিত পরিমাণ (৳)',
+          oRemarks: 'যাচাইয়ের মন্তব্য', phStaff: 'নাম / স্টাফ আইডি', phVoucher: 'GHS/VCH/…',
+          phRemarks: 'বিক্রেতার সাথে যোগাযোগ হয়েছে? রেকর্ড মিলেছে? কোনো অসঙ্গতি?',
+
+          btnValidate: 'যাচাই করে প্রিন্ট করুন', btnReset: 'ফর্ম খালি করুন',
+          intTitle: 'অখণ্ডতা রেকর্ড।', intIdLabel: 'ঘোষণা আইডি', intTimeLabel: 'তৈরি',
+          intHashLabel: 'কনটেন্ট হ্যাশ',
+          intNote: 'এই ফর্মটি প্রিন্ট করুন, তিনটি স্থানে হাতে স্বাক্ষর করুন, স্ক্যান করুন এবং কনসোলের মাধ্যমে স্ক্যানটি জমা দিন। শুধু ডিজিটাল দাখিল গ্রহণযোগ্য নয়। ডিজিটাল সাবমিশনের পাশাপাশি স্বাক্ষরিত ফিল-আপ করা ফর্মটি অফিসের ফাইলে সংরক্ষণের জন্য ৩ কর্মদিবসের মধ্যে জমা দিয়ে জমার রসিদের কপি নিজের কাছে সংরক্ষণ করতে হবে।',
+
+          errRequired: 'আবশ্যক', errMobile: 'সঠিক মোবাইল নম্বর দিন',
+          errReason: 'কারণ নির্বাচন করুন', errExplain: 'সর্বনিম্ন ৪০ অক্ষর আবশ্যক',
+          errGd: 'কারণ “হারিয়ে গেছে” হলে আবশ্যক', errEvidence: 'সর্বনিম্ন দুইটি প্রমাণ নির্বাচন করুন',
+          errLines: 'সর্বনিম্ন একটি সম্পূর্ণ খরচের লাইন আবশ্যক',
+          errAck: 'ঘোষণাপত্র গ্রহণ করতে হবে',
+          statusBad: 'টি সমস্যা — চিহ্নিত ঘরগুলো দেখুন',
+          statusGood: 'সঠিক — প্রিন্ট হচ্ছে',
+          confirmReset: 'এই ফর্মের সব এন্ট্রি মুছে ফেলবেন? এটি ফেরানো যাবে না।',
+          hashPending: 'প্রিন্টে গণনা হবে'
+        }
+      };
+
+      var lang = localStorage.getItem('p1_lang') || 'en';
+      var t = function (k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; };
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+      /* ---------------------------------------------------------------
+         Declaration ID
+         --------------------------------------------------------------- */
+      var now = new Date();
+      function pad(n) { return String(n).padStart(2, '0'); }
+      var stamp = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) +
+        '-' + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+      var DECL_ID = 'GHS-RI-' + stamp + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+      $('#declId').textContent = DECL_ID;
+      $('#intId').textContent = DECL_ID;
+      $('#intTime').textContent = now.toISOString();
+
+      /* ---------------------------------------------------------------
+         Expense rows
+         --------------------------------------------------------------- */
+      var CAT_KEYS = ['catCapital', 'catStructural', 'catElectrical', 'catPlumbing',
+        'catPainting', 'catFixtures', 'catOther'];
+      var CAT_VALUES = ['Capital maintenance', 'Structural repair', 'Electrical', 'Plumbing',
+        'Painting', 'Fixtures & fittings', 'Other'];
+
+      var body = $('#expBody');
+      var totalEl = $('#expTotal');
+
+      function bnDigits(str) {
+        var map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+        return String(str).replace(/[0-9]/g, function (d) { return map[d]; });
+      }
+
+      function catOptions(selected) {
+        return '<option value="">' + t('optSelect') + '</option>' +
+          CAT_KEYS.map(function (k, i) {
+            var sel = CAT_VALUES[i] === selected ? ' selected' : '';
+            return '<option value="' + CAT_VALUES[i] + '"' + sel + '>' + t(k) + '</option>';
+          }).join('');
+      }
+
+      function addRow() {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><input type="date" class="r-date" /></td>' +
+          '<td><input type="text" class="r-vendor" placeholder="' + t('thVendor') + '" /></td>' +
+          '<td><input type="text" class="r-desc" placeholder="' + t('thDesc') + '" /></td>' +
+          '<td><select class="r-cat">' + catOptions('') + '</select></td>' +
+          '<td class="amt"><input type="number" class="r-amt" min="0" step="0.01" placeholder="0.00" /></td>' +
+          '<td><button type="button" class="ri-row-del" title="Remove">&times;</button></td>';
+
+        tr.querySelector('.ri-row-del').addEventListener('click', function () {
+          if (body.children.length > 1) { tr.remove(); recalc(); }
+        });
+        tr.querySelector('.r-amt').addEventListener('input', recalc);
+        body.appendChild(tr);
+      }
+
+      function recalc() {
+        var sum = 0;
+        $$('.r-amt', body).forEach(function (inp) {
+          var v = parseFloat(inp.value);
+          if (!isNaN(v)) sum += v;
+        });
+        var txt = sum.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        totalEl.textContent = lang === 'bn' ? bnDigits(txt) : txt;
+        return sum;
+      }
+
+      $('#addRow').addEventListener('click', addRow);
+      addRow();
+      addRow();
+
+      /* ---------------------------------------------------------------
+         Language
+         --------------------------------------------------------------- */
+      function applyLang(next) {
+        lang = next;
+        localStorage.setItem('p1_lang', lang);
+        document.documentElement.lang = lang;
+
+        $$('[data-i18n]').forEach(function (el) {
+          var v = I18N[lang] && I18N[lang][el.dataset.i18n];
+          if (typeof v === 'string') el.textContent = v;
+        });
+
+        $$('[data-ph]').forEach(function (el) {
+          var v = I18N[lang] && I18N[lang][el.dataset.ph];
+          if (typeof v === 'string') el.placeholder = v;
+        });
+
+        var btn = $('#langBtn .app-btn__text');
+        if (btn) btn.textContent = lang === 'bn' ? 'EN' : 'বাংলা';
+
+        document.title = lang === 'bn'
+          ? 'প্রতিস্থাপন ইনভয়েস ঘোষণাপত্র — কনসোল | সোহেলতাসনীম ফাউন্ডেশন'
+          : 'Replacement Invoice Declaration — Console | SohaelTasneem Foundation';
+
+        // Re-render category options, preserving the current selection
+        $$('.r-cat', body).forEach(function (sel) {
+          var cur = sel.value;
+          sel.innerHTML = catOptions(cur);
+        });
+
+        recalc();
+      }
+
+      $('#langBtn').addEventListener('click', function () {
+        applyLang(lang === 'bn' ? 'en' : 'bn');
+      });
+
+      /* ---------------------------------------------------------------
+         Clock
+         --------------------------------------------------------------- */
+      function tick() {
+        var el = $('#appClock');
+        if (!el) return;
+        el.textContent = new Date().toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      /* ---------------------------------------------------------------
+         Validation
+         --------------------------------------------------------------- */
+      var form = $('#riForm');
+      var statusEl = $('#riStatus');
+
+      function markField(el, bad) {
+        var f = el.closest('.ri-field');
+        if (f) f.classList.toggle('is-bad', bad);
+      }
+
+      function validate() {
+        var errors = [];
+
+        ['cName', 'cRoom', 'cMobile', 'cNid', 'cTenancy'].forEach(function (id) {
+          var el = $('#' + id);
+          var bad = !el.value.trim();
+          markField(el, bad);
+          if (bad) errors.push(id);
+        });
+
+        var reason = form.querySelector('input[name="reason"]:checked');
+        $('#fReason').classList.toggle('is-bad', !reason);
+        if (!reason) errors.push('reason');
+
+        var ex = $('#bExplain');
+        var exBad = ex.value.trim().length < 40;
+        markField(ex, exBad);
+        if (exBad) errors.push('bExplain');
+
+        var gd = $('#bGd');
+        var gdBad = reason && reason.value === 'lost' && !gd.value.trim();
+        markField(gd, gdBad);
+        if (gdBad) errors.push('bGd');
+
+        var prior = $('#bPrior');
+        var priorBad = !prior.value || prior.value === 'yes';
+        markField(prior, priorBad);
+        if (priorBad) errors.push('bPrior');
+
+        var lines = 0;
+        $$('tr', body).forEach(function (tr) {
+          var d = tr.querySelector('.r-date').value;
+          var v = tr.querySelector('.r-vendor').value.trim();
+          var de = tr.querySelector('.r-desc').value.trim();
+          var c = tr.querySelector('.r-cat').value;
+          var a = parseFloat(tr.querySelector('.r-amt').value);
+          if (d && v && de && c && !isNaN(a) && a > 0) lines++;
+        });
+        if (lines === 0) errors.push('expense-lines');
+
+        var ev = form.querySelectorAll('input[name="evidence"]:checked').length;
+        $('#fEvidence').classList.toggle('is-bad', ev < 2);
+        if (ev < 2) errors.push('evidence');
+
+        var ack = $('#ack');
+        $('#ackBox').classList.toggle('is-bad', !ack.checked);
+        if (!ack.checked) errors.push('ack');
+
+        return { ok: errors.length === 0, errors: errors, total: recalc() };
+      }
+
+      /* ---------------------------------------------------------------
+         Content hash
+         --------------------------------------------------------------- */
+      async function contentHash() {
+        var payload = {
+          id: DECL_ID, generated: now.toISOString(),
+          name: $('#cName').value.trim(), room: $('#cRoom').value.trim(),
+          mobile: $('#cMobile').value.trim(), nid: $('#cNid').value.trim(),
+          tenancy: $('#cTenancy').value,
+          reason: (form.querySelector('input[name="reason"]:checked') || {}).value || '',
+          explanation: $('#bExplain').value.trim(), gd: $('#bGd').value.trim(),
+          prior: $('#bPrior').value, lines: [],
+          evidence: $$('input[name="evidence"]:checked', form).map(function (i) { return i.value; }),
+          total: recalc()
+        };
+        $$('tr', body).forEach(function (tr) {
+          payload.lines.push({
+            date: tr.querySelector('.r-date').value,
+            vendor: tr.querySelector('.r-vendor').value.trim(),
+            desc: tr.querySelector('.r-desc').value.trim(),
+            cat: tr.querySelector('.r-cat').value,
+            amount: tr.querySelector('.r-amt').value
+          });
+        });
+
+        var json = JSON.stringify(payload);
+        if (window.crypto && window.crypto.subtle) {
+          var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(json));
+          return Array.from(new Uint8Array(buf)).map(function (b) {
+            return b.toString(16).padStart(2, '0');
+          }).join('');
+        }
+        var h = 0;
+        for (var i = 0; i < json.length; i++) h = ((h << 5) - h + json.charCodeAt(i)) | 0;
+        return 'fnv-' + (h >>> 0).toString(16);
+      }
+
+      /* ---------------------------------------------------------------
+         Actions
+         --------------------------------------------------------------- */
+      $('#btnValidate').addEventListener('click', async function () {
+        var r = validate();
+        if (!r.ok) {
+          statusEl.className = 'ri-status bad';
+          statusEl.textContent = '✕ ' + r.errors.length + ' ' + t('statusBad');
+          var firstBad = form.querySelector('.is-bad');
+          if (firstBad) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        $('#intHash').textContent = await contentHash();
+        statusEl.className = 'ri-status good';
+        statusEl.textContent = '✓ ' + t('statusGood');
+        setTimeout(function () { window.print(); }, 250);
+      });
+
+      $('#btnReset').addEventListener('click', function () {
+        if (!confirm(t('confirmReset'))) return;
+        form.reset();
+        body.innerHTML = '';
+        addRow(); addRow(); recalc();
+        $$('.is-bad', form).forEach(function (el) { el.classList.remove('is-bad'); });
+        statusEl.className = 'ri-status';
+        statusEl.textContent = '';
+        $('#intHash').textContent = t('hashPending');
+      });
+
+      form.addEventListener('input', function (e) {
+        var f = e.target.closest('.ri-field');
+        if (f) f.classList.remove('is-bad');
+        if (e.target.id === 'ack') $('#ackBox').classList.remove('is-bad');
+      });
+      form.addEventListener('change', function (e) {
+        var f = e.target.closest('.ri-field');
+        if (f) f.classList.remove('is-bad');
+        if (e.target.name === 'evidence') $('#fEvidence').classList.remove('is-bad');
+        if (e.target.id === 'ack') $('#ackBox').classList.remove('is-bad');
+      });
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      /* ---------------------------------------------------------------
+         Boot
+         --------------------------------------------------------------- */
+      applyLang(lang);
+    })();
+  </script>
+
+</body>
+
+</html>

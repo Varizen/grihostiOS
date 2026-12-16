@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ভাড়া ও বকেয়া পরিশোধের অনুরোধ — grihostiOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Baloo Da 2, restricted to the Bangla digit block (U+09E6–09EF) only.
+       Declared with a unicode-range so the browser uses it for Bangla numerals
+       and falls through to the normal stack for every other character. -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
+  <style>
+    /* ======================================================================
+       grihostiOS letterhead — Plum, Green & Amber (brand system v3.1.0)
+       A4 print-ready. No hex outside this block.
+       ====================================================================== */
+    :root {
+      --plum: #3B1E3F;
+      --plum-deep: #2A1530;
+      --plum-soft: #F6F0F6;
+      --ink: #0A0A0A;
+      --ink-muted: #5A5A55;
+      --canvas: #FAFAF7;
+      --canvas-sunk: #F2F2EC;
+      --rule: #E4E4DD;
+      --white: #FFFFFF;
+      --green-deep: #00753A;
+      --green: #00A651;
+      --amber: #F59E0B;
+      --amber-deep: #B45309;
+      --amber-soft: #FEF3C7;
+      --danger: #A32020;
+      /* Google 4-colour rule — used only for the letterhead hairline. */
+      --g-blue: #4285F4;
+      --g-red: #EA4335;
+      --g-yellow: #FBBC05;
+      --g-green: #34A853;
+      /* Signature brand gradient, lifted from the p1 yield-banner. */
+      --banner-grad: linear-gradient(135deg, #2C1430 0%, #3B1E3F 55%, #15803D 100%);
+      --banner-grad-rev: linear-gradient(135deg, #15803D 0%, #3B1E3F 45%, #2C1430 100%);
+      --font-bn: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+      --font-latin: "Inter", "Segoe UI", system-ui, sans-serif;
+      /* Bangla numerals only. The webfont is loaded with unicode-range
+         U+09E6-09EF, so this family resolves for ০-৯ and is skipped for
+         every other glyph. Prepended to every stack below. */
+      --font-bn-num: "Baloo Da 2";
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: #E8E6E1;
+      font-family: var(--font-bn-num), var(--font-bn);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- A4 sheet ---------- */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 12px 28px rgba(59, 30, 63, .18);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ---------- Letterhead band ---------- */
+    .pad-head {
+      background: var(--banner-grad);
+      padding: 4mm 16mm 3mm;
+      position: relative;
+    }
+
+    .pad-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      /* Google 4-colour rule: four equal hard-stop segments. */
+      background: linear-gradient(90deg,
+          var(--g-blue) 0% 25%,
+          var(--g-red) 25% 50%,
+          var(--g-yellow) 50% 75%,
+          var(--g-green) 75% 100%);
+    }
+
+    .pad-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pad-logo {
+      height: 41.4px;
+      width: auto;
+      display: block;
+    }
+
+    .pad-tagline {
+      margin: 6px 0 0;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, .88);
+      letter-spacing: .01em;
+    }
+
+    .pad-contact {
+      text-align: right;
+      font-family: var(--font-bn-num), var(--font-latin);
+      font-size: 10px;
+      line-height: 1.6;
+      /* .92 not .78 — the green end of the gradient is far lighter than plum,
+         and .78 white measures only 3.5:1 there. */
+      color: rgba(255, 255, 255, .92);
+      padding-top: 2px;
+    }
+
+    .pad-contact strong {
+      display: block;
+      font-family: var(--font-bn-num), var(--font-bn);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: .02em;
+    }
+
+    /* ---------- Body ---------- */
+    .pad-body {
+      padding: 3mm 16mm 0;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 6px;
+      margin-bottom: 11px;
+    }
+
+    .meta-row b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .recipient {
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .recipient .label {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-family: var(--font-bn-num), var(--font-latin);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .recipient .name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fill {
+      display: inline-block;
+      min-width: 150px;
+      border-bottom: 1px dotted #B9B9B0;
+    }
+
+    .subject {
+      background: var(--plum-soft);
+      border-left: 3px solid var(--plum);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 11px;
+    }
+
+    .subject span {
+      font-family: var(--font-bn-num), var(--font-latin);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    p {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.48;
+      text-align: justify;
+    }
+
+    .salutation {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* ---------- Table ---------- */
+    .tbl-wrap {
+      margin: 10px 0 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      font-family: var(--font-bn-num), var(--font-latin);
+      color: var(--ink-muted);
+      padding-bottom: 4px;
+    }
+
+    thead th {
+      background: var(--plum);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 11px;
+      text-align: left;
+      padding: 5px 8px;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 4px 8px;
+      border: 0;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--canvas-sunk);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ctr {
+      text-align: center;
+    }
+
+    tfoot td {
+      padding: 6px 8px;
+      border: 0;
+      background: var(--plum-soft);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    tfoot .num {
+      font-size: 14px;
+      color: var(--plum);
+    }
+
+    .in-words {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+      text-align: left;
+    }
+
+    .in-words b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ---------- Two-column body: notes | payment ---------- */
+    .body-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+
+    /* ---------- Notes ---------- */
+    .notes {
+      margin: 0;
+      padding: 6px 12px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notes h4 {
+      margin: 0 0 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      font-family: var(--font-bn-num), var(--font-latin);
+      color: var(--ink-muted);
+    }
+
+    .notes ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .notes li {
+      margin-bottom: 2px;
+    }
+
+    /* Inline links inside the notes — form download / submission. */
+    .notes a {
+      color: var(--green-deep);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 1.5px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* ---------- Payment card (vertical stack) ---------- */
+    .pay {
+      margin: 0;
+      border: 1.5px solid var(--green-deep);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Row 1 — deadline + QR, side by side */
+    .pay-left {
+      background: var(--green-deep);
+      color: var(--white);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .pay-left .txt {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .pay-left .k {
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-family: var(--font-bn-num), var(--font-latin);
+      font-weight: 600;
+      opacity: .82;
+    }
+
+    .pay-left .v {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .pay-qr {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      background: var(--white);
+      border-radius: 5px;
+      padding: 3px;
+    }
+
+    .pay-qr svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pay-qr-hint {
+      font-size: 8.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .92);
+      margin-top: 2px;
+    }
+
+    /* Rows 2-3 — method + reference */
+    .pay-mid {
+      padding: 7px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pay-mid .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .pay-mid .k {
+      color: var(--ink-muted);
+      font-size: 10px;
+      line-height: 1.2;
+      flex: 0 0 auto;
+    }
+
+    .pay-mid .v {
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    /* Row 4 — amount due */
+    .pay-amt {
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      background: var(--plum-soft);
+    }
+
+    .pay-amt .k {
+      color: var(--ink-muted);
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .pay-amt .v {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    /* Row 5 — instruction strip */
+    .pay-note {
+      background: var(--amber-soft);
+      border-top: 1px solid var(--amber);
+      padding: 5px 12px;
+      font-size: 9.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .pay-note b {
+      color: var(--amber-deep);
+      font-weight: 700;
+    }
+
+    /* ---------- Closing ---------- */
+    .closing {
+      margin-top: 11px;
+      font-size: 12.5px;
+    }
+
+    .sign {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .sign-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    .sign-qr {
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 2px;
+      background: var(--white);
+    }
+
+    .sign-qr svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sign-hint {
+      color: var(--green-deep);
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1.35;
+      max-width: 96px;
+    }
+
+    /* ---------- Footer ---------- */
+    .pad-foot {
+      margin-top: auto;
+      background: var(--banner-grad-rev);
+      color: rgba(255, 255, 255, .92);
+      padding: 3.5mm 16mm;
+      font-size: 10px;
+      line-height: 1.55;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Google 4-colour rule, matching the letterhead. Drawn as a pseudo-element
+       because a border cannot take a gradient. */
+    .pad-foot::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg,
+          var(--g-blue) 0% 25%,
+          var(--g-red) 25% 50%,
+          var(--g-yellow) 50% 75%,
+          var(--g-green) 75% 100%);
+    }
+
+    .pad-foot .l {
+      font-family: var(--font-bn-num), var(--font-latin);
+      letter-spacing: .02em;
+    }
+
+    .pad-foot .r {
+      text-align: right;
+      font-family: var(--font-bn-num), var(--font-bn);
+    }
+
+    .pad-foot b {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ---------- Screen-only toolbar ---------- */
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .toolbar button {
+      font-family: var(--font-bn-num), var(--font-bn);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--plum);
+      background: var(--plum);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .toolbar button.ghost {
+      background: transparent;
+      color: var(--plum);
+    }
+
+    /* ---------- Print ---------- */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        box-shadow: none;
+        margin: 0;
+      }
+
+      .pad-head,
+      .pad-foot,
+      thead th,
+      tfoot td,
+      .pay-left,
+      .subject,
+      .notes {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table,
+      .pay,
+      .notes,
+      .sign {
+        break-inside: avoid;
+      }
+
+      /* Keep the two-column body and vertical payment card in print. */
+      .body-cols {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      .pay {
+        flex-direction: column !important;
+      }
+
+      .pad-head-row {
+        flex-direction: row !important;
+      }
+
+      .pad-contact {
+        text-align: right !important;
+      }
+
+      .pad-foot {
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+
+      .pad-foot .r {
+        text-align: right !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 8px 40px;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: 0;
+      }
+
+      .pad-head,
+      .pad-body,
+      .pad-foot {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .pad-head-row {
+        flex-direction: column;
+      }
+
+      .pad-contact {
+        text-align: left;
+      }
+
+      .body-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .pad-foot {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .pad-foot .r {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">প্রিন্ট / PDF</button>
+  </div>
+
+  <div class="sheet">
+
+    <!-- ================= LETTERHEAD ================= -->
+    <header class="pad-head">
+      <div class="pad-head-row">
+        <div>
+          <!-- logo-white.png is the transparent white lockup. Do NOT use
+               gh-lockup-mono-white.png here — that export has a baked-in
+               black background and shows as a black box on the plum band. -->
+          <img class="pad-logo" src="../../assets/brand/logo-white.png" alt="grihostiOS" />
+          <p class="pad-tagline">সহজে, এক সাথে · Modern Co-Living</p>
+        </div>
+        <div class="pad-contact">
+          <strong>grihostiOS Operating System</strong>
+          SohaelTasneem Foundation House<br />
+          173 East Ullon Road, West Rampura<br />
+          Dhaka 1217
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= BODY ================= -->
+    <main class="pad-body">
+
+      <div class="meta-row">
+        <div>সূত্র নং: <b>GHS/RENT/২০২৬/১২/০১</b></div>
+        <div>তারিখ: <b>৬ ডিসেম্বর ২০২৬</b></div>
+      </div>
+
+      <div class="recipient">
+        <span class="label">বরাবর</span>
+        <div class="name">জনাব / জনাবা <span class="fill">&nbsp;</span></div>
+        <div>কক্ষ নং: <span class="fill" style="min-width:90px">&nbsp;</span></div>
+        <div>মোবাইল: <span class="fill" style="min-width:130px">&nbsp;</span></div>
+      </div>
+
+      <div class="subject">
+        <span>বিষয়</span>
+        অক্টোবর ২০২৬ হতে ডিসেম্বর ২০২৬ মাসের ভাড়া ও বকেয়া পরিশোধের সৌজন্য অনুরোধ।
+      </div>
+
+      <p class="salutation">জনাব, আশা করি সব মিলিয়ে ভালো আছেন।</p>
+
+      <p>
+        গৃহস্থী-তে আপনার অবস্থান ও সহযোগিতার জন্য আন্তরিক ধন্যবাদ জানাচ্ছি। আপনার সাথে ভাড়া সংক্রান্ত
+        হিসাবটি সুস্পষ্টভাবে নিষ্পত্তির উদ্দেশ্যে এই পত্রটি প্রদান করা হচ্ছে। <b>১৭ অক্টোবর ২০২৬</b> তারিখ
+        হতে আপনার নির্ধারিত <b>৪টি কক্ষের</b> (কক্ষ নং ১, ২, ৪ ও ৫) ভাড়ার পূর্ণ হিসাব নিম্নে উপস্থাপন করা হলো।
+        <b>১৭ অক্টোবর ২০২৬</b> তারিখ থেকে অদ্যবধি ভাড়া, আলোচনা ও সমন্বয়ের সকল ধাপ এই হিসাবের অন্তর্ভুক্ত
+        করা হয়েছে।
+      </p>
+
+      <!-- ---------- Bill table ---------- -->
+      <div class="tbl-wrap">
+        <table>
+          <caption>হিসাবের বিবরণ</caption>
+          <thead>
+            <tr>
+              <th>মাস</th>
+              <th>সময়কাল</th>
+              <th class="num">কক্ষ ১</th>
+              <th class="num">কক্ষ ২</th>
+              <th class="num">কক্ষ ৪</th>
+              <th class="num">কক্ষ ৫</th>
+              <th class="num">মোট</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>অক্টোবর ২০২৬</td>
+              <td>১৭ – ৩০ <span style="color:var(--ink-muted)">(১৪ দিন)</span></td>
+              <td class="num">৩,২৬৭</td>
+              <td class="num">৩,২৬৭</td>
+              <td class="num">৩,২৬৭</td>
+              <td class="num">৩,০৩৩</td>
+              <td class="num"><b>১২,৮৩৪</b></td>
+            </tr>
+            <tr>
+              <td>নভেম্বর ২০২৬</td>
+              <td>১ – ৩০ <span style="color:var(--ink-muted)">(পূর্ণ মাস)</span></td>
+              <td class="num">৭,০০০</td>
+              <td class="num">৭,০০০</td>
+              <td class="num">৭,০০০</td>
+              <td class="num">৬,৫০০</td>
+              <td class="num"><b>২৭,৫০০</b></td>
+            </tr>
+            <tr>
+              <td>ডিসেম্বর ২০২৬</td>
+              <td>১ – ৩১ <span style="color:var(--ink-muted)">(পূর্ণ মাস)</span></td>
+              <td class="num">৭,০০০</td>
+              <td class="num">৭,০০০</td>
+              <td class="num">৭,০০০</td>
+              <td class="num">৬,৫০০</td>
+              <td class="num"><b>২৭,৫০০</b></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="6">সর্বমোট পরিশোধযোগ্য</td>
+              <td class="num">৬৭,৮৩৪</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="in-words">কথায়: <b>সাতষট্টি হাজার আটশত চৌত্রিশ টাকা মাত্র।</b></p>
+      </div>
+
+      <div class="body-cols">
+        <!-- ---------- Notes ---------- -->
+        <div class="notes">
+          <h4>হিসাবের ব্যাখ্যা</h4>
+          <ul>
+            <li>
+              <b>১৭ – ৩০ অক্টোবর ২০২৬</b> পর্যন্ত মোট <b>১৪ দিনের</b> ভাড়া দৈনিক হিসাবে
+              (মাসিক ভাড়া ÷ ৩০ × ১৪) বকেয়া হিসেবে দেখানো হয়েছে।
+            </li>
+            <li>
+              <b>নভেম্বর ও ডিসেম্বর ২০২৬</b> মাসের সম্পূর্ণ ভাড়া পূর্ণ মাস হিসেবে অন্তর্ভুক্ত করা হয়েছে।
+            </li>
+            <li>
+              প্রতি কক্ষের নির্ধারিত মাসিক ভাড়া যথাক্রমে <b>৭,০০০ টাকা</b> (কক্ষ ১, ২ ও ৪) এবং
+              <b>৬,৫০০ টাকা</b> (কক্ষ ৫)।
+            </li>
+            <li>
+              <b>১৭ অক্টোবর ২০২৬</b> হতে অদ্যবধি কোনো কক্ষ স্বল্প বা দীর্ঘ সময়ের জন্য খালি ছিল বলে
+              অফিসের নিকট কোনো পূর্ব অবহিতি তথ্য নেই; উক্ত সময়ের সম্পূর্ণ ভাড়া স্বয়ংক্রিয়ভাবে
+              নিশ্চিত হিসেবে গণ্য করা হয়েছে
+            </li>
+            <li>
+              <b>১৭ অক্টোবর ২০২৬</b> হতে অদ্যবধি কোনো ক্যাপিটাল মাইন্টান্যান্স বা অবকাঠামোগত কোনো
+              পরিমার্জন সাধনের প্রয়োজন হয়ে থাকলে তার জন্য যা খরচ হয়েছে তার মূল বিল / ইনভয়েস
+              সংযুক্ত করুন; কোনো কারণে যদি মূল বিল / ইনভয়েস না থেকে থাকে তাহলে
+              <a href="../../invoice/replacement-invoice.html" data-link="form">এই লিংকে</a> ক্লিক করে
+              ফর্ম ডাউনলোড করে হাতে-কলমে ফিলাপ
+              করে, স্ক্যান করে <a href="../../invoice/replacement-invoice.html" data-link="submit">এই
+                লিংকে</a> জমা দিয়ে দিন।
+            </li>
+          </ul>
+        </div>
+
+
+        <!-- ---------- Payment ---------- -->
+        <div class="pay">
+          <div class="pay-left">
+            <div class="pay-qr" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><rect width="25" height="25" fill="#fff"/><path stroke="#0A0A0A" d="M0 0.5h7m2 0h2m1 0h2m2 0h1m1 0h7m-25 1h1m5 0h1m1 0h7m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m5 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m1 0h1m4 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h2m1 0h1m1 0h2m-14 1h1m1 0h4m1 0h3m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m-24 1h5m4 0h3m1 0h5m2 0h1m1 0h1m-23 1h1m2 0h2m1 0h2m1 0h5m1 0h1m2 0h3m3 0h1m-16 1h3m1 0h1m2 0h1m4 0h2m-23 1h1m4 0h2m1 0h1m2 0h3m1 0h1m1 0h2m4 0h1m-24 1h2m1 0h2m4 0h3m1 0h3m1 0h1m1 0h2m3 0h1m-25 1h5m1 0h2m1 0h1m4 0h3m1 0h2m3 0h2m-25 1h1m2 0h2m2 0h3m1 0h2m2 0h4m1 0h3m-23 1h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h10m-17 1h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h1m-24 1h7m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h2m1 0h10m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m2 0h4m1 0h2m3 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h2m6 0h5m-25 1h1m5 0h1m1 0h1m2 0h1m3 0h1m1 0h2m3 0h3m-25 1h7m3 0h2m2 0h3m1 0h4m2 0h1"/></svg>
+            </div>
+            <div class="txt">
+              <span class="k">শেষ তারিখ</span>
+              <span class="v">১০ ডিসেম্বর ২০২৬</span>
+              <span class="pay-qr-hint">স্ক্যান করে নম্বর নিন</span>
+            </div>
+          </div>
+          <div class="pay-mid">
+            <div class="row">
+              <span class="k">পরিশোধের মাধ্যম</span>
+              <span class="v">বিকাশ (bKash) — Send Money</span>
+            </div>
+            <div class="row">
+              <span class="k">রেফারেন্সে লিখুন</span>
+              <span class="v">আপনার কক্ষ নং</span>
+            </div>
+          </div>
+          <div class="pay-amt">
+            <span class="k">পরিশোধযোগ্য</span>
+            <span class="v">৬৭,৮৩৪ টাকা</span>
+          </div>
+          <div class="pay-note">
+            <b>বিশেষ নির্দেশনা:</b> প্রত্যেক ভাড়াটিয়াকে অবশ্যই <b>নিজের মোবাইল নম্বর</b> থেকে
+            <b>Send Money</b> এর মাধ্যমে পরিশোধ করতে হবে। উক্ত ট্রানজেকশন আইডি প্রত্যেক ভাড়াটিয়ার
+            মাসিক ভাড়ার ই-পেমেন্ট রসিদে উল্লেখ করা হবে।
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:14px">
+        <b>বিশেষ অনুরোধ:</b> যেহেতু ভাড়া পূর্বপরিশোধযোগ্য এবং আপনার পক্ষ হতে কোনো জামানত রাখা হয়নি,
+        সেহেতু প্রতি মাস শুরুর পূর্বেই ভাড়া পরিশোধ করা প্রয়োজন। তারপরও আপনার সুবিধার্থে চলতি মাসের
+        ভাড়ার জন্য অতিরিক্ত সময় (মাসের প্রায় ১/৩ অংশ) প্রদান করা হয়েছে। অনুগ্রহ করে
+        <b>১০ ডিসেম্বর ২০২৬</b> তারিখের মধ্যে সম্পূর্ণ <b>৬৭,৮৩৪ টাকা</b> পরিশোধ করার জন্য বিনীত
+        অনুরোধ করা হচ্ছে। কোনো আর্থিক অসুবিধা বা বিষয়ে অস্পষ্টতা থাকলে নির্ধারিত তারিখের পূর্বেই
+        সরাসরি যোগাযোগ করার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে, যাতে সমন্বয়ের মাধ্যমে বিষয়টি নিষ্পত্তি
+        করা যায়।
+      </p>
+
+      <p>
+        কোনো বিষয়ে অস্পষ্টতা থাকলে অনুগ্রহ করে সরাসরি যোগাযোগ করুন। আপনার সহযোগিতার জন্য আন্তরিক
+        ধন্যবাদ।
+      </p>
+
+      <div class="closing">ভবদীয়,</div>
+
+      <div class="sign">
+        <div class="sign-block">
+          <div class="sign-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="Contact QR — Shoeb Tahseen"><rect width="49" height="49" fill="#fff"/><path stroke="#0A0A0A" d="M0 0.5h7m1 0h2m3 0h3m2 0h2m3 0h1m1 0h1m3 0h2m1 0h1m3 0h2m2 0h1m1 0h7m-49 1h1m5 0h1m5 0h2m1 0h1m2 0h4m2 0h1m3 0h1m1 0h2m6 0h3m1 0h1m5 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m2 0h5m1 0h4m3 0h1m3 0h3m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m3 0h5m3 0h2m4 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h1m2 0h1m1 0h5m2 0h1m1 0h1m1 0h1m2 0h2m4 0h1m1 0h3m1 0h1m-49 1h1m5 0h1m2 0h3m2 0h6m1 0h2m3 0h3m2 0h2m5 0h1m3 0h1m5 0h1m-49 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h3m3 0h1m1 0h1m1 0h1m3 0h1m1 0h1m4 0h1m4 0h1m1 0h1m-41 1h4m2 0h1m1 0h5m3 0h2m1 0h2m1 0h7m2 0h1m1 0h3m4 0h2m2 0h3m1 0h1m-47 1h2m1 0h1m1 0h1m1 0h2m6 0h3m1 0h1m1 0h3m3 0h2m1 0h1m4 0h1m4 0h1m1 0h3m-46 1h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m6 0h2m1 0h2m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-46 1h1m1 0h1m3 0h1m2 0h2m3 0h2m3 0h2m3 0h3m1 0h1m1 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-49 1h3m2 0h2m5 0h1m2 0h1m2 0h1m2 0h1m1 0h2m10 0h4m1 0h1m4 0h1m-45 1h4m2 0h1m2 0h2m1 0h4m3 0h2m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m2 0h1m4 0h2m1 0h2m-46 1h2m2 0h1m1 0h2m2 0h2m5 0h2m1 0h1m1 0h3m1 0h1m2 0h2m3 0h3m2 0h1m2 0h2m1 0h1m-46 1h2m4 0h3m2 0h2m1 0h2m2 0h2m2 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m-47 1h6m1 0h1m1 0h6m1 0h1m1 0h1m1 0h2m3 0h2m3 0h2m1 0h1m2 0h2m2 0h1m2 0h3m-47 1h2m7 0h1m1 0h1m1 0h1m1 0h2m4 0h2m1 0h1m2 0h3m3 0h3m3 0h2m4 0h1m1 0h2m-49 1h3m1 0h1m1 0h2m1 0h1m3 0h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m7 0h1m1 0h1m1 0h2m1 0h1m-45 1h2m2 0h2m6 0h3m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h5m1 0h1m4 0h1m-45 1h2m4 0h1m1 0h1m1 0h3m1 0h6m1 0h1m3 0h2m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-46 1h4m3 0h2m1 0h1m2 0h1m2 0h1m2 0h5m1 0h7m1 0h2m4 0h2m5 0h1m-49 1h3m1 0h8m1 0h3m2 0h9m2 0h1m3 0h3m1 0h1m1 0h6m1 0h1m-47 1h5m3 0h1m3 0h1m3 0h2m2 0h1m1 0h1m3 0h1m3 0h4m4 0h3m3 0h1m1 0h2m-48 1h2m1 0h2m1 0h1m1 0h1m2 0h3m4 0h5m1 0h1m1 0h1m3 0h2m1 0h4m3 0h1m1 0h1m1 0h1m1 0h3m-49 1h1m3 0h1m3 0h2m1 0h2m1 0h2m1 0h1m1 0h4m3 0h3m2 0h1m1 0h1m4 0h3m3 0h1m1 0h2m-47 1h1m1 0h6m3 0h2m2 0h1m3 0h1m1 0h9m1 0h1m1 0h3m1 0h1m1 0h5m2 0h1m-46 1h1m4 0h1m1 0h1m3 0h1m3 0h4m1 0h2m2 0h4m1 0h4m4 0h2m1 0h2m3 0h1m-48 1h2m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m2 0h2m1 0h1m2 0h2m1 0h2m1 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-44 1h2m5 0h2m2 0h1m1 0h1m1 0h1m2 0h1m3 0h3m2 0h4m2 0h1m1 0h2m2 0h1m2 0h1m-44 1h1m1 0h12m4 0h5m3 0h1m5 0h2m5 0h2m1 0h1m1 0h2m-49 1h2m1 0h1m1 0h1m1 0h5m2 0h7m3 0h1m3 0h2m3 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h2m-48 1h1m2 0h1m1 0h2m1 0h3m3 0h3m1 0h3m3 0h1m1 0h4m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m-44 1h1m1 0h1m12 0h3m1 0h1m2 0h4m1 0h2m4 0h3m1 0h1m1 0h3m4 0h1m-48 1h6m1 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h5m2 0h2m2 0h1m3 0h3m6 0h1m-47 1h1m2 0h2m2 0h2m1 0h1m2 0h2m3 0h3m1 0h5m3 0h3m1 0h2m2 0h1m1 0h2m1 0h1m1 0h3m-46 1h1m1 0h1m1 0h9m2 0h1m4 0h1m1 0h2m5 0h1m2 0h4m1 0h2m1 0h4m-45 1h2m4 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m1 0h4m2 0h3m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m-47 1h1m3 0h3m1 0h1m1 0h1m2 0h4m1 0h3m1 0h1m3 0h1m1 0h1m6 0h2m1 0h2m4 0h3m-47 1h3m5 0h2m1 0h1m2 0h1m2 0h1m2 0h3m2 0h2m1 0h2m1 0h1m3 0h2m1 0h3m3 0h1m1 0h1m-48 1h3m3 0h4m1 0h1m2 0h3m5 0h6m3 0h2m5 0h1m1 0h9m-41 1h4m1 0h2m1 0h1m4 0h2m3 0h1m2 0h1m2 0h1m1 0h1m4 0h2m3 0h1m1 0h1m-47 1h7m3 0h1m4 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m-49 1h1m5 0h1m2 0h2m2 0h4m5 0h1m3 0h1m1 0h2m4 0h1m1 0h1m3 0h1m3 0h2m2 0h1m-49 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h1m4 0h10m3 0h1m2 0h2m1 0h5m1 0h3m-49 1h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h4m1 0h1m3 0h3m1 0h4m4 0h1m1 0h1m2 0h2m1 0h1m-46 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h2m4 0h1m2 0h4m2 0h1m1 0h1m1 0h1m2 0h5m1 0h2m-49 1h1m5 0h1m1 0h6m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m2 0h1m2 0h1m1 0h5m4 0h1m-47 1h7m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h3m1 0h5m1 0h1m1 0h2m3 0h3"/></svg></div>
+          <div class="sign-hint">যেকোনো জিজ্ঞাসায় স্ক্যান করুন</div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="pad-foot">
+      <div class="l">
+        <b>grihostiOS Operating System</b> · সহজে, এক সাথে
+      </div>
+      <div class="r">
+        এই পত্রটি কম্পিউটার-প্রস্তুতকৃত এবং grihostiOS অফিস হতে ইস্যুকৃত।
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

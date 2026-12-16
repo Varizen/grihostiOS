@@ -1,0 +1,612 @@
+/* ==========================================================================
+   GrihostiOS P1 — Interactive Application Engine
+   ========================================================================== */
+(function () {
+  const D = window.P1_DATA;
+  const state = {
+    lang: "bn", // Bengali default per 19_DOC_01_PAGE_INVENTORY.md
+    theme: "light",
+    zone: "all",
+    roomType: "all",
+    gender: "all",
+    maxBudget: 999999,
+    zeroDepOnly: false,
+    portalTab: "key",
+    rentPaid: false,
+    activeRuralZone: "agri"
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const fmt = (n) => "৳" + Number(n).toLocaleString("en-IN");
+
+  function applyLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("p1_lang", lang); } catch (_) { /* storage blocked */ }
+    const dict = D.i18n[lang];
+    $$("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+    // placeholders need their own attribute pass
+    $$("[data-i18n-ph]").forEach((el) => {
+      const k = el.dataset.i18nPh;
+      if (dict[k]) el.setAttribute("placeholder", dict[k]);
+    });
+    // <optgroup> labels are attributes, not text nodes
+    $$("[data-i18n-label]").forEach((el) => {
+      const k = el.dataset.i18nLabel;
+      if (dict[k]) el.setAttribute("label", dict[k]);
+    });
+    $("#langBtn").textContent = lang === "bn" ? "EN" : "বাংলা";
+    renderHouses();
+    renderChatChips();
+    renderRuralZone();
+    // these are generated, so data-i18n alone cannot translate them
+    renderLandSchedule();
+    renderCircularLoops();
+    renderPortal();
+    renderMates();
+  }
+
+  /* ------------------------------------------------------------------
+     GIS-style coverage map for the explore panel.
+     Positions are approximate normalised geography on a square canvas:
+       x = west → east,  y = north → south
+     Geographic anchors: Jamalpur north-west, Mymensingh north, Gazipur/
+     Tongi centre, Dhaka south. New pins are placed from their real
+     relative location instead of arbitrary scatter, so they never collide.
+     ------------------------------------------------------------------ */
+
+  // [label, x%, y%, group]  — group decides whether it lights up
+  const MAP_AREAS = [
+    ["Jamalpur",     16, 12, "mymensingh"],
+    ["Joinati",      34,  7, "mymensingh"],
+    ["Shakuai",      22, 25, "mymensingh"],
+    ["Haluaghat",    11, 36, "mymensingh"],
+    ["Mymensingh",   56, 15, "mymensingh"],
+    ["Bhaluka",      47, 30, "gazipur"],
+    ["Mawna",        39, 42, "gazipur"],
+    ["Gazipur",      65, 52, "gazipur"],
+    ["Tongi",        51, 63, "gazipur"],
+    ["Uttara",       50, 77, "uttara"],
+    ["Badda",        65, 82, "dhaka"],
+    ["Rampura",      52, 92, "dhaka"],
+    ["Ullon",        70, 90, "dhaka"]
+  ];
+
+  const z = (globalThis.P1_DATA || D).zones;
+  const binOf = (zoneEn) => (z ? z[zoneEn] : null) || null;
+  const colorOf = (group) => ({
+    gazipur: "#15803D", uttara: "#0369A1", dhaka: "#6D28D9", mymensingh: "#6B7280"
+  }[group] || "#6B7280");
+
+  function renderCoverageMap() {
+    const canvas = $("#mapCanvas");
+    if (!canvas) return;
+    // group → how many live listings sit in it
+    const live = D.houses.reduce((acc, h) => { const b = binOf(h.zone_en); if (b) acc[b] = (acc[b] || 0) + 1; return acc; }, {});
+
+    canvas.innerHTML =
+      `<span class="map-north" aria-hidden="true">N</span>` +
+      MAP_AREAS.map(([name, x, y, group], i) => {
+        const count = live[group] || 0;
+        const isLive = count > 0;
+        const delay = (i * 55) + "ms";
+        return `<span class="map-area ${isLive ? "is-live" : "is-idle"}" data-group="${group}"
+          style="left:${x}%;top:${y}%;color:${colorOf(group)};animation-delay:${delay}"
+          title="${name}${isLive ? ` — ${count} live listing${count > 1 ? "s" : ""}` : " — coverage planned"}">${name}</span>`;
+      }).join("") +
+      `<ul class="map-legend">
+         <li><i class="lg-live"></i><span>${D.i18n[state.lang].mapLive}</span></li>
+         <li><i class="lg-idle"></i><span>${D.i18n[state.lang].mapPlanned}</span></li>
+       </ul>`;
+  }
+
+  function renderHouses() {
+    const bn = state.lang === "bn";
+    const pillRoom = (v) => bn ? ({ single: "সিঙ্গেল", double: "ডাবল", shared_bed: "শেয়ার্ড বেড" }[v] || v) : v;
+    const pillBed = (v) => bn ? ({ single: "সিঙ্গেল বেড", double: "ডাবল বেড", bunk: "বাঙ্ক বেড" }[v] || v) : `${v} bed`;
+    const pillBath = (v) => bn ? ({ attached: "সংযুক্ত বাথ", shared: "শেয়ার্ড বাথ" }[v] || v) : `${v} bath`;
+    const pillGender = (v) => bn ? ({ any: "যেকোনো", female: "মহিলা", male: "পুরুষ" }[v] || v) : v;
+
+    const list = D.houses.filter((h) => {
+      if (state.zone !== "all" && h.zone_en !== state.zone) return false;
+      if (state.roomType !== "all" && h.room_type !== state.roomType) return false;
+      if (state.gender !== "all" && h.preferred_gender !== state.gender && h.preferred_gender !== "any") return false;
+      if (h.rent_monthly > state.maxBudget) return false;
+      if (state.zeroDepOnly && h.deposit > 0) return false;
+      return true;
+    });
+
+    $("#cardsGrid").innerHTML = list.length
+      ? list
+          .map((h) => {
+            const title = state.lang === "bn" ? h.title_bn : h.title_en;
+            const zone = state.lang === "bn" ? h.zone_bn : h.zone_en;
+            const pwr = state.lang === "bn" ? h.condition_power_bn : h.condition_power_en;
+            const wat = state.lang === "bn" ? h.condition_water_bn : h.condition_water_en;
+            const net = state.lang === "bn" ? h.condition_internet_bn : h.condition_internet_en;
+            const depText = h.deposit === 0 ? (state.lang === "bn" ? "জিরো-ডিপোজিট" : "৳0 Deposit") : `${fmt(h.deposit)} Escrow`;
+
+            return `
+            <article class="house-card">
+              <div class="house-media">
+                <img src="${h.image}" alt="${title}" loading="lazy" />
+                <div class="house-badges">
+                  <span class="badge badge-green">Eco ${h.ecoScore}/100</span>
+                  <span class="badge badge-amber">${depText}</span>
+                </div>
+              </div>
+              <div class="house-body">
+                <div style="font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;">${zone} • ${h.bedsLeft} ${D.i18n[state.lang].bedsOpen || "beds open"}</div>
+                <h3 style="margin:4px 0;font-family:var(--font-display);font-size:17px;">${title}</h3>
+                <div class="spec-pills">
+                  <span class="spec-pill">${pillRoom(h.room_type)}</span>
+                  <span class="spec-pill">${pillBed(h.bed_type)}</span>
+                  <span class="spec-pill">${pillBath(h.bath)}</span>
+                  <span class="spec-pill">${h.aircond ? (bn ? "এসি" : "AC") : (bn ? "নন-এসি" : "Non-AC")}</span>
+                  <span class="spec-pill">${pillGender(h.preferred_gender)}</span>
+                </div>
+                <div class="cond-box">
+                  ⚡ ${pwr} · 💧 ${wat} · 🌐 ${net}
+                </div>
+                <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);">
+                  <div>
+                    <strong style="font-size:18px;">${fmt(h.rent_monthly)}</strong>
+                    <span style="font-size:11px;color:var(--muted);"> + ${fmt(h.service_fee)} fee</span>
+                  </div>
+                  <button type="button" class="btn btn-plum btn-sm" data-open="${h.id}">
+                    ${state.lang === "bn" ? "বিস্তারিত ও বুক" : "Inspect & Book"}
+                  </button>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join("")
+      : `<div style="grid-column:1/-1;padding:32px;text-align:center;background:var(--surface);border-radius:16px;border:1px solid var(--border);">No matching units found.</div>`;
+
+    renderCoverageMap();
+  }
+
+  /* A3 Itemized Checkout Drawer + P3 Honest Conditions */
+  function openCheckoutDrawer(id) {
+    const h = D.houses.find((x) => x.id === id);
+    if (!h) return;
+    let leaseMonths = 6;
+    let payMode = "now";
+
+    function draw() {
+      const title = state.lang === "bn" ? h.title_bn : h.title_en;
+      const dueNow = payMode === "now" ? h.rent_monthly + h.deposit + h.service_fee : 1000;
+      const deferred = payMode === "now" ? 0 : h.rent_monthly + h.deposit + h.service_fee - 1000;
+
+      $("#drawerBody").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span class="eyebrow">${h.zone_en} • ${h.room_type}</span>
+          <button type="button" class="btn btn-outline btn-sm" id="closeDrawer">✕</button>
+        </div>
+        <img src="${h.image}" alt="${title}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:12px;" />
+        <h2 style="font-family:var(--font-display);margin:0 0 8px;">${title}</h2>
+
+        <div class="cond-box" style="font-size:12px;line-height:1.5;">
+          <strong>Honest Condition Disclosures (Mandatory):</strong><br/>
+          ⚡ ${state.lang === "bn" ? h.condition_power_bn : h.condition_power_en}<br/>
+          💧 ${state.lang === "bn" ? h.condition_water_bn : h.condition_water_en}<br/>
+          🌐 ${state.lang === "bn" ? h.condition_internet_bn : h.condition_internet_en}<br/>
+          🔊 ${state.lang === "bn" ? h.condition_noise_bn : h.condition_noise_en}<br/>
+          🛠️ ${state.lang === "bn" ? h.remediation_bn : h.remediation_en}
+        </div>
+
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;font-size:13px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Lease Term</label>
+              <select id="dTerm" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);">
+                <option value="1" ${leaseMonths === 1 ? "selected" : ""}>1 Month</option>
+                <option value="3" ${leaseMonths === 3 ? "selected" : ""}>3 Months</option>
+                <option value="6" ${leaseMonths === 6 ? "selected" : ""}>6 Months</option>
+                <option value="12" ${leaseMonths === 12 ? "selected" : ""}>12 Months</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Payment Timing</label>
+              <select id="dPayMode" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);">
+                <option value="now" ${payMode === "now" ? "selected" : ""}>Pay Now (Full)</option>
+                <option value="later" ${payMode === "later" ? "selected" : ""}>Pay Later (৳1,000 Hold)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Monthly Rent</span><strong>${fmt(h.rent_monthly)}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Security Deposit (Escrow)</span><strong>${fmt(h.deposit)}</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Service Fee (Exact DPDC/WASA/Fiber)</span><strong>${fmt(h.service_fee)}</strong></div>
+          <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);font-size:16px;">
+            <strong>Due Now</strong><strong style="color:var(--green);">${fmt(dueNow)}</strong>
+          </div>
+          ${deferred > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px;"><span>Due Before Move-In</span><span>${fmt(deferred)}</span></div>` : ""}
+        </div>
+
+        <form id="dBookForm" style="display:grid;gap:9px;">
+          <input type="text" required placeholder="Full Name / আপনার নাম" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);" />
+          <input type="tel" required placeholder="+880 1XXX-XXXXXX" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);" />
+          <select style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);">
+            <option>bKash (SSLCommerz)</option>
+            <option>Nagad (SSLCommerz)</option>
+            <option>Visa / Mastercard</option>
+          </select>
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;cursor:pointer;">
+            <input type="checkbox" required />
+            <span>I have read &amp; agree to the statutory BD lease terms (e-Sign Consent).</span>
+          </label>
+          <button type="submit" class="btn btn-green" style="width:100%;">Confirm &amp; Issue SHA-256 Receipt</button>
+        </form>`;
+
+      $("#closeDrawer").onclick = () => $("#drawer").classList.remove("open");
+      $("#dTerm").onchange = (e) => { leaseMonths = Number(e.target.value); draw(); };
+      $("#dPayMode").onchange = (e) => { payMode = e.target.value; draw(); };
+      $("#dBookForm").onsubmit = (e) => {
+        e.preventDefault();
+        const ref = "STF-RCP-2026-" + Math.floor(10000 + Math.random() * 90000);
+        $("#drawerBody").innerHTML = `
+          <div style="text-align:center;padding:36px 12px;">
+            <div style="font-size:48px;">✅</div>
+            <h2 style="font-family:var(--font-display);">Booking &amp; Receipt Issued</h2>
+            <p style="color:var(--muted);font-size:13px;">Receipt ID: <strong>${ref}</strong><br/>Hash: sha256:9f4b2c...a17e</p>
+            <button type="button" class="btn btn-plum" onclick="document.getElementById('drawer').classList.remove('open')">Done</button>
+          </div>`;
+      };
+    }
+    draw();
+    $("#drawer").classList.add("open");
+  }
+
+  /* Roommate Matcher */
+  function renderMates() {
+    const v = [Number($("#rSleep").value), Number($("#rWork").value), Number($("#rSoc").value)];
+    $("#matesOut").innerHTML = D.roommates
+      .map((m) => {
+        const diff = Math.abs(m.vec[0] - v[0]) + Math.abs(m.vec[1] - v[1]) + Math.abs(m.vec[2] - v[2]);
+        const pct = Math.max(55, Math.round(100 - diff / 3.2));
+        return `<div class="mate-row"><div><strong>${m.name}</strong><div style="font-size:12px;color:var(--muted);">${m.role} • ${m.house}</div></div><span class="mate-score">${pct}%</span></div>`;
+      })
+      .join("");
+  }
+
+  /* Exact Yield-Repair Panel (21_DOC_03_YIELD_FORMULA.md) */
+  function calcYield() {
+    const R0 = Number($("#yR0").value) || 0;
+    const V0 = Number($("#yV0").value) || 0;
+    const C = Math.max(1, Number($("#yC").value) || 1);
+    const n = Number($("#yN").value) || 0;
+    const r = Number($("#yR").value) || 0;
+    const u = Number($("#yU").value) || 0;
+    const f = Number($("#yF").value) || 0;
+    const m = Number($("#yM").value) || 0;
+
+    const I0 = R0 * (1 - V0 / 100);
+    const G = n * r * (u / 100);
+    const F = G * (f / 100);
+    const M = G * (m / 100);
+    const I1 = G - F - M;
+    const Y = ((I1 - I0) * 12 / C) * 100;
+
+    $("#outI0").textContent = fmt(Math.round(I0));
+    $("#outI1").textContent = fmt(Math.round(I1));
+    $("#outY").textContent = Y.toFixed(1) + "%";
+  }
+
+  /* Resident OS Mini-Portal */
+  function renderPortal() {
+    const body = $("#portalBody");
+    const t = D.i18n[state.lang];
+
+    if (state.portalTab === "key") {
+      body.innerHTML = `
+        <div class="portal-pane">
+          <div class="portal-pane-head">
+            <span class="portal-label">${t.portalPin}</span>
+            <span class="portal-live"><i></i>${t.portalActive}</span>
+          </div>
+          <div class="portal-pin" aria-label="Rotating PIN">4 8 2 9<span class="portal-pin-hash">#</span></div>
+          <div class="portal-tile">
+            <div>
+              <span class="portal-label">${t.portalWifi}</span>
+              <code>Grihosti_5G_Mesh</code>
+            </div>
+            <button type="button" class="portal-copy" id="pCopyWifi">${t.portalCopy}</button>
+          </div>
+        </div>`;
+      $("#pCopyWifi").onclick = (e) => {
+        const btn = e.currentTarget;
+        const done = () => { btn.textContent = t.portalCopied; setTimeout(() => (btn.textContent = t.portalCopy), 1600); };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText("Grihosti_5G_Mesh").then(done, done);
+        else done();
+      };
+    } else if (state.portalTab === "pay") {
+      const paid = state.rentPaid;
+      body.innerHTML = `
+        <div class="portal-pane">
+          <div class="portal-pane-head">
+            <span class="portal-label">${t.portalReceipt}</span>
+            <span class="portal-status ${paid ? "ok" : "due"}">${paid ? t.portalPaid : t.portalDue}</span>
+          </div>
+          <div class="portal-receipt">
+            <div class="portal-row"><span class="portal-label">${t.portalReceiptNo}</span><code>STF-RCP-2026-08421</code></div>
+            <div class="portal-row"><span class="portal-label">${t.portalAmount}</span><strong class="portal-amount">৳18,300</strong></div>
+            <div class="portal-row"><span class="portal-label">${t.portalSeal}</span><code>${paid ? "SHA-256 · SEALED" : "—"}</code></div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm portal-pay" id="pPayBtn">${paid ? t.portalReconciled : t.portalPayBtn}</button>
+        </div>`;
+      $("#pPayBtn").onclick = () => { state.rentPaid = true; renderPortal(); };
+    } else {
+      body.innerHTML = `
+        <div class="portal-pane">
+          <div class="portal-pane-head">
+            <span class="portal-label">${t.portalNoticeLog}</span>
+            <span class="portal-status ok">${t.portalLogged}</span>
+          </div>
+          <ul class="portal-log">
+            <li><span class="portal-dot"></span><div><strong>${state.lang === "bn" ? "সোলার ইনভার্টার পরিদর্শন" : "Solar inverter inspection"}</strong><small>${state.lang === "bn" ? "আগামীকাল · সকাল ১১:০০ — ২৬ ঘণ্টা আগে নোটিশ" : "Tomorrow · 11:00 AM — 26h advance notice"}</small></div></li>
+            <li><span class="portal-dot"></span><div><strong>${state.lang === "bn" ? "বাড়িওয়ালাকে প্রবেশ অনুমতি" : "Entry granted to landlord"}</strong><small>${state.lang === "bn" ? "২৬ নভে · বিকাল ৩:১০ — অ্যাপে স্বীকৃত" : "26 Nov · 3:10 PM — tenant acknowledged in-app"}</small></div></li>
+          </ul>
+        </div>`;
+    }
+  }
+
+  /* Zero-Token Rule-Engine Chatbot (22_DOC_04_CHATBOT_FLOW.md) */
+  function renderChatChips() {
+    $("#chatChips").innerHTML = D.faqBot
+      .map((item, idx) => `<button type="button" data-faq="${idx}">${state.lang === "bn" ? item.q_bn : item.q_en}</button>`)
+      .join("");
+  }
+
+  /* Integrated Agriculture, Fisheries & Livestock Master Plan */
+  function renderRuralZone() {
+    const z = D.ruralZones[state.activeRuralZone];
+    const bn = state.lang === "bn";
+    const dict = D.i18n[state.lang];
+    const acres = Number($("#estateAcres")?.value || 10);
+    const zAcres = ((acres * z.pct) / 100).toFixed(2);
+    const zBigha = (zAcres * 3.025).toFixed(1);
+    const title = bn ? z.title_bn : z.title_en;
+    const summary = bn ? z.summary_bn : z.summary_en;
+    const items = bn && z.items_bn ? z.items_bn : z.items;
+    const bio = bn && z.biosecurity_bn ? z.biosecurity_bn : z.biosecurity;
+    const allocWord = dict.ruralAllocation || "Allocation";
+    const acreWord = dict.ruralAcres || "Acres";
+    const bighaWord = dict.ruralBigha || "Bigha";
+
+    $("#ruralDetail").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="eyebrow">${z.pct}% ${allocWord} • ${zAcres} ${acreWord} (${zBigha} ${bighaWord})</span>
+      </div>
+      <img src="${z.image}" alt="${title}" style="width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:14px;margin-bottom:12px;" />
+      <h3 style="font-family:var(--font-display);margin:0 0 6px;font-size:20px;">${title}</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0;">${summary}</p>
+      <ul class="checklist-2col">
+        ${items.map((it) => `<li>${it}</li>`).join("")}
+      </ul>
+      <div class="detail-bio">
+        🛡️ ${dict.biosecurityLabel || "Biosecurity & Hygiene"}: ${bio}
+      </div>
+    `;
+  }
+
+  function renderLandSchedule() {
+    const bn = state.lang === "bn";
+    const dict = D.i18n[state.lang];
+    const acres = Number($("#estateAcres").value) || 10;
+    const acreWord = dict.ruralAcres || "Acres";
+    const bighaWord = dict.ruralBigha || "Bigha";
+    $("#acresVal").textContent = acres + " " + acreWord + " (" + (acres * 3.025).toFixed(1) + " " + bighaWord + ")";
+
+    // keep the zone-tile metric line in sync with the estate size
+    $$("[data-zone-area]").forEach((el) => {
+      const z = D.ruralZones[el.dataset.zoneArea];
+      if (!z) return;
+      const a = ((acres * z.pct) / 100).toFixed(2);
+      el.textContent = `${a} ${acreWord}`;
+    });
+    $("#scheduleBody").innerHTML = D.landSchedule
+      .map((row) => {
+        const a = ((acres * row.pct) / 100).toFixed(2);
+        const b = (a * 3.025).toFixed(1);
+        return `
+        <tr>
+          <td><strong>${bn ? row.zone_bn : row.zone}</strong></td>
+          <td><strong>${row.pct}%</strong></td>
+          <td>${a} ${bn ? "একর" : "ac"} (${b} ${bn ? "বিঘা" : "bigha"})</td>
+          <td>${bn ? row.purpose_bn : row.purpose}</td>
+          <td><span class="spec-pill">${bn ? row.buffer_bn : row.buffer}</span></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderCircularLoops() {
+    const bn = state.lang === "bn";
+    $("#circularStrip").innerHTML = D.circularLoops
+      .map((c) => `
+      <div class="circ-card">
+        <div style="font-size:20px;margin-bottom:6px;">${c.icon}</div>
+        <strong>${bn && c.title_bn ? c.title_bn : c.title}</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:12.5px;">${bn && c.desc_bn ? c.desc_bn : c.desc}</p>
+      </div>`)
+      .join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    $("#searchForm").onsubmit = (e) => {
+      e.preventDefault();
+      state.zone = $("#fZone").value;
+      state.roomType = $("#fType").value;
+      state.maxBudget = Number($("#fBudget").value);
+      renderHouses();
+      $("#explore").scrollIntoView({ behavior: "smooth" });
+    };
+
+    $("#quickChips").onclick = (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      const f = b.dataset.chip;
+      state.zeroDepOnly = f === "zero";
+      state.gender = f === "female" ? "female" : "all";
+      $$("#quickChips .chip").forEach((c) => c.classList.toggle("active", c === b));
+      renderHouses();
+    };
+
+    $("#cardsGrid").onclick = (e) => {
+      const b = e.target.closest("[data-open]");
+      if (b) openCheckoutDrawer(b.dataset.open);
+    };
+    $("#drawer").onclick = (e) => { if (e.target.id === "drawer") $("#drawer").classList.remove("open"); };
+
+    $("#langBtn").onclick = () => applyLang(state.lang === "bn" ? "en" : "bn");
+
+    /* Off-canvas navigation */
+    const navPanel = $("#navPanel"), navScrim = $("#navScrim"), navBurger = $("#navBurger");
+    function setNav(open) {
+      if (!navPanel || !navBurger) return;
+      navPanel.classList.toggle("open", open);
+      navPanel.setAttribute("aria-hidden", String(!open));
+      navBurger.setAttribute("aria-expanded", String(open));
+      if (navScrim) {
+        navScrim.hidden = !open;
+        navScrim.classList.toggle("open", open);
+      }
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    if (navBurger) navBurger.onclick = () => setNav(!navPanel.classList.contains("open"));
+    if (navScrim) navScrim.onclick = () => setNav(false);
+    const navClose = $("#navClose");
+    if (navClose) navClose.onclick = () => setNav(false);
+    // clicking a link inside the panel closes it so the anchor jump is visible
+    if (navPanel) navPanel.addEventListener("click", (e) => { if (e.target.closest("a.btn")) setNav(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navPanel?.classList.contains("open")) setNav(false);
+    });
+
+    $("#themeBtn").onclick = () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      $("#themeBtn").textContent = state.theme === "dark" ? "☀" : "☾";
+      try { localStorage.setItem("p1_theme", state.theme); } catch (_) { /* storage blocked */ }
+    };
+
+    ["#rSleep", "#rWork", "#rSoc"].forEach((s) => $(s).addEventListener("input", renderMates));
+    ["#yR0", "#yV0", "#yC", "#yN", "#yR", "#yU", "#yF", "#yM"].forEach((s) => $(s).addEventListener("input", calcYield));
+
+    $("#portalTabs").onclick = (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      state.portalTab = b.dataset.ptab;
+      $$("#portalTabs .chip").forEach((c) => c.classList.toggle("active", c === b));
+      renderPortal();
+    };
+
+    $("#chatFab").onclick = () => $("#chatBox").classList.toggle("open");
+    $("#chatClose").onclick = () => $("#chatBox").classList.remove("open");
+    $("#chatChips").onclick = (e) => {
+      const b = e.target.closest("[data-faq]");
+      if (!b) return;
+      const item = D.faqBot[Number(b.dataset.faq)];
+      const q = state.lang === "bn" ? item.q_bn : item.q_en;
+      const a = state.lang === "bn" ? item.a_bn : item.a_en;
+      $("#chatLog").innerHTML += `<div class="msg-user">${q}</div><div class="msg-bot">${a}</div>`;
+      $("#chatLog").scrollTop = $("#chatLog").scrollHeight;
+    };
+
+    $("#zoneMap").onclick = (e) => {
+      const btn = e.target.closest("[data-zone]");
+      if (!btn) return;
+      state.activeRuralZone = btn.dataset.zone;
+      $$("#zoneMap .zone-tile").forEach((t) => t.classList.toggle("active", t === btn));
+      renderRuralZone();
+    };
+    $("#estateAcres").oninput = () => {
+      renderLandSchedule();
+      renderRuralZone();
+    };
+
+    const savedPal = localStorage.getItem("p1_palette") || "plum-forest";
+    document.documentElement.setAttribute("data-palette", savedPal);
+    $$("#paletteBar .pal-dot").forEach((d) => d.classList.toggle("active", d.dataset.pal === savedPal));
+    $("#paletteBar")?.addEventListener("click", (e) => {
+      const d = e.target.closest(".pal-dot");
+      if (!d) return;
+      const pal = d.dataset.pal;
+      document.documentElement.setAttribute("data-palette", pal);
+      localStorage.setItem("p1_palette", pal);
+      $$("#paletteBar .pal-dot").forEach((x) => x.classList.toggle("active", x === d));
+    });
+
+    const savedLogo = localStorage.getItem("p1_logo") || "dark-text-logo-on-light.png";
+    // Footer sits on a dark plum surface: map light-surface assets to their light/white counterpart.
+    const FOOTER_LOGO_MAP = {
+      "logo-on-light.png": "logo-white.png",
+      "colored-text-logo-on-light.png": "logo-white.png",
+      "dark-text-logo-on-light.png": "logo-white.png",
+      "light-emblem-logo-on-light.png": "logo-white.png",
+      "light-emblem2-logo-on-light.png": "logo-white.png",
+      "logo-on-dark.png": "logo-white.png",
+      "logo-white.png": "logo-white.png"
+    };
+    function footerSrc(file) {
+      return "assets/brand/" + (FOOTER_LOGO_MAP[file] || "logo-white.png");
+    }
+
+    /* Day/night logo tint.
+       The wordmark assets are a single colour, so we paint them with a CSS filter:
+         daylight  → pure black  (#000)
+         night     → bright white (#FFF)
+       Filter maths (per-channel, luminance-preserving):
+         0.33·R + 0.33·G + 0.33·B + 0      → drop the artwork's own colour
+         target·L + 0                      → multiply into the wanted tone
+       so filter = 'brightness(0) invert(1)' yields clean white and
+                  'brightness(0)'            yields clean black. */
+    function applyLogoTheme(theme) {
+      const img = $("#mainLogoImg");
+      if (!img) return;
+      img.classList.add("logo-aware");
+      img.dataset.tint = theme === "dark" ? "light" : "dark";
+    }
+
+    function applyLogo(file) {
+      const m = $("#mainLogoImg");
+      const f = $("#footerLogoImg");
+      if (m) m.src = "assets/brand/" + file;
+      if (f) f.src = footerSrc(file);
+      if ($("#logoSelect")) $("#logoSelect").value = file;
+      localStorage.setItem("p1_logo", file);
+      applyLogoTheme(document.documentElement.getAttribute("data-theme") || "light");
+    }
+    applyLogo(savedLogo);
+    $("#logoSelect")?.addEventListener("change", (e) => applyLogo(e.target.value));
+
+    /* keep the wordmark legible: pure black by day, bright white at night */
+    const syncLogoToTheme = () => applyLogoTheme(document.documentElement.getAttribute("data-theme") || "light");
+    syncLogoToTheme();
+    new MutationObserver(syncLogoToTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"]
+    });
+
+    /* restore the visitor's saved language + theme so account.html stays in sync */
+    try {
+      const savedTheme = localStorage.getItem("p1_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        state.theme = savedTheme;
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        $("#themeBtn").textContent = savedTheme === "dark" ? "☀" : "☾";
+      }
+    } catch (_) { /* storage blocked */ }
+
+    applyLang(localStorage.getItem("p1_lang") === "en" ? "en" : "bn");
+    renderMates();
+    calcYield();
+    renderPortal();
+    renderCircularLoops();
+    renderLandSchedule();
+    renderRuralZone();
+  });})();

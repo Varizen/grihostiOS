@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>06 — Accessibility — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>06 — Accessibility</h1>
+    <span class="g-coll-tag">Brand System</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: brand-system/06-accessibility.md</p>
+  <article class="g-doc">
+<h1 id="06-accessibility">06 — Accessibility</h1>
+<p><strong>grihostiOS Brand System v3.1.0</strong> · Target: <strong>WCAG 2.2 Level AA</strong>, verified</p>
+<hr>
+<h2 id="targets">Targets</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Requirement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.4.3 Contrast (minimum)</td>
+<td>4.5:1 body, 3:1 large</td>
+<td>✅ All approved pairings meet it</td>
+</tr>
+<tr>
+<td>1.4.11 Non-text contrast</td>
+<td>3:1 for UI components and graphics</td>
+<td>✅ Rules, borders, focus rings meet it</td>
+</tr>
+<tr>
+<td>1.4.4 Resize text</td>
+<td>Usable at 200% zoom</td>
+<td>✅ Fluid display scale, fixed body</td>
+</tr>
+<tr>
+<td>1.4.10 Reflow</td>
+<td>No horizontal scroll at 320px</td>
+<td>⚠️ <strong>Requires Bangla testing</strong> — see below</td>
+</tr>
+<tr>
+<td>1.4.12 Text spacing</td>
+<td>Tolerates increased line-height and letter-spacing</td>
+<td>⚠️ Bangla is protected by the guard; Latin is fine</td>
+</tr>
+<tr>
+<td>3.1.1 Language of page</td>
+<td><code>lang</code> on the root</td>
+<td>⚠️ Live site sets <code>lang="en"</code> — see below</td>
+</tr>
+<tr>
+<td>3.1.2 Language of parts</td>
+<td><code>lang="bn"</code> on every Bangla run</td>
+<td>⚠️ <strong>Currently not implemented</strong></td>
+</tr>
+<tr>
+<td>2.4.7 Focus visible</td>
+<td>Visible focus indicator</td>
+<td>✅ Token-defined</td>
+</tr>
+<tr>
+<td>2.3.3 Animation from interactions</td>
+<td>Respect reduced motion</td>
+<td>✅ Implemented in <code>tokens.css</code></td>
+</tr>
+<tr>
+<td>2.5.8 Target size (minimum)</td>
+<td>24×24px minimum</td>
+<td>⚠️ Audit the chip row</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="two-failures-that-need-fixing">Two failures that need fixing</h2>
+<h3 id="1-bangla-runs-carry-no-lang-attribute">1. Bangla runs carry no <code>lang</code> attribute</h3>
+<p>The live site swaps copy through <code>data-i18n</code> keys, but the resulting Bangla text
+sits in elements whose <code>lang</code> is inherited from <code>&lt;html lang="en"&gt;</code>. A screen reader
+will read Bengali words with an English voice — meaningless output.</p>
+<p><strong>Fix:</strong> the i18n renderer must set <code>lang="bn"</code> on any node whose dictionary value
+is Bangla, or the markup must carry it statically:</p>
+<pre><code class="language-html">&lt;p class=&quot;bn&quot; lang=&quot;bn&quot; data-i18n=&quot;heroSub&quot;&gt;…&lt;/p&gt;
+</code></pre>
+<p>The cleanest route is for <code>js/i18n.js</code> to add <code>lang</code> and <code>class="bn"</code> automatically
+when the active locale is <code>bn</code>.</p>
+<h3 id="2-html-langen-is-hard-set">2. <code>&lt;html lang="en"&gt;</code> is hard-set</h3>
+<p>The root element declares English permanently. When the visitor switches to Bangla,
+the document language is wrong for the whole page.</p>
+<p><strong>Fix:</strong> <code>document.documentElement.lang = activeLocale</code> on every switch.</p>
+<hr>
+<h2 id="reflow-and-bangla">Reflow and Bangla</h2>
+<p>At 320px width, Bangla runs roughly 15–20% longer than English in the same layout.
+Two things must hold:</p>
+<ol>
+<li><strong><code>word-break: keep-all</code></strong> on every Bangla element, so a conjunct cluster such
+   as <strong>ক্ত</strong> is never split across lines.</li>
+<li><strong>No fixed-height containers.</strong> Buttons, chips and tabs size from padding, not
+   from a set height. A Bangla label in a height-locked button clips or overlaps.</li>
+</ol>
+<p><strong>Test matrix:</strong> every screen, at 320 / 768 / 1280 px, in <strong>both</strong> languages. The
+Bangla 320px pass is the one that finds real bugs.</p>
+<hr>
+<h2 id="focus">Focus</h2>
+<pre><code class="language-css">:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+</code></pre>
+<ul>
+<li><code>--green</code> <code>#00A651</code> against canvas measures 3.06:1 — clears the 3:1 non-text
+  threshold. It is one of the two sanctioned non-text uses for that value.</li>
+<li>Against <code>--plum</code> <code>#3B1E3F</code>, the ring must switch to <code>--green-bright</code> <code>#00C45E</code>
+  (8.68:1).</li>
+<li><strong>Never</strong> remove the outline without a replacement. <code>outline: none</code> with a custom
+  border requires the border to change on focus, visibly.</li>
+<li>Quadratic focus rings (<code>outline-offset</code>) beat inset borders — they survive
+  <code>overflow: hidden</code> parents.</li>
+</ul>
+<hr>
+<h2 id="motion">Motion</h2>
+<p><code>tokens.css</code> zeroes every duration under <code>prefers-reduced-motion: reduce</code>:</p>
+<pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</code></pre>
+<p><strong>Anything animated in JavaScript must read the same preference.</strong> CSS does not
+govern a <code>requestAnimationFrame</code> loop. Test by enabling the OS setting and walking
+every interactive surface.</p>
+<p><strong>Parallax, auto-playing carousels and looping background motion are not used in
+this system.</strong> If one is proposed, it needs a pause control and a reduced-motion
+path before it ships.</p>
+<hr>
+<h2 id="keyboard">Keyboard</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every interactive element reachable by Tab</td>
+<td>Walk the page with the mouse unplugged</td>
+</tr>
+<tr>
+<td>Focus order matches visual order</td>
+<td>No <code>tabindex</code> above 0</td>
+</tr>
+<tr>
+<td>Modals trap focus and return it on close</td>
+<td>The room inspector modal must do both</td>
+</tr>
+<tr>
+<td><code>Esc</code> closes modals and the map panel</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Filter chips reachable and toggleable by keyboard</td>
+<td><code>Space</code> selects, arrows move between</td>
+</tr>
+<tr>
+<td>The map's pins are operable without a pointer</td>
+<td><strong>Currently likely failing</strong> — pins are positioned divs; they need <code>role="button"</code> and key handling, or a parallel list view</td>
+</tr>
+</tbody>
+</table>
+<p>The room map is the highest-risk component. A pin-only interaction with no keyboard
+equivalent fails 2.1.1. Ship the list view as the accessible path if the pins
+cannot be made focusable.</p>
+<hr>
+<h2 id="colour-independence">Colour independence</h2>
+<p>Nothing may be communicated by colour alone.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Colour used</th>
+<th>Must also carry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harvest / yield</td>
+<td>Amber</td>
+<td>A label — "Harvest", "Yield", or a <code>৳</code> figure</td>
+</tr>
+<tr>
+<td>Verification status</td>
+<td>Green</td>
+<td>A tick icon or the word "Verified"</td>
+</tr>
+<tr>
+<td>Error state</td>
+<td>Danger red</td>
+<td>An icon <strong>and</strong> text — never a red border alone</td>
+</tr>
+<tr>
+<td>Filter chip selected</td>
+<td>Plum fill</td>
+<td><code>aria-pressed="true"</code></td>
+</tr>
+<tr>
+<td>Live-ecosystem indicator</td>
+<td>Green dot</td>
+<td>Text alongside; the dot is decorative</td>
+</tr>
+</tbody>
+</table>
+<p>The trust strip in the hero uses green dots beside text — correct. Keep it that way.</p>
+<hr>
+<h2 id="screenshots-and-images">Screenshots and images</h2>
+<table>
+<thead>
+<tr>
+<th>Image type</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room photography</td>
+<td>Descriptive <code>alt</code> — "Sunlit rooftop co-living sanctuary with hydroponic beds"</td>
+</tr>
+<tr>
+<td>Brand emblem</td>
+<td><code>alt="grihostiOS"</code>. If adjacent to the wordmark, <code>alt=""</code> and <code>aria-hidden="true"</code></td>
+</tr>
+<tr>
+<td>Decorative gradients</td>
+<td><code>alt=""</code></td>
+</tr>
+<tr>
+<td>Map canvas</td>
+<td><code>role="img"</code> with an <code>aria-label</code> summarising the hubs, plus the list view</td>
+</tr>
+<tr>
+<td>Charts and figures</td>
+<td>A text summary adjacent — a chart is not accessible on its own</td>
+</tr>
+<tr>
+<td>Text in images</td>
+<td><strong>Avoid.</strong> Every text-in-image is unreadable at 200% zoom</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="forms">Forms</h2>
+<p>Applicable to the search dock, the partner estimator and the residency enquiry.</p>
+<ul>
+<li>Every input has a <code>&lt;label for&gt;</code> — placeholder text is not a label.</li>
+<li><code>aria-describedby</code> points at hint and error text.</li>
+<li>Validation errors use <code>aria-invalid="true"</code> plus text in an <code>aria-live="polite"</code>
+  region. A red border alone communicates nothing to a screen reader.</li>
+<li>The partner estimator's output (<code>৳1,98,000 / mo</code>) is a live value — wrap it in
+  <code>aria-live="polite"</code> so a screen reader announces the change after the slider
+  moves.</li>
+<li>Group related inputs in <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> where the group has a name.</li>
+</ul>
+<hr>
+<h2 id="verification-checklist">Verification checklist</h2>
+<p>Run before any release.</p>
+<p><strong>Contrast</strong>
+- [ ] Every text/background pair appears in <code>docs/03-contrast-matrix.md</code> § Approved
+- [ ] No text uses <code>--green</code> or <code>--amber</code>
+- [ ] Contrast holds in light <strong>and</strong> dark themes</p>
+<p><strong>Language</strong>
+- [ ] <code>&lt;html lang&gt;</code> updates when the locale switches
+- [ ] Every Bangla element carries <code>lang="bn"</code>
+- [ ] Both dictionaries have the same key count
+- [ ] Every screen tested at 320px in Bangla</p>
+<p><strong>Keyboard</strong>
+- [ ] Full journey completed without a pointer
+- [ ] Modals trap focus and restore it on close
+- [ ] Map pins have a keyboard path, or the list view is the documented alternative</p>
+<p><strong>Motion</strong>
+- [ ] OS reduced-motion setting respected by CSS <strong>and</strong> JS animations</p>
+<p><strong>Semantics</strong>
+- [ ] One <code>&lt;h1&gt;</code> per page; heading levels do not skip
+- [ ] Landmarks present: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>
+- [ ] Icon-only buttons carry <code>aria-label</code>
+- [ ] Selected filter chips carry <code>aria-pressed</code></p>
+<p><strong>Zoom</strong>
+- [ ] Page usable at 200% browser zoom
+- [ ] No content clipped at 320px width in either language</p>
+<hr>
+<h2 id="tools">Tools</h2>
+<p>Run all four before release. Each catches a different class:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>axe DevTools</td>
+<td>Structural and semantic failures</td>
+</tr>
+<tr>
+<td>Lighthouse accessibility</td>
+<td>Broad automated pass, good for regression</td>
+</tr>
+<tr>
+<td>A manual Tab-only walkthrough</td>
+<td>Focus order, traps, invisible controls</td>
+</tr>
+<tr>
+<td>A screen-reader pass (NVDA or VoiceOver)</td>
+<td>Language switching, announcement quality</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Automated tools find roughly a third of real issues.</strong> The Bangla <code>lang</code> gap and
+the map-pin keyboard failure are both invisible to every automated checker and
+obvious in a manual pass.</p>
+  </article>
+</main>
+</body>
+</html>

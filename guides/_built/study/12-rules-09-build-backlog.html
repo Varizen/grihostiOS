@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>09 — Build Backlog: The Four Must-Haves — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>09 — Build Backlog: The Four Must-Haves</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/12_RULES_09_BUILD_BACKLOG.md</p>
+  <article class="g-doc">
+<h1 id="09-build-backlog-the-four-must-haves">09 — Build Backlog: The Four Must-Haves</h1>
+<p>Sequenced plan to ship <code>ENG-AGR</code>, <code>ENG-RCP</code>, <code>ENG-PAY</code>, <code>ENG-DEP</code> inside GrihostiOS.
+Effort is in engineer-days for one full-stack developer.</p>
+<hr>
+<h2 id="phase-0-foundations-5-days">Phase 0 — Foundations (5 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Depends</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>Canonical JSON serialiser + SHA-256 hashing utility</td>
+<td>—</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Bangla numeral + date formatter (৳, ১২৩, বঙ্গাব্দ optional)</td>
+<td>—</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>PDF renderer with Bangla font embedding (Noto Sans Bengali)</td>
+<td>0.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>Public verification route scaffold (<code>/verify/:type/:id</code>)</td>
+<td>0.1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit:</strong> a Bangla PDF with a QR and a hash can be generated from any JSON.</p>
+<hr>
+<h2 id="phase-1-electronic-agreement-12-days">Phase 1 — Electronic Agreement (12 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Depends</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><code>Agreement</code> model + migrations</td>
+<td>0.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Clause library (27 clauses, BN + EN text)</td>
+<td>1.1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Validation gates G1–G9</td>
+<td>1.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>E-signature capture (OTP + drawn + a2i hook)</td>
+<td>1.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>PDF rendering with annexures</td>
+<td>0.3, 1.2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>Public verification endpoint</td>
+<td>0.4, 1.1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit:</strong> a <code>RES</code> agreement can be created, signed by both parties, and verified publicly.</p>
+<hr>
+<h2 id="phase-2-electronic-rent-receipt-8-days">Phase 2 — Electronic Rent Receipt (8 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Depends</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td><code>Receipt</code> model + migrations</td>
+<td>0.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Numbering service (monotonic, per-year)</td>
+<td>2.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Immutability + adjustment/supersede flow</td>
+<td>2.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Receipt PDF (BN) with TDS breakdown</td>
+<td>0.3, 2.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Cash-log enforcement</td>
+<td>2.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Public verification endpoint</td>
+<td>0.4, 2.1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit:</strong> a rent receipt can be issued, reconciled, and verified; edits are rejected.</p>
+<hr>
+<h2 id="phase-3-electronic-rent-payment-14-days">Phase 3 — Electronic Rent Payment (14 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Depends</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td><code>Payment</code> model + state machine</td>
+<td>0.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>bKash integration (merchant + webhook)</td>
+<td>3.1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Nagad integration</td>
+<td>3.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Bank statement import (BEFTN/RTGS CSV)</td>
+<td>3.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Reconciliation engine (exact / probable / review)</td>
+<td>3.2–3.4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Reminder scheduler (T-7…T+15)</td>
+<td>3.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Auto-debit consent + 3-retry cap</td>
+<td>3.2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit:</strong> a bKash payment reconciles by TrxID and produces a receipt automatically.</p>
+<hr>
+<h2 id="phase-4-deposit-exchange-10-days">Phase 4 — Deposit Exchange (10 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Depends</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td><code>Deposit</code> model + state machine</td>
+<td>0.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Collection flow + <code>RCP-DEP</code></td>
+<td>4.1, 2.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Inspection evidence pack (photos, meters, hashes)</td>
+<td>4.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Settlement proposal + deduction validation</td>
+<td>4.1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Accept / dispute / mediation escalation</td>
+<td>4.4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Refund + <code>RCP-REF</code> + <code>RCP-DED</code></td>
+<td>4.4, 2.1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit:</strong> a deposit can be collected, inspected, settled, and refunded with evidence.</p>
+<hr>
+<h2 id="phase-5-hardening-6-days">Phase 5 — Hardening (6 days)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Prohibited-clause scanner (Part D of <code>03</code>)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>NID masking audit across all public surfaces</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Rate limiting + idempotency on all POSTs</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Audit log with hash chain</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>Bangla/English i18n sweep</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td>End-to-end test: sign → pay → receipt → move-out → refund</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="totals">Totals</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Foundations</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1 Agreement</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2 Receipt</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3 Payment</td>
+<td>14</td>
+</tr>
+<tr>
+<td>4 Deposit</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5 Hardening</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>55</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Critical path: <code>0.1 → 1.1 → 2.1 → 3.1 → 4.1 → 5.6</code>.</p>
+<hr>
+<h2 id="parallelisation">Parallelisation</h2>
+<ul>
+<li>Phase 2 can start once <code>0.1</code> and <code>1.1</code> land (receipts reference agreements).</li>
+<li>Phase 3 rail integrations (3.2, 3.3, 3.4) are independent and can run in parallel.</li>
+<li>Phase 4 depends on Phase 2 for receipt issuance only; the model work can start earlier.</li>
+</ul>
+<hr>
+<h2 id="definition-of-done-per-module">Definition of done (per module)</h2>
+<ul>
+<li>[ ] Model + migrations merged</li>
+<li>[ ] API endpoints implemented and documented</li>
+<li>[ ] Bangla PDF renders correctly with embedded font</li>
+<li>[ ] Public verification exposes no PII</li>
+<li>[ ] Prohibited behaviours blocked in code, with tests</li>
+<li>[ ] Acceptance criteria from the spec all pass</li>
+<li>[ ] Audit log records every state transition</li>
+</ul>
+<hr>
+<h2 id="out-of-scope-deliberately">Out of scope (deliberately)</h2>
+<ul>
+<li>Smart-lock / meter cut-off (prohibited — see <code>04</code> M-20…M-22)</li>
+<li>Distress-based recovery (no BD equivalent — <code>04</code> M-01)</li>
+<li>Escrow without a licence (record-keeper mode only until licensed)</li>
+<li>National tenancy database integration (no such registry exists yet)</li>
+</ul>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#081F2D" />
+<title>02 — GrihostiOS Business Rules (Bangladesh) — Internal Guides</title>
+<link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../../../css/console.css" />
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--c-ground,#081F2D);color:var(--c-ink,#F2F6F9);
+ font-family:var(--c-en,'Inter',system-ui,sans-serif)}
+a{color:inherit}
+.g-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:14px 24px;border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1));
+ background:var(--c-sink,#061722);position:sticky;top:0;z-index:5}
+.g-back{font-size:12.5px;letter-spacing:.04em;text-decoration:none;
+ color:var(--c-muted,#A8BAC9);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ padding:6px 11px;border-radius:4px;white-space:nowrap}
+.g-back:hover{color:var(--c-ink,#F2F6F9);border-color:var(--neon,#00D4FF)}
+.g-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.g-brand img{height:30px;width:auto;flex:none}
+.g-brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;
+ overflow-wrap:anywhere}
+.g-brand p{margin:2px 0 0;font-size:11.5px;color:var(--c-muted,#A8BAC9)}
+.g-coll-tag{font-family:var(--c-mono,monospace);font-size:10.5px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--neon,#00D4FF);border:1px solid var(--c-hair-strong,rgba(255,255,255,.18));
+ border-radius:999px;padding:4px 10px;white-space:nowrap;flex:none}
+.g-wrap{max-width:1080px;margin:0 auto;padding:26px 24px 72px;min-width:0}
+.g-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.g-search{flex:1 1 260px;min-width:220px;background:var(--c-raise,#0E2433);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:5px;
+ padding:10px 13px;color:var(--c-ink,#F2F6F9);font-size:13px;font-family:inherit}
+.g-search:focus{outline:none;border-color:var(--neon,#00D4FF)}
+.g-chips{display:flex;gap:7px;flex-wrap:wrap}
+.g-chip{background:transparent;border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ color:var(--c-muted,#A8BAC9);font-size:11.5px;padding:7px 12px;border-radius:999px;
+ cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.g-chip:hover{border-color:var(--c-hair-strong,rgba(255,255,255,.18));color:var(--c-ink,#F2F6F9)}
+.g-chip.is-on{background:var(--neon,#00D4FF);border-color:var(--neon,#00D4FF);
+ color:#061722;font-weight:600}
+.g-coll{margin:0 0 30px}
+.g-coll h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;
+ font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+ color:var(--c-ink,#F2F6F9)}
+.g-coll h2 em{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;
+ color:var(--c-dim,#8FA3B4);font-weight:500}
+.g-count{font-family:var(--c-mono,monospace);font-size:11px;color:var(--c-dim,#8FA3B4);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));border-radius:999px;padding:1px 8px}
+.g-note{margin:0 0 12px;font-size:12.5px;color:var(--c-muted,#A8BAC9);max-width:70ch}
+.g-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+ background:var(--c-hair,rgba(255,255,255,.1));border-radius:6px;overflow:hidden}
+.g-item{background:var(--c-raise,#0E2433)}
+.g-item a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;
+ text-decoration:none;transition:background 120ms linear}
+.g-item a:hover{background:var(--c-sink,#061722)}
+.g-num{font-family:var(--c-mono,monospace);font-size:11px;color:var(--neon,#00D4FF);
+ min-width:26px;flex:none}
+.g-title{font-size:13.5px;line-height:1.45}
+.g-meta{margin-left:auto;font-size:10.5px;color:var(--c-dim,#8FA3B4);
+ font-family:var(--c-mono,monospace);flex:none}
+.g-empty{padding:24px;text-align:center;color:var(--c-dim,#8FA3B4);font-size:13px}
+.g-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));
+ font-size:11px;color:var(--c-dim,#8FA3B4);font-family:var(--c-mono,monospace)}
+/* document page */
+.g-doc{max-width:78ch;min-width:0;overflow-wrap:anywhere}
+.g-doc h1,.g-doc h2,.g-doc h3,.g-doc h4{line-height:1.3;letter-spacing:-.01em}
+.g-doc h1{font-size:26px;margin:0 0 18px;overflow-wrap:anywhere}
+.g-doc h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;
+ border-bottom:1px solid var(--c-hair,rgba(255,255,255,.1))}
+.g-doc h3{font-size:15.5px;margin:26px 0 10px;color:var(--neon,#00D4FF)}
+.g-doc p,.g-doc li{font-size:13.8px;line-height:1.72;color:#DCE6EE}
+.g-doc a{color:var(--neon,#00D4FF);overflow-wrap:anywhere}
+.g-doc code{font-family:var(--c-mono,monospace);font-size:12.3px;
+ background:rgba(255,255,255,.07);padding:1.5px 5px;border-radius:3px;overflow-wrap:anywhere}
+.g-doc pre{background:var(--c-sink,#061722);border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:14px 16px;overflow-x:auto;max-width:100%}
+.g-doc pre code{background:none;padding:0;font-size:12.2px;line-height:1.6;
+ white-space:pre;overflow-wrap:normal}
+.g-doc table{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.8px;
+ display:block;overflow-x:auto}
+.g-doc th,.g-doc td{border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ padding:8px 11px;text-align:left;vertical-align:top}
+.g-doc th{background:var(--c-raise,#0E2433);font-weight:600}
+.g-doc blockquote{margin:16px 0;padding:2px 0 2px 16px;
+ border-left:2px solid var(--gold,#C5A059);color:var(--c-muted,#A8BAC9)}
+.g-doc hr{border:0;border-top:1px solid var(--c-hair,rgba(255,255,255,.1));margin:28px 0}
+.g-doc img{max-width:100%;height:auto;border-radius:4px}
+.g-doc ul,.g-doc ol{padding-left:22px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--c-mono,monospace);
+ font-size:12.4px;line-height:1.65;background:var(--c-sink,#061722);
+ border:1px solid var(--c-hair,rgba(255,255,255,.1));
+ border-radius:5px;padding:18px 20px;max-width:100%}
+.g-src{margin:0 0 22px;font-family:var(--c-mono,monospace);font-size:10.5px;
+ color:var(--c-dim,#8FA3B4);overflow-wrap:anywhere}
+.g-ref{font-family:var(--c-mono,monospace);font-size:12px;color:var(--c-muted,#A8BAC9);
+ background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.g-doc a[data-ref]{color:var(--c-muted,#A8BAC9);text-decoration:none;
+ border-bottom:1px dotted var(--c-dim,#8FA3B4);cursor:help}
+@media(max-width:640px){
+ .g-wrap{padding:20px 16px 56px}
+ .g-top{padding:12px 16px}
+ .g-brand h1{font-size:14px}
+ .g-doc h1{font-size:21px}
+ .g-doc h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="../../index.html">&#8592; Guides</a>
+  <div class="g-brand">
+    <h1>02 — GrihostiOS Business Rules (Bangladesh)</h1>
+    <span class="g-coll-tag">Study &amp; Rule Corpus</span>
+  </div>
+</header>
+<main class="g-wrap">
+  <p class="g-src">source: study/05_RULES_02_BUSINESS_RULES_BD.md</p>
+  <article class="g-doc">
+<h1 id="02-grihostios-business-rules-bangladesh">02 — GrihostiOS Business Rules (Bangladesh)</h1>
+<p>Every rule from the iBilik corpus, re-tested against Bangladeshi law and market practice.
+Rule IDs are stable and referenced by the module specs.</p>
+<p><strong>Disposition codes</strong>
+- <code>ADOPT</code> — valid in BD, keep the substance
+- <code>ADAPT</code> — concept valid, mechanics changed for BD
+- <code>OPTIONAL</code> — Malaysia-only or unenforceable; nice to have, never a deal-breaker
+- <code>REJECT</code> — illegal/unenforceable in BD; see <code>03_PROHIBITED_LANDLORD_TENANT.md</code></p>
+<p><strong>Enforcement codes</strong> (where the rule is enforced in GrihostiOS)
+- <code>ENG-AGR</code> agreement engine · <code>ENG-RCP</code> receipt engine · <code>ENG-PAY</code> payment engine
+- <code>ENG-DEP</code> deposit exchange · <code>ENG-KYC</code> identity · <code>ENG-LST</code> listing · <code>ENG-DSP</code> dispute</p>
+<hr>
+<h2 id="1-platform-role-liability">1. Platform role &amp; liability</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-PLT-01</td>
+<td>GrihostiOS is a <strong>governed marketplace and record-keeper</strong>, not a party to the tenancy.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-PLT-02</td>
+<td>GrihostiOS is <strong>not</strong> a broker, agent, or insurer. It does not guarantee the property or the tenant.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-PLT-03</td>
+<td>GrihostiOS <strong>does</strong> verify identity (NID), land record (e-Porcha), and payment — this is a deliberate departure from iBilik's "no verification" stance, because BD has the infrastructure to do better.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-PLT-04</td>
+<td>GrihostiOS <strong>does</strong> act as <strong>escrow agent</strong> for security deposits where licensed, or as <strong>record-keeper only</strong> where not. The mode must be declared per transaction.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-PLT-05</td>
+<td>Governing law: <strong>Bangladesh</strong>. Exclusive jurisdiction: <strong>courts of Bangladesh</strong> at the defendant's district, unless an arbitration clause is elected.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-PLT-06</td>
+<td>Arbitration under <strong>Arbitration Act 2001</strong> may be elected for disputes above a declared threshold; below it, court.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-PLT-07</td>
+<td>No agency, partnership, joint venture, or employment relationship is created.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-PLT-08</td>
+<td>GrihostiOS must publish a <strong>grievance officer</strong> with name, contact, and response SLA, per the Digital Commerce Operation Guidelines 2021.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-identity-onboarding-kyc">2. Identity &amp; onboarding (KYC)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-KYC-01</td>
+<td>Every party must verify with <strong>NID</strong> (National Identity Registration Act 2010). Name and NID must match the e-Porcha record for the landlord.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-02</td>
+<td>Mobile number verification by OTP is mandatory.</td>
+<td>ADOPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-03</td>
+<td><strong>One identity, one account.</strong> Duplicate NID → block.</td>
+<td>ADOPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-04</td>
+<td>Landlord must additionally prove <strong>title or lawful authority</strong> via e-Porcha (খতিয়ান + দাগ), mutation record, or a registered power of attorney.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-05</td>
+<td>A landlord who is <strong>not</strong> the recorded owner must upload the authority document; the agreement then names both the owner and the authorised lessor.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-KYC-06</td>
+<td>Foreign nationals: passport + valid visa/work permit + FRRO registration where applicable.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-07</td>
+<td>Company/entity lessee: TIN, trade licence, board resolution, authorised signatory NID.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-08</td>
+<td>KYC documents are stored encrypted; only a hash and verification status are exposed publicly.</td>
+<td>ADOPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-09</td>
+<td>Account suspension triggers: forged NID, mismatched title, fraud report upheld, court order.</td>
+<td>ADOPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-KYC-10</td>
+<td>On account closure, KYC records are retained for the statutory limitation period (see BD-PRV-09), then purged.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-listing-rules">3. Listing rules</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-LST-01</td>
+<td>A listing requires: full address, holding type, room/unit count, rent, advance, deposit, notice period, utility arrangement, and at least 3 photographs.</td>
+<td>ADOPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-02</td>
+<td>A <strong>valid, locatable physical address</strong> is mandatory. "Near X" without a street address is rejected.</td>
+<td>ADOPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-03</td>
+<td>Listing must declare the <strong>land classification</strong> for agricultural parcels (high / medium-high / medium-low / low / very low) per the GrihostiOS model.</td>
+<td>ADAPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-04</td>
+<td>Listing must declare whether the property is <strong>residential, commercial, mixed, agricultural, or semi-built</strong>.</td>
+<td>ADOPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-05</td>
+<td>Prohibited listing content: illegal/harmful activity, obscenity, defamation, threats, discrimination on religion/ethnicity/gender, impersonation, false pricing, IP infringement.</td>
+<td>ADOPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-06</td>
+<td><strong>Religious or political commentary in a listing is prohibited</strong> — but stating "Muslim family preferred" or "vegetarian preferred" as a <em>preference</em> is permitted if flagged as a preference, not a condition. Discrimination that violates the Constitution is rejected.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-07</td>
+<td>Landlord warrants the property is <strong>not</strong> under acquisition, vested property (অর্পিত সম্পত্তি), waqf without mutawalli consent, or subject to an active court injunction.</td>
+<td>ADAPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-08</td>
+<td>Landlord warrants all utility connections are lawful (not illegally tapped).</td>
+<td>ADAPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-09</td>
+<td>GrihostiOS may unpublish any listing at any time for policy breach, with a recorded reason.</td>
+<td>ADOPT</td>
+<td>ENG-LST</td>
+</tr>
+<tr>
+<td>BD-LST-10</td>
+<td>Listing must state the <strong>rent escalation rule</strong> (fixed, annual %, or none) up front.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-LST-11</td>
+<td>Listing must state whether <strong>sub-letting</strong> is permitted. Default: not permitted.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-LST-12</td>
+<td>Listing must state the <strong>utility metering model</strong>: landlord-billed, sub-meter, prepaid meter, or Splitmeter-style allocation.</td>
+<td>ADAPT</td>
+<td>ENG-PAY</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-agreement-formation">4. Agreement formation</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-AGR-01</td>
+<td>A tenancy must be evidenced by a <strong>written agreement</strong> generated by the agreement engine. Verbal tenancy is legally possible but GrihostiOS will not support it.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-02</td>
+<td>The agreement must be <strong>stamped</strong> under the Stamp Act 1899 to be admissible in evidence. GrihostiOS records the stamp reference and date; it does not replace the stamp office.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-03</td>
+<td>Leases exceeding the <strong>registration threshold</strong> (term and/or value) must be registered under the Registration Act 1908. GrihostiOS flags this and records the registration number.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-04</td>
+<td>Both parties must <strong>e-sign</strong>. An e-signature under the ICT Act 2006 is accepted; a government <strong>e-Sign (a2i)</strong> is preferred for high-value leases.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-05</td>
+<td>The agreement must state: parties, property description (with দাগ/খতিয়ান where land), term, rent, advance, deposit, utility responsibility, maintenance responsibility, notice period, escalation, dispute forum.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-06</td>
+<td><strong>Statutory clauses are locked.</strong> A user cannot silently delete a mandatory clause; any override raises <code>LEGAL REVIEW REQUIRED</code>.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-07</td>
+<td>The agreement must be produced in <strong>Bangla</strong>; an English version may accompany it. In case of conflict, the Bangla text prevails unless the parties expressly elect otherwise.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-08</td>
+<td>A <strong>cooling-off period</strong> of 24 hours before final signature is recommended for residential tenancies.</td>
+<td>OPTIONAL</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-09</td>
+<td>Every agreement gets an immutable ID (<code>STFL-AGR-YYYY-#####</code>) and a SHA-256 hash sealed at signature.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-10</td>
+<td>Amendments create a new version (<code>v2.0</code>) referencing the original; the original is never mutated.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-11</td>
+<td>Crop-share agreements must state the <strong>share formula</strong> (e.g., landowner ⅓ / farmer ⅓ / input ⅓), the season, the crop, and the measurement unit (bigha/acre/decimal).</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-12</td>
+<td>Crop-share agreements must record the <strong>input contribution</strong> of each party (seed, fertiliser, irrigation, labour, pesticide).</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-AGR-13</td>
+<td>The agreement must include a <strong>handover inventory</strong> (fixtures, fittings, meter readings) signed at move-in.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-rent-advance-deposit">5. Rent, advance &amp; deposit</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-FIN-01</td>
+<td><strong>Advance rent</strong> is capped by market practice at <strong>1 month</strong> for residential and up to <strong>3 months</strong> for commercial. GrihostiOS warns above the cap but does not block.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-FIN-02</td>
+<td><strong>Security deposit</strong> market practice: <strong>1–2 months</strong> residential, <strong>2–3 months</strong> commercial. GrihostiOS displays the total move-in cost before signature.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-FIN-03</td>
+<td>The Malaysian <strong>"2 + 1 + 0.5"</strong> formula is <strong>not</strong> Bangladeshi practice. BD standard is <strong>advance + deposit</strong>, with utilities usually billed monthly rather than pre-deposited.</td>
+<td>REJECT (as a default)</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-FIN-04</td>
+<td>A <strong>utility deposit</strong> is optional in BD; where charged, it must be separately receipted and refundable.</td>
+<td>OPTIONAL</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-FIN-05</td>
+<td>Deposits are <strong>liabilities, not revenue</strong>. They must never be recognised as income.</td>
+<td>ADOPT</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-FIN-06</td>
+<td>Deposit must be returned within <strong>30 days</strong> of handover, net of itemised deductions.</td>
+<td>ADAPT</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-FIN-07</td>
+<td>Every deduction must be <strong>itemised with evidence</strong> (photo, invoice, meter reading). A lump-sum deduction is invalid.</td>
+<td>ADAPT</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-FIN-08</td>
+<td>Deposit may <strong>not</strong> be forfeited for ordinary wear and tear.</td>
+<td>ADAPT</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-FIN-09</td>
+<td>Deposit may be applied to <strong>unpaid rent and proven damage</strong> only.</td>
+<td>ADAPT</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-FIN-10</td>
+<td>Rent escalation must be <strong>stated in the agreement</strong>; unilateral mid-term increase is a breach.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-FIN-11</td>
+<td><strong>TDS on rent</strong> applies where the tenant is a company or the threshold is met; the receipt must show gross, TDS, and net.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-RCP</td>
+</tr>
+<tr>
+<td>BD-FIN-12</td>
+<td>Rent paid in cash must still generate an electronic receipt with a witness/collector identity.</td>
+<td>ADAPT</td>
+<td>ENG-RCP</td>
+</tr>
+<tr>
+<td>BD-FIN-13</td>
+<td>Late-payment charge, if any, must be a <strong>stated amount or rate</strong> in the agreement; it may not be punitive or compounding by default.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-FIN-14</td>
+<td><strong>Zero-deposit</strong> schemes are permitted only if the replacement fee is disclosed as non-refundable and the tenant remains liable for damage.</td>
+<td>OPTIONAL</td>
+<td>ENG-DEP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-payment">6. Payment</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-PAY-01</td>
+<td>Accepted rails: <strong>bKash, Nagad, Rocket, bank transfer (BEFTN/RTGS), card, and logged cash</strong>.</td>
+<td>ADAPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-02</td>
+<td>Every payment produces a <strong>receipt</strong> with a unique ID and hash.</td>
+<td>ADOPT</td>
+<td>ENG-RCP</td>
+</tr>
+<tr>
+<td>BD-PAY-03</td>
+<td>Payment status lifecycle: <code>INITIATED → PENDING → RECONCILED → SETTLED</code> or <code>FAILED / REVERSED</code>.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-04</td>
+<td>A payment is only <code>RECONCILED</code> when matched to a bank/MFS statement line or a signed cash log.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-05</td>
+<td>Auto-debit / standing instruction requires explicit, revocable consent per the MFS provider's rules.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-06</td>
+<td>Reminders are sent <strong>before</strong> the due date (T-3, T-1) and <strong>after</strong> (T+1, T+7).</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-07</td>
+<td><strong>Access or utility suspension for late rent is prohibited</strong> in Bangladesh (see <code>03</code>). GrihostiOS must not implement smart-lock or meter cut-off.</td>
+<td>REJECT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PAY-08</td>
+<td>Partial payment is recorded as partial; it does not extinguish the balance.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-09</td>
+<td>Overpayment is recorded as a credit balance, refundable or adjustable.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-10</td>
+<td>Refunds are issued to the <strong>original payer</strong> only, unless a signed direction says otherwise.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-PAY-11</td>
+<td>Foreign-currency rent requires a declared exchange rate and source at the time of receipt.</td>
+<td>ADAPT</td>
+<td>ENG-RCP</td>
+</tr>
+<tr>
+<td>BD-PAY-12</td>
+<td>Payment data must never be used to publicly shame a tenant.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-notice-termination-eviction">7. Notice, termination &amp; eviction</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-TRM-01</td>
+<td><strong>Notice to quit</strong> must be given under <strong>s. 106 Transfer of Property Act 1882</strong>: 15 days for a month-to-month tenancy, 6 months for a year-to-year tenancy, unless the agreement sets a longer period.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-TRM-02</td>
+<td><strong>Self-help eviction is illegal.</strong> Lock-out, disconnection, removal of belongings, or intimidation are criminal/civil wrongs.</td>
+<td>REJECT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-TRM-03</td>
+<td>Eviction requires a <strong>court decree</strong> and execution under CPC Order XXI.</td>
+<td>ADOPT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-TRM-04</td>
+<td>GrihostiOS must provide a <strong>Notice to Quit generator</strong> with correct statutory periods and proof of service.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-TRM-05</td>
+<td>Proof of service may be: registered post receipt, courier POD, e-mail with delivery receipt, or platform-served notice with acknowledgement.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-TRM-06</td>
+<td>Early termination by tenant: liability is limited to the <strong>notice period</strong> and any expressly agreed early-termination charge.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-TRM-07</td>
+<td>Early termination by landlord: the tenant is entitled to reasonable relocation time and refund of unexpired advance.</td>
+<td>ADAPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-TRM-08</td>
+<td>On termination, the deposit settlement must be completed within 30 days (BD-FIN-06).</td>
+<td>ADOPT</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-TRM-09</td>
+<td>Account termination by the platform: bookings/agreements are frozen, counterparties notified, and no compensation is owed for platform-caused cancellation.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-TRM-10</td>
+<td>The platform may not delete a signed agreement or issued receipt on account closure; records are retained per BD-PRV-09.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-conduct-rules">8. Conduct rules</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-CON-01</td>
+<td>No violation of Bangladeshi law.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CON-02</td>
+<td>No scraping, crawling, or automated extraction.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CON-03</td>
+<td>No circumventing platform fees by moving a GrihostiOS-matched deal off-platform.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CON-04</td>
+<td>No impersonation, forged NID, or false title documents.</td>
+<td>ADOPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-CON-05</td>
+<td>No harassment, threats, or intimidation of a counterparty — including for rent recovery.</td>
+<td>ADOPT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-CON-06</td>
+<td>No publishing another party's NID, phone, or address without consent.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CON-07</td>
+<td>No sub-letting without written landlord consent.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-CON-08</td>
+<td>No unauthorised structural alteration.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-CON-09</td>
+<td>No illegal use of the premises (narcotics, gambling, unlicensed trade, prostitution).</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+<tr>
+<td>BD-CON-10</td>
+<td>No reverse engineering or security probing of the platform.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CON-11</td>
+<td>No spam or unrelated advertising.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CON-12</td>
+<td>No collecting counterparty PII beyond what the transaction requires.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-reviews-content">9. Reviews &amp; content</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-CNT-01</td>
+<td>Reviews must reflect a <strong>real tenancy or viewing experience</strong>.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CNT-02</td>
+<td>Prohibited reviews: extortion, doxxing, communal/religious attack, unverified allegations of crime.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CNT-03</td>
+<td>A party may post <strong>one rebuttal</strong> per review.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CNT-04</td>
+<td>Member content grants GrihostiOS a licence to display and archive it, but <strong>not</strong> to sell it. The iBilik "sell/transfer" licence is narrowed.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-CNT-05</td>
+<td>Copyright complaints are handled with a takedown-and-notice process.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-privacy-data">10. Privacy &amp; data</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-PRV-01</td>
+<td>Bangladesh has <strong>no omnibus data-protection statute</strong>; GrihostiOS voluntarily adopts PDPA/GDPR-grade controls.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-02</td>
+<td>Lawful basis must be recorded for each processing purpose.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-03</td>
+<td>Collected data: name, NID (hashed + encrypted), phone, email, address, DOB, bank/MFS account, tenancy history.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-PRV-04</td>
+<td>NID is <strong>never</strong> displayed in full. Only last 4 digits, and only to the counterparty after agreement signature.</td>
+<td>ADAPT</td>
+<td>ENG-KYC</td>
+</tr>
+<tr>
+<td>BD-PRV-05</td>
+<td>Public verification exposes only: document ID, date, amount (if authorised), status, issuer.</td>
+<td>ADOPT</td>
+<td>ENG-RCP</td>
+</tr>
+<tr>
+<td>BD-PRV-06</td>
+<td>Data is not sold. Disclosure is limited to processors, regulators on lawful demand, and courts.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-07</td>
+<td>Cross-border storage requires a documented adequacy assessment.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-08</td>
+<td>Breach notification to affected users within <strong>72 hours</strong> of confirmation.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-09</td>
+<td>Retention: agreement and receipt records <strong>10 years</strong> (limitation + tax); KYC <strong>7 years</strong> after relationship end; marketing data until opt-out.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-10</td>
+<td>Users may access, correct, export, and delete (subject to BD-PRV-09) their data.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-11</td>
+<td>Cookies: consent banner; no third-party ad tracking without opt-in.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-PRV-12</td>
+<td>Do Not Track is honoured.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-fees-platform-monetisation">11. Fees &amp; platform monetisation</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-FEE-01</td>
+<td>Platform fee must be <strong>disclosed before</strong> the transaction, as a fixed amount or a stated percentage.</td>
+<td>ADOPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-FEE-02</td>
+<td>Fee is charged to the party that contracted for the service; it may not be silently deducted from the counterparty.</td>
+<td>ADAPT</td>
+<td>ENG-PAY</td>
+</tr>
+<tr>
+<td>BD-FEE-03</td>
+<td>Listing credits/packages expire and are non-refundable, but the expiry must be shown at purchase.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-FEE-04</td>
+<td>Coupons: minimum spend and expiry must be stated; claimed coupons are stored in the user's wallet.</td>
+<td>ADOPT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BD-FEE-05</td>
+<td>No hidden charges. Total move-in cost must be shown as a single figure.</td>
+<td>ADOPT</td>
+<td>ENG-AGR</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-dispute-handling">12. Dispute handling</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Disposition</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BD-DSP-01</td>
+<td>Every dispute gets a case ID and a 7-day first-response SLA.</td>
+<td>ADOPT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-DSP-02</td>
+<td>Evidence accepted: agreement, receipts, photos with timestamps, meter readings, chat logs, witness statements.</td>
+<td>ADOPT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-DSP-03</td>
+<td>Escalation ladder: platform mediation → arbitration (if elected) → court.</td>
+<td>ADAPT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-DSP-04</td>
+<td>The platform may freeze a deposit in escrow pending resolution.</td>
+<td>ADAPT ⚖ VERIFY</td>
+<td>ENG-DEP</td>
+</tr>
+<tr>
+<td>BD-DSP-05</td>
+<td>The platform must not adjudicate title disputes; those go to civil court.</td>
+<td>ADOPT</td>
+<td>ENG-DSP</td>
+</tr>
+<tr>
+<td>BD-DSP-06</td>
+<td>Grievance officer publishes a monthly resolution summary.</td>
+<td>ADAPT</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="13-rule-count-summary">13. Rule count summary</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platform</td>
+<td>8</td>
+</tr>
+<tr>
+<td>KYC</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Listing</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Agreement</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Termination</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Conduct</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Dispute</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>119</strong></td>
+</tr>
+</tbody>
+</table>
+  </article>
+</main>
+</body>
+</html>
