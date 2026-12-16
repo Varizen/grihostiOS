@@ -61,6 +61,8 @@
     renderPortal();
     renderMates();
     renderCalc();
+    // generated like the lists above: nav palette names are rebuilt per language
+    if (window.P1_RENDER_PALETTE_PANEL) window.P1_RENDER_PALETTE_PANEL();
   }
 
   /* ------------------------------------------------------------------
@@ -660,15 +662,108 @@
     };
 
     const savedPal = localStorage.getItem("p1_palette") || "plum-forest";
-    document.documentElement.setAttribute("data-palette", savedPal);
-    $$("#paletteBar .pal-dot").forEach((d) => d.classList.toggle("active", d.dataset.pal === savedPal));
-    $("#paletteBar")?.addEventListener("click", (e) => {
-      const d = e.target.closest(".pal-dot");
-      if (!d) return;
-      const pal = d.dataset.pal;
+    // Values cached from an older build (or hand-edited storage) must not leave
+    // the document on a palette that no longer exists.
+    const PALETTES = [
+      "plum-forest", "emerald-cobalt", "terracotta-sage", "obsidian-gold",
+      "cobalt-amber", "magenta-teal", "high-contrast", "sepia-read"
+    ];
+    const A11Y_PALETTES = ["cobalt-amber", "magenta-teal", "high-contrast", "sepia-read"];
+    // Mirror of the header swatch gradients. Kept in JS so the off-canvas panel
+    // can be generated once and re-labelled on every language switch.
+    const PAL_META = {
+      "plum-forest":     { grad: "linear-gradient(135deg,#3B1E3F,#16A34A)", key: "palPlumForest", tag: "" },
+      "emerald-cobalt":  { grad: "linear-gradient(135deg,#0F172A,#059669)", key: "palEmeraldCobalt", tag: "" },
+      "terracotta-sage": { grad: "linear-gradient(135deg,#243528,#C86D51)", key: "palTerracottaSage", tag: "" },
+      "obsidian-gold":   { grad: "linear-gradient(135deg,#1C1917,#B4842D)", key: "palObsidianGold", tag: "" },
+      "cobalt-amber":    { grad: "linear-gradient(135deg,#1E3A8A,#F59E0B)", key: "palCobaltAmber", tag: "palA11yHue" },
+      "magenta-teal":    { grad: "linear-gradient(135deg,#9D174D,#0F766E)", key: "palMagentaTeal", tag: "palA11yHueBY" },
+      "high-contrast":   { grad: "linear-gradient(135deg,#000000,#FFE94A)", key: "palHighContrast", tag: "palA11yLowVision" },
+      "sepia-read":      { grad: "linear-gradient(135deg,#4A3626,#E0A458)", key: "palSepiaRead", tag: "palA11yDyslexia" }
+    };
+    function currentPalette() {
+      const p = document.documentElement.getAttribute("data-palette");
+      return PALETTES.includes(p) ? p : "plum-forest";
+    }
+    function markPalette(pal) {
+      $$("#paletteBar .pal-dot").forEach((b) => {
+        const on = b.dataset.pal === pal;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      $$("#navPalette .nav-pal-opt").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.pal === pal));
+      });
+    }
+    // The off-canvas panel names each standard in words — a colour-blind visitor
+    // cannot read the header dots, so the names are the accessible control.
+    function renderPalettePanel() {
+      const host = $("#navPalette");
+      if (!host) return;
+      const dict = D.i18n[state.lang] || D.i18n.bn;
+      host.innerHTML = PALETTES.map((pal) => {
+        const m = PAL_META[pal];
+        const label = dict[m.key] || pal;
+        const a11y = A11Y_PALETTES.includes(pal);
+        const tag = a11y ? `<em>${dict[m.tag] || ""}</em>` : "";
+        return `<button type="button" class="nav-pal-opt" data-pal="${pal}" data-a11y="${a11y ? 1 : 0}"
+            aria-pressed="false" aria-label="${label}${a11y ? " — " + (dict.palA11yTag || "") : ""}"
+            title="${label}" style="--pal-grad:${m.grad};"><i aria-hidden="true"></i><span>${label}</span>${tag}</button>`;
+      }).join("");
+      markPalette(currentPalette());
+    }
+    function setPalette(pal) {
+      if (!PALETTES.includes(pal)) return;
       document.documentElement.setAttribute("data-palette", pal);
-      localStorage.setItem("p1_palette", pal);
-      $$("#paletteBar .pal-dot").forEach((x) => x.classList.toggle("active", x === d));
+      try { localStorage.setItem("p1_palette", pal); } catch (_) { /* storage blocked */ }
+      markPalette(pal);
+      // A warm-paper reading theme makes no sense at night, so it forces the
+      // light ground instead of pairing with whatever the visitor had on.
+      if (pal === "sepia-read" && document.documentElement.getAttribute("data-theme") === "dark") {
+        state.theme = "light";
+        document.documentElement.setAttribute("data-theme", "light");
+        const tb = $("#themeBtn");
+        if (tb) tb.textContent = "☾";
+        try { localStorage.setItem("p1_theme", "light"); } catch (_) { /* storage blocked */ }
+      }
+      const live = $("#palStatus");
+      if (live) {
+        const dict = D.i18n[state.lang] || D.i18n.bn;
+        live.textContent = (dict.palSwitched || "") + (dict[PAL_META[pal].key] || pal);
+      }
+    }
+    // Header rail labels are generated per language, so they are refreshed by
+    // applyLang() through renderPalette(), which runs after the text pass.
+    window.P1_RENDER_PALETTE_PANEL = renderPalettePanel;
+
+    const initialPal = PALETTES.includes(savedPal) ? savedPal : "plum-forest";
+    setPalette(initialPal);
+    const palRail = $("#paletteBar");
+    if (palRail) {
+      palRail.addEventListener("click", (e) => {
+        const d = e.target.closest(".pal-dot");
+        if (d) setPalette(d.dataset.pal);
+      });
+      // arrow-key roving so the eight swatches are usable without a mouse
+      palRail.addEventListener("keydown", (e) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+        const dots = $$("#paletteBar .pal-dot");
+        const i = dots.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        let n = i;
+        if (e.key === "ArrowLeft") n = (i - 1 + dots.length) % dots.length;
+        if (e.key === "ArrowRight") n = (i + 1) % dots.length;
+        if (e.key === "Home") n = 0;
+        if (e.key === "End") n = dots.length - 1;
+        dots[n].focus();
+        setPalette(dots[n].dataset.pal);
+      });
+    }
+    const navPal = $("#navPalette");
+    if (navPal) navPal.addEventListener("click", (e) => {
+      const b = e.target.closest(".nav-pal-opt");
+      if (b) setPalette(b.dataset.pal);
     });
 
     // Only these five wordmarks are offered in the header picker. A visitor who
@@ -745,6 +840,12 @@
         $("#themeBtn").textContent = savedTheme === "dark" ? "☀" : "☾";
       }
     } catch (_) { /* storage blocked */ }
+    // Sepia reading is a warm-paper theme; a cached dark mode must not win over it.
+    if (currentPalette() === "sepia-read" && document.documentElement.getAttribute("data-theme") === "dark") {
+      state.theme = "light";
+      document.documentElement.setAttribute("data-theme", "light");
+      $("#themeBtn").textContent = "☾";
+    }
 
     applyLang(localStorage.getItem("p1_lang") === "en" ? "en" : "bn");
     renderMates();

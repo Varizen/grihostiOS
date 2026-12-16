@@ -51,6 +51,20 @@
     if (logo) logo.dataset.tint = next === "dark" ? "light" : "dark";
   }
 
+  /* The eight colour standards live in p1-app.js on the home page; this page
+     only needs to honour the saved choice so the two surfaces stay in step. */
+  const PALETTES = [
+    "plum-forest", "emerald-cobalt", "terracotta-sage", "obsidian-gold",
+    "cobalt-amber", "magenta-teal", "high-contrast", "sepia-read"
+  ];
+  function applyPalette(saved) {
+    const pal = PALETTES.includes(saved) ? saved : "plum-forest";
+    document.documentElement.setAttribute("data-palette", pal);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    // sepia is a warm-paper reading theme: it only exists on a light ground
+    if (pal === "sepia-read" && isDark) document.documentElement.setAttribute("data-theme", "light");
+  }
+
   /* ------------------------------------------------------------------
      Tabs
      ------------------------------------------------------------------ */
@@ -201,6 +215,7 @@
      ------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme(localStorage.getItem("p1_theme") || "light");
+    applyPalette(localStorage.getItem("p1_palette"));
     applyLang(lang);
 
     $("#langBtn")?.addEventListener("click", () => applyLang(lang === "bn" ? "en" : "bn"));

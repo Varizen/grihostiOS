@@ -16,7 +16,7 @@
        and falls through to the normal stack for every other character. -->
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
-  <link rel="stylesheet" href="css/p1.css?v=ecc04ba" />
+  <link rel="stylesheet" href="css/p1.css?v=0d5a567" />
 </head>
 
 <body>
@@ -29,15 +29,36 @@
           style="height:40px;width:auto;display:block;border-radius:8px;" />
       </a>
       <div class="pill-center">
-        <div class="palette-bar" id="paletteBar" title="4 Universal Color Standards">
-          <button type="button" class="pal-dot active" data-pal="plum-forest"
-            style="background:linear-gradient(135deg,#3B1E3F,#16A34A);" aria-label="Plum & Forest"></button>
-          <button type="button" class="pal-dot" data-pal="emerald-cobalt"
-            style="background:linear-gradient(135deg,#0F172A,#059669);" aria-label="Emerald & Cobalt"></button>
-          <button type="button" class="pal-dot" data-pal="terracotta-sage"
-            style="background:linear-gradient(135deg,#243528,#C86D51);" aria-label="Terracotta & Sage"></button>
-          <button type="button" class="pal-dot" data-pal="obsidian-gold"
-            style="background:linear-gradient(135deg,#1C1917,#B4842D);" aria-label="Obsidian & Gold"></button>
+        <!-- 8 universal colour standards: 4 brand pairs + 4 accessibility standards
+             (deuteranopia/protanopia-safe, tritanopia-safe, high contrast, sepia reading).
+             Every dot is a 22px hit target with a 14px visual swatch (WCAG 2.5.8). -->
+        <div class="palette-bar" id="paletteBar" role="group" title="8 Universal Color Standards"
+          aria-label="Colour theme">
+          <button type="button" class="pal-dot active" data-pal="plum-forest" aria-pressed="true"
+            title="Plum &amp; Forest" aria-label="Plum & Forest"
+            style="--pal-grad:linear-gradient(135deg,#3B1E3F,#16A34A);"></button>
+          <button type="button" class="pal-dot" data-pal="emerald-cobalt" aria-pressed="false"
+            title="Emerald &amp; Cobalt" aria-label="Emerald & Cobalt"
+            style="--pal-grad:linear-gradient(135deg,#0F172A,#059669);"></button>
+          <button type="button" class="pal-dot" data-pal="terracotta-sage" aria-pressed="false"
+            title="Terracotta &amp; Sage" aria-label="Terracotta & Sage"
+            style="--pal-grad:linear-gradient(135deg,#243528,#C86D51);"></button>
+          <button type="button" class="pal-dot" data-pal="obsidian-gold" aria-pressed="false"
+            title="Obsidian &amp; Gold" aria-label="Obsidian & Gold"
+            style="--pal-grad:linear-gradient(135deg,#1C1917,#B4842D);"></button>
+          <span class="pal-divider" aria-hidden="true"></span>
+          <button type="button" class="pal-dot pal-dot--a11y" data-pal="cobalt-amber" aria-pressed="false"
+            title="Cobalt &amp; Amber (deuteranopia / protanopia safe)" aria-label="Cobalt & Amber, red-green colour-blind safe"
+            style="--pal-grad:linear-gradient(135deg,#1E3A8A,#F59E0B);"></button>
+          <button type="button" class="pal-dot pal-dot--a11y" data-pal="magenta-teal" aria-pressed="false"
+            title="Magenta &amp; Teal (tritanopia safe)" aria-label="Magenta & Teal, blue-yellow colour-blind safe"
+            style="--pal-grad:linear-gradient(135deg,#9D174D,#0F766E);"></button>
+          <button type="button" class="pal-dot pal-dot--a11y" data-pal="high-contrast" aria-pressed="false"
+            title="High Contrast (low vision, WCAG AAA)" aria-label="High contrast, for low vision"
+            style="--pal-grad:linear-gradient(135deg,#000000,#FFE94A);"></button>
+          <button type="button" class="pal-dot pal-dot--a11y" data-pal="sepia-read" aria-pressed="false"
+            title="Sepia Reading (visual stress / dyslexia friendly)" aria-label="Sepia reading, calm warm palette"
+            style="--pal-grad:linear-gradient(135deg,#4A3626,#E0A458);"></button>
         </div>
         <select id="logoSelect" aria-label="Change main logo" title="Brandcenter Logo Changer"
           style="padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--elevated);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;">
@@ -75,12 +96,21 @@
       <a href="#portal" data-i18n="navPortal">রেসিডেন্ট ওএস</a>
       <a href="lcgc/index.html" target="_blank" data-i18n="navLaw">আইনি সনদ ↗</a>
     </nav>
+    <!-- Colour & vision picker. The header dots are hidden below 1024px, so
+         phones get the same eight standards here with written names. -->
+    <section class="nav-panel-palette" aria-labelledby="navPaletteTitle">
+      <h3 class="nav-panel-palette-title" id="navPaletteTitle" data-i18n="paletteTitle">রঙের থিম</h3>
+      <p class="nav-panel-palette-note" data-i18n="paletteNote">রঙ-দৃষ্টি প্রতিবন্ধকতা ও কম দৃষ্টির জন্য উপযোগী থিমসহ ৮টি রঙ</p>
+      <div class="nav-palette-grid" id="navPalette" role="group" aria-labelledby="navPaletteTitle"></div>
+    </section>
     <div class="nav-panel-foot">
       <a href="#explore" class="btn btn-green" data-i18n="findBtn">ঘর খুঁজুন</a>
     </div>
   </aside>
 
   <main id="top" class="wrap">
+    <!-- announces the chosen colour theme to screen readers; sighted users see the rail change -->
+    <p class="sr-only" id="palStatus" role="status" aria-live="polite"></p>
     <!-- Bento Hero -->
     <section class="bento-hero">
       <div class="bento-grid">
@@ -499,9 +529,9 @@
     <div class="chat-q" id="chatChips"></div>
   </div>
 
-  <script src="js/p1-data.js?v=ecc04ba"></script>
-  <script src="js/p1-app.js?v=ecc04ba"></script>
-  <script src="js/p1-stfl-house.js?v=ecc04ba"></script>
+  <script src="js/p1-data.js?v=0d5a567"></script>
+  <script src="js/p1-app.js?v=0d5a567"></script>
+  <script src="js/p1-stfl-house.js?v=0d5a567"></script>
 </body>
 
 </html>

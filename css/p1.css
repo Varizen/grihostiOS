@@ -21,6 +21,9 @@
   --plum-soft: #F3EDF5;
   --banner-grad: linear-gradient(135deg, #2C1430 0%, #3B1E3F 55%, #15803D 100%);
   --banner-accent: #22C55E;
+  /* Foreground for anything filled with --green / --plum. Light accents
+     (every dark palette) flip to near-black via the [data-theme=dark] block. */
+  --on-accent: #FFFFFF;
   --radius-md: 16px;
   --radius-lg: 20px;
   --radius-xl: 24px;
@@ -45,6 +48,7 @@
   --amber-soft: rgba(245, 158, 11, 0.15);
   --plum-soft: rgba(139, 92, 246, 0.16);
   --banner-accent: #22C55E;
+  --on-accent: #0D0910;
   --shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.65);
 }
@@ -71,15 +75,153 @@
 [data-theme="dark"][data-palette="terracotta-sage"] { --plum: #86EFAC; --green: #E07A5F; --mint: rgba(224,122,95,0.14); --banner-accent: #FDBA74; }
 [data-theme="dark"][data-palette="obsidian-gold"] { --plum: #FCD34D; --green: #D97706; --mint: rgba(252,211,77,0.14); --banner-accent: #FCD34D; }
 
+/* --------------------------------------------------------------------------
+   4 ACCESSIBILITY STANDARDS
+   These sit alongside the four brand pairs. Each one is a deliberate choice of
+   hues that survive a specific visual condition — not decoration.
+     cobalt-amber   deuteranopia / protanopia (red-green, ~8% of men, 0.5% women)
+                    Blue vs. amber differ in BOTH hue and luminance, so red and
+                    green are never used to carry meaning.
+     magenta-teal   tritanopia (blue-yellow, rare) — magenta vs. teal.
+     high-contrast  low vision / glare sensitivity. Black, white and one warm
+                    yellow; pure #000 on #FFF is 21:1 (WCAG AAA).
+     sepia-read     visual stress / Irlen / dyslexia-friendly reading. Warm
+                    paper, no blue, softer luminance than pure white.
+   White-on-accent pairs below all clear 4.5:1.
+   -------------------------------------------------------------------------- */
+[data-palette="cobalt-amber"] {
+  --plum: #0B1B4D; --green: #B45309; --mint: #EFF4FF; --amber: #F59E0B;
+  --banner-grad: linear-gradient(135deg, #0B1B4D 0%, #1E3A8A 55%, #B45309 100%); --banner-accent: #FBBF24;
+}
+[data-palette="magenta-teal"] {
+  --plum: #831843; --green: #0F766E; --mint: #FDF2F8; --amber: #BE185D;
+  --banner-grad: linear-gradient(135deg, #4C0519 0%, #831843 55%, #0F766E 100%); --banner-accent: #14B8A6;
+}
+[data-palette="sepia-read"] {
+  --bg: #FBF3E3; --surface: #FFFBF2; --elevated: #F3E7D2; --ink: #3A2C1E; --ink-2: #3A2C1E;
+  --muted: #63503C; --border: #D9C6A7;
+  --plum: #3E2C1C; --green: #8A5A2B; --mint: #F7EDDA; --amber: #B7791F;
+  --amber-soft: #F7EDDA; --plum-soft: #F3E7D2;
+  --banner-grad: linear-gradient(135deg, #3E2C1C 0%, #6B4A2A 55%, #8A5A2B 100%); --banner-accent: #E0A458;
+}
+[data-palette="high-contrast"] {
+  --bg: #FFFFFF; --surface: #FFFFFF; --elevated: #FFFFFF; --ink: #000000; --ink-2: #000000;
+  --muted: #1A1A1A; --border: #000000;
+  --plum: #000000; --green: #000000; --mint: #FFF37A; --amber: #000000;
+  --amber-soft: #FFF37A; --plum-soft: #F2F2F2;
+  --banner-grad: linear-gradient(135deg, #000000 0%, #000000 100%); --banner-accent: #FFE94A;
+}
+
+[data-theme="dark"][data-palette="cobalt-amber"] {
+  --plum: #93C5FD; --green: #FBBF24; --mint: rgba(251,191,36,0.16); --banner-accent: #FCD34D;
+  --banner-grad: linear-gradient(135deg, #050B22 0%, #0B1B4D 55%, #3B2205 100%);
+}
+[data-theme="dark"][data-palette="magenta-teal"] {
+  --plum: #F9A8D4; --green: #5EEAD4; --mint: rgba(94,234,212,0.15); --banner-accent: #2DD4BF;
+  --banner-grad: linear-gradient(135deg, #24030D 0%, #4C0519 55%, #042F2E 100%);
+}
+[data-theme="dark"][data-palette="sepia-read"] {
+  --bg: #201711; --surface: rgba(255, 236, 208, 0.07); --elevated: rgba(0, 0, 0, 0.3);
+  --ink: #F5E9D6; --ink-2: #EDDFC8; --muted: #C7B49A; --border: rgba(245, 233, 214, 0.2);
+  --plum: #E0A458; --green: #E0A458; --mint: rgba(224, 164, 88, 0.16); --banner-accent: #E0A458;
+  --plum-soft: rgba(224, 164, 88, 0.16); --amber-soft: rgba(224, 164, 88, 0.16);
+  --banner-grad: linear-gradient(135deg, #191009 0%, #2E2115 100%);
+}
+[data-theme="dark"][data-palette="high-contrast"] {
+  --bg: #000000; --surface: #000000; --elevated: #101010; --ink: #FFFFFF; --ink-2: #FFFFFF;
+  --muted: #E8E8E8; --border: #FFFFFF;
+  --plum: #FFE94A; --green: #FFE94A; --mint: rgba(255, 233, 74, 0.18); --amber: #FFE94A;
+  --amber-soft: rgba(255, 233, 74, 0.2); --plum-soft: rgba(255, 233, 74, 0.18);
+  --banner-grad: linear-gradient(135deg, #000000 0%, #000000 100%);
+}
+/* On the dark high-contrast palette the accent is bright yellow, so anything
+   that hard-codes white-on-accent must flip to black or it disappears.
+   (Handled globally by --on-accent above; these are the light-ground edges.) */
+/* Light high-contrast: black actions need a thicker edge to read as controls. */
+[data-palette="high-contrast"] .btn,
+[data-palette="high-contrast"] .chip,
+[data-palette="high-contrast"] .reg-field select,
+[data-palette="high-contrast"] .calc-field select { border-width: 2px; }
+[data-palette="high-contrast"] .btn:focus-visible,
+[data-palette="high-contrast"] .pal-dot:focus-visible { outline: 3px solid var(--banner-accent); outline-offset: 2px; }
+[data-palette="high-contrast"] a:focus-visible,
+[data-palette="high-contrast"] button:focus-visible { outline-offset: 2px; }
+
+/* ---- Swatch rail ---------------------------------------------------------- */
 .palette-bar {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 8px; border-radius: 999px; background: var(--elevated); border: 1px solid var(--border);
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 4px 6px; border-radius: 999px; background: var(--elevated); border: 1px solid var(--border);
 }
+/* 22px target, 15px painted dot: a 15px button alone fails WCAG 2.5.8 (24px). */
 .pal-dot {
-  width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--surface);
-  cursor: pointer; padding: 0; box-shadow: 0 0 0 1px var(--border); transition: transform 0.15s;
+  position: relative;
+  width: 22px; height: 22px; flex: none;
+  display: grid; place-items: center;
+  padding: 0; border: 0; background: transparent;
+  border-radius: 50%; cursor: pointer;
 }
-.pal-dot:hover, .pal-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px var(--ink); }
+/* visually hidden but readable by assistive tech (used by the palette status line) */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.pal-dot::after {
+  content: "";
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--pal-grad, var(--green));
+  box-shadow: 0 0 0 1px var(--border);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.pal-dot:hover::after { transform: scale(1.18); }
+.pal-dot.active::after { box-shadow: 0 0 0 2px var(--ink); }
+.pal-dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+/* the accessibility four are marked with a rounded-square swatch so the rail
+   reads as "4 brand pairs | 4 accessibility standards" at a glance, and so the
+   group is recognisable without relying on colour at all */
+.pal-dot--a11y::after { border-radius: 5px; }
+.pal-divider {
+  width: 1px; height: 13px; flex: none; margin: 0 3px;
+  background: var(--border); opacity: 0.9;
+}
+
+/* ---- Colour picker inside the off-canvas panel (phones + tablets) --------- */
+.nav-panel-palette { border-top: 1px solid var(--border); padding-top: 12px; }
+.nav-panel-palette-title {
+  margin: 0 0 2px; font-family: var(--font-bn-num), var(--font-display);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.nav-panel-palette-note { margin: 0 0 9px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.nav-palette-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.nav-pal-opt {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 7px; row-gap: 2px; align-items: center; min-width: 0;
+  padding: 7px 8px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--elevated); color: var(--ink);
+  font-size: 11.5px; font-weight: 700; text-align: left; cursor: pointer;
+  transition: 0.15s;
+}
+.nav-pal-opt:hover { border-color: var(--green); }
+.nav-pal-opt:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.nav-pal-opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.nav-pal-opt i {
+  grid-row: 1; grid-column: 1;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--pal-grad, var(--green)); box-shadow: 0 0 0 1px var(--border);
+}
+/* the four accessibility standards get a square swatch, brand pairs stay round */
+.nav-pal-opt[data-a11y="1"] i { border-radius: 5px; }
+.nav-pal-opt span {
+  grid-row: 1; grid-column: 2;
+  min-width: 0; line-height: 1.3;
+  /* break between words only — overflow-wrap:anywhere split "Cobalt" mid-word */
+  overflow-wrap: break-word;
+}
+.nav-pal-opt em {
+  grid-row: 2; grid-column: 2; justify-self: start;
+  font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted); padding: 0 5px; border-radius: 999px;
+  border: 1px solid var(--border);
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -208,10 +350,9 @@ button, input, select { font-family: inherit; }
   padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
   border: 1px solid transparent; cursor: pointer; transition: 0.18s; white-space: nowrap;
 }
-.btn-green { background: var(--green); color: #fff; }
+.btn-green { background: var(--green); color: var(--on-accent); }
 .btn-green:hover { filter: brightness(0.92); transform: translateY(-1px); }
-.btn-plum { background: var(--plum); color: #fff; }
-[data-theme="dark"] .btn-plum { color: #0D0910; }
+.btn-plum { background: var(--plum); color: var(--on-accent); }
 .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
 .btn-outline:hover { border-color: var(--green); }
 .btn-sm { padding: 7px 13px; font-size: 12px; }
@@ -281,7 +422,7 @@ button, input, select { font-family: inherit; }
   padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 700; cursor: pointer;
 }
-.chip.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+.chip.active { background: var(--plum); color: var(--on-accent); border-color: var(--plum); }
 [data-theme="dark"] .chip.active { color: #0D0910; }
 
 .split-explore { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: start; }
@@ -462,11 +603,10 @@ button, input, select { font-family: inherit; }
 /* Zero-Token Rule-Engine Chatbot Widget (22_DOC_04) */
 .chat-fab {
   position: fixed; bottom: 22px; right: 22px; z-index: 90;
-  background: var(--plum); color: #fff; border: none; border-radius: 999px;
+  background: var(--plum); color: var(--on-accent); border: none; border-radius: 999px;
   padding: 13px 20px; font-weight: 800; font-size: 13px; cursor: pointer;
   box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 8px;
 }
-[data-theme="dark"] .chat-fab { color: #0D0910; }
 .chat-box {
   position: fixed; bottom: 82px; right: 22px; z-index: 95;
   width: 350px; max-width: calc(100vw - 32px); background: var(--surface);
@@ -474,11 +614,10 @@ button, input, select { font-family: inherit; }
   display: none; flex-direction: column; overflow: hidden;
 }
 .chat-box.open { display: flex; }
-.chat-head { background: var(--plum); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
-[data-theme="dark"] .chat-head { color: #0D0910; }
+.chat-head { background: var(--plum); color: var(--on-accent); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
 .chat-log { padding: 14px; height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; background: var(--bg); }
 .msg-bot { background: var(--surface); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px 12px 12px 4px; align-self: flex-start; max-width: 88%; }
-.msg-user { background: var(--green); color: #fff; padding: 8px 12px; border-radius: 12px 12px 4px 12px; align-self: flex-end; max-width: 82%; }
+.msg-user { background: var(--green); color: var(--on-accent); padding: 8px 12px; border-radius: 12px 12px 4px 12px; align-self: flex-end; max-width: 82%; }
 .chat-q { padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--border); background: var(--surface); }
 .chat-q button { font-size: 11px; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--elevated); color: var(--ink); cursor: pointer; font-weight: 600; }
 .chat-q button:hover { border-color: var(--green); }
