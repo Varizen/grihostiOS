@@ -13,5 +13,14 @@
 /404.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Scripts and stylesheets carry no content hash in their filenames, so they must
+# always be revalidated. Without this rule Cloudflare falls back to a 4-hour TTL
+# and visitors keep running the previous release after a deploy.
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
