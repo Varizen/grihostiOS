@@ -1,0 +1,39 @@
+Restyle company/ to match grihosti.xyz exactly
+
+The section was built on the brand token file (Plum, Green & Amber) while the
+live site runs on css/p1.css. The two had drifted, so the company pages looked
+like a different product. This rewrites the presentation layer to mirror the
+live site.
+
+What now matches grihosti.xyz
+  - Floating pill header: sticky, 999px radius, blurred translucent bar
+  - Bento hero: 1.35fr / 0.85fr / 0.8fr grid, .bento-main spanning two rows,
+    mint and dark tiles, 24px card radius
+  - Pill buttons and chips (999px), .btn-primary green fill
+  - Eyebrow pills on mint, .sec-title in Outfit with -0.025em tracking
+  - Type stack: Outfit (display), Plus Jakarta Sans (body), Hind Siliguri (bn),
+    Baloo Da 2 restricted to U+09E6-09EF for Bangla numerals
+  - All eight palettes: four brand pairs plus four accessibility standards,
+    with the a11y four drawn as square swatches so the group is not
+    distinguished by colour alone
+  - Footer band on the plum-to-green banner gradient
+
+Files
+  company/css/company.css  rewritten against p1.css values
+  company/css/agent.css    rewritten; it still referenced the old token names
+                           (--rule, --white, --t-small, --space-4) and the
+                           console had collapsed to a single column
+  company/js/shell.js      palette rail, palette persistence, sepia forces light
+  company/index.html       bento hero with four live stat tiles
+  company/{register,org,agent}.html  palette attribute, favicon, font stack
+
+Two layout bugs found and fixed while checking the result
+  - .c-top-in had no flex-wrap, so on phones the nav could not drop to its own
+    row and the header overflowed. It now wraps, and the nav scrolls sideways
+    rather than stacking.
+  - The palette rail is hidden below 1180px, matching the main site, where the
+    header rail is hidden below 1024px and the off-canvas menu carries it.
+
+Tests: node company/_tools/test_agent.js — all 60 checks still pass. Verified in
+the browser at 1440px and 390px, light and dark, all eight palettes, no console
+errors.

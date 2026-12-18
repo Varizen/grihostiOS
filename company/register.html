@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="bn" data-theme="light" data-palette="plum-forest">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>পাইলট রেজিস্টার — ১০০ পরিবার · GrihostiOS</title>
 <meta name="description" content="The 100-household habilitation pilot register: status, track, rent, subsidy, arrears and risk, filterable and exportable." />
 <meta name="theme-color" content="#3B1E3F" />
-<link rel="icon" type="image/x-icon" href="../assets/stfl/favicon.ico" />
+<link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="css/company.css" />
 </head>
 <body>
+
+<p class="sr-only" id="palStatus" role="status" aria-live="polite"></p>
 
 <header class="c-top">
   <div class="shell c-top-in">
@@ -29,6 +31,7 @@
       <a href="org.html" data-bn="কাঠামো" data-en="Structure">কাঠামো</a>
       <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
     </nav>
+    <div class="palette-bar" id="paletteBar" role="group" aria-label="Colour theme"></div>
     <div class="c-top-tools">
       <button type="button" class="c-btn-ghost" id="langBtn" data-bn-label="Switch to English" data-en-label="বাংলায় দেখুন">EN</button>
       <button type="button" class="c-btn-ghost" id="themeBtn" data-bn-label="থিম বদলান" data-en-label="Toggle theme"></button>

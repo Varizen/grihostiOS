@@ -1,34 +1,39 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="bn" data-theme="light" data-palette="plum-forest">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>কোম্পানি — সোহেলতাসনীম ফাউন্ডেশন · GrihostiOS</title>
 <meta name="description" content="SohaelTasneem Foundation's habilitation pilot: 100 households, six buildings, five tracks, and the departments that run them." />
 <meta name="theme-color" content="#3B1E3F" />
-<link rel="icon" type="image/x-icon" href="../assets/stfl/favicon.ico" />
+<link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
 <link rel="stylesheet" href="css/company.css" />
 </head>
 <body>
 
+<p class="sr-only" id="palStatus" role="status" aria-live="polite"></p>
+
+<!-- Floating pill header (p1.css .pill-header) -->
 <header class="c-top">
-  <div class="shell c-top-in">
-    <div class="c-brand">
+  <div class="c-top-in">
+    <a class="c-brand" href="index.html" aria-label="GrihostiOS Company">
       <span class="c-brand-mark" aria-hidden="true">সো</span>
       <span class="c-brand-txt">
         <strong data-bn="সোহেলতাসনীম ফাউন্ডেশন" data-en="SohaelTasneem Foundation">সোহেলতাসনীম ফাউন্ডেশন</strong>
         <span data-bn="হ্যাবিলিটেশন পাইলট · ২০২৬-Q4" data-en="Habilitation Pilot · 2026-Q4">হ্যাবিলিটেশন পাইলট · ২০২৬-Q4</span>
       </span>
-    </div>
+    </a>
     <nav class="c-top-nav" aria-label="Company sections">
       <a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a>
-      <a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a>
+      <a href="register.html" data-bn="রেজিস্টার" data-en="Register">রেজিস্টার</a>
       <a href="org.html" data-bn="কাঠামো" data-en="Structure">কাঠামো</a>
       <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
     </nav>
+    <div class="palette-bar" id="paletteBar" role="group" aria-label="Colour theme"></div>
     <div class="c-top-tools">
       <button type="button" class="c-btn-ghost" id="langBtn" data-bn-label="Switch to English" data-en-label="বাংলায় দেখুন">EN</button>
       <button type="button" class="c-btn-ghost" id="themeBtn" data-bn-label="থিম বদলান" data-en-label="Toggle theme"></button>
@@ -36,22 +41,64 @@
   </div>
 </header>
 
+<!-- Bento hero (p1.css .bento-hero) -->
 <section class="c-hero">
   <div class="shell">
-    <span class="eyebrow" data-bn="সোহেলতাসনীম ফাউন্ডেশন · অলাভজনক কোম্পানি" data-en="SohaelTasneem Foundation · non-profit company">সোহেলতাসনীম ফাউন্ডেশন · অলাভজনক কোম্পানি</span>
-    <h1 data-bn="হ্যাবিলিটেশন পাইলট: ১০০ পরিবার, ছয়টি ভবন, পাঁচটি ট্র্যাক।"
-        data-en="The habilitation pilot: 100 households, six buildings, five tracks.">হ্যাবিলিটেশন পাইলট: ১০০ পরিবার, ছয়টি ভবন, পাঁচটি ট্র্যাক।</h1>
-    <p class="lede" data-bn="গ্রিহোস্টি প্ল্যাটফর্মের প্রথম পরিচালন পাইলট। প্রতিটি পরিবারের ভাড়া, ভর্তুকি, বকেয়া ও অগ্রগতি একই খতিয়ানে — এবং একটি এজেন্ট যা প্রতিটি সংখ্যার সূত্র দেখায়।"
-       data-en="The first operating pilot on the GrihostiOS platform. Every household's rent, subsidy, arrears and progress sit in one ledger — with an agent that shows the source of every number.">গ্রিহোস্টি প্ল্যাটফর্মের প্রথম পরিচালন পাইলট। প্রতিটি পরিবারের ভাড়া, ভর্তুকি, বকেয়া ও অগ্রগতি একই খতিয়ানে — এবং একটি এজেন্ট যা প্রতিটি সংখ্যার সূত্র দেখায়।</p>
-    <div class="c-hero-meta">
-      <span><b data-bn="প্রকল্প আইডি" data-en="Project ID">প্রকল্প আইডি</b> STFL-PRJ-2026-0001</span>
-      <span><b data-bn="কোড" data-en="Code">কোড</b> STFL-HAB-PILOT-2026</span>
-      <span><b data-bn="শুরু" data-en="Started">শুরু</b> 2026-07-01</span>
-      <span><b data-bn="পর্যালোচনা" data-en="Review cycle">পর্যালোচনা</b> <span data-bn="১৮০ দিন" data-en="180 days">১৮০ দিন</span></span>
-    </div>
-    <div class="c-hero-actions">
-      <a class="btn btn-primary" href="agent.html" data-bn="এজেন্টকে জিজ্ঞাসা করুন" data-en="Ask the agent">এজেন্টকে জিজ্ঞাসা করুন</a>
-      <a class="btn btn-outline" href="register.html" data-bn="১০০ পরিবারের রেজিস্টার" data-en="The 100-household register">১০০ পরিবারের রেজিস্টার</a>
+    <div class="c-hero-inner">
+
+      <div class="bento-card bento-main">
+        <div>
+          <span class="eyebrow" data-bn="সোহেলতাসনীম ফাউন্ডেশন · অলাভজনক কোম্পানি" data-en="SohaelTasneem Foundation · non-profit company">সোহেলতাসনীম ফাউন্ডেশন · অলাভজনক কোম্পানি</span>
+          <h1>
+            <span data-bn="হ্যাবিলিটেশন পাইলট: " data-en="The habilitation pilot: ">হ্যাবিলিটেশন পাইলট: </span>
+            <em data-bn="১০০ পরিবার, ছয়টি ভবন।" data-en="100 households, six buildings.">১০০ পরিবার, ছয়টি ভবন।</em>
+          </h1>
+          <p class="lede" data-bn="গ্রিহোস্টি প্ল্যাটফর্মের প্রথম পরিচালন পাইলট। প্রতিটি পরিবারের ভাড়া, ভর্তুকি, বকেয়া ও অগ্রগতি একই খতিয়ানে — এবং একটি এজেন্ট যা প্রতিটি সংখ্যার সূত্র দেখায়।"
+             data-en="The first operating pilot on the GrihostiOS platform. Every household's rent, subsidy, arrears and progress sit in one ledger — with an agent that shows the source of every number.">গ্রিহোস্টি প্ল্যাটফর্মের প্রথম পরিচালন পাইলট। প্রতিটি পরিবারের ভাড়া, ভর্তুকি, বকেয়া ও অগ্রগতি একই খতিয়ানে — এবং একটি এজেন্ট যা প্রতিটি সংখ্যার সূত্র দেখায়।</p>
+        </div>
+        <div class="c-hero-meta">
+          <span><b data-bn="প্রকল্প" data-en="Project">প্রকল্প</b> STFL-PRJ-2026-0001</span>
+          <span><b data-bn="কোড" data-en="Code">কোড</b> STFL-HAB-PILOT-2026</span>
+          <span><b data-bn="শুরু" data-en="Started">শুরু</b> 2026-07-01</span>
+        </div>
+        <div class="c-hero-actions">
+          <a class="btn btn-primary" href="agent.html" data-bn="এজেন্টকে জিজ্ঞাসা করুন" data-en="Ask the agent">এজেন্টকে জিজ্ঞাসা করুন</a>
+          <a class="btn btn-outline" href="register.html" data-bn="১০০ পরিবারের রেজিস্টার" data-en="The 100-household register">১০০ পরিবারের রেজিস্টার</a>
+        </div>
+      </div>
+
+      <div class="bento-card hero-tile">
+        <div class="hero-tile-label" data-bn="পরিবার" data-en="Households">পরিবার</div>
+        <div>
+          <div class="hero-tile-val" id="heroHH">—</div>
+          <div class="hero-tile-sub" data-bn="লক্ষ্য ১০০ · ৬ ভবন" data-en="Target 100 · 6 buildings">লক্ষ্য ১০০ · ৬ ভবন</div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-mint hero-tile">
+        <div class="hero-tile-label" data-bn="এসটিএফএল ভর্তুকি" data-en="STFL subsidy">এসটিএফএল ভর্তুকি</div>
+        <div>
+          <div class="hero-tile-val" id="heroSub">—</div>
+          <div class="hero-tile-sub" id="heroSubRate">—</div>
+        </div>
+      </div>
+
+      <div class="bento-card hero-tile">
+        <div class="hero-tile-label" data-bn="মাসিক ভাড়া" data-en="Monthly rent">মাসিক ভাড়া</div>
+        <div>
+          <div class="hero-tile-val" id="heroRent">—</div>
+          <div class="hero-tile-sub" data-bn="মোট ধার্য" data-en="Gross billed">মোট ধার্য</div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-dark hero-tile">
+        <div class="hero-tile-label" data-bn="বকেয়া" data-en="Arrears">বকেয়া</div>
+        <div>
+          <div class="hero-tile-val" id="heroArr">—</div>
+          <div class="hero-tile-sub" id="heroArrN">—</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -69,8 +116,9 @@
 
   <section class="section" aria-labelledby="kpiTitle">
     <span class="eyebrow" data-bn="এক নজরে" data-en="At a glance">এক নজরে</span>
-    <h2 id="kpiTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-4)"
-        data-bn="পাইলটের বর্তমান অবস্থা" data-en="Where the pilot stands">পাইলটের বর্তমান অবস্থা</h2>
+    <h2 class="sec-title" id="kpiTitle" data-bn="পাইলটের বর্তমান অবস্থা" data-en="Where the pilot stands">পাইলটের বর্তমান অবস্থা</h2>
+    <p class="sec-sub" style="margin-bottom:22px" data-bn="সব সংখ্যা company/data/pilot.json থেকে সরাসরি পড়া।"
+       data-en="Every figure is read straight from company/data/pilot.json.">সব সংখ্যা company/data/pilot.json থেকে সরাসরি পড়া।</p>
     <div class="kpi-grid" id="kpiGrid">
       <div class="kpi"><div class="kpi-label" data-bn="পরিবার" data-en="Households">পরিবার</div><div class="kpi-val" id="kpiHH">—</div><div class="kpi-sub" data-bn="লক্ষ্য ১০০" data-en="Target 100">লক্ষ্য ১০০</div></div>
       <div class="kpi"><div class="kpi-label" data-bn="সদস্য" data-en="Members">সদস্য</div><div class="kpi-val" id="kpiMem">—</div><div class="kpi-sub" data-bn="পরিবারপ্রতি গড়" data-en="Average per household">পরিবারপ্রতি গড়</div></div>
@@ -83,9 +131,8 @@
 
   <section class="section" aria-labelledby="trackTitle">
     <span class="eyebrow" data-bn="কর্মসূচি" data-en="Programme">কর্মসূচি</span>
-    <h2 id="trackTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-2)"
-        data-bn="পাঁচটি হ্যাবিলিটেশন ট্র্যাক" data-en="Five habilitation tracks">পাঁচটি হ্যাবিলিটেশন ট্র্যাক</h2>
-    <p class="lede" style="margin-bottom:var(--space-4)"
+    <h2 class="sec-title" id="trackTitle" data-bn="পাঁচটি হ্যাবিলিটেশন ট্র্যাক" data-en="Five habilitation tracks">পাঁচটি হ্যাবিলিটেশন ট্র্যাক</h2>
+    <p class="sec-sub" style="margin-bottom:22px"
        data-bn="প্রতিটি পরিবার একটি প্রধান ট্র্যাকে নথিভুক্ত, তবে চারটি মাইলস্টোন ক্ষেত্র একসাথে অনুসরণ করা হয়।"
        data-en="Each household is enrolled on one primary track, while four milestone areas are tracked alongside it.">প্রতিটি পরিবার একটি প্রধান ট্র্যাকে নথিভুক্ত, তবে চারটি মাইলস্টোন ক্ষেত্র একসাথে অনুসরণ করা হয়।</p>
     <div class="grid-3" id="trackGrid"></div>
@@ -93,8 +140,7 @@
 
   <section class="section" aria-labelledby="houseTitle">
     <span class="eyebrow" data-bn="অবস্থান" data-en="Footprint">অবস্থান</span>
-    <h2 id="houseTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-4)"
-        data-bn="ছয়টি ভবন" data-en="Six buildings">ছয়টি ভবন</h2>
+    <h2 class="sec-title" id="houseTitle" data-bn="ছয়টি ভবন" data-en="Six buildings">ছয়টি ভবন</h2>
     <div class="table-wrap">
       <table class="data" id="houseTable">
         <caption data-bn="ভবনভিত্তিক পরিবার, ভাড়া, ভর্তুকি ও বকেয়া — company/data/pilot.json থেকে।"
@@ -117,8 +163,7 @@
 
   <section class="section" aria-labelledby="govTitle">
     <span class="eyebrow" data-bn="গভর্ন্যান্স" data-en="Governance">গভর্ন্যান্স</span>
-    <h2 id="govTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-4)"
-        data-bn="কে কী দেখেন" data-en="Who is accountable for what">কে কী দেখেন</h2>
+    <h2 class="sec-title" id="govTitle" data-bn="কে কী দেখেন" data-en="Who is accountable for what">কে কী দেখেন</h2>
     <div class="grid-2">
       <div class="card">
         <h3 data-bn="পাইলটের মালিকানা" data-en="Pilot ownership">পাইলটের মালিকানা</h3>
@@ -231,6 +276,17 @@
     var arrN = recs.filter(function (r) { return r.arrears > 0; }).length;
     var high = recs.filter(function (r) { return r.risk_score >= 0.6; }).length;
 
+    // Hero tiles
+    document.getElementById("heroHH").textContent = num(recs.length);
+    document.getElementById("heroSub").textContent = money(sub);
+    document.getElementById("heroSubRate").textContent =
+      (lang === "bn" ? "ভাড়ার " : "of rent ") + pct(sub / rent);
+    document.getElementById("heroRent").textContent = money(rent);
+    document.getElementById("heroArr").textContent = money(arr);
+    document.getElementById("heroArrN").textContent =
+      num(arrN) + (lang === "bn" ? "টি পরিবারে" : " households");
+
+    // KPI grid
     document.getElementById("kpiHH").textContent = num(recs.length);
     document.getElementById("kpiMem").textContent = num(mem);
     document.getElementById("kpiRent").textContent = money(rent);
@@ -253,9 +309,9 @@
     var tg = document.getElementById("trackGrid");
     tg.innerHTML = Object.keys(tracks).map(function (k) {
       var x = tracks[k];
-      return '<div class="card"><h3 style="margin-bottom:var(--space-2)">' +
+      return '<div class="card"><h3 style="margin-bottom:8px">' +
         (lang === "bn" ? x.bn : x.en) + "</h3>" +
-        '<div class="kpi-val" style="font-size:22px;margin:0">' + num(x.n) + "</div>" +
+        '<div class="kpi-val" style="font-size:26px;margin:0">' + num(x.n) + "</div>" +
         '<div class="kpi-sub">' + num(x.members) +
         (lang === "bn" ? " জন সদস্য" : " members") + "</div></div>";
     }).join("");
