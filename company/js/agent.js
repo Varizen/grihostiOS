@@ -666,16 +666,15 @@
         })[0];
 
         var body = table(
-          [t("কোড", "Code"), t("পদ", "Position"), t("স্বায়ত্তশাসন", "Autonomy"),
-           t("সময়সূচি", "Schedule"), t("রানটাইম", "Runtime")],
+          [t("এজেন্ট", "Agent"), t("কী করে", "What it does"),
+           t("স্বায়ত্তশাসন", "Autonomy"), t("সময়সূচি", "Schedule")],
           rows.map(function (x) {
             return [
-              '<span class="mono">' + esc(x.code) + "</span>",
               esc(x.title),
+              esc(x.purpose),
               '<span class="org-type ' + esc(x.agent.autonomy) + '">' +
                 esc(levelLabel(x.agent.autonomy)) + "</span>",
-              esc(x.agent.schedule),
-              '<span class="mono">' + esc(x.agent.runtime) + "</span>"
+              esc(x.agent.schedule)
             ];
           })
         );
@@ -709,15 +708,15 @@
         var rows = tr.call("org_lookup", { q: codeHit ? codeHit.code : "" });
         if (!rows.length) rows = tr.call("org_lookup", { q: "" });
 
+        // No grade and no "reports to": an agent has neither a pay band nor a
+        // manager. What it has is a job, a runtime, and a stated limit.
         var body = table(
-          [t("কোড", "Code"), t("পদ", "Position"), t("ইউনিট", "Unit"),
-           t("গ্রেড", "Grade"), t("স্বায়ত্তশাসন", "Autonomy"), t("রানটাইম", "Runtime")],
+          [t("এজেন্ট", "Agent"), t("কী করে", "What it does"),
+           t("স্বায়ত্তশাসন", "Autonomy"), t("রানটাইম", "Runtime")],
           rows.map(function (x) {
             return [
-              '<span class="mono">' + esc(x.code) + "</span>",
               esc(x.title),
-              esc(x.unit),
-              '<span class="mono">' + esc(x.grade) + "</span>",
+              esc(x.purpose),
               '<span class="org-type ' + esc(x.agent.autonomy) + '">' +
                 esc(levelLabel(x.agent.autonomy)) + "</span>",
               '<span class="mono">' + esc(x.agent.runtime) + "</span>"
@@ -728,21 +727,19 @@
         var scope = "";
         if (rows.length === 1) {
           var a = rows[0].agent;
-          scope = "<p class='small'><b>" + t("উদ্দেশ্য:", "Purpose:") + "</b> " +
-            esc(rows[0].purpose) + "</p>" +
-            "<p class='small'><b>" + t("টুল:", "Tools:") + "</b> " +
+          scope = "<p class='small'><b>" + t("টুল:", "Tools:") + "</b> " +
             esc(a.tools.join(", ")) + "</p>" +
-            "<p class='small'><b>" + t("এস্কেলেশন:", "Escalates to:") + "</b> " +
-            esc(a.escalates_to) + "</p>" +
             "<p class='small'><b>" + t("সময়সূচি:", "Schedule:") + "</b> " +
-            esc(a.schedule) + "</p>";
+            esc(a.schedule) + "</p>" +
+            "<p class='small'><b>" + t("এস্কেলেশন:", "Escalates to:") + "</b> " +
+            esc(a.escalates_to) + "</p>";
         }
 
         return {
           html: "<p>" + t(
             "সোহেলতাসনীম ফাউন্ডেশনের " + fmt(rows.length) +
-            "টি আসন — প্রতিটি একটি এজেন্টের অধীনে, কোনো মানবকর্মী নয়:",
-            fmt(rows.length) + " seats at SohaelTasneem Foundation — each held by an agent, not a person:"
+            "টি এজেন্ট — প্রত্যেকের একটি কাজ, কোনো মানবকর্মী নয়:",
+            fmt(rows.length) + " agents at SohaelTasneem Foundation — each with one job, no human staff:"
           ) + "</p>" + body + scope,
           cites: ["company/data/org.json", "STFL-HR-JD-001"]
         };

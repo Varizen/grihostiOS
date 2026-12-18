@@ -25,10 +25,10 @@ answers questions about both from the pilot's own data.
 |---|---|
 | `index.html` | Pilot overview — KPIs, five tracks, six buildings, which agent runs what |
 | `register.html` | The 100-household register: filter, sort, detail panel, CSV export |
-| `org.html` | The agent roster — 90 seats, three layers, three autonomy levels, two runtimes |
+| `org.html` | The capability map — what each of the 90 agents does, where it runs, what it may not do alone |
 | `agent.html` | The agent console |
 
-## The agent roster
+## The capability map
 
 `data/org.json` is the roster. Each seat carries the position fields from the
 JD register plus an `agent` block:
@@ -71,6 +71,27 @@ else runs on `cloudflare-worker`.
 the kernel actually implements, so a seat can never declare a capability that
 does not exist. It also asserts that every seat in `org.json` exists in
 `org/roles.json` and vice versa — the roster cannot drift from the source.
+
+### Why the page is not a staff directory
+
+`grade` and `reports_to` stay in the data because they come from the JD
+register, but **neither is rendered**. An agent has no pay band and no manager,
+so showing either makes the page read like an HRM module rather than an
+agent-operated company. The page answers three questions per agent and nothing
+else:
+
+1. **What does it do?** — the purpose statement from the JD.
+2. **Where does it run?** — runtime and schedule.
+3. **What may it not do alone?** — the autonomy level, explained once in a
+   legend above the grid and reduced to one line on each card.
+
+The source job title is kept, but as a small caption above the purpose: the
+work is the headline, not the post. The full JD sits behind a
+`<details>` disclosure on each card, so `roles.json` (133 KB) is fetched only
+when someone actually asks for the evidence.
+
+`test_agent.js` enforces this: it fails if a rendered answer contains a grade
+(`G1`–`G6`) or a reporting line.
 
 ## The agent
 

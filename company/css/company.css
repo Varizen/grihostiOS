@@ -515,6 +515,96 @@ table.data caption {
 [data-theme="dark"] .org-type.human-approval { color: #C084FC; }
 
 /* ==========================================================================
+   CAPABILITY MAP
+   The roster is presented as what each agent does, not as a staff
+   establishment. There is no grade and no reporting line here: an agent has
+   neither a pay band nor a manager. What it has is a job to do, a runtime it
+   runs on, and a stated limit on what it may decide alone.
+   ========================================================================== */
+.cap-group { margin-bottom: 34px; }
+.cap-group-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;
+  padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.cap-group-head h3 {
+  font-family: var(--font-display); font-size: 19px; font-weight: 800; margin: 0;
+}
+.cap-group-head .cap-count {
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.cap-group-head p { flex: 1 1 100%; margin: 0; font-size: 13px; color: var(--muted); }
+
+.cap-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.cap-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px 18px;
+  box-shadow: var(--shadow); transition: 0.18s;
+}
+.cap-card:hover { box-shadow: var(--shadow-lg); border-color: var(--green); }
+.cap-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cap-card-top .org-type { margin-left: auto; }
+/* The source job title is a caption, not the headline: the purpose below it
+   is what the agent actually does. */
+.cap-title {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.cap-does {
+  font-size: 14px; line-height: 1.55; margin: 0; color: var(--text);
+}
+
+/* The three levels, explained once above the grid. */
+.cap-legend {
+  display: grid; gap: 10px; margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.cap-legend-item {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 12px 14px;
+}
+.cap-legend-n {
+  font-family: var(--font-display); font-size: 18px; font-weight: 800;
+  color: var(--text); margin-left: auto;
+}
+.cap-legend-note {
+  flex: 1 1 100%; font-size: 11.5px; color: var(--muted); line-height: 1.5;
+}
+.cap-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+  font-size: 11.5px; color: var(--muted); margin-top: auto;
+  padding-top: 10px; border-top: 1px dashed var(--border);
+}
+.cap-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.cap-meta b { font-weight: 700; color: var(--text); }
+.cap-meta .mono { font-size: 11px; }
+.cap-limit {
+  font-size: 11.5px; color: var(--muted); margin: 0;
+  padding-left: 10px; border-left: 2px solid var(--amber);
+}
+.cap-limit b { color: var(--text); font-weight: 700; }
+
+/* Provenance sits behind a disclosure, not in a detail panel: the JD is
+   evidence for the card, not the thing the page is about. */
+.cap-src { margin-top: 2px; }
+.cap-src summary {
+  cursor: pointer; font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.03em; list-style: none; padding: 4px 0;
+}
+.cap-src summary::-webkit-details-marker { display: none; }
+.cap-src summary::before { content: "▸ "; }
+.cap-src[open] summary::before { content: "▾ "; }
+.cap-src summary:hover { color: var(--green); }
+.cap-src-body {
+  margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--border);
+}
+
+/* ==========================================================================
    FOOTER  (p1.css footer band)
    ========================================================================== */
 .c-foot {

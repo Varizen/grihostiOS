@@ -101,6 +101,18 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
   check("every seat has a purpose", AG.every((a) => !!a.purpose));
   check("every seat has a grade", AG.every((a) => /^G\d$/.test(a.grade)));
 
+  // The roster is a capability map, not an HR establishment. Grade and
+  // reporting lines stay in the data (they come from the JD register) but
+  // must never reach the rendered answer: an agent has no pay band and no
+  // manager, so showing either makes the page read like an HRM module.
+  A.setLang("en");
+  const orgAnswer = A.ask("who owns EDO-001").html;
+  check("org answer shows no grade", !/\bG[1-6]\b/.test(orgAnswer), orgAnswer.slice(0, 160));
+  check("org answer shows no reporting line",
+    !/reports to|Reports to/i.test(orgAnswer), orgAnswer.slice(0, 160));
+  check("org answer leads with what the agent does",
+    /What it does/i.test(orgAnswer), orgAnswer.slice(0, 160));
+
   const levels = new Set(D.org.autonomy_levels.map((l) => l.id));
   check("autonomy levels declared", levels.size === 3, [...levels].join(","));
   check("every seat uses a declared level",
