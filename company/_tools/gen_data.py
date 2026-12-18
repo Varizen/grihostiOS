@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""
+Generate the GrihostiOS Company pilot dataset.
+
+Writes three JSON files into ../data/:
+  pilot.json  — 100 synthetic habilitation-pilot records
+  org.json    — department / governance structure (from departments.txt)
+  kb.json     — policy knowledge base the agent kernel reads
+
+ALL PERSON DATA IS SYNTHETIC. Names are drawn from common Bengali given names
+and are not attached to any real person, NID, phone number or address. The
+`synthetic` flag is carried on every record and surfaced in the UI.
+
+Run:  python company/_tools/gen_data.py
+"""
+from __future__ import annotations
+
+import json
+import random
+from datetime import date, timedelta
+from pathlib import Path
+
+SEED = 20261218
+OUT = Path(__file__).resolve().parent.parent / "data"
+
+GIVEN_M = ["রফিক", "কামাল", "সেলিম", "জসিম", "আনোয়ার", "মিজানুর", "শাহীন", "দেলোয়ার",
+           "নাজমুল", "হাবিব", "সোহেল", "মাহবুব", "আক্তার", "ফরিদ", "ইমরান", "তানভীর",
+           "রাশেদ", "সাইফুল", "মুস্তাফিজ", "আশরাফ"]
+GIVEN_F = ["রেহানা", "সালমা", "নাসরিন", "ফরিদা", "শাহানা", "মমতাজ", "রুবিনা", "আয়েশা",
+           "তাসলিমা", "জাহানারা", "সাবিনা", "রোকেয়া", "হাসিনা", "মরিয়ম", "নাজমা",
+           "সুরাইয়া", "ফাতেমা", "কুলসুম", "রেজিয়া", "শিরিন"]
+SURNAME = ["আক্তার", "বেগম", "ইসলাম", "হোসেন", "রহমান", "উদ্দিন", "মিয়া", "খাতুন",
+           "সরকার", "চৌধুরী", "মোল্লা", "শেখ", "তালুকদার", "ভূঁইয়া", "মজুমদার"]
+
+GIVEN_M_EN = ["Rafiq", "Kamal", "Selim", "Jasim", "Anwar", "Mizanur", "Shahin", "Delwar",
+              "Nazmul", "Habib", "Sohel", "Mahbub", "Akter", "Farid", "Imran", "Tanvir",
+              "Rashed", "Saiful", "Mustafiz", "Ashraf"]
+GIVEN_F_EN = ["Rehana", "Salma", "Nasrin", "Farida", "Shahana", "Momtaz", "Rubina", "Ayesha",
+              "Taslima", "Jahanara", "Sabina", "Rokeya", "Hasina", "Mariam", "Nazma",
+              "Suraiya", "Fatema", "Kulsum", "Rezia", "Shirin"]
+SURNAME_EN = ["Akter", "Begum", "Islam", "Hossain", "Rahman", "Uddin", "Mia", "Khatun",
+              "Sarker", "Chowdhury", "Molla", "Sheikh", "Talukder", "Bhuiyan", "Mazumder"]
+
+# house_id -> (zone_en, zone_bn, rent_band, capacity)
+# Capacities sum to exactly 100 — the pilot target.
+HOUSES = [
+    ("dhanmondi-lakeview",   "Dhanmondi",      "ধানমন্ডি",        (14500, 16500), 18),
+    ("banani-maker-loft",    "Banani-Gulshan", "বনানী-গুলশান",    (17500, 19500), 12),
+    ("uttara-solar-villa",   "Uttara",         "উত্তরা",          (8200, 9800),  20),
+    ("bashundhara-scholars", "Bashundhara",    "বসুন্ধরা",        (7800, 9000),  22),
+    ("mirpur-botanical",     "Mirpur",         "মিরপুর",          (11500, 13200), 17),
+    ("gazipur-permaculture", "Gazipur Retreat", "গাজীপুরের নিরিবিলি", (6500, 8200), 11),
+]
+
+TRACKS = [
+    ("livelihood", "জীবিকা", "Livelihood"),
+    ("skills",     "দক্ষতা", "Skills"),
+    ("health",     "স্বাস্থ্য", "Health"),
+    ("legal",      "আইনি সহায়তা", "Legal aid"),
+    ("education",  "শিক্ষা", "Education"),
+]
+
+STATUSES = [
+    ("active",     "সক্রিয়",        "Active",     0.62),
+    ("onboarding", "অনবোর্ডিং",     "Onboarding", 0.14),
+    ("review",     "পর্যালোচনাধীন", "Under review", 0.12),
+    ("graduated",  "উত্তীর্ণ",       "Graduated",  0.09),
+    ("paused",     "স্থগিত",        "Paused",     0.03),
+]
+
+DEPTS = ["OPS", "PMO", "MER", "FND", "FIN", "HR", "LGL", "IT", "COM", "GOV", "PRC", "MKT", "SCM", "HAB"]
+CASE_WORKERS = [f"CW-{i:02d}" for i in range(1, 13)]
+
+NOTES_BN = [
+    "ভাড়ার কিস্তি নিয়মিত; দক্ষতা প্রশিক্ষণে উপস্থিতি ভালো।",
+    "সন্তানের স্কুল ফি বকেয়া ছিল, কিস্তিতে পরিশোধ চলছে।",
+    "স্বাস্থ্য সহায়তা কার্ড চালু হয়েছে; নিয়মিত চেকআপ চলছে।",
+    "জমির দলিল যাচাই শেষ; আইনি পরামর্শ সেশন সম্পন্ন।",
+    "পরিবারের আয় বেড়েছে; ভর্তুকি ধাপে ধাপে কমানোর প্রস্তাব।",
+    "পানির চাপ সংক্রান্ত অভিযোগ নিষ্পত্তি হয়েছে।",
+    "কর্মসংস্থান মেলা থেকে দুইজনের কাজের সুযোগ হয়েছে।",
+    "পর্যালোচনা সভায় ভাড়া পুনঃনির্ধারণের অনুরোধ উঠেছে।",
+]
+NOTES_EN = [
+    "Rent instalments regular; training attendance strong.",
+    "Child's school fee was in arrears; being cleared in instalments.",
+    "Health support card activated; routine check-ups continuing.",
+    "Land title verification complete; legal counselling session done.",
+    "Household income has risen; phased subsidy taper proposed.",
+    "Water-pressure complaint resolved.",
+    "Two household members placed through the job fair.",
+    "Rent re-fixing request raised at the review meeting.",
+]
+
+
+def bn_name(rng: random.Random, female: bool) -> tuple[str, str]:
+    i = rng.randrange(20)
+    s = rng.randrange(len(SURNAME))
+    if female:
+        return f"{GIVEN_F[i]} {SURNAME[s]}", f"{GIVEN_F_EN[i]} {SURNAME_EN[s]}"
+    return f"{GIVEN_M[i]} {SURNAME[s]}", f"{GIVEN_M_EN[i]} {SURNAME_EN[s]}"
+
+
+def weighted(rng: random.Random, pairs):
+    total = sum(p[3] for p in pairs)
+    r = rng.random() * total
+    acc = 0.0
+    for p in pairs:
+        acc += p[3]
+        if r <= acc:
+            return p
+    return pairs[-1]
+
+
+def build_pilot() -> dict:
+    rng = random.Random(SEED)
+    records = []
+    start = date(2026, 7, 1)
+
+    # Distribute 100 records across houses by capacity weight.
+    slots = []
+    for hid, zen, zbn, band, cap in HOUSES:
+        slots.extend([(hid, zen, zbn, band)] * cap)
+    rng.shuffle(slots)
+    slots = slots[:100]
+
+    for n, (hid, zen, zbn, band) in enumerate(slots, start=1):
+        female = rng.random() < 0.52
+        name_bn, name_en = bn_name(rng, female)
+        status = weighted(rng, STATUSES)
+        track = TRACKS[rng.randrange(len(TRACKS))]
+        rent = rng.randrange(band[0], band[1] + 1, 100)
+        # Subsidy is a share of rent, 0 for graduated households.
+        if status[0] == "graduated":
+            subsidy = 0
+        else:
+            subsidy = int(round(rent * rng.choice([0.0, 0.15, 0.25, 0.3, 0.35, 0.4]) / 100.0)) * 100
+        tenant_share = rent - subsidy
+        deposit = 0 if rng.random() < 0.35 else rent
+        arrears = 0
+        if status[0] in ("active", "review") and rng.random() < 0.22:
+            arrears = rng.choice([rent // 2, rent, rent * 2])
+        risk = round(min(0.97, max(0.03, rng.gauss(0.34, 0.19))), 2)
+        if arrears:
+            risk = round(min(0.97, risk + 0.18), 2)
+        if status[0] == "graduated":
+            risk = round(max(0.03, risk - 0.22), 2)
+
+        started = start + timedelta(days=rng.randrange(0, 150))
+        review = started + timedelta(days=rng.choice([90, 120, 180]))
+        note_i = rng.randrange(len(NOTES_BN))
+
+        records.append({
+            "id": f"STFL-HAB-2026-{n:04d}",
+            "household": f"HH-{n:03d}",
+            "head_name_bn": name_bn,
+            "head_name_en": name_en,
+            "house_id": hid,
+            "zone_en": zen,
+            "zone_bn": zbn,
+            "unit": f"RM-{rng.randrange(1, 13):02d}",
+            "status": status[0],
+            "status_bn": status[1],
+            "status_en": status[2],
+            "cohort": "2026-Q4",
+            "track": track[0],
+            "track_bn": track[1],
+            "track_en": track[2],
+            "members": rng.randrange(1, 8),
+            "monthly_rent": rent,
+            "subsidy": subsidy,
+            "tenant_share": tenant_share,
+            "deposit_held": deposit,
+            "arrears": arrears,
+            "risk_score": risk,
+            "case_worker": CASE_WORKERS[rng.randrange(len(CASE_WORKERS))],
+            "department": rng.choice(["OPS", "OPS", "OPS", "PMO", "MER", "HAB"]),
+            "started": started.isoformat(),
+            "review_due": review.isoformat(),
+            "milestones": {
+                "income": rng.randrange(0, 5),
+                "training": rng.randrange(0, 5),
+                "health": rng.randrange(0, 4),
+                "legal": rng.randrange(0, 4),
+            },
+            "notes_bn": NOTES_BN[note_i],
+            "notes_en": NOTES_EN[note_i],
+            "synthetic": True,
+        })
+
+    return {
+        "generated": "2026-12-18",
+        "seed": SEED,
+        "synthetic": True,
+        "notice_bn": "এই ১০০টি রেকর্ড পাইলটের নমুনা — কোনো বাস্তব ব্যক্তির নাম, এনআইডি বা ঠিকানা নেই।",
+        "notice_en": "These 100 records are pilot samples — no real person's name, NID or address is used.",
+        "programme": {
+            "code": "STFL-HAB-PILOT-2026",
+            "name_bn": "সোহেলতাসনীম ফাউন্ডেশন — হ্যাবিলিটেশন পাইলট",
+            "name_en": "SohaelTasneem Foundation — Habilitation Pilot",
+            "legal_entity": "SohaelTasneem Foundation",
+            "entity_type": "non-profit company",
+            "country": "Bangladesh",
+            "cohort": "2026-Q4",
+            "target": 100,
+            "started": "2026-07-01",
+            "review_cycle_days": 180,
+        },
+        "records": records,
+    }
+
+
+def build_org() -> dict:
+    """Department structure, taken from departments.txt (Non-Profit Hierarchy)."""
+    d = [
+        # code, en, bn, type, reports_to, head_role, headcount, kpi_en, kpi_bn, pilot_scope
+        ("BOD", "Office of the Board of Directors / Trustees", "পরিচালনা পর্ষদ কার্যালয়", "governance", None, "Chairperson", 5,
+         "Quarterly board pack signed; statutory filings on time", "ত্রৈমাসিক বোর্ড প্যাক অনুমোদিত; বিধিগত দাখিল সময়মতো", "Approves pilot budget and graduation criteria"),
+        ("CHM", "Chairman's Office", "চেয়ারম্যানের কার্যালয়", "governance", "BOD", "Chairman", 2,
+         "Governance calendar held; no unresolved audit finding", "গভর্ন্যান্স ক্যালেন্ডার রক্ষিত; অমীমাংসিত অডিট ফাইন্ডিং নেই", "Signs off on pilot charter"),
+        ("SEC", "Company Secretary", "কোম্পানি সচিব", "governance", "BOD", "Company Secretary", 2,
+         "Register of members and minutes current", "সদস্য রেজিস্টার ও কার্যবিবরণী হালনাগাদ", "Maintains pilot resolution register"),
+        ("CEO", "CEO's / Executive Director's Office", "সিইও / নির্বাহী পরিচালকের কার্যালয়", "governance", "BOD", "Executive Director", 3,
+         "Annual operating plan delivered within budget", "বার্ষিক পরিচালন পরিকল্পনা বাজেটের মধ্যে সম্পন্ন", "Owns the 100-household pilot target"),
+        ("CFO", "CFO's Office", "সিএফও কার্যালয়", "governance", "CEO", "Chief Financial Officer", 2,
+         "Unqualified audit opinion; cash runway >= 12 months", "অযোগ্যতা-মুক্ত অডিট মতামত; নগদ রানওয়ে ১২ মাস+", "Controls subsidy pool and escrow ring-fence"),
+        ("CPO", "CPO's Office (Chief Program Officer)", "সিপিও কার্যালয়", "governance", "CEO", "Chief Program Officer", 2,
+         "Programme portfolio on track against logframe", "লগফ্রেম অনুযায়ী কর্মসূচি পোর্টফোলিও সঠিক পথে", "Chairs the habilitation review board"),
+        ("FIN", "Finance & Grant Accounting", "অর্থ ও অনুদান হিসাব", "support", "CFO", "Head of Finance", 6,
+         "Books close by day 5; grant burn within 5% of plan", "৫ দিনের মধ্যে হিসাব বন্ধ; অনুদান ব্যয় পরিকল্পনার ৫% মধ্যে", "Runs CFE ledger, TDS and VAT for the pilot"),
+        ("HR", "Human Resources & Volunteers", "মানবসম্পদ ও স্বেচ্ছাসেবক", "support", "CEO", "Head of HR", 4,
+         "Case-worker caseload <= 12 households", "কেস-ওয়ার্কার লোড <= ১২ পরিবার", "Provisions case workers and field staff"),
+        ("IT", "Information Technology", "তথ্যপ্রযুক্তি", "support", "CEO", "Head of IT", 5,
+         "Platform uptime >= 99.5%; no open critical CVE", "প্ল্যাটফর্ম আপটাইম >= ৯৯.৫%; খোলা ক্রিটিক্যাল সিভিই নেই", "Operates grihosti.xyz and the agent kernel"),
+        ("PRC", "Procurement", "ক্রয়", "support", "CFO", "Head of Procurement", 3,
+         "100% of above-threshold buys through RFQ", "সীমার ঊর্ধ্বে সব ক্রয় আরএফকিউ-এর মাধ্যমে", "Runs RFQ and vendor portal"),
+        ("SCM", "Supply Chain & Aid Logistics", "সরবরাহ শৃঙ্খল ও সহায়তা লজিস্টিকস", "support", "CPO", "Head of Supply Chain", 3,
+         "In-kind distribution reconciled within 48 hours", "কাঠামো বিতরণ ৪৮ ঘণ্টায় মিলানো", "Handles in-kind habilitation kits"),
+        ("LGL", "Legal & Governance Compliance", "আইন ও গভর্ন্যান্স কমপ্লায়েন্স", "support", "SEC", "Head of Legal", 3,
+         "Zero unresolved statutory notices", "শূন্য অমীমাংসিত বিধিগত নোটিশ", "Owns LCGC, agreements and grievance officer"),
+        ("COM", "Corporate Communications & Public Relations", "কর্পোরেট যোগাযোগ", "support", "CEO", "Head of Communications", 2,
+         "All public claims carry a source", "সব প্রকাশ্য দাবির সূত্র থাকে", "Publishes pilot transparency report"),
+        ("GOV", "Government & Institutional Relations", "সরকার ও প্রাতিষ্ঠানিক সম্পর্ক", "support", "CEO", "Head of Government Relations", 2,
+         "Active MoU / registration renewals current", "সক্রিয় সমঝোতা স্মারক / নিবন্ধন হালনাগাদ", "Liaises with DNCC, DGME-style desks, UGC where relevant"),
+        ("MKT", "Marketing & Public Advocacy", "বাজারজাতকরণ ও জনসমর্থন", "support", "CEO", "Head of Marketing", 3,
+         "Cost per qualified applicant within plan", "যোগ্য আবেদনপ্রতি ব্যয় পরিকল্পনার মধ্যে", "Runs the applicant funnel for the pilot"),
+        ("OPS", "Program Operations", "কর্মসূচি পরিচালনা", "mission", "CPO", "Head of Operations", 9,
+         "Household visit completed within SLA; arrears < 8% of billed", "এসএলএর মধ্যে পরিবার পরিদর্শন; বকেয়া বিলের ৮% এর নিচে", "Day-to-day owner of all 100 households"),
+        ("PMO", "Project Management Office", "প্রকল্প ব্যবস্থাপনা কার্যালয়", "mission", "CPO", "Head of PMO", 3,
+         "Milestone slippage <= 10 days", "মাইলস্টোন বিলম্ব <= ১০ দিন", "Tracks the 30-day MVP and pilot milestones"),
+        ("FND", "Fundraising & Donor Relations", "অনুদান ও দাতা সম্পর্ক", "mission", "CEO", "Head of Fundraising", 3,
+         "Donor reporting submitted before deadline", "দাতা প্রতিবেদন সময়সীমার আগে দাখিল", "Funds the subsidy pool"),
+        ("MER", "Monitoring, Evaluation & Research", "পরিবীক্ষণ, মূল্যায়ন ও গবেষণা", "mission", "CPO", "Head of MER", 4,
+         "Indicator data verified monthly; evaluation on schedule", "সূচক তথ্য মাসিক যাচাই; মূল্যায়ন সময়সূচি অনুযায়ী", "Verifies graduation and risk scores"),
+        ("HAB", "Habilitation Programme Unit", "হ্যাবিলিটেশন কর্মসূচি ইউনিট", "mission", "CPO", "Programme Lead, Habilitation", 6,
+         "Household habilitation plan active for 100% of enrolled", "নিবন্ধিত ১০০% পরিবারের সক্রিয় হ্যাবিলিটেশন পরিকল্পনা", "Designs the five habilitation tracks"),
+    ]
+    depts = []
+    for code, en, bn, typ, parent, head, hc, kpi_en, kpi_bn, scope in d:
+        depts.append({
+            "code": code, "name_en": en, "name_bn": bn, "type": typ,
+            "reports_to": parent, "head_role": head, "headcount": hc,
+            "kpi_en": kpi_en, "kpi_bn": kpi_bn, "pilot_scope": scope,
+        })
+    return {
+        "generated": "2026-12-18",
+        "source": "departments.txt — Non-Profit Hierarchy",
+        "entity": {
+            "legal_name": "SohaelTasneem Foundation",
+            "legal_name_bn": "সোহেলতাসনীম ফাউন্ডেশন",
+            "type": "non-profit company",
+            "country": "Bangladesh",
+            "project_id": "STFL-PRJ-2026-0001",
+            "product": "GrihostiOS",
+            "domain": "grihosti.xyz",
+        },
+        "departments": depts,
+    }
+
+
+def build_kb() -> dict:
+    """Policy facts the agent may cite. Every entry traces to a repo document."""
+    return {
+        "generated": "2026-12-18",
+        "note": "Only facts that already exist in this repository. The agent must not invent policy.",
+        "facts": [
+            {"id": "FEE-01", "topic": "service_fee", "bn": "প্ল্যাটফর্ম সার্ভিস চার্জ মাসিক ভাড়ার ১২%। এতে চুক্তি, রসিদ, সাপোর্ট ও পেমেন্ট অন্তর্ভুক্ত।", "en": "Platform service fee is 12% of monthly rent, covering contracts, receipts, support and payments.", "source": "study/22_DOC_04_CHATBOT_FLOW.md"},
+            {"id": "DEP-01", "topic": "deposit", "bn": "জামানত সাধারণত এক মাসের ভাড়া; কিছু বাড়িওয়ালা জামানত ছাড়াও দেন।", "en": "Deposit is usually one month's rent; some landlords offer zero-deposit units.", "source": "study/22_DOC_04_CHATBOT_FLOW.md"},
+            {"id": "DEP-02", "topic": "escrow", "bn": "জামানত ১৪ দিনের মধ্যে ফেরত দেওয়ার এসক্রো নিয়ম প্রযোজ্য।", "en": "A 14-day escrow refund rule applies to deposits.", "source": "index.html footer / cfe/db/schema.sql"},
+            {"id": "TRM-01", "topic": "lease_term", "bn": "চুক্তির মেয়াদ ১, ৩, ৬ বা ১২ মাস; কম মেয়াদে মাসিক ভাড়া কিছুটা বেশি হতে পারে।", "en": "Lease terms are 1, 3, 6 or 12 months; shorter terms may cost slightly more.", "source": "study/22_DOC_04_CHATBOT_FLOW.md"},
+            {"id": "PAY-01", "topic": "payment", "bn": "বিকাশ, নগদ অথবা যেকোনো কার্ডে পেমেন্ট করা যায়।", "en": "Payment by bKash, Nagad or any card.", "source": "study/22_DOC_04_CHATBOT_FLOW.md"},
+            {"id": "NOT-01", "topic": "notice", "bn": "৩০ দিনের নোটিশ সুরক্ষা প্রযোজ্য।", "en": "30-day notice protection applies.", "source": "index.html footer"},
+            {"id": "UTL-01", "topic": "utilities", "bn": "ডিপিডিসি / ওয়াসা ট্যারিফ লক — সরকারি ট্যারিফেই বিল।", "en": "DPDC / WASA tariff lock — bills follow the official tariff.", "source": "index.html footer"},
+            {"id": "KYC-01", "topic": "kyc", "bn": "প্রতিটি পক্ষকে এনআইডি দিয়ে যাচাই করতে হয়; বাড়িওয়ালাকে ই-পর্চা বা মিউটেশন দিয়ে মালিকানা প্রমাণ করতে হয়।", "en": "Every party verifies with NID; a landlord proves title via e-Porcha or mutation record.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-KYC-01, BD-KYC-04)"},
+            {"id": "PLT-01", "topic": "platform_role", "bn": "গ্রিহোস্টি একটি নিয়ন্ত্রিত মার্কেটপ্লেস ও রেকর্ড-রক্ষক — ভাড়ার পক্ষ নয়, দালাল বা বীমাকারীও নয়।", "en": "GrihostiOS is a governed marketplace and record-keeper — not a party to the tenancy, not a broker or insurer.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-01, BD-PLT-02)"},
+            {"id": "PLT-02", "topic": "grievance", "bn": "ডিজিটাল কমার্স অপারেশন গাইডলাইন ২০২১ অনুযায়ী অভিযোগ কর্মকর্তার নাম, যোগাযোগ ও সাড়া দেওয়ার সময়সীমা প্রকাশ করতে হয়।", "en": "Per the Digital Commerce Operation Guidelines 2021, a grievance officer's name, contact and response SLA must be published.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-08)"},
+            {"id": "LAW-01", "topic": "governing_law", "bn": "প্রযোজ্য আইন বাংলাদেশ; বিরোধে বাংলাদেশের আদালতের একচেটিয়া এখতিয়ার, তবে আরবিট্রেশন আইন ২০০১ অনুযায়ী সালিশি বেছে নেওয়া যায়।", "en": "Governing law is Bangladesh; courts have exclusive jurisdiction unless arbitration under the Arbitration Act 2001 is elected.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-05, BD-PLT-06)"},
+            {"id": "LAW-02", "topic": "rent_law", "bn": "প্রিমাইস রেন্ট কন্ট্রোল অ্যাক্ট ১৯৯১ ও আইসিটি অ্যাক্ট ২০০৬ অনুসরণ করা হয়।", "en": "The site states compliance with the Premises Rent Control Act 1991 and the ICT Act 2006.", "source": "index.html footer"},
+            {"id": "HAB-01", "topic": "habilitation", "bn": "হ্যাবিলিটেশন পাইলটে পাঁচটি ট্র্যাক: জীবিকা, দক্ষতা, স্বাস্থ্য, আইনি সহায়তা ও শিক্ষা।", "en": "The habilitation pilot runs five tracks: livelihood, skills, health, legal aid and education.", "source": "company/data/pilot.json"},
+            {"id": "HAB-02", "topic": "habilitation", "bn": "প্রতি পরিবারের ১৮০ দিনে একবার পর্যালোচনা হয়; ভর্তুকি ধাপে ধাপে কমানো হয়।", "en": "Each household is reviewed every 180 days; subsidy is tapered in steps.", "source": "company/data/pilot.json"},
+            {"id": "HAB-03", "topic": "habilitation", "bn": "কেস-ওয়ার্কার প্রতি সর্বোচ্চ ১২টি পরিবার দেখেন (এইচআর সূচক)।", "en": "A case worker handles at most 12 households (HR KPI).", "source": "company/data/org.json"},
+        ],
+        "refusals": [
+            {"topic": "legal_advice", "bn": "আমি আইনি পরামর্শ দিতে পারি না। আইনি সনদ পাতায় টেমপ্লেট আছে, আর জটিল বিষয়ে LGL বিভাগের সাথে কথা বলুন।", "en": "I cannot give legal advice. The Legal Certificates page has templates; for complex matters speak to the LGL department."},
+            {"topic": "personal_data", "bn": "আমি কোনো ব্যক্তির এনআইডি, ফোন নম্বর বা ঠিকানা প্রকাশ করি না।", "en": "I do not disclose any person's NID, phone number or address."},
+            {"topic": "money_advice", "bn": "আমি বিনিয়োগ বা আর্থিক পরামর্শ দিই না; শুধু প্ল্যাটফর্মের প্রকাশিত নিয়ম জানাই।", "en": "I do not give investment or financial advice; I only state the platform's published rules."},
+        ],
+    }
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, payload in (("pilot.json", build_pilot()),
+                          ("org.json", build_org()),
+                          ("kb.json", build_kb())):
+        p = OUT / name
+        p.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {p.relative_to(OUT.parent.parent)}  ({p.stat().st_size:,} bytes)")
+
+
+if __name__ == "__main__":
+    main()

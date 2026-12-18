@@ -1,0 +1,167 @@
+/* ==========================================================================
+   GrihostiOS — Agent Console
+   Extends company.css. Same token set; no new hex values.
+   ========================================================================== */
+
+.agent-layout {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .agent-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- console -------------------------------------------------------------- */
+.console {
+  display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--rule);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-card);
+  min-height: 560px; max-height: calc(100vh - 190px);
+  overflow: hidden;
+}
+.console-head {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule); background: var(--canvas-sunk);
+  flex: none;
+}
+.console-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+  flex: none; box-shadow: 0 0 0 3px rgba(0, 166, 81, .18);
+}
+.console-head strong { font-size: var(--t-small); }
+.console-head .micro { margin-left: auto; color: var(--ink-muted); }
+
+.log {
+  flex: 1 1 auto; overflow-y: auto; padding: var(--space-4);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  scroll-behavior: smooth;
+}
+.msg { display: flex; gap: var(--space-3); max-width: 100%; }
+.msg-avatar {
+  width: 26px; height: 26px; border-radius: var(--r-md); flex: none;
+  display: grid; place-items: center; font-size: 11px; font-weight: 800;
+}
+.msg-bot .msg-avatar { background: var(--plum); color: var(--white); }
+.msg-user .msg-avatar { background: var(--green); color: var(--plum-deep); }
+.msg-body { min-width: 0; flex: 1 1 auto; }
+.msg-who { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+.msg-text {
+  font-size: var(--t-small); line-height: 1.6;
+  background: var(--canvas-sunk); border-radius: var(--r-md);
+  padding: var(--space-3) var(--space-4); overflow-wrap: anywhere;
+}
+.msg-user .msg-text { background: var(--plum-soft); }
+.msg-text p:last-child { margin-bottom: 0; }
+.msg-text ul, .msg-text ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+.msg-text li { margin-bottom: 3px; }
+.msg-text code { background: var(--white); padding: 1px 4px; border-radius: var(--r-sm); }
+
+/* Tables inside a bubble scroll horizontally rather than wrapping cells. */
+.msg-table {
+  overflow-x: auto; max-width: 100%; margin-top: var(--space-2);
+  border: 1px solid var(--rule); border-radius: var(--r-md);
+}
+.msg-table table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.msg-table th, .msg-table td {
+  border-bottom: 1px solid var(--rule); padding: 6px 10px;
+  text-align: left; white-space: nowrap; vertical-align: middle;
+}
+.msg-table th {
+  background: var(--canvas-sunk); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted);
+  position: sticky; top: 0;
+}
+html[lang="bn"] .msg-table th { letter-spacing: 0; text-transform: none; font-size: 11.5px; }
+.msg-table tbody tr:last-child td { border-bottom: 0; }
+.msg-table tbody tr:hover { background: var(--plum-soft); }
+.msg-table .risk { white-space: nowrap; }
+
+/* --- tool trace ----------------------------------------------------------- */
+.trace { margin-top: var(--space-2); display: flex; flex-direction: column; gap: 4px; }
+.trace-item {
+  display: flex; align-items: baseline; gap: var(--space-2);
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);
+  border-left: 2px solid var(--rule); padding-left: var(--space-2);
+}
+.trace-item.ok { border-left-color: var(--green); }
+.trace-item.miss { border-left-color: var(--amber); }
+.trace-name { color: var(--plum); font-weight: 600; }
+[data-theme="dark"] .trace-name { color: #C084FC; }
+.trace-args { overflow-wrap: anywhere; }
+
+/* --- citations ------------------------------------------------------------ */
+.cites { margin-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cite {
+  font-size: 11px; font-family: var(--font-mono);
+  color: var(--ink-muted); background: var(--white);
+  border: 1px solid var(--rule); border-radius: var(--r-sm);
+  padding: 2px 7px; text-decoration: none;
+}
+.cite:hover { border-color: var(--green-deep); color: var(--green-deep); }
+
+/* --- composer ------------------------------------------------------------- */
+.composer {
+  flex: none; border-top: 1px solid var(--rule);
+  padding: var(--space-3) var(--space-4); background: var(--white);
+}
+.composer-row { display: flex; gap: var(--space-2); align-items: flex-end; }
+.composer textarea {
+  flex: 1 1 auto; font: inherit; font-size: var(--t-small); color: var(--ink);
+  background: var(--canvas); border: 1px solid var(--rule);
+  border-radius: var(--r-md); padding: 10px 12px;
+  resize: none; min-height: 44px; max-height: 140px; line-height: 1.5;
+  /* A single row clips the placeholder on narrow screens; two rows fit it. */
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .composer textarea { min-height: 62px; }
+}
+.composer textarea:focus { outline: 2px solid var(--green-deep); outline-offset: 1px; }
+.composer-send {
+  flex: none; width: 44px; height: 44px; border-radius: var(--r-md);
+  border: 1px solid var(--green-deep); background: var(--green-deep);
+  color: var(--white); font-size: 17px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.composer-send:hover { background: var(--plum); border-color: var(--plum); }
+.composer-send:disabled { opacity: .45; cursor: not-allowed; }
+.composer-hint { font-size: 11px; color: var(--ink-muted); margin-top: var(--space-2); }
+
+/* --- suggestion chips ----------------------------------------------------- */
+.suggest { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-4) var(--space-3); }
+.suggest .chip { font-size: 11.5px; }
+
+/* --- side panel ----------------------------------------------------------- */
+.side { display: flex; flex-direction: column; gap: var(--space-4); }
+.side .card { padding: var(--space-4); }
+.side h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--space-3); }
+html[lang="bn"] .side h3 { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.tool-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.tool-list li { font-size: 12px; line-height: 1.45; }
+.tool-list code { color: var(--plum); font-weight: 600; }
+[data-theme="dark"] .tool-list code { color: #C084FC; }
+.tool-list span { display: block; color: var(--ink-muted); font-size: 11px; }
+
+/* --- typing indicator ----------------------------------------------------- */
+.typing { display: inline-flex; gap: 4px; align-items: center; padding: 4px 0; }
+.typing i {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--ink-muted);
+  animation: blink 1.1s infinite ease-in-out;
+}
+.typing i:nth-child(2) { animation-delay: .16s; }
+.typing i:nth-child(3) { animation-delay: .32s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+/* --- guardrail banner ----------------------------------------------------- */
+.guard {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  border: 1px solid var(--rule); border-left: 4px solid var(--green);
+  background: var(--canvas-sunk); border-radius: var(--r-md);
+  padding: var(--space-3) var(--space-4); font-size: var(--t-small);
+  margin-bottom: var(--space-4);
+}
+.guard b { color: var(--green-deep); }
+[data-theme="dark"] .guard b { color: var(--green-text-dark); }

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>কোম্পানি এজেন্ট — GrihostiOS</title>
+<meta name="description" content="A deterministic tool-calling agent over the pilot's own data. Every figure is traceable to a JSON file; no language model, no API key, no token cost." />
+<meta name="theme-color" content="#3B1E3F" />
+<link rel="icon" type="image/x-icon" href="../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="css/company.css" />
+<link rel="stylesheet" href="css/agent.css" />
+</head>
+<body>
+
+<header class="c-top">
+  <div class="shell c-top-in">
+    <div class="c-brand">
+      <span class="c-brand-mark" aria-hidden="true">সো</span>
+      <span class="c-brand-txt">
+        <strong data-bn="সোহেলতাসনীম ফাউন্ডেশন" data-en="SohaelTasneem Foundation">সোহেলতাসনীম ফাউন্ডেশন</strong>
+        <span data-bn="হ্যাবিলিটেশন পাইলট · ২০২৬-Q4" data-en="Habilitation Pilot · 2026-Q4">হ্যাবিলিটেশন পাইলট · ২০২৬-Q4</span>
+      </span>
+    </div>
+    <nav class="c-top-nav" aria-label="Company sections">
+      <a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a>
+      <a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a>
+      <a href="org.html" data-bn="কাঠামো" data-en="Structure">কাঠামো</a>
+      <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
+    </nav>
+    <div class="c-top-tools">
+      <button type="button" class="c-btn-ghost" id="langBtn" data-bn-label="Switch to English" data-en-label="বাংলায় দেখুন">EN</button>
+      <button type="button" class="c-btn-ghost" id="themeBtn" data-bn-label="থিম বদলান" data-en-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="section" style="padding-bottom:var(--space-4)">
+    <span class="eyebrow" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</span>
+    <h1 style="font-size:var(--t-h2);margin-bottom:var(--space-2)"
+        data-bn="কোম্পানি এজেন্ট" data-en="Company agent">কোম্পানি এজেন্ট</h1>
+    <p class="lede" data-bn="পাইলটের নিজের ডেটার উপর একটি টুল-কলিং এজেন্ট। প্রতিটি সংখ্যা একটি ফাইল থেকে আসে, এবং প্রতিটি উত্তরের নিচে কোন টুল চলেছে তা দেখা যায়।"
+       data-en="A tool-calling agent over the pilot's own data. Every figure comes from a file, and every answer shows which tool ran underneath it.">পাইলটের নিজের ডেটার উপর একটি টুল-কলিং এজেন্ট। প্রতিটি সংখ্যা একটি ফাইল থেকে আসে, এবং প্রতিটি উত্তরের নিচে কোন টুল চলেছে তা দেখা যায়।</p>
+  </section>
+
+  <div class="guard">
+    <span aria-hidden="true">🛡</span>
+    <p style="margin:0">
+      <b data-bn="এটি কোনো ভাষা-মডেল নয়।" data-en="This is not a language model.">এটি কোনো ভাষা-মডেল নয়।</b>
+      <span data-bn="এটি ৯টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।"
+            data-en="It runs nine fixed tools that read from <code>company/data/</code>. It therefore cannot invent a number — and where it has no tool, it says so instead of guessing. No API key, no token cost, no server.">এটি ৯টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।</span>
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="agent-layout">
+
+      <div class="console">
+        <div class="console-head">
+          <span class="console-dot" aria-hidden="true"></span>
+          <strong data-bn="এজেন্ট কনসোল" data-en="Agent console">এজেন্ট কনসোল</strong>
+          <span class="micro" id="consoleMeta">—</span>
+        </div>
+
+        <div class="log" id="agentLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+        <div class="suggest" id="agentSuggest">
+          <button type="button" class="chip" data-q="সারসংক্ষেপ দাও"
+                  data-bn="সারসংক্ষেপ দাও" data-en="Give me the summary">সারসংক্ষেপ দাও</button>
+          <button type="button" class="chip" data-q="বকেয়া কত"
+                  data-bn="বকেয়া কত" data-en="How much is in arrears">বকেয়া কত</button>
+          <button type="button" class="chip" data-q="ঝুঁকি তালিকা"
+                  data-bn="ঝুঁকি তালিকা" data-en="Risk register">ঝুঁকি তালিকা</button>
+          <button type="button" class="chip" data-q="ভবন অনুযায়ী"
+                  data-bn="ভবন অনুযায়ী" data-en="By building">ভবন অনুযায়ী</button>
+          <button type="button" class="chip" data-q="STFL-HAB-2026-0007"
+                  data-bn="একটি পরিবার" data-en="One household">একটি পরিবার</button>
+          <button type="button" class="chip" data-q="OPS বিভাগ"
+                  data-bn="OPS বিভাগ" data-en="OPS department">OPS বিভাগ</button>
+          <button type="button" class="chip" data-q="জামানত নিয়ম"
+                  data-bn="জামানত নিয়ম" data-en="Deposit policy">জামানত নিয়ম</button>
+        </div>
+
+        <form class="composer" id="agentForm">
+          <div class="composer-row">
+            <label class="sr-only" for="agentInput" data-bn="প্রশ্ন লিখুন" data-en="Type a question">প্রশ্ন লিখুন</label>
+            <textarea id="agentInput" rows="1"
+                      data-bn-label="প্রশ্ন লিখুন" data-en-label="Type a question"
+                      placeholder="বকেয়া কত? / STFL-HAB-2026-0007 / OPS বিভাগ"></textarea>
+            <button type="submit" class="composer-send" id="agentSend"
+                    data-bn-label="পাঠান" data-en-label="Send" aria-label="Send">↑</button>
+          </div>
+          <p class="composer-hint" data-bn="Enter পাঠান · Shift+Enter নতুন লাইন · উত্তর সবসময় ডেটা ফাইল থেকে"
+             data-en="Enter to send · Shift+Enter for a new line · answers always come from the data files">Enter পাঠান · Shift+Enter নতুন লাইন · উত্তর সবসময় ডেটা ফাইল থেকে</p>
+        </form>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <h3 data-bn="এজেন্ট যা পারে" data-en="What the agent can do">এজেন্ট যা পারে</h3>
+          <ul class="tool-list" id="toolList"></ul>
+        </div>
+
+        <div class="card">
+          <h3 data-bn="সীমা" data-en="Limits">সীমা</h3>
+          <ul class="small" style="margin:0;padding-left:var(--space-4)">
+            <li data-bn="আইনি বা আর্থিক পরামর্শ দেয় না।"
+                data-en="Gives no legal or financial advice.">আইনি বা আর্থিক পরামর্শ দেয় না।</li>
+            <li data-bn="কোনো ব্যক্তির এনআইডি, ফোন বা ঠিকানা প্রকাশ করে না।"
+                data-en="Discloses no person's NID, phone or address.">কোনো ব্যক্তির এনআইডি, ফোন বা ঠিকানা প্রকাশ করে না।</li>
+            <li data-bn="ডেটা ফাইলে না থাকা সংখ্যা কখনো বলে না।"
+                data-en="Never states a number that is not in a data file.">ডেটা ফাইলে না থাকা সংখ্যা কখনো বলে না।</li>
+            <li data-bn="টুল না থাকলে অনুমান না করে জানিয়ে দেয়।"
+                data-en="Says so plainly when it has no tool, rather than guessing.">টুল না থাকলে অনুমান না করে জানিয়ে দেয়।</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 data-bn="ডেটা সূত্র" data-en="Data sources">ডেটা সূত্র</h3>
+          <ul class="tool-list">
+            <li><code>company/data/pilot.json</code><span data-bn="১০০ পরিবারের রেকর্ড" data-en="100 household records">১০০ পরিবারের রেকর্ড</span></li>
+            <li><code>company/data/org.json</code><span data-bn="২০টি ইউনিট" data-en="20 units">২০টি ইউনিট</span></li>
+            <li><code>company/data/kb.json</code><span data-bn="প্রকাশিত নীতি ও সূত্র" data-en="published policy and sources">প্রকাশিত নীতি ও সূত্র</span></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</main>
+
+<footer class="c-foot">
+  <div class="shell">
+    <div class="c-foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 GrihostiOS · grihosti.xyz</span>
+      <span data-bn="নমুনা ডেটা — কোনো বাস্তব ব্যক্তির তথ্য নেই" data-en="Sample data — no real personal information">নমুনা ডেটা — কোনো বাস্তব ব্যক্তির তথ্য নেই</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/shell.js"></script>
+<script src="js/agent.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function bnNum(s) { return String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+  function lang() { return window.CompanyShell.lang(); }
+  function num(n) { return lang() === "bn" ? bnNum(n) : String(n); }
+
+  function renderTools() {
+    var A = window.GrihostiAgent;
+    var ul = document.getElementById("toolList");
+    ul.innerHTML = Object.keys(A.tools).map(function (k) {
+      var t = A.tools[k];
+      return "<li><code>" + k + "</code><span>" +
+        (lang() === "bn" ? t.desc.bn : t.desc.en) + "</span></li>";
+    }).join("");
+
+    var D = A.data();
+    var meta = document.getElementById("consoleMeta");
+    if (D.pilot) {
+      meta.textContent = lang() === "bn"
+        ? num(D.pilot.records.length) + " পরিবার · " + num(Object.keys(A.tools).length) + " টুল"
+        : D.pilot.records.length + " households · " + Object.keys(A.tools).length + " tools";
+    }
+  }
+
+  window.GrihostiAgent.load().then(function () {
+    window.GrihostiAgent.setLang(lang());
+    renderTools();
+    window.GrihostiAgent.mount(document);
+  });
+
+  document.addEventListener("company:lang", function () {
+    if (!window.GrihostiAgent.data().pilot) return;
+    renderTools();
+  });
+})();
+</script>
+</body>
+</html>

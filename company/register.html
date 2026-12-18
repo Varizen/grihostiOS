@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>পাইলট রেজিস্টার — ১০০ পরিবার · GrihostiOS</title>
+<meta name="description" content="The 100-household habilitation pilot register: status, track, rent, subsidy, arrears and risk, filterable and exportable." />
+<meta name="theme-color" content="#3B1E3F" />
+<link rel="icon" type="image/x-icon" href="../assets/stfl/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="css/company.css" />
+</head>
+<body>
+
+<header class="c-top">
+  <div class="shell c-top-in">
+    <div class="c-brand">
+      <span class="c-brand-mark" aria-hidden="true">সো</span>
+      <span class="c-brand-txt">
+        <strong data-bn="সোহেলতাসনীম ফাউন্ডেশন" data-en="SohaelTasneem Foundation">সোহেলতাসনীম ফাউন্ডেশন</strong>
+        <span data-bn="হ্যাবিলিটেশন পাইলট · ২০২৬-Q4" data-en="Habilitation Pilot · 2026-Q4">হ্যাবিলিটেশন পাইলট · ২০২৬-Q4</span>
+      </span>
+    </div>
+    <nav class="c-top-nav" aria-label="Company sections">
+      <a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a>
+      <a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a>
+      <a href="org.html" data-bn="কাঠামো" data-en="Structure">কাঠামো</a>
+      <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
+    </nav>
+    <div class="c-top-tools">
+      <button type="button" class="c-btn-ghost" id="langBtn" data-bn-label="Switch to English" data-en-label="বাংলায় দেখুন">EN</button>
+      <button type="button" class="c-btn-ghost" id="themeBtn" data-bn-label="থিম বদলান" data-en-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="section" style="padding-bottom:var(--space-4)">
+    <span class="eyebrow" data-bn="রেজিস্টার" data-en="Register">রেজিস্টার</span>
+    <h1 style="font-size:var(--t-h2);margin-bottom:var(--space-2)"
+        data-bn="১০০ পরিবারের পাইলট রেজিস্টার" data-en="The 100-household pilot register">১০০ পরিবারের পাইলট রেজিস্টার</h1>
+    <p class="lede" data-bn="প্রতিটি সারি একটি পরিবার। ফিল্টার করুন, সারি ক্লিক করে বিস্তারিত দেখুন, অথবা CSV ডাউনলোড করুন।"
+       data-en="Each row is one household. Filter, click a row for detail, or download the CSV.">প্রতিটি সারি একটি পরিবার। ফিল্টার করুন, সারি ক্লিক করে বিস্তারিত দেখুন, অথবা CSV ডাউনলোড করুন।</p>
+  </section>
+
+  <div class="c-notice" role="note">
+    <span aria-hidden="true">⚠</span>
+    <p style="margin:0">
+      <strong data-bn="নমুনা ডেটা।" data-en="Sample data.">নমুনা ডেটা।</strong>
+      <span data-bn="সব রেকর্ড কৃত্রিম (<code>synthetic: true</code>)। কোনো বাস্তব ব্যক্তির নাম, এনআইডি বা ঠিকানা নেই।"
+            data-en="All records are synthetic (<code>synthetic: true</code>). No real person's name, NID or address is present.">সব রেকর্ড কৃত্রিম (<code>synthetic: true</code>)। কোনো বাস্তব ব্যক্তির নাম, এনআইডি বা ঠিকানা নেই।</span>
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:var(--space-4)">
+    <div class="filters">
+      <input type="search" id="q" data-bn-label="আইডি বা নাম খুঁজুন" data-en-label="Search ID or name"
+             placeholder="STFL-HAB-2026-0007 / নাম / RM-04" aria-label="Search" />
+      <select id="fStatus" aria-label="Status">
+        <option value="" data-bn="সব স্ট্যাটাস" data-en="All statuses">সব স্ট্যাটাস</option>
+      </select>
+      <select id="fHouse" aria-label="Building">
+        <option value="" data-bn="সব ভবন" data-en="All buildings">সব ভবন</option>
+      </select>
+      <select id="fTrack" aria-label="Track">
+        <option value="" data-bn="সব ট্র্যাক" data-en="All tracks">সব ট্র্যাক</option>
+      </select>
+      <button type="button" class="chip" id="fArrears" aria-pressed="false"
+              data-bn="শুধু বকেয়া" data-en="Arrears only">শুধু বকেয়া</button>
+      <button type="button" class="chip" id="fRisk" aria-pressed="false"
+              data-bn="ঝুঁকি ≥ ০.৬০" data-en="Risk ≥ 0.60">ঝুঁকি ≥ ০.৬০</button>
+      <span class="result-count" id="count" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="table-wrap" style="max-height:70vh">
+      <table class="data" id="regTable">
+        <caption data-bn="কলাম হেডারে ক্লিক করে সাজান। সারি ক্লিক করলে বিস্তারিত প্যানেল খোলে।"
+                 data-en="Click a column header to sort. Click a row to open the detail panel.">কলাম হেডারে ক্লিক করে সাজান। সারি ক্লিক করলে বিস্তারিত প্যানেল খোলে।</caption>
+        <thead>
+          <tr>
+            <th data-sort="id" data-bn="আইডি" data-en="ID">আইডি</th>
+            <th data-sort="head" data-bn="প্রধান" data-en="Head">প্রধান</th>
+            <th data-sort="house" data-bn="ভবন / ইউনিট" data-en="Building / unit">ভবন / ইউনিট</th>
+            <th data-sort="status" data-bn="স্ট্যাটাস" data-en="Status">স্ট্যাটাস</th>
+            <th data-sort="track" data-bn="ট্র্যাক" data-en="Track">ট্র্যাক</th>
+            <th data-sort="members" data-bn="সদস্য" data-en="Members">সদস্য</th>
+            <th data-sort="rent" data-bn="ভাড়া" data-en="Rent">ভাড়া</th>
+            <th data-sort="subsidy" data-bn="ভর্তুকি" data-en="Subsidy">ভর্তুকি</th>
+            <th data-sort="arrears" data-bn="বকেয়া" data-en="Arrears">বকেয়া</th>
+            <th data-sort="risk" data-bn="ঝুঁকি" data-en="Risk">ঝুঁকি</th>
+            <th data-sort="worker" data-bn="কেস-ওয়ার্কার" data-en="Case worker">কেস-ওয়ার্কার</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-4)">
+      <button type="button" class="btn btn-outline btn-sm" id="csvBtn"
+              data-bn="দৃশ্যমান সারি CSV-তে ডাউনলোড" data-en="Download visible rows as CSV">দৃশ্যমান সারি CSV-তে ডাউনলোড</button>
+      <button type="button" class="btn btn-outline btn-sm" id="resetBtn"
+              data-bn="ফিল্টার রিসেট" data-en="Reset filters">ফিল্টার রিসেট</button>
+    </div>
+  </section>
+
+  <section class="section" id="detailSection" hidden aria-labelledby="detailTitle">
+    <span class="eyebrow" data-bn="বিস্তারিত" data-en="Detail">বিস্তারিত</span>
+    <h2 id="detailTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-4)">—</h2>
+    <div class="grid-2" id="detailBody"></div>
+  </section>
+</main>
+
+<footer class="c-foot">
+  <div class="shell">
+    <div class="c-foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 GrihostiOS · grihosti.xyz</span>
+      <span data-bn="সূত্র: company/data/pilot.json" data-en="Source: company/data/pilot.json">সূত্র: company/data/pilot.json</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/shell.js"></script>
+<script src="js/agent.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var state = { q: "", status: "", house: "", track: "", arrears: false, risk: false, sort: "id", dir: 1 };
+  var RECS = [];
+
+  function bnNum(s) { return String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+  function lang() { return window.CompanyShell.lang(); }
+  function num(n) { return lang() === "bn" ? bnNum(n) : String(n); }
+  function money(n) {
+    var s = Number(n).toLocaleString("en-US");
+    return (lang() === "bn" ? "৳" : "BDT ") + (lang() === "bn" ? bnNum(s) : s);
+  }
+  function pct(x) {
+    var s = (Math.round(x * 1000) / 10).toFixed(1);
+    return (lang() === "bn" ? bnNum(s) : s) + "%";
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function filtered() {
+    var q = state.q.toLowerCase().trim();
+    var out = RECS.filter(function (r) {
+      if (state.status && r.status !== state.status) return false;
+      if (state.house && r.house_id !== state.house) return false;
+      if (state.track && r.track !== state.track) return false;
+      if (state.arrears && !(r.arrears > 0)) return false;
+      if (state.risk && !(r.risk_score >= 0.6)) return false;
+      if (!q) return true;
+      return (r.id + " " + r.household + " " + r.head_name_bn + " " + r.head_name_en +
+        " " + r.unit + " " + r.case_worker).toLowerCase().indexOf(q) >= 0;
+    });
+    var key = state.sort;
+    out.sort(function (a, b) {
+      var av, bv;
+      switch (key) {
+        case "head": av = lang() === "bn" ? a.head_name_bn : a.head_name_en;
+                     bv = lang() === "bn" ? b.head_name_bn : b.head_name_en; break;
+        case "house": av = a.house_id; bv = b.house_id; break;
+        case "status": av = a.status; bv = b.status; break;
+        case "track": av = a.track; bv = b.track; break;
+        case "members": av = a.members; bv = b.members; break;
+        case "rent": av = a.monthly_rent; bv = b.monthly_rent; break;
+        case "subsidy": av = a.subsidy; bv = b.subsidy; break;
+        case "arrears": av = a.arrears; bv = b.arrears; break;
+        case "risk": av = a.risk_score; bv = b.risk_score; break;
+        case "worker": av = a.case_worker; bv = b.case_worker; break;
+        default: av = a.id; bv = b.id;
+      }
+      if (av < bv) return -1 * state.dir;
+      if (av > bv) return 1 * state.dir;
+      return 0;
+    });
+    return out;
+  }
+
+  function riskCell(v) {
+    var cls = v >= 0.6 ? "high" : (v >= 0.35 ? "mid" : "");
+    return '<span class="risk"><span class="risk-bar"><i class="' + cls +
+      '" style="width:' + Math.round(v * 100) + '%"></i></span>' +
+      '<span class="risk-num">' + pct(v) + "</span></span>";
+  }
+
+  function render() {
+    var rows = filtered();
+    var tb = document.querySelector("#regTable tbody");
+    tb.innerHTML = rows.map(function (r) {
+      return '<tr data-id="' + esc(r.id) + '" tabindex="0" style="cursor:pointer">' +
+        "<td><span class='mono'>" + esc(r.id) + "</span></td>" +
+        "<td>" + esc(lang() === "bn" ? r.head_name_bn : r.head_name_en) + "</td>" +
+        "<td>" + esc(lang() === "bn" ? r.zone_bn : r.zone_en) + " · " + esc(r.unit) + "</td>" +
+        '<td><span class="badge badge-' + esc(r.status) + '">' +
+          esc(lang() === "bn" ? r.status_bn : r.status_en) + "</span></td>" +
+        "<td>" + esc(lang() === "bn" ? r.track_bn : r.track_en) + "</td>" +
+        "<td class='num'>" + num(r.members) + "</td>" +
+        "<td class='num'>" + money(r.monthly_rent) + "</td>" +
+        "<td class='num'>" + money(r.subsidy) + "</td>" +
+        "<td class='num'>" + (r.arrears ? "<b style='color:var(--danger)'>" + money(r.arrears) + "</b>" : "—") + "</td>" +
+        "<td>" + riskCell(r.risk_score) + "</td>" +
+        "<td><span class='mono'>" + esc(r.case_worker) + "</span></td>" +
+        "</tr>";
+    }).join("");
+
+    var c = document.getElementById("count");
+    c.textContent = lang() === "bn"
+      ? num(rows.length) + " / " + num(RECS.length) + " পরিবার"
+      : rows.length + " of " + RECS.length + " households";
+  }
+
+  function showDetail(id) {
+    var r = RECS.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    var sec = document.getElementById("detailSection");
+    sec.hidden = false;
+    document.getElementById("detailTitle").textContent =
+      (lang() === "bn" ? r.head_name_bn : r.head_name_en) + " · " + r.id;
+
+    var rows = [
+      [lang() === "bn" ? "পরিবার" : "Household", r.household],
+      [lang() === "bn" ? "ভবন" : "Building", (lang() === "bn" ? r.zone_bn : r.zone_en) + " · " + r.unit],
+      [lang() === "bn" ? "স্ট্যাটাস" : "Status", lang() === "bn" ? r.status_bn : r.status_en],
+      [lang() === "bn" ? "ট্র্যাক" : "Track", lang() === "bn" ? r.track_bn : r.track_en],
+      [lang() === "bn" ? "সদস্য" : "Members", num(r.members)],
+      [lang() === "bn" ? "মাসিক ভাড়া" : "Monthly rent", money(r.monthly_rent)],
+      [lang() === "bn" ? "ভর্তুকি" : "Subsidy", money(r.subsidy)],
+      [lang() === "bn" ? "পরিবারের অংশ" : "Tenant share", money(r.tenant_share)],
+      [lang() === "bn" ? "জামানত" : "Deposit held", money(r.deposit_held)],
+      [lang() === "bn" ? "বকেয়া" : "Arrears", r.arrears ? money(r.arrears) : "—"],
+      [lang() === "bn" ? "ঝুঁকি স্কোর" : "Risk score", pct(r.risk_score)],
+      [lang() === "bn" ? "কেস-ওয়ার্কার" : "Case worker", r.case_worker],
+      [lang() === "bn" ? "দায়িত্বপ্রাপ্ত বিভাগ" : "Owning department", r.department],
+      [lang() === "bn" ? "শুরু" : "Started", r.started],
+      [lang() === "bn" ? "পর্যালোচনা" : "Review due", r.review_due]
+    ];
+
+    var ms = r.milestones;
+    var msLabels = {
+      income: lang() === "bn" ? "আয়" : "Income",
+      training: lang() === "bn" ? "প্রশিক্ষণ" : "Training",
+      health: lang() === "bn" ? "স্বাস্থ্য" : "Health",
+      legal: lang() === "bn" ? "আইনি" : "Legal"
+    };
+
+    document.getElementById("detailBody").innerHTML =
+      '<div class="card"><h3>' + (lang() === "bn" ? "মূল তথ্য" : "Core record") + "</h3>" +
+      '<table class="data" style="width:100%"><tbody>' +
+      rows.map(function (p) {
+        return "<tr><th style='position:static;background:transparent;text-transform:none;letter-spacing:0;font-size:13px'>" +
+          esc(p[0]) + "</th><td>" + esc(p[1]) + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<div class="card"><h3>' + (lang() === "bn" ? "মাইলস্টোন (৫-এর মধ্যে)" : "Milestones (out of 5)") + "</h3>" +
+      Object.keys(ms).map(function (k) {
+        var v = ms[k];
+        var max = k === "health" || k === "legal" ? 4 : 5;
+        var p = Math.round((v / max) * 100);
+        return '<div style="margin-bottom:var(--space-3)">' +
+          '<div class="small" style="display:flex;justify-content:space-between">' +
+          "<span>" + esc(msLabels[k]) + "</span><span class='mono'>" + num(v) + " / " + num(max) + "</span></div>" +
+          '<div class="risk-bar" style="width:100%;height:8px;margin-top:4px">' +
+          '<i style="width:' + p + '%"></i></div></div>';
+      }).join("") +
+      '<p class="small" style="margin-top:var(--space-4)"><b>' +
+      (lang() === "bn" ? "কেস নোট:" : "Case note:") + "</b> " +
+      esc(lang() === "bn" ? r.notes_bn : r.notes_en) + "</p>" +
+      '<p class="micro muted mono" style="margin:0">synthetic: true · ' + esc(r.id) + "</p></div>";
+
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function fillSelects() {
+    var st = document.getElementById("fStatus");
+    var seen = {};
+    RECS.forEach(function (r) {
+      if (seen[r.status]) return;
+      seen[r.status] = 1;
+      var o = document.createElement("option");
+      o.value = r.status;
+      o.setAttribute("data-bn", r.status_bn);
+      o.setAttribute("data-en", r.status_en);
+      o.textContent = lang() === "bn" ? r.status_bn : r.status_en;
+      st.appendChild(o);
+    });
+
+    var hs = document.getElementById("fHouse");
+    var seenH = {};
+    RECS.forEach(function (r) {
+      if (seenH[r.house_id]) return;
+      seenH[r.house_id] = 1;
+      var o = document.createElement("option");
+      o.value = r.house_id;
+      o.setAttribute("data-bn", r.zone_bn);
+      o.setAttribute("data-en", r.zone_en);
+      o.textContent = lang() === "bn" ? r.zone_bn : r.zone_en;
+      hs.appendChild(o);
+    });
+
+    var ts = document.getElementById("fTrack");
+    var seenT = {};
+    RECS.forEach(function (r) {
+      if (seenT[r.track]) return;
+      seenT[r.track] = 1;
+      var o = document.createElement("option");
+      o.value = r.track;
+      o.setAttribute("data-bn", r.track_bn);
+      o.setAttribute("data-en", r.track_en);
+      o.textContent = lang() === "bn" ? r.track_bn : r.track_en;
+      ts.appendChild(o);
+    });
+  }
+
+  function csv() {
+    var rows = filtered();
+    var head = ["id", "household", "head_name_en", "house_id", "unit", "status", "track",
+      "members", "monthly_rent", "subsidy", "tenant_share", "deposit_held", "arrears",
+      "risk_score", "case_worker", "department", "started", "review_due", "synthetic"];
+    var lines = [head.join(",")];
+    rows.forEach(function (r) {
+      lines.push(head.map(function (k) {
+        var v = r[k];
+        if (typeof v === "string" && v.indexOf(",") >= 0) v = '"' + v + '"';
+        return v;
+      }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "grihosti-pilot-register.csv";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function wire() {
+    document.getElementById("q").addEventListener("input", function (e) {
+      state.q = e.target.value; render();
+    });
+    document.getElementById("fStatus").addEventListener("change", function (e) {
+      state.status = e.target.value; render();
+    });
+    document.getElementById("fHouse").addEventListener("change", function (e) {
+      state.house = e.target.value; render();
+    });
+    document.getElementById("fTrack").addEventListener("change", function (e) {
+      state.track = e.target.value; render();
+    });
+    document.getElementById("fArrears").addEventListener("click", function (e) {
+      state.arrears = !state.arrears;
+      e.currentTarget.setAttribute("aria-pressed", String(state.arrears));
+      render();
+    });
+    document.getElementById("fRisk").addEventListener("click", function (e) {
+      state.risk = !state.risk;
+      e.currentTarget.setAttribute("aria-pressed", String(state.risk));
+      render();
+    });
+    document.getElementById("csvBtn").addEventListener("click", csv);
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      state = { q: "", status: "", house: "", track: "", arrears: false, risk: false, sort: "id", dir: 1 };
+      document.getElementById("q").value = "";
+      document.getElementById("fStatus").value = "";
+      document.getElementById("fHouse").value = "";
+      document.getElementById("fTrack").value = "";
+      document.getElementById("fArrears").setAttribute("aria-pressed", "false");
+      document.getElementById("fRisk").setAttribute("aria-pressed", "false");
+      document.getElementById("detailSection").hidden = true;
+      render();
+    });
+
+    document.querySelectorAll("#regTable th[data-sort]").forEach(function (th) {
+      th.style.cursor = "pointer";
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-sort");
+        if (state.sort === k) state.dir = -state.dir;
+        else { state.sort = k; state.dir = 1; }
+        render();
+      });
+    });
+
+    document.querySelector("#regTable tbody").addEventListener("click", function (e) {
+      var tr = e.target.closest("tr[data-id]");
+      if (tr) showDetail(tr.getAttribute("data-id"));
+    });
+    document.querySelector("#regTable tbody").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var tr = e.target.closest("tr[data-id]");
+      if (tr) { e.preventDefault(); showDetail(tr.getAttribute("data-id")); }
+    });
+  }
+
+  window.GrihostiAgent.load().then(function (D) {
+    RECS = D.pilot.records;
+    fillSelects();
+    wire();
+    render();
+  });
+
+  document.addEventListener("company:lang", function () {
+    if (!RECS.length) return;
+    render();
+    var sec = document.getElementById("detailSection");
+    if (!sec.hidden) {
+      var t = document.getElementById("detailTitle").textContent;
+      var id = t.split("·").pop().trim();
+      if (id) showDetail(id);
+    }
+  });
+})();
+</script>
+</body>
+</html>
