@@ -499,6 +499,21 @@ table.data caption {
 .org-type.mission { color: var(--green); }
 [data-theme="dark"] .org-type.governance { color: #C084FC; }
 
+/* Autonomy levels. Colour is never the only signal — the label is always
+   written out, and the three levels differ in border style as well. */
+.org-type.autonomous {
+  color: var(--green); background: var(--mint); border-color: transparent;
+}
+.org-type.supervised {
+  color: #92400E; background: var(--amber-soft); border-color: transparent;
+}
+.org-type.human-approval {
+  color: var(--plum); background: var(--plum-soft);
+  border-color: currentColor; border-style: dashed;
+}
+[data-theme="dark"] .org-type.supervised { color: var(--amber); }
+[data-theme="dark"] .org-type.human-approval { color: #C084FC; }
+
 /* ==========================================================================
    FOOTER  (p1.css footer band)
    ========================================================================== */

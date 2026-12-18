@@ -231,12 +231,12 @@
     org_lookup: {
       label: "org_lookup",
       desc: {
-        bn: "বিভাগ খুঁজুন — কে কী দেখেন, কার কাছে রিপোর্ট করেন।",
-        en: "Find a department — who owns what, who it reports to."
+        bn: "এজেন্ট আসন খুঁজুন — কে কী করে, কোন রানটাইমে, কতটা স্বায়ত্তশাসনে।",
+        en: "Find an agent seat — what it does, on which runtime, at what autonomy."
       },
       run: function (a) {
         var q = norm(a && a.q);
-        var d = DATA.org.departments;
+        var d = DATA.org.agents;
         if (!q) return { rows: d, note: "company/data/org.json" };
         var hits = d.filter(function (x) {
           return norm(x.code) === q ||
@@ -244,7 +244,9 @@
             norm(x.name_en).indexOf(q) >= 0 ||
             norm(x.name_bn).indexOf(q) >= 0 ||
             norm(x.pilot_scope).indexOf(q) >= 0 ||
-            norm(x.head_role).indexOf(q) >= 0;
+            norm(x.agent.runtime).indexOf(q) >= 0 ||
+            norm(x.agent.autonomy).indexOf(q) >= 0 ||
+            norm(x.agent.replaces).indexOf(q) >= 0;
         });
         return { rows: hits, note: "company/data/org.json" };
       }
@@ -253,11 +255,27 @@
     org_chart: {
       label: "org_chart",
       desc: {
-        bn: "পুরো সাংগঠনিক কাঠামো।",
-        en: "The full reporting structure."
+        bn: "পুরো এজেন্ট রোস্টার ও রিপোর্টিং কাঠামো।",
+        en: "The full agent roster and reporting structure."
       },
       run: function () {
-        return { rows: DATA.org.departments, note: "company/data/org.json" };
+        return { rows: DATA.org.agents, note: "company/data/org.json" };
+      }
+    },
+
+    agent_roster: {
+      label: "agent_roster",
+      desc: {
+        bn: "এজেন্টদের ছাঁকা — স্বায়ত্তশাসন, রানটাইম বা সময়সূচি অনুযায়ী।",
+        en: "Filter agents by autonomy, runtime or schedule."
+      },
+      run: function (a) {
+        a = a || {};
+        var d = DATA.org.agents.slice();
+        if (a.autonomy) d = d.filter(function (x) { return x.agent.autonomy === a.autonomy; });
+        if (a.runtime) d = d.filter(function (x) { return x.agent.runtime === a.runtime; });
+        if (a.type) d = d.filter(function (x) { return x.type === a.type; });
+        return { rows: d, note: "company/data/org.json" };
       }
     },
 
@@ -362,17 +380,102 @@
 
   /* --------------------------------------------------------------- loading */
 
-  function load() {
-    if (READY) return Promise.resolve(DATA);
-    var base = "data/";
-    return Promise.all([
-      fetch(base + "pilot.json").then(function (r) { return r.json(); }),
-      fetch(base + "org.json").then(function (r) { return r.json(); }),
-      fetch(base + "kb.json").then(function (r) { return r.json(); })
-    ]).then(function (res) {
-      DATA.pilot = res[0];
-      DATA.org = res[1];
-      DATA.kb = res[2];
+  /* The pilot file is stored column-wise: `cols` names the fields, `records`
+     holds positional arrays, and repeated bilingual labels live once in
+     `lookups`. This expands a row back into the object shape every tool
+     expects, so nothing downstream needs to know about the encoding.        */
+  function hydratePilot(raw) {
+    if (!raw || raw.v !== 2) return raw; // already expanded
+
+    var L = raw.lookups;
+    var cols = raw.cols;
+    var ix = {};
+    cols.forEach(function (c, i) { ix[c] = i; });
+
+    var records = raw.records.map(function (row, n) {
+      var house = L.houses[row[ix.house]];
+      var status = L.statuses[row[ix.status]];
+      var track = L.tracks[row[ix.track]];
+      var note = L.notes[row[ix.notes]];
+      var ms = row[ix.milestones];
+      return {
+        id: "STFL-HAB-2026-" + String(n + 1).padStart(4, "0"),
+        household: "HH-" + String(n + 1).padStart(3, "0"),
+        head_name_bn: row[ix.head_bn],
+        head_name_en: row[ix.head_en],
+        house_id: house.id,
+        zone_bn: house.bn,
+        zone_en: house.en,
+        unit: row[ix.unit],
+        status: status.k,
+        status_bn: status.bn,
+        status_en: status.en,
+        cohort: raw.programme.cohort,
+        track: track.k,
+        track_bn: track.bn,
+        track_en: track.en,
+        members: row[ix.members],
+        monthly_rent: row[ix.rent],
+        subsidy: row[ix.subsidy],
+        tenant_share: row[ix.share],
+        deposit_held: row[ix.deposit],
+        arrears: row[ix.arrears],
+        risk_score: row[ix.risk],
+        case_worker: row[ix.worker],
+        department: L.departments[row[ix.dept]],
+        started: row[ix.started],
+        review_due: row[ix.review],
+        milestones: { income: ms[0], training: ms[1], health: ms[2], legal: ms[3] },
+        notes_bn: note.bn,
+        notes_en: note.en,
+        synthetic: true
+      };
+    });
+
+    return {
+      generated: raw.generated,
+      synthetic: raw.synthetic,
+      notice_bn: raw.notice_bn,
+      notice_en: raw.notice_en,
+      programme: raw.programme,
+      records: records
+    };
+  }
+
+  var BASE = "data/";
+  var pending = {};
+
+  function getJSON(name) {
+    if (pending[name]) return pending[name];
+    pending[name] = fetch(BASE + name).then(function (r) {
+      if (!r.ok) throw new Error(name + ": HTTP " + r.status);
+      return r.json();
+    });
+    return pending[name];
+  }
+
+  /* Each page declares what it needs, so org.html never downloads the 100
+     household records and index.html never downloads the org chart.        */
+  function load(need) {
+    need = need || { pilot: true, org: true, kb: true };
+    var jobs = [];
+
+    if (need.pilot && !DATA.pilot) {
+      jobs.push(getJSON("pilot.json").then(function (raw) {
+        DATA.pilot = hydratePilot(raw);
+      }));
+    }
+    if (need.summary && !DATA.summary) {
+      jobs.push(getJSON("summary.json").then(function (s) { DATA.summary = s; }));
+    }
+    if (need.org && !DATA.org) {
+      jobs.push(getJSON("org.json").then(function (o) { DATA.org = o; }));
+    }
+    if (need.kb && !DATA.kb) {
+      jobs.push(getJSON("kb.json").then(function (k) { DATA.kb = k; }));
+    }
+
+    return Promise.all(jobs).then(function () {
       READY = true;
       return DATA;
     });
@@ -536,40 +639,102 @@
       }
     },
     {
-      id: "org",
-      kw: ["বিভাগ", "কাঠামো", "কে কী করেন", "department", "org chart", "structure", "who owns", "reports to"],
+      id: "autonomy",
+      kw: ["স্বায়ত্তশাসিত", "স্বায়ত্তশাসন", "তত্ত্বাবধান", "অনুমোদন লাগে", "কোন এজেন্ট",
+           "autonomous", "autonomy", "supervised", "human approval", "which agents",
+           "no human", "without a human"],
       run: function (tr, text) {
         var q = norm(text);
-        // A department code mentioned anywhere in the sentence wins, so
-        // "who owns OPS" narrows to OPS rather than dumping all 20 units.
-        var codeHit = DATA.org.departments.filter(function (d) {
-          return matches(q, d.code);
+        var level = null;
+        if (matches(q, "autonomous") || q.indexOf("স্বায়ত্তশাসিত") >= 0) level = "autonomous";
+        else if (matches(q, "supervised") || q.indexOf("তত্ত্বাবধান") >= 0) level = "supervised";
+        else if (matches(q, "human approval") || q.indexOf("অনুমোদন") >= 0) level = "human-approval";
+
+        var rows = tr.call("agent_roster", level ? { autonomy: level } : {});
+        var meta = DATA.org.autonomy_levels.filter(function (l) {
+          return l.id === (level || "autonomous");
         })[0];
-        var rows = tr.call("org_lookup", { q: codeHit ? codeHit.code : "" });
-        if (!rows.length) rows = tr.call("org_lookup", { q: "" });
+
         var body = table(
-          [t("কোড", "Code"), t("বিভাগ", "Department"), t("ধরন", "Type"),
-           t("রিপোর্ট", "Reports to"), t("প্রধান", "Head"), t("জনবল", "Staff")],
+          [t("কোড", "Code"), t("এজেন্ট আসন", "Agent seat"), t("স্বায়ত্তশাসন", "Autonomy"),
+           t("সময়সূচি", "Schedule"), t("প্রতিস্থাপিত ভূমিকা", "Replaces")],
           rows.map(function (x) {
             return [
               '<span class="mono">' + esc(x.code) + "</span>",
               esc(LANG === "bn" ? x.name_bn : x.name_en),
-              '<span class="org-type ' + esc(x.type) + '">' + esc(x.type) + "</span>",
-              x.reports_to ? '<span class="mono">' + esc(x.reports_to) + "</span>" : "—",
-              esc(x.head_role), fmt(x.headcount)
+              '<span class="org-type ' + esc(x.agent.autonomy) + '">' +
+                esc(x.agent.autonomy) + "</span>",
+              esc(x.agent.schedule),
+              esc(x.agent.replaces)
             ];
           })
         );
-        var scope = rows.length === 1
-          ? "<p class='small'><b>" + t("পাইলটে ভূমিকা:", "Pilot role:") + "</b> " +
-            esc(rows[0].pilot_scope) + "</p><p class='small'><b>" +
-            t("সূচক:", "KPI:") + "</b> " +
-            esc(LANG === "bn" ? rows[0].kpi_bn : rows[0].kpi_en) + "</p>"
-          : "";
+
+        var head = level
+          ? "<p>" + t(
+              "<b>" + fmt(rows.length) + "</b>টি আসন <b>" + esc(meta.id) + "</b> স্তরে — " +
+              esc(LANG === "bn" ? meta.note_bn : meta.note_en),
+              "<b>" + fmt(rows.length) + "</b> seats at <b>" + esc(meta.id) + "</b> — " +
+              esc(LANG === "bn" ? meta.note_bn : meta.note_en)
+            ) + "</p>"
+          : "<p>" + t(
+              "২০টি আসনের স্বায়ত্তশাসন স্তর:",
+              "Autonomy level of all 20 seats:"
+            ) + "</p>";
+
+        return { html: head + body, cites: ["company/data/org.json"] };
+      }
+    },
+    {
+      id: "org",
+      kw: ["বিভাগ", "কাঠামো", "কে কী করেন", "এজেন্ট", "রোস্টার", "department", "org chart",
+           "structure", "who owns", "reports to", "agent", "roster"],
+      run: function (tr, text) {
+        var q = norm(text);
+        // An agent code mentioned anywhere in the sentence wins, so
+        // "who owns OPS" narrows to OPS rather than dumping all 20 seats.
+        var codeHit = DATA.org.agents.filter(function (d) {
+          return matches(q, d.code);
+        })[0];
+        var rows = tr.call("org_lookup", { q: codeHit ? codeHit.code : "" });
+        if (!rows.length) rows = tr.call("org_lookup", { q: "" });
+
+        var body = table(
+          [t("কোড", "Code"), t("এজেন্ট আসন", "Agent seat"), t("রানটাইম", "Runtime"),
+           t("স্বায়ত্তশাসন", "Autonomy"), t("সময়সূচি", "Schedule"), t("রিপোর্ট", "Reports to")],
+          rows.map(function (x) {
+            return [
+              '<span class="mono">' + esc(x.code) + "</span>",
+              esc(LANG === "bn" ? x.name_bn : x.name_en),
+              '<span class="mono">' + esc(x.agent.runtime) + "</span>",
+              '<span class="org-type ' + esc(x.agent.autonomy) + '">' +
+                esc(x.agent.autonomy) + "</span>",
+              esc(x.agent.schedule),
+              x.reports_to ? '<span class="mono">' + esc(x.reports_to) + "</span>" : "—"
+            ];
+          })
+        );
+
+        var scope = "";
+        if (rows.length === 1) {
+          var a = rows[0].agent;
+          scope = "<p class='small'><b>" + t("কী করে:", "Does:") + "</b> " +
+            esc(rows[0].pilot_scope) + "</p>" +
+            "<p class='small'><b>" + t("টুল:", "Tools:") + "</b> " +
+            esc(a.tools.join(", ")) + "</p>" +
+            "<p class='small'><b>" + t("এস্কেলেশন:", "Escalates to:") + "</b> " +
+            esc(a.escalates_to) + "</p>" +
+            "<p class='small'><b>" + t("মানুষের যে ভূমিকা প্রতিস্থাপন করে:", "Replaces the human role:") +
+            "</b> " + esc(a.replaces) + "</p>" +
+            "<p class='small'><b>" + t("সূচক:", "KPI:") + "</b> " +
+            esc(LANG === "bn" ? rows[0].kpi_bn : rows[0].kpi_en) + "</p>";
+        }
+
         return {
           html: "<p>" + t(
-            "সোহেলতাসনীম ফাউন্ডেশনের " + fmt(rows.length) + "টি ইউনিট:",
-            fmt(rows.length) + " units of SohaelTasneem Foundation:"
+            "সোহেলতাসনীম ফাউন্ডেশনের " + fmt(rows.length) +
+            "টি আসন — প্রতিটি একটি এজেন্টের অধীনে, কোনো মানবকর্মী নয়:",
+            fmt(rows.length) + " seats at SohaelTasneem Foundation — each held by an agent, not a person:"
           ) + "</p>" + body + scope,
           cites: ["company/data/org.json", "departments.txt"]
         };
@@ -665,11 +830,11 @@
           "<li>" + t("পাইলটের সারসংক্ষেপ ও বকেয়া", "Pilot summary and arrears") + "</li>" +
           "<li>" + t("ঝুঁকি তালিকা ও ভবনভিত্তিক বিভাজন", "Risk register and per-building breakdown") + "</li>" +
           "<li>" + t("একটি পরিবারের বিবরণ (আইডি দিয়ে)", "One household's detail (by ID)") + "</li>" +
-          "<li>" + t("বিভাগীয় কাঠামো", "Department structure") + "</li>" +
+          "<li>" + t("এজেন্ট রোস্টার ও স্বায়ত্তশাসন স্তর", "Agent roster and autonomy levels") + "</li>" +
           "<li>" + t("প্রকাশিত নীতি — ফি, জামানত, চুক্তি, পেমেন্ট", "Published policy — fees, deposit, lease, payment") + "</li>" +
           "</ul><p class='small muted'>" + t(
-            "মানুষের সাথে কথা বলতে: <a href='../index.html#accountCenter'>অ্যাকাউন্ট কেন্দ্র</a>।",
-            "To reach a person: <a href='../index.html#accountCenter'>Account Center</a>."
+            "পুরো রোস্টার দেখতে: <a href='org.html'>এজেন্ট রোস্টার</a>।",
+            "For the full roster: <a href='org.html'>agent roster</a>."
           ) + "</p>",
         trace: tr.log,
         cites: [],

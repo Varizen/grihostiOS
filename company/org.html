@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>সাংগঠনিক কাঠামো — সোহেলতাসনীম ফাউন্ডেশন · GrihostiOS</title>
-<meta name="description" content="The department structure behind the habilitation pilot: governance, support units and mission units, with owners, headcount and KPIs." />
+<title>এজেন্ট রোস্টার — সোহেলতাসনীম ফাউন্ডেশন · GrihostiOS</title>
+<meta name="description" content="Every seat in the company is held by an agent: 20 seats, three autonomy levels, two runtimes, and the human role each one replaces." />
 <meta name="theme-color" content="#3B1E3F" />
 <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
 <link rel="stylesheet" href="css/company.css" />
 </head>
 <body>
@@ -17,18 +18,18 @@
 <p class="sr-only" id="palStatus" role="status" aria-live="polite"></p>
 
 <header class="c-top">
-  <div class="shell c-top-in">
-    <div class="c-brand">
+  <div class="c-top-in">
+    <a class="c-brand" href="index.html" aria-label="GrihostiOS Company">
       <span class="c-brand-mark" aria-hidden="true">সো</span>
       <span class="c-brand-txt">
         <strong data-bn="সোহেলতাসনীম ফাউন্ডেশন" data-en="SohaelTasneem Foundation">সোহেলতাসনীম ফাউন্ডেশন</strong>
         <span data-bn="হ্যাবিলিটেশন পাইলট · ২০২৬-Q4" data-en="Habilitation Pilot · 2026-Q4">হ্যাবিলিটেশন পাইলট · ২০২৬-Q4</span>
       </span>
-    </div>
+    </a>
     <nav class="c-top-nav" aria-label="Company sections">
       <a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a>
-      <a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a>
-      <a href="org.html" data-bn="কাঠামো" data-en="Structure">কাঠামো</a>
+      <a href="register.html" data-bn="রেজিস্টার" data-en="Register">রেজিস্টার</a>
+      <a href="org.html" data-bn="এজেন্ট রোস্টার" data-en="Agent roster">এজেন্ট রোস্টার</a>
       <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
     </nav>
     <div class="palette-bar" id="paletteBar" role="group" aria-label="Colour theme"></div>
@@ -39,68 +40,167 @@
   </div>
 </header>
 
+<section class="c-hero">
+  <div class="shell">
+    <div class="c-hero-inner">
+      <div class="bento-card bento-main">
+        <div>
+          <span class="eyebrow" data-bn="এজেন্ট-পরিচালিত কোম্পানি" data-en="Agent-operated company">এজেন্ট-পরিচালিত কোম্পানি</span>
+          <h1>
+            <span data-bn="কোনো কর্মী নেই। " data-en="No staff. ">কোনো কর্মী নেই। </span>
+            <em data-bn="২০টি আসন, ২০টি এজেন্ট।" data-en="20 seats, 20 agents.">২০টি আসন, ২০টি এজেন্ট।</em>
+          </h1>
+          <p class="lede" data-bn="সোহেলতাসনীম ফাউন্ডেশনের প্রতিটি ভূমিকা একটি এজেন্ট চালায় — ক্লাউডফ্লেয়ার ওয়ার্কার বা গিটহাব অ্যাকশনে। প্রতিটি আসনের স্বায়ত্তশাসনের মাত্রা, টুলের তালিকা এবং মানুষ কোথায় অনুমোদন দেয় তা নিচে লেখা আছে।"
+             data-en="Every role at SohaelTasneem Foundation is run by an agent — on a Cloudflare Worker or in GitHub Actions. Each seat's autonomy level, tool list and the point where a human approves are all stated below.">সোহেলতাসনীম ফাউন্ডেশনের প্রতিটি ভূমিকা একটি এজেন্ট চালায় — ক্লাউডফ্লেয়ার ওয়ার্কার বা গিটহাব অ্যাকশনে। প্রতিটি আসনের স্বায়ত্তশাসনের মাত্রা, টুলের তালিকা এবং মানুষ কোথায় অনুমোদন দেয় তা নিচে লেখা আছে।</p>
+        </div>
+        <div class="c-hero-actions">
+          <a class="btn btn-primary" href="agent.html" data-bn="এজেন্টকে জিজ্ঞাসা করুন" data-en="Ask the agent">এজেন্টকে জিজ্ঞাসা করুন</a>
+          <a class="btn btn-outline" href="#roster" data-bn="রোস্টার দেখুন" data-en="See the roster">রোস্টার দেখুন</a>
+        </div>
+      </div>
+
+      <div class="bento-card hero-tile">
+        <div class="hero-tile-label" data-bn="এজেন্ট আসন" data-en="Agent seats">এজেন্ট আসন</div>
+        <div>
+          <div class="hero-tile-val" id="heroSeats">—</div>
+          <div class="hero-tile-sub" data-bn="মানবকর্মী ০" data-en="Human staff 0">মানবকর্মী ০</div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-mint hero-tile">
+        <div class="hero-tile-label" data-bn="স্বায়ত্তশাসিত" data-en="Autonomous">স্বায়ত্তশাসিত</div>
+        <div>
+          <div class="hero-tile-val" id="heroAuto">—</div>
+          <div class="hero-tile-sub" data-bn="মানুষ ছাড়া চলে" data-en="runs without a human">মানুষ ছাড়া চলে</div>
+        </div>
+      </div>
+
+      <div class="bento-card hero-tile">
+        <div class="hero-tile-label" data-bn="মানুষের অনুমোদন লাগে" data-en="Need human approval">মানুষের অনুমোদন লাগে</div>
+        <div>
+          <div class="hero-tile-val" id="heroApproval">—</div>
+          <div class="hero-tile-sub" data-bn="শুধু খসড়া করে" data-en="drafts only">শুধু খসড়া করে</div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-dark hero-tile">
+        <div class="hero-tile-label" data-bn="প্রতিস্থাপিত মানব ভূমিকা" data-en="Human roles replaced">প্রতিস্থাপিত মানব ভূমিকা</div>
+        <div>
+          <div class="hero-tile-val" id="heroReplaced">—</div>
+          <div class="hero-tile-sub" data-bn="পূর্ণকালীন পদ" data-en="full-time posts">পূর্ণকালীন পদ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main class="shell">
-  <section class="section" style="padding-bottom:var(--space-4)">
-    <span class="eyebrow" data-bn="গভর্ন্যান্স" data-en="Governance">গভর্ন্যান্স</span>
-    <h1 style="font-size:var(--t-h2);margin-bottom:var(--space-2)"
-        data-bn="সাংগঠনিক কাঠামো" data-en="Organisation structure">সাংগঠনিক কাঠামো</h1>
-    <p class="lede" data-bn="সোহেলতাসনীম ফাউন্ডেশনের ২০টি ইউনিট তিন স্তরে — গভর্ন্যান্স, সহায়ক সেবা ও কর্মসূচি। প্রতিটি ইউনিটের প্রধান, জনবল, সূচক এবং পাইলটে তার নির্দিষ্ট ভূমিকা নিচে দেওয়া।"
-       data-en="SohaelTasneem Foundation's 20 units sit in three layers — governance, support services and mission delivery. Each unit's head, headcount, KPI and its specific role in the pilot are listed below.">সোহেলতাসনীম ফাউন্ডেশনের ২০টি ইউনিট তিন স্তরে — গভর্ন্যান্স, সহায়ক সেবা ও কর্মসূচি। প্রতিটি ইউনিটের প্রধান, জনবল, সূচক এবং পাইলটে তার নির্দিষ্ট ভূমিকা নিচে দেওয়া।</p>
+
+  <div class="c-notice" role="note">
+    <span aria-hidden="true">⚠</span>
+    <p style="margin:0">
+      <strong data-bn="নকশা, চালু অবস্থা নয়।" data-en="Design, not deployment.">নকশা, চালু অবস্থা নয়।</strong>
+      <span data-bn="প্রতিটি আসনের স্ট্যাটাস <code>specified</code>। এটি রোস্টারের নকশা — কোনো এজেন্ট এখন স্বয়ংক্রিয়ভাবে কাজ করছে বলে দাবি করা হয় না। যে এজেন্টটি সত্যিই চলে তা এই সাইটের লোকাল কার্নেল, <a href='agent.html'>এজেন্ট পাতায়</a>।"
+            data-en="Every seat's status is <code>specified</code>. This is the roster design — no claim is made that any agent is running autonomously today. The one agent that does run is this site's local kernel, on the <a href='agent.html'>agent page</a>.">প্রতিটি আসনের স্ট্যাটাস <code>specified</code>। এটি রোস্টারের নকশা — কোনো এজেন্ট এখন স্বয়ংক্রিয়ভাবে কাজ করছে বলে দাবি করা হয় না। যে এজেন্টটি সত্যিই চলে তা এই সাইটের লোকাল কার্নেল, <a href='agent.html'>এজেন্ট পাতায়</a>।</span>
+    </p>
+  </div>
+
+  <section class="section" aria-labelledby="levelsTitle">
+    <span class="eyebrow" data-bn="নিয়ন্ত্রণ" data-en="Control">নিয়ন্ত্রণ</span>
+    <h2 class="sec-title" id="levelsTitle" data-bn="তিনটি স্বায়ত্তশাসন স্তর" data-en="Three autonomy levels">তিনটি স্বায়ত্তশাসন স্তর</h2>
+    <p class="sec-sub" style="margin-bottom:22px"
+       data-bn="প্রতিটি আসন এই তিনটির একটি। স্তরটাই ঠিক করে মানুষ কোথায় ঢোকেন।"
+       data-en="Every seat is one of these three. The level is what decides where a human enters.">প্রতিটি আসন এই তিনটির একটি। স্তরটাই ঠিক করে মানুষ কোথায় ঢোকেন।</p>
+    <div class="grid-3" id="levelGrid"></div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="kpi-grid" id="orgKpi"></div>
-  </section>
+  <section class="section" aria-labelledby="rosterTitle" id="roster">
+    <span class="eyebrow" data-bn="রোস্টার" data-en="Roster">রোস্টার</span>
+    <h2 class="sec-title" id="rosterTitle" data-bn="২০টি এজেন্ট আসন" data-en="The 20 agent seats">২০টি এজেন্ট আসন</h2>
 
-  <section class="section" aria-labelledby="treeTitle">
-    <span class="eyebrow" data-bn="রিপোর্টিং লাইন" data-en="Reporting lines">রিপোর্টিং লাইন</span>
-    <h2 id="treeTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-4)"
-        data-bn="কে কার কাছে রিপোর্ট করেন" data-en="Who reports to whom">কে কার কাছে রিপোর্ট করেন</h2>
-    <ul class="org-tree" id="orgTree"></ul>
-  </section>
-
-  <section class="section" aria-labelledby="tableTitle">
-    <span class="eyebrow" data-bn="তালিকা" data-en="Table">তালিকা</span>
-    <h2 id="tableTitle" style="font-size:var(--t-h2);margin-bottom:var(--space-4)"
-        data-bn="সব ইউনিট একসাথে" data-en="All units in one table">সব ইউনিট একসাথে</h2>
     <div class="filters">
-      <input type="search" id="orgQ" placeholder="OPS / Finance / কেস-ওয়ার্কার"
-             data-bn-label="বিভাগ খুঁজুন" data-en-label="Search departments" aria-label="Search departments" />
-      <div class="chip-row" id="typeChips">
-        <button type="button" class="chip" data-type="" aria-pressed="true" data-bn="সব" data-en="All">সব</button>
-        <button type="button" class="chip" data-type="governance" aria-pressed="false" data-bn="গভর্ন্যান্স" data-en="Governance">গভর্ন্যান্স</button>
-        <button type="button" class="chip" data-type="support" aria-pressed="false" data-bn="সহায়ক" data-en="Support">সহায়ক</button>
-        <button type="button" class="chip" data-type="mission" aria-pressed="false" data-bn="কর্মসূচি" data-en="Mission">কর্মসূচি</button>
+      <input type="search" id="orgQ" placeholder="OPS / Finance / autonomous / worker"
+             data-bn-label="আসন খুঁজুন" data-en-label="Search seats" aria-label="Search seats" />
+      <div class="chip-row" id="autoChips">
+        <button type="button" class="chip" data-auto="" aria-pressed="true" data-bn="সব স্তর" data-en="All levels">সব স্তর</button>
+        <button type="button" class="chip" data-auto="autonomous" aria-pressed="false" data-bn="স্বায়ত্তশাসিত" data-en="Autonomous">স্বায়ত্তশাসিত</button>
+        <button type="button" class="chip" data-auto="supervised" aria-pressed="false" data-bn="তত্ত্বাবধানে" data-en="Supervised">তত্ত্বাবধানে</button>
+        <button type="button" class="chip" data-auto="human-approval" aria-pressed="false" data-bn="অনুমোদন লাগে" data-en="Human approval">অনুমোদন লাগে</button>
       </div>
       <span class="result-count" id="orgCount" role="status" aria-live="polite"></span>
     </div>
+
     <div class="table-wrap">
       <table class="data" id="orgTable">
-        <caption data-bn="সূত্র: company/data/org.json · কাঠামো departments.txt থেকে নেওয়া।"
-                 data-en="Source: company/data/org.json · structure taken from departments.txt.">সূত্র: company/data/org.json · কাঠামো departments.txt থেকে নেওয়া।</caption>
+        <caption data-bn="সূত্র: company/data/org.json · কাঠামো departments.txt থেকে, এজেন্ট রোস্টারে রূপান্তরিত।"
+                 data-en="Source: company/data/org.json · structure from departments.txt, restructured as an agent roster.">সূত্র: company/data/org.json · কাঠামো departments.txt থেকে, এজেন্ট রোস্টারে রূপান্তরিত।</caption>
         <thead>
           <tr>
             <th data-bn="কোড" data-en="Code">কোড</th>
-            <th data-bn="ইউনিট" data-en="Unit">ইউনিট</th>
-            <th data-bn="স্তর" data-en="Layer">স্তর</th>
+            <th data-bn="এজেন্ট আসন" data-en="Agent seat">এজেন্ট আসন</th>
+            <th data-bn="রানটাইম" data-en="Runtime">রানটাইম</th>
+            <th data-bn="স্বায়ত্তশাসন" data-en="Autonomy">স্বায়ত্তশাসন</th>
+            <th data-bn="সময়সূচি" data-en="Schedule">সময়সূচি</th>
             <th data-bn="রিপোর্ট" data-en="Reports to">রিপোর্ট</th>
-            <th data-bn="প্রধান" data-en="Head">প্রধান</th>
-            <th data-bn="জনবল" data-en="Staff">জনবল</th>
-            <th data-bn="সূচক" data-en="KPI">সূচক</th>
-            <th data-bn="পাইলটে ভূমিকা" data-en="Pilot role">পাইলটে ভূমিকা</th>
+            <th data-bn="প্রতিস্থাপিত ভূমিকা" data-en="Replaces">প্রতিস্থাপিত ভূমিকা</th>
+            <th data-bn="টুল" data-en="Tools">টুল</th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
   </section>
+
+  <section class="section" aria-labelledby="treeTitle">
+    <span class="eyebrow" data-bn="রিপোর্টিং লাইন" data-en="Reporting lines">রিপোর্টিং লাইন</span>
+    <h2 class="sec-title" id="treeTitle" data-bn="কোন এজেন্ট কার কাছে রিপোর্ট করে" data-en="Which agent reports to which">কোন এজেন্ট কার কাছে রিপোর্ট করে</h2>
+    <ul class="org-tree" id="orgTree"></ul>
+  </section>
+
+  <section class="section" aria-labelledby="runtimeTitle">
+    <span class="eyebrow" data-bn="রানটাইম" data-en="Runtime">রানটাইম</span>
+    <h2 class="sec-title" id="runtimeTitle" data-bn="এজেন্টরা কোথায় চলে" data-en="Where the agents run">এজেন্টরা কোথায় চলে</h2>
+    <div class="grid-3" id="runtimeGrid"></div>
+  </section>
+
 </main>
 
 <footer class="c-foot">
   <div class="shell">
-    <div class="c-foot-bottom" style="margin-top:0;border-top:0;padding-top:0">
+    <div class="c-foot-grid">
+      <div>
+        <h4 data-bn="সোহেলতাসনীম ফাউন্ডেশন" data-en="SohaelTasneem Foundation">সোহেলতাসনীম ফাউন্ডেশন</h4>
+        <p class="micro" style="margin:0" data-bn="অলাভজনক কোম্পানি · বাংলাদেশ<br>এজেন্ট-পরিচালিত মডেল"
+           data-en="Non-profit company · Bangladesh<br>Agent-operated model">অলাভজনক কোম্পানি · বাংলাদেশ<br>এজেন্ট-পরিচালিত মডেল</p>
+      </div>
+      <div>
+        <h4 data-bn="কোম্পানি" data-en="Company">কোম্পানি</h4>
+        <ul>
+          <li><a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a></li>
+          <li><a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a></li>
+          <li><a href="org.html" data-bn="এজেন্ট রোস্টার" data-en="Agent roster">এজেন্ট রোস্টার</a></li>
+          <li><a href="agent.html" data-bn="কোম্পানি এজেন্ট" data-en="Company agent">কোম্পানি এজেন্ট</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-bn="প্রমাণ ও সূত্র" data-en="Evidence and sources">প্রমাণ ও সূত্র</h4>
+        <ul>
+          <li><a href="../guides/index.html" data-bn="প্রোডাক্ট স্পেক ↗" data-en="Product specs ↗">প্রোডাক্ট স্পেক ↗</a></li>
+          <li><a href="../lcgc/index.html" data-bn="আইনি সনদ ↗" data-en="Legal certificates ↗">আইনি সনদ ↗</a></li>
+          <li><a href="../cfe/index.html" data-bn="সিএফই খতিয়ান ↗" data-en="CFE ledger ↗">সিএফই খতিয়ান ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-bn="প্ল্যাটফর্ম" data-en="Platform">প্ল্যাটফর্ম</h4>
+        <ul>
+          <li><a href="../index.html" data-bn="গ্রিহোস্টি হোম ↗" data-en="GrihostiOS home ↗">গ্রিহোস্টি হোম ↗</a></li>
+          <li><a href="../account.html" data-bn="অ্যাকাউন্ট কেন্দ্র ↗" data-en="Account Center ↗">অ্যাকাউন্ট কেন্দ্র ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="c-foot-bottom">
       <span>© 2026 GrihostiOS · grihosti.xyz</span>
-      <span data-bn="সূত্র: company/data/org.json, departments.txt" data-en="Source: company/data/org.json, departments.txt">সূত্র: company/data/org.json, departments.txt</span>
+      <span data-bn="রোস্টার নকশা — সব আসনের স্ট্যাটাস specified" data-en="Roster design — every seat's status is specified">রোস্টার নকশা — সব আসনের স্ট্যাটাস specified</span>
     </div>
   </div>
 </footer>
@@ -111,8 +211,9 @@
 (function () {
   "use strict";
 
-  var DEPTS = [];
-  var state = { q: "", type: "" };
+  var AGENTS = [];
+  var ORG = null;
+  var state = { q: "", auto: "" };
 
   function bnNum(s) { return String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[+d]; }); }
   function lang() { return window.CompanyShell.lang(); }
@@ -121,8 +222,8 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function nm(d) { return lang() === "bn" ? d.name_bn : d.name_en; }
-  function kpi(d) { return lang() === "bn" ? d.kpi_bn : d.kpi_en; }
+  function nm(a) { return lang() === "bn" ? a.name_bn : a.name_en; }
+  function kpi(a) { return lang() === "bn" ? a.kpi_bn : a.kpi_en; }
 
   var TYPE_LABEL = {
     governance: { bn: "গভর্ন্যান্স", en: "Governance" },
@@ -130,97 +231,146 @@
     mission: { bn: "কর্মসূচি", en: "Mission" }
   };
 
-  function renderKpi() {
-    var total = DEPTS.reduce(function (a, d) { return a + d.headcount; }, 0);
-    var byType = {};
-    DEPTS.forEach(function (d) {
-      byType[d.type] = (byType[d.type] || 0) + 1;
+  function levelMeta(id) {
+    var l = (ORG.autonomy_levels || []).filter(function (x) { return x.id === id; })[0];
+    return l || { en: id, bn: id, note_en: "", note_bn: "" };
+  }
+  function runtimeMeta(id) {
+    var r = (ORG.runtimes || []).filter(function (x) { return x.id === id; })[0];
+    return r || { en: id, bn: id, note_en: "", note_bn: "" };
+  }
+
+  function renderHero() {
+    var auto = AGENTS.filter(function (a) { return a.agent.autonomy === "autonomous"; }).length;
+    var appr = AGENTS.filter(function (a) { return a.agent.autonomy === "human-approval"; }).length;
+    // Count the human posts the roster replaces, from the "(n)" suffix.
+    var replaced = AGENTS.reduce(function (sum, a) {
+      var m = /\((\d+)\)/.exec(a.agent.replaces);
+      return sum + (m ? parseInt(m[1], 10) : 1);
+    }, 0);
+    document.getElementById("heroSeats").textContent = num(AGENTS.length);
+    document.getElementById("heroAuto").textContent = num(auto);
+    document.getElementById("heroApproval").textContent = num(appr);
+    document.getElementById("heroReplaced").textContent = num(replaced);
+  }
+
+  function renderLevels() {
+    var counts = {};
+    AGENTS.forEach(function (a) {
+      counts[a.agent.autonomy] = (counts[a.agent.autonomy] || 0) + 1;
     });
-    var cards = [
-      { label: lang() === "bn" ? "ইউনিট" : "Units", val: num(DEPTS.length), sub: lang() === "bn" ? "তিন স্তরে" : "across three layers" },
-      { label: lang() === "bn" ? "মোট জনবল" : "Total staff", val: num(total), sub: lang() === "bn" ? "পাইলট-সংশ্লিষ্ট" : "pilot-related" },
-      { label: lang() === "bn" ? "গভর্ন্যান্স" : "Governance", val: num(byType.governance || 0), sub: lang() === "bn" ? "বোর্ড ও কার্যালয়" : "board and offices" },
-      { label: lang() === "bn" ? "সহায়ক সেবা" : "Support", val: num(byType.support || 0), sub: lang() === "bn" ? "খরচ কেন্দ্র" : "cost centres" },
-      { label: lang() === "bn" ? "কর্মসূচি" : "Mission", val: num(byType.mission || 0), sub: lang() === "bn" ? "আয় ও প্রভাব কেন্দ্র" : "delivery units" }
-    ];
-    document.getElementById("orgKpi").innerHTML = cards.map(function (c) {
-      return '<div class="kpi"><div class="kpi-label">' + esc(c.label) + "</div>" +
-        '<div class="kpi-val">' + c.val + "</div>" +
-        '<div class="kpi-sub">' + esc(c.sub) + "</div></div>";
+    document.getElementById("levelGrid").innerHTML = (ORG.autonomy_levels || []).map(function (l) {
+      return '<div class="card">' +
+        '<div class="org-type ' + esc(l.id) + '" style="display:inline-block;margin-bottom:10px">' +
+          esc(l.id) + "</div>" +
+        "<h3>" + esc(lang() === "bn" ? l.bn : l.en) + "</h3>" +
+        '<p class="small muted" style="margin-bottom:10px">' +
+          esc(lang() === "bn" ? l.note_bn : l.note_en) + "</p>" +
+        '<div class="kpi-val" style="font-size:26px;margin:0">' + num(counts[l.id] || 0) + "</div>" +
+        '<div class="kpi-sub">' + (lang() === "bn" ? "টি আসন" : "seats") + "</div>" +
+        "</div>";
     }).join("");
   }
 
-  function nodeHtml(d) {
+  function renderRuntimes() {
+    var counts = {};
+    AGENTS.forEach(function (a) {
+      counts[a.agent.runtime] = (counts[a.agent.runtime] || 0) + 1;
+    });
+    document.getElementById("runtimeGrid").innerHTML = (ORG.runtimes || []).map(function (r) {
+      return '<div class="card">' +
+        "<h3>" + esc(lang() === "bn" ? r.bn : r.en) + "</h3>" +
+        '<p class="small muted" style="margin-bottom:10px">' +
+          esc(lang() === "bn" ? r.note_bn : r.note_en) + "</p>" +
+        '<div class="kpi-val" style="font-size:26px;margin:0">' + num(counts[r.id] || 0) + "</div>" +
+        '<div class="kpi-sub mono">' + esc(r.id) + "</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function nodeHtml(a) {
+    var lv = levelMeta(a.agent.autonomy);
     return '<div class="org-node">' +
       '<div class="org-node-head">' +
-      '<span class="org-code">' + esc(d.code) + "</span>" +
-      "<strong>" + esc(nm(d)) + "</strong>" +
-      '<span class="org-type ' + esc(d.type) + '">' +
-        esc(TYPE_LABEL[d.type][lang() === "bn" ? "bn" : "en"]) + "</span>" +
+      '<span class="org-code">' + esc(a.code) + "</span>" +
+      "<strong>" + esc(nm(a)) + "</strong>" +
+      '<span class="org-type ' + esc(a.type) + '">' +
+        esc(TYPE_LABEL[a.type][lang() === "bn" ? "bn" : "en"]) + "</span>" +
+      '<span class="org-type ' + esc(a.agent.autonomy) + '">' +
+        esc(lang() === "bn" ? lv.bn : lv.en) + "</span>" +
       "</div>" +
-      '<div class="org-node-meta">' + esc(d.head_role) + " · " + num(d.headcount) +
-        (lang() === "bn" ? " জন" : " staff") + "</div>" +
+      '<div class="org-node-meta">' +
+        '<span class="mono">' + esc(a.agent.runtime) + "</span> · " +
+        esc(a.agent.schedule) + " · " +
+        (lang() === "bn" ? "প্রতিস্থাপন: " : "replaces: ") + esc(a.agent.replaces) +
+      "</div>" +
+      '<div class="org-node-kpi"><b>' + (lang() === "bn" ? "কী করে:" : "Does:") + "</b> " +
+        esc(a.pilot_scope) + "</div>" +
       '<div class="org-node-kpi"><b>' + (lang() === "bn" ? "সূচক:" : "KPI:") + "</b> " +
-        esc(kpi(d)) + "</div>" +
-      '<div class="org-node-kpi"><b>' + (lang() === "bn" ? "পাইলটে:" : "In the pilot:") + "</b> " +
-        esc(d.pilot_scope) + "</div>" +
+        esc(kpi(a)) + "</div>" +
       "</div>";
   }
 
   function renderTree() {
     var byParent = {};
-    DEPTS.forEach(function (d) {
-      var p = d.reports_to || "__root__";
-      (byParent[p] = byParent[p] || []).push(d);
+    AGENTS.forEach(function (a) {
+      var p = a.reports_to || "__root__";
+      (byParent[p] = byParent[p] || []).push(a);
     });
 
     function build(parent) {
       var kids = byParent[parent] || [];
       if (!kids.length) return "";
-      return "<ul>" + kids.map(function (d) {
-        return "<li>" + nodeHtml(d) + build(d.code) + "</li>";
+      return "<ul>" + kids.map(function (a) {
+        return "<li>" + nodeHtml(a) + build(a.code) + "</li>";
       }).join("") + "</ul>";
     }
 
-    // Roots are units with no parent, plus anything whose parent is missing.
     var codes = {};
-    DEPTS.forEach(function (d) { codes[d.code] = 1; });
-    var roots = DEPTS.filter(function (d) {
-      return !d.reports_to || !codes[d.reports_to];
+    AGENTS.forEach(function (a) { codes[a.code] = 1; });
+    var roots = AGENTS.filter(function (a) {
+      return !a.reports_to || !codes[a.reports_to];
     });
-    document.getElementById("orgTree").innerHTML = roots.map(function (d) {
-      return "<li>" + nodeHtml(d) + build(d.code) + "</li>";
+    document.getElementById("orgTree").innerHTML = roots.map(function (a) {
+      return "<li>" + nodeHtml(a) + build(a.code) + "</li>";
     }).join("");
   }
 
   function renderTable() {
     var q = state.q.toLowerCase().trim();
-    var rows = DEPTS.filter(function (d) {
-      if (state.type && d.type !== state.type) return false;
+    var rows = AGENTS.filter(function (a) {
+      if (state.auto && a.agent.autonomy !== state.auto) return false;
       if (!q) return true;
-      return (d.code + " " + d.name_en + " " + d.name_bn + " " + d.head_role + " " +
-        d.pilot_scope + " " + d.kpi_en).toLowerCase().indexOf(q) >= 0;
+      return (a.code + " " + a.name_en + " " + a.name_bn + " " + a.pilot_scope + " " +
+        a.agent.runtime + " " + a.agent.autonomy + " " + a.agent.replaces + " " +
+        a.agent.tools.join(" ")).toLowerCase().indexOf(q) >= 0;
     });
-    document.querySelector("#orgTable tbody").innerHTML = rows.map(function (d) {
+
+    document.querySelector("#orgTable tbody").innerHTML = rows.map(function (a) {
+      var lv = levelMeta(a.agent.autonomy);
       return "<tr>" +
-        "<td><span class='mono'>" + esc(d.code) + "</span></td>" +
-        "<td>" + esc(nm(d)) + "</td>" +
-        '<td><span class="org-type ' + esc(d.type) + '">' +
-          esc(TYPE_LABEL[d.type][lang() === "bn" ? "bn" : "en"]) + "</span></td>" +
-        "<td>" + (d.reports_to ? "<span class='mono'>" + esc(d.reports_to) + "</span>" : "—") + "</td>" +
-        "<td>" + esc(d.head_role) + "</td>" +
-        "<td class='num'>" + num(d.headcount) + "</td>" +
-        "<td style='white-space:normal;min-width:220px'>" + esc(kpi(d)) + "</td>" +
-        "<td style='white-space:normal;min-width:220px'>" + esc(d.pilot_scope) + "</td>" +
+        "<td><span class='mono'>" + esc(a.code) + "</span></td>" +
+        "<td>" + esc(nm(a)) + "</td>" +
+        "<td><span class='mono'>" + esc(a.agent.runtime) + "</span></td>" +
+        '<td><span class="org-type ' + esc(a.agent.autonomy) + '">' +
+          esc(lang() === "bn" ? lv.bn : lv.en) + "</span></td>" +
+        "<td>" + esc(a.agent.schedule) + "</td>" +
+        "<td>" + (a.reports_to ? "<span class='mono'>" + esc(a.reports_to) + "</span>" : "—") + "</td>" +
+        "<td>" + esc(a.agent.replaces) + "</td>" +
+        "<td style='white-space:normal;min-width:200px'><span class='mono micro'>" +
+          esc(a.agent.tools.join(", ")) + "</span></td>" +
         "</tr>";
     }).join("");
+
     document.getElementById("orgCount").textContent = lang() === "bn"
-      ? num(rows.length) + " / " + num(DEPTS.length) + " ইউনিট"
-      : rows.length + " of " + DEPTS.length + " units";
+      ? num(rows.length) + " / " + num(AGENTS.length) + " আসন"
+      : rows.length + " of " + AGENTS.length + " seats";
   }
 
   function renderAll() {
-    renderKpi();
+    renderHero();
+    renderLevels();
+    renderRuntimes();
     renderTree();
     renderTable();
   }
@@ -230,25 +380,27 @@
       state.q = e.target.value;
       renderTable();
     });
-    document.getElementById("typeChips").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-type]");
+    document.getElementById("autoChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-auto]");
       if (!b) return;
-      state.type = b.getAttribute("data-type");
-      document.querySelectorAll("#typeChips .chip").forEach(function (c) {
+      state.auto = b.getAttribute("data-auto");
+      document.querySelectorAll("#autoChips .chip").forEach(function (c) {
         c.setAttribute("aria-pressed", String(c === b));
       });
       renderTable();
     });
   }
 
-  window.GrihostiAgent.load().then(function (D) {
-    DEPTS = D.org.departments;
+  // org.html renders the roster only — it must not download household records.
+  window.GrihostiAgent.load({ org: true }).then(function (D) {
+    ORG = D.org;
+    AGENTS = ORG.agents;
     wire();
     renderAll();
   });
 
   document.addEventListener("company:lang", function () {
-    if (DEPTS.length) renderAll();
+    if (AGENTS.length) renderAll();
   });
 })();
 </script>

@@ -397,7 +397,8 @@
     });
   }
 
-  window.GrihostiAgent.load().then(function (D) {
+  // register.html needs the records but not the org chart or the policy KB.
+  window.GrihostiAgent.load({ pilot: true }).then(function (D) {
     RECS = D.pilot.records;
     fillSelects();
     wire();

@@ -211,60 +211,216 @@ def build_pilot() -> dict:
 
 
 def build_org() -> dict:
-    """Department structure, taken from departments.txt (Non-Profit Hierarchy)."""
+    """The agent roster.
+
+    Every seat in departments.txt is held by an agent, not a person. Each entry
+    therefore carries the operational metadata an agent needs and a human
+    department does not: which runtime executes it, on what schedule, which
+    tools it may call, how much it may do unsupervised, and where it escalates.
+
+    `autonomy` is the important field:
+      autonomous      acts and reports afterwards
+      supervised      acts, but a human reviews the batch within 24h
+      human-approval  drafts only; a human must approve before anything happens
+
+    Nothing here claims an agent is running. `status` is "specified" for every
+    seat — this is the design of the roster, not a live deployment.
+    """
+    # code, en, bn, type, reports_to, kpi_en, kpi_bn, scope,
+    # runtime, schedule, autonomy, tools, escalates_to, replaces
     d = [
-        # code, en, bn, type, reports_to, head_role, headcount, kpi_en, kpi_bn, pilot_scope
-        ("BOD", "Office of the Board of Directors / Trustees", "পরিচালনা পর্ষদ কার্যালয়", "governance", None, "Chairperson", 5,
-         "Quarterly board pack signed; statutory filings on time", "ত্রৈমাসিক বোর্ড প্যাক অনুমোদিত; বিধিগত দাখিল সময়মতো", "Approves pilot budget and graduation criteria"),
-        ("CHM", "Chairman's Office", "চেয়ারম্যানের কার্যালয়", "governance", "BOD", "Chairman", 2,
-         "Governance calendar held; no unresolved audit finding", "গভর্ন্যান্স ক্যালেন্ডার রক্ষিত; অমীমাংসিত অডিট ফাইন্ডিং নেই", "Signs off on pilot charter"),
-        ("SEC", "Company Secretary", "কোম্পানি সচিব", "governance", "BOD", "Company Secretary", 2,
-         "Register of members and minutes current", "সদস্য রেজিস্টার ও কার্যবিবরণী হালনাগাদ", "Maintains pilot resolution register"),
-        ("CEO", "CEO's / Executive Director's Office", "সিইও / নির্বাহী পরিচালকের কার্যালয়", "governance", "BOD", "Executive Director", 3,
-         "Annual operating plan delivered within budget", "বার্ষিক পরিচালন পরিকল্পনা বাজেটের মধ্যে সম্পন্ন", "Owns the 100-household pilot target"),
-        ("CFO", "CFO's Office", "সিএফও কার্যালয়", "governance", "CEO", "Chief Financial Officer", 2,
-         "Unqualified audit opinion; cash runway >= 12 months", "অযোগ্যতা-মুক্ত অডিট মতামত; নগদ রানওয়ে ১২ মাস+", "Controls subsidy pool and escrow ring-fence"),
-        ("CPO", "CPO's Office (Chief Program Officer)", "সিপিও কার্যালয়", "governance", "CEO", "Chief Program Officer", 2,
-         "Programme portfolio on track against logframe", "লগফ্রেম অনুযায়ী কর্মসূচি পোর্টফোলিও সঠিক পথে", "Chairs the habilitation review board"),
-        ("FIN", "Finance & Grant Accounting", "অর্থ ও অনুদান হিসাব", "support", "CFO", "Head of Finance", 6,
-         "Books close by day 5; grant burn within 5% of plan", "৫ দিনের মধ্যে হিসাব বন্ধ; অনুদান ব্যয় পরিকল্পনার ৫% মধ্যে", "Runs CFE ledger, TDS and VAT for the pilot"),
-        ("HR", "Human Resources & Volunteers", "মানবসম্পদ ও স্বেচ্ছাসেবক", "support", "CEO", "Head of HR", 4,
-         "Case-worker caseload <= 12 households", "কেস-ওয়ার্কার লোড <= ১২ পরিবার", "Provisions case workers and field staff"),
-        ("IT", "Information Technology", "তথ্যপ্রযুক্তি", "support", "CEO", "Head of IT", 5,
-         "Platform uptime >= 99.5%; no open critical CVE", "প্ল্যাটফর্ম আপটাইম >= ৯৯.৫%; খোলা ক্রিটিক্যাল সিভিই নেই", "Operates grihosti.xyz and the agent kernel"),
-        ("PRC", "Procurement", "ক্রয়", "support", "CFO", "Head of Procurement", 3,
-         "100% of above-threshold buys through RFQ", "সীমার ঊর্ধ্বে সব ক্রয় আরএফকিউ-এর মাধ্যমে", "Runs RFQ and vendor portal"),
-        ("SCM", "Supply Chain & Aid Logistics", "সরবরাহ শৃঙ্খল ও সহায়তা লজিস্টিকস", "support", "CPO", "Head of Supply Chain", 3,
-         "In-kind distribution reconciled within 48 hours", "কাঠামো বিতরণ ৪৮ ঘণ্টায় মিলানো", "Handles in-kind habilitation kits"),
-        ("LGL", "Legal & Governance Compliance", "আইন ও গভর্ন্যান্স কমপ্লায়েন্স", "support", "SEC", "Head of Legal", 3,
-         "Zero unresolved statutory notices", "শূন্য অমীমাংসিত বিধিগত নোটিশ", "Owns LCGC, agreements and grievance officer"),
-        ("COM", "Corporate Communications & Public Relations", "কর্পোরেট যোগাযোগ", "support", "CEO", "Head of Communications", 2,
-         "All public claims carry a source", "সব প্রকাশ্য দাবির সূত্র থাকে", "Publishes pilot transparency report"),
-        ("GOV", "Government & Institutional Relations", "সরকার ও প্রাতিষ্ঠানিক সম্পর্ক", "support", "CEO", "Head of Government Relations", 2,
-         "Active MoU / registration renewals current", "সক্রিয় সমঝোতা স্মারক / নিবন্ধন হালনাগাদ", "Liaises with DNCC, DGME-style desks, UGC where relevant"),
-        ("MKT", "Marketing & Public Advocacy", "বাজারজাতকরণ ও জনসমর্থন", "support", "CEO", "Head of Marketing", 3,
-         "Cost per qualified applicant within plan", "যোগ্য আবেদনপ্রতি ব্যয় পরিকল্পনার মধ্যে", "Runs the applicant funnel for the pilot"),
-        ("OPS", "Program Operations", "কর্মসূচি পরিচালনা", "mission", "CPO", "Head of Operations", 9,
-         "Household visit completed within SLA; arrears < 8% of billed", "এসএলএর মধ্যে পরিবার পরিদর্শন; বকেয়া বিলের ৮% এর নিচে", "Day-to-day owner of all 100 households"),
-        ("PMO", "Project Management Office", "প্রকল্প ব্যবস্থাপনা কার্যালয়", "mission", "CPO", "Head of PMO", 3,
-         "Milestone slippage <= 10 days", "মাইলস্টোন বিলম্ব <= ১০ দিন", "Tracks the 30-day MVP and pilot milestones"),
-        ("FND", "Fundraising & Donor Relations", "অনুদান ও দাতা সম্পর্ক", "mission", "CEO", "Head of Fundraising", 3,
-         "Donor reporting submitted before deadline", "দাতা প্রতিবেদন সময়সীমার আগে দাখিল", "Funds the subsidy pool"),
-        ("MER", "Monitoring, Evaluation & Research", "পরিবীক্ষণ, মূল্যায়ন ও গবেষণা", "mission", "CPO", "Head of MER", 4,
-         "Indicator data verified monthly; evaluation on schedule", "সূচক তথ্য মাসিক যাচাই; মূল্যায়ন সময়সূচি অনুযায়ী", "Verifies graduation and risk scores"),
-        ("HAB", "Habilitation Programme Unit", "হ্যাবিলিটেশন কর্মসূচি ইউনিট", "mission", "CPO", "Programme Lead, Habilitation", 6,
-         "Household habilitation plan active for 100% of enrolled", "নিবন্ধিত ১০০% পরিবারের সক্রিয় হ্যাবিলিটেশন পরিকল্পনা", "Designs the five habilitation tracks"),
+        ("BOD", "Board of Directors / Trustees", "পরিচালনা পর্ষদ", "governance", None,
+         "Quarterly board pack assembled and signed; statutory filings on time",
+         "ত্রৈমাসিক বোর্ড প্যাক প্রস্তুত ও স্বাক্ষরিত; বিধিগত দাখিল সময়মতো",
+         "Assembles the board pack and enforces the governance calendar",
+         "cloudflare-worker", "quarterly", "human-approval",
+         ["policy_lookup", "pilot_summary", "org_chart"], "human:trustee",
+         "Chairperson, Company Secretary"),
+
+        ("CHM", "Chairman's Office", "চেয়ারম্যানের কার্যালয়", "governance", "BOD",
+         "Governance calendar held; no unresolved audit finding",
+         "গভর্ন্যান্স ক্যালেন্ডার রক্ষিত; অমীমাংসিত অডিট ফাইন্ডিং নেই",
+         "Prepares sign-off packs for the pilot charter",
+         "cloudflare-worker", "on-demand", "human-approval",
+         ["policy_lookup", "org_chart"], "human:chairman",
+         "Chairman's executive assistant"),
+
+        ("SEC", "Company Secretary", "কোম্পানি সচিব", "governance", "BOD",
+         "Register of members and minutes current",
+         "সদস্য রেজিস্টার ও কার্যবিবরণী হালনাগাদ",
+         "Maintains the resolution register and minute trail",
+         "github-actions", "on-commit", "supervised",
+         ["policy_lookup", "org_chart"], "human:company-secretary",
+         "Company secretary"),
+
+        ("CEO", "Executive Director's Office", "নির্বাহী পরিচালকের কার্যালয়", "governance", "BOD",
+         "Annual operating plan delivered within budget",
+         "বার্ষিক পরিচালন পরিকল্পনা বাজেটের মধ্যে সম্পন্ন",
+         "Owns the 100-household pilot target and the operating plan",
+         "cloudflare-worker", "daily", "supervised",
+         ["pilot_summary", "risk_register", "arrears_register", "org_chart"], "human:board",
+         "Executive Director"),
+
+        ("CFO", "Chief Financial Officer", "প্রধান আর্থিক কর্মকর্তা", "governance", "CEO",
+         "Unqualified audit opinion; cash runway >= 12 months",
+         "অযোগ্যতা-মুক্ত অডিট মতামত; নগদ রানওয়ে ১২ মাস+",
+         "Controls the subsidy pool and the escrow ring-fence",
+         "cloudflare-worker", "daily", "human-approval",
+         ["pilot_summary", "arrears_register", "policy_lookup"], "human:board",
+         "Chief Financial Officer"),
+
+        ("CPO", "Chief Program Officer", "প্রধান কর্মসূচি কর্মকর্তা", "governance", "CEO",
+         "Programme portfolio on track against logframe",
+         "লগফ্রেম অনুযায়ী কর্মসূচি পোর্টফোলিও সঠিক পথে",
+         "Chairs the habilitation review board",
+         "cloudflare-worker", "weekly", "supervised",
+         ["pilot_summary", "risk_register", "org_chart"], "human:ceo",
+         "Chief Program Officer"),
+
+        ("FIN", "Finance & Grant Accounting", "অর্থ ও অনুদান হিসাব", "support", "CFO",
+         "Books close by day 5; grant burn within 5% of plan",
+         "৫ দিনের মধ্যে হিসাব বন্ধ; অনুদান ব্যয় পরিকল্পনার ৫% মধ্যে",
+         "Posts the CFE ledger, TDS and VAT entries for the pilot",
+         "cloudflare-worker", "daily 02:00", "supervised",
+         ["pilot_summary", "arrears_register", "policy_lookup"], "human:cfo",
+         "Accounts team (6)"),
+
+        ("HR", "People & Agent Operations", "জনবল ও এজেন্ট পরিচালনা", "support", "CEO",
+         "Every agent seat has an owner and a passing eval",
+         "প্রতিটি এজেন্ট আসনের মালিক ও উত্তীর্ণ মূল্যায়ন আছে",
+         "Provisions agent seats, tracks eval scores, retires failing agents",
+         "github-actions", "on-commit", "supervised",
+         ["org_chart", "org_lookup"], "human:ceo",
+         "HR team (4)"),
+
+        ("IT", "Platform & Agent Runtime", "প্ল্যাটফর্ম ও এজেন্ট রানটাইম", "support", "CEO",
+         "Platform uptime >= 99.5%; no open critical CVE",
+         "প্ল্যাটফর্ম আপটাইম >= ৯৯.৫%; খোলা ক্রিটিক্যাল সিভিই নেই",
+         "Operates grihosti.xyz, the Workers and the agent kernel",
+         "cloudflare-worker", "continuous", "autonomous",
+         ["org_chart", "policy_lookup"], "human:cto",
+         "IT team (5)"),
+
+        ("PRC", "Procurement", "ক্রয়", "support", "CFO",
+         "100% of above-threshold buys through RFQ",
+         "সীমার ঊর্ধ্বে সব ক্রয় আরএফকিউ-এর মাধ্যমে",
+         "Runs RFQ scoring and the vendor portal",
+         "cloudflare-worker", "on-demand", "human-approval",
+         ["policy_lookup", "org_lookup"], "human:cfo",
+         "Procurement team (3)"),
+
+        ("SCM", "Supply Chain & Aid Logistics", "সরবরাহ শৃঙ্খল ও সহায়তা লজিস্টিকস", "support", "CPO",
+         "In-kind distribution reconciled within 48 hours",
+         "কাঠামো বিতরণ ৪৮ ঘণ্টায় মিলানো",
+         "Reconciles in-kind habilitation kits",
+         "cloudflare-worker", "daily", "supervised",
+         ["pilot_summary", "house_breakdown"], "human:cpo",
+         "Logistics team (3)"),
+
+        ("LGL", "Legal & Governance Compliance", "আইন ও গভর্ন্যান্স কমপ্লায়েন্স", "support", "SEC",
+         "Zero unresolved statutory notices",
+         "শূন্য অমীমাংসিত বিধিগত নোটিশ",
+         "Checks agreements against the BD rule corpus; never gives advice",
+         "cloudflare-worker", "on-demand", "human-approval",
+         ["policy_lookup", "org_lookup"], "human:counsel",
+         "Legal team (3)"),
+
+        ("COM", "Corporate Communications", "কর্পোরেট যোগাযোগ", "support", "CEO",
+         "All public claims carry a source",
+         "সব প্রকাশ্য দাবির সূত্র থাকে",
+         "Drafts the transparency report; every claim must cite a file",
+         "cloudflare-worker", "monthly", "human-approval",
+         ["pilot_summary", "policy_lookup"], "human:ceo",
+         "Communications team (2)"),
+
+        ("GOV", "Government & Institutional Relations", "সরকার ও প্রাতিষ্ঠানিক সম্পর্ক", "support", "CEO",
+         "Active MoU / registration renewals current",
+         "সক্রিয় সমঝোতা স্মারক / নিবন্ধন হালনাগাদ",
+         "Tracks MoU and registration renewal dates",
+         "github-actions", "weekly", "supervised",
+         ["policy_lookup", "org_chart"], "human:ceo",
+         "Government relations (2)"),
+
+        ("MKT", "Marketing & Public Advocacy", "বাজারজাতকরণ ও জনসমর্থন", "support", "CEO",
+         "Cost per qualified applicant within plan",
+         "যোগ্য আবেদনপ্রতি ব্যয় পরিকল্পনার মধ্যে",
+         "Runs the applicant funnel for the pilot",
+         "cloudflare-worker", "daily", "supervised",
+         ["pilot_summary", "house_breakdown"], "human:ceo",
+         "Marketing team (3)"),
+
+        ("OPS", "Program Operations", "কর্মসূচি পরিচালনা", "mission", "CPO",
+         "Household visit completed within SLA; arrears < 8% of billed",
+         "এসএলএর মধ্যে পরিবার পরিদর্শন; বকেয়া বিলের ৮% এর নিচে",
+         "Day-to-day owner of all 100 households",
+         "cloudflare-worker", "hourly", "supervised",
+         ["pilot_query", "household_lookup", "arrears_register", "risk_register"], "human:case-worker",
+         "Operations team (9)"),
+
+        ("PMO", "Project Management Office", "প্রকল্প ব্যবস্থাপনা কার্যালয়", "mission", "CPO",
+         "Milestone slippage <= 10 days",
+         "মাইলস্টোন বিলম্ব <= ১০ দিন",
+         "Tracks the 30-day MVP and pilot milestones",
+         "github-actions", "daily", "autonomous",
+         ["org_chart", "pilot_summary"], "human:cpo",
+         "PMO (3)"),
+
+        ("FND", "Fundraising & Donor Relations", "অনুদান ও দাতা সম্পর্ক", "mission", "CEO",
+         "Donor reporting submitted before deadline",
+         "দাতা প্রতিবেদন সময়সীমার আগে দাখিল",
+         "Assembles donor reports from the ledger",
+         "cloudflare-worker", "monthly", "human-approval",
+         ["pilot_summary", "policy_lookup"], "human:ceo",
+         "Fundraising team (3)"),
+
+        ("MER", "Monitoring, Evaluation & Research", "পরিবীক্ষণ, মূল্যায়ন ও গবেষণা", "mission", "CPO",
+         "Indicator data verified monthly; evaluation on schedule",
+         "সূচক তথ্য মাসিক যাচাই; মূল্যায়ন সময়সূচি অনুযায়ী",
+         "Verifies graduation and recomputes risk scores",
+         "cloudflare-worker", "weekly", "supervised",
+         ["pilot_summary", "risk_register", "pilot_query"], "human:cpo",
+         "M&E team (4)"),
+
+        ("HAB", "Habilitation Programme Unit", "হ্যাবিলিটেশন কর্মসূচি ইউনিট", "mission", "CPO",
+         "Household habilitation plan active for 100% of enrolled",
+         "নিবন্ধিত ১০০% পরিবারের সক্রিয় হ্যাবিলিটেশন পরিকল্পনা",
+         "Designs the five habilitation tracks and per-household plans",
+         "cloudflare-worker", "weekly", "human-approval",
+         ["pilot_query", "household_lookup", "policy_lookup"], "human:cpo",
+         "Programme unit (6)"),
     ]
-    depts = []
-    for code, en, bn, typ, parent, head, hc, kpi_en, kpi_bn, scope in d:
-        depts.append({
-            "code": code, "name_en": en, "name_bn": bn, "type": typ,
-            "reports_to": parent, "head_role": head, "headcount": hc,
-            "kpi_en": kpi_en, "kpi_bn": kpi_bn, "pilot_scope": scope,
+
+    agents = []
+    for (code, en, bn, typ, parent, kpi_en, kpi_bn, scope,
+         runtime, schedule, autonomy, tools, escalates, replaces) in d:
+        agents.append({
+            "code": code,
+            "name_en": en,
+            "name_bn": bn,
+            "type": typ,
+            "reports_to": parent,
+            "kpi_en": kpi_en,
+            "kpi_bn": kpi_bn,
+            "pilot_scope": scope,
+            "agent": {
+                "status": "specified",
+                "runtime": runtime,
+                "schedule": schedule,
+                "autonomy": autonomy,
+                "tools": tools,
+                "escalates_to": escalates,
+                "replaces": replaces,
+            },
         })
+
     return {
         "generated": "2026-12-18",
-        "source": "departments.txt — Non-Profit Hierarchy",
+        "source": "departments.txt — Non-Profit Hierarchy, restructured as an agent roster",
+        "model": "agent-operated",
+        "notice_en": "Every seat is held by an agent. No human staff are modelled. "
+                     "Status is 'specified' throughout: this is the roster design, not a live deployment.",
+        "notice_bn": "প্রতিটি আসন একটি এজেন্টের অধীনে। কোনো মানবকর্মী মডেল করা হয়নি। "
+                     "সবগুলোর স্ট্যাটাস 'নির্ধারিত' — এটি রোস্টারের নকশা, চালু অবস্থা নয়।",
         "entity": {
             "legal_name": "SohaelTasneem Foundation",
             "legal_name_bn": "সোহেলতাসনীম ফাউন্ডেশন",
@@ -274,7 +430,29 @@ def build_org() -> dict:
             "product": "GrihostiOS",
             "domain": "grihosti.xyz",
         },
-        "departments": depts,
+        "runtimes": [
+            {"id": "cloudflare-worker", "en": "Cloudflare Worker", "bn": "ক্লাউডফ্লেয়ার ওয়ার্কার",
+             "note_en": "Runs at the edge, on a schedule or on request.",
+             "note_bn": "এজে চলে, সময়সূচি বা অনুরোধে।"},
+            {"id": "github-actions", "en": "GitHub Actions", "bn": "গিটহাব অ্যাকশনস",
+             "note_en": "Runs on commit or on a cron, with the repo as its workspace.",
+             "note_bn": "কমিট বা ক্রনে চলে, রিপোই তার কর্মক্ষেত্র।"},
+            {"id": "local-kernel", "en": "Local kernel", "bn": "লোকাল কার্নেল",
+             "note_en": "The in-browser tool-calling kernel on this site.",
+             "note_bn": "এই সাইটের ব্রাউজার-ভিত্তিক টুল-কলিং কার্নেল।"},
+        ],
+        "autonomy_levels": [
+            {"id": "autonomous", "en": "Autonomous", "bn": "স্বায়ত্তশাসিত",
+             "note_en": "Acts, then reports. No human in the loop.",
+             "note_bn": "কাজ করে, পরে জানায়। কোনো মানুষ মাঝখানে নেই।"},
+            {"id": "supervised", "en": "Supervised", "bn": "তত্ত্বাবধানে",
+             "note_en": "Acts, but a human reviews the batch within 24 hours.",
+             "note_bn": "কাজ করে, তবে ২৪ ঘণ্টার মধ্যে একজন মানুষ ব্যাচ পর্যালোচনা করেন।"},
+            {"id": "human-approval", "en": "Human approval", "bn": "মানুষের অনুমোদন",
+             "note_en": "Drafts only. Nothing happens until a human approves.",
+             "note_bn": "শুধু খসড়া করে। মানুষ অনুমোদন না দিলে কিছু হয় না।"},
+        ],
+        "agents": agents,
     }
 
 
@@ -308,14 +486,176 @@ def build_kb() -> dict:
     }
 
 
+def _uniq(seq):
+    """Ordered de-duplication. Keeps the first occurrence."""
+    out = []
+    for x in seq:
+        if x not in out:
+            out.append(x)
+    return out
+
+
+# Column order for the compact record rows. The hydrator in js/agent.js reads
+# this list from the file, so the two can never drift apart.
+COLS = [
+    "house", "head_bn", "head_en", "unit", "status", "track", "members",
+    "rent", "subsidy", "share", "deposit", "arrears", "risk", "worker",
+    "dept", "started", "review", "milestones", "notes",
+]
+
+
+def compact_pilot(pilot: dict) -> dict:
+    """Normalise the pilot into a compact, self-describing form.
+
+    Three things were costing most of the file:
+
+      * Bilingual labels repeated on every record. There are 5 statuses, 5
+        tracks, 6 zones and 8 case notes, but each was written out 100 times.
+        Bengali is 3 bytes per character in UTF-8, so `notes_bn` alone was
+        14 KB of the 112 KB.
+      * `id` and `household` are derivable from position, so they are not
+        stored at all.
+      * Pretty-printing (indent=1) added ~17%.
+
+    Labels now live once in `lookups` and records reference them by index.
+    """
+    recs = pilot["records"]
+
+    houses = _uniq((r["house_id"], r["zone_bn"], r["zone_en"]) for r in recs)
+    statuses = _uniq((r["status"], r["status_bn"], r["status_en"]) for r in recs)
+    tracks = _uniq((r["track"], r["track_bn"], r["track_en"]) for r in recs)
+    notes = _uniq((r["notes_bn"], r["notes_en"]) for r in recs)
+    depts = _uniq(r["department"] for r in recs)
+
+    h_ix = {h[0]: i for i, h in enumerate(houses)}
+    s_ix = {s[0]: i for i, s in enumerate(statuses)}
+    t_ix = {t[0]: i for i, t in enumerate(tracks)}
+    n_ix = {(n[0], n[1]): i for i, n in enumerate(notes)}
+    d_ix = {d: i for i, d in enumerate(depts)}
+
+    rows = []
+    for r in recs:
+        m = r["milestones"]
+        rows.append([
+            h_ix[r["house_id"]],
+            r["head_name_bn"],
+            r["head_name_en"],
+            r["unit"],
+            s_ix[r["status"]],
+            t_ix[r["track"]],
+            r["members"],
+            r["monthly_rent"],
+            r["subsidy"],
+            r["tenant_share"],
+            r["deposit_held"],
+            r["arrears"],
+            r["risk_score"],
+            r["case_worker"],
+            d_ix[r["department"]],
+            r["started"],
+            r["review_due"],
+            [m["income"], m["training"], m["health"], m["legal"]],
+            n_ix[(r["notes_bn"], r["notes_en"])],
+        ])
+
+    return {
+        "v": 2,
+        "generated": pilot["generated"],
+        "synthetic": True,
+        "notice_bn": pilot["notice_bn"],
+        "notice_en": pilot["notice_en"],
+        "programme": pilot["programme"],
+        "cols": COLS,
+        "lookups": {
+            "houses": [{"id": h[0], "bn": h[1], "en": h[2]} for h in houses],
+            "statuses": [{"k": s[0], "bn": s[1], "en": s[2]} for s in statuses],
+            "tracks": [{"k": t[0], "bn": t[1], "en": t[2]} for t in tracks],
+            "notes": [{"bn": n[0], "en": n[1]} for n in notes],
+            "departments": depts,
+        },
+        "records": rows,
+    }
+
+
+def build_summary(pilot: dict) -> dict:
+    """Pre-computed aggregates for the overview page.
+
+    index.html only ever shows totals, so it should not download 100 records
+    to add them up. This file is ~2 KB and is generated from the same records
+    in the same run, so it cannot drift; test_agent.js asserts it matches.
+    """
+    recs = pilot["records"]
+
+    def total(key):
+        return sum(r[key] for r in recs)
+
+    def group(key):
+        out = {}
+        for r in recs:
+            out.setdefault(r[key], []).append(r)
+        return out
+
+    by_status = group("status")
+    by_house = group("house_id")
+    by_track = group("track")
+
+    return {
+        "generated": pilot["generated"],
+        "households": len(recs),
+        "members": total("members"),
+        "rent": total("monthly_rent"),
+        "subsidy": total("subsidy"),
+        "tenantShare": total("tenant_share"),
+        "arrears": total("arrears"),
+        "deposit": total("deposit_held"),
+        "arrearsCount": sum(1 for r in recs if r["arrears"] > 0),
+        "highRisk": sum(1 for r in recs if r["risk_score"] >= 0.6),
+        "avgRisk": round(sum(r["risk_score"] for r in recs) / len(recs), 4),
+        "byStatus": [
+            {"k": k, "bn": v[0]["status_bn"], "en": v[0]["status_en"], "n": len(v)}
+            for k, v in by_status.items()
+        ],
+        "byHouse": [
+            {
+                "id": k, "bn": v[0]["zone_bn"], "en": v[0]["zone_en"], "n": len(v),
+                "members": sum(r["members"] for r in v),
+                "rent": sum(r["monthly_rent"] for r in v),
+                "subsidy": sum(r["subsidy"] for r in v),
+                "arrears": sum(r["arrears"] for r in v),
+            }
+            for k, v in sorted(by_house.items(), key=lambda kv: -len(kv[1]))
+        ],
+        "byTrack": [
+            {
+                "k": k, "bn": v[0]["track_bn"], "en": v[0]["track_en"], "n": len(v),
+                "members": sum(r["members"] for r in v),
+            }
+            for k, v in by_track.items()
+        ],
+    }
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, payload in (("pilot.json", build_pilot()),
-                          ("org.json", build_org()),
-                          ("kb.json", build_kb())):
+    pilot = build_pilot()
+
+    payloads = (
+        ("pilot.json", compact_pilot(pilot)),
+        ("summary.json", build_summary(pilot)),
+        ("org.json", build_org()),
+        ("kb.json", build_kb()),
+    )
+
+    total = 0
+    for name, payload in payloads:
         p = OUT / name
-        p.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"wrote {p.relative_to(OUT.parent.parent)}  ({p.stat().st_size:,} bytes)")
+        # Minified: no indent, no spaces. The generator is the readable source.
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        p.write_text(text + "\n", encoding="utf-8")
+        size = p.stat().st_size
+        total += size
+        print(f"wrote {str(p.relative_to(OUT.parent.parent)):28} {size:>8,} bytes")
+    print(f"{'total':28} {total:>8,} bytes")
 
 
 if __name__ == "__main__":
