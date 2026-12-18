@@ -2,12 +2,18 @@
 
 The GrihostiOS product site shows what the platform *does*. This section shows
 the **company that runs it**: SohaelTasneem Foundation's habilitation pilot of
-100 households, the **20 agents that hold every seat**, and an agent that
+100 households, the **90 agents that hold every seat**, and an agent that
 answers questions about both from the pilot's own data.
 
-> **There are no human staff in this model.** Every role in `departments.txt`
-> is held by an agent. Each seat declares its runtime, schedule, autonomy
-> level, tool list and escalation path.
+> **There are no human staff in this model.** Every one of the 90 roles in the
+> Foundation's own job-description register is held by an agent. Each seat
+> declares its runtime, schedule, autonomy level, tool list and escalation
+> path.
+>
+> **The roster is not invented.** It is parsed from
+> `org/STFL_Individual_Job_Descriptions_All_90_Roles.docx` — the Foundation's
+> actual establishment — by `_tools/parse_jd.py`. The 48 / 32 / 10 split across
+> Secretariat, Portfolio and Matrix layers comes from `org/ffmcs.txt`.
 >
 > **All 100 household records are synthetic.** Every record carries
 > `"synthetic": true`. No real person's name, NID, phone number or address is
@@ -19,32 +25,52 @@ answers questions about both from the pilot's own data.
 |---|---|
 | `index.html` | Pilot overview — KPIs, five tracks, six buildings, which agent runs what |
 | `register.html` | The 100-household register: filter, sort, detail panel, CSV export |
-| `org.html` | The agent roster — 20 seats, three autonomy levels, two runtimes |
+| `org.html` | The agent roster — 90 seats, three layers, three autonomy levels, two runtimes |
 | `agent.html` | The agent console |
 
 ## The agent roster
 
-`data/org.json` is the roster. Each seat carries an `agent` block:
+`data/org.json` is the roster. Each seat carries the position fields from the
+JD register plus an `agent` block:
 
 | Field | Meaning |
 |---|---|
-| `status` | Always `specified` — this is the design, not a live deployment |
-| `runtime` | `cloudflare-worker` or `github-actions` |
-| `schedule` | `continuous`, `hourly`, `daily`, `weekly`, `monthly`, `on-commit`, `on-demand` |
-| `autonomy` | `autonomous`, `supervised` or `human-approval` |
-| `tools` | The only kernel tools the seat may call |
-| `escalates_to` | Where it hands off, e.g. `human:cfo` |
-| `replaces` | The human role it stands in for, e.g. `Accounts team (6)` |
+| `code` | Position code from the JD register, e.g. `P01-003` |
+| `title` | Position title, verbatim from the JD |
+| `unit` | The unit the seat sits in, e.g. `Finance & Accounts` |
+| `grade` | Proposed grade `G1`–`G6` |
+| `layer` | `secretariat`, `portfolio` or `matrix` |
+| `division` | The division the unit reports up through |
+| `reports_to` | The seat above it in the tree |
+| `purpose` | The role's purpose statement, from the JD |
+| `agent.status` | Always `specified` — this is the design, not a live deployment |
+| `agent.runtime` | `cloudflare-worker` or `github-actions` |
+| `agent.schedule` | `continuous`, `hourly`, `daily`, `weekly`, `monthly`, `on-commit`, `on-demand` |
+| `agent.autonomy` | `autonomous`, `supervised` or `human-approval` |
+| `agent.tools` | The only kernel tools the seat may call |
+| `agent.escalates_to` | Where it hands off, e.g. `human:finance-director` |
+
+**The three layers** (48 / 32 / 10, per `org/ffmcs.txt`):
+
+- `secretariat` — 48 seats. EDO, GOV, SPO, FIN, PPL, LEG, TDI, COM, MEI, PRO, PAR.
+- `portfolio` — 32 seats. P01–P06, six portfolios of 5–6 seats each.
+- `matrix` — 10 seats. Cross-cutting roles that report into EDO.
 
 **Autonomy is the load-bearing field:**
 
-- `autonomous` — acts, then reports. No human in the loop. (2 seats)
-- `supervised` — acts, but a human reviews the batch within 24h. (10 seats)
-- `human-approval` — drafts only; nothing happens until a human approves. (8 seats)
+- `autonomous` — acts, then reports. No human in the loop. (25 seats)
+- `supervised` — acts, but a human reviews the batch within 24h. (47 seats)
+- `human-approval` — drafts only; nothing happens until a human approves. (18 seats)
+
+Autonomy is derived from grade: G1–G2 → `human-approval`, G3–G4 → `supervised`,
+G5–G6 → `autonomous`. Runtime is derived from unit: money, law, governance and
+executive seats run on `github-actions` (auditable commit trail); everything
+else runs on `cloudflare-worker`.
 
 `test_agent.js` asserts that every seat's `tools` list is a subset of the tools
 the kernel actually implements, so a seat can never declare a capability that
-does not exist.
+does not exist. It also asserts that every seat in `org.json` exists in
+`org/roles.json` and vice versa — the roster cannot drift from the source.
 
 ## The agent
 
@@ -66,9 +92,9 @@ key and no token cost, and it refuses rather than guesses when it has no tool.
 | `house_breakdown` | `pilot.json` | Per-building households, rent, subsidy, arrears |
 | `risk_register` | `pilot.json` | Highest-risk households |
 | `arrears_register` | `pilot.json` | Households in arrears and the total owed |
-| `org_lookup` | `org.json` | One agent seat, or a search across all 20 |
+| `org_lookup` | `org.json` | One agent seat, or a search across all 90 |
 | `org_chart` | `org.json` | The full roster and reporting structure |
-| `agent_roster` | `org.json` | Filter seats by autonomy, runtime or type |
+| `agent_roster` | `org.json` | Filter seats by autonomy, runtime, layer or grade |
 | `policy_lookup` | `kb.json` | Published policy — fees, deposit, lease, payment, KYC |
 
 ### Guardrails
@@ -101,8 +127,25 @@ python company/_tools/gen_data.py
 |---|---|---|
 | `data/pilot.json` | 18 KB | 100 household records, column-encoded |
 | `data/summary.json` | 1.9 KB | Pre-computed aggregates for the overview page |
-| `data/org.json` | 15 KB | 20 agent seats, from `departments.txt` |
-| `data/kb.json` | 7 KB | 15 policy facts, each with its source document |
+| `data/org.json` | 48 KB | 90 agent seats, from `org/roles.json` |
+| `data/kb.json` | 6.8 KB | 15 policy facts, each with its source document |
+| `org/roles.json` | 133 KB | The parsed JD register — fetched only when a row is clicked |
+
+### The roster source
+
+```
+python company/_tools/parse_jd.py
+```
+
+`parse_jd.py` unzips `org/STFL_Individual_Job_Descriptions_All_90_Roles.docx`,
+reads `word/document.xml`, and splits the text into 90 role blocks on the
+`NN. Title` heading pattern. Each block is then cut into sections A–J
+(purpose, responsibilities, deliverables, authority, boundaries, KPIs,
+capability, reporting, grade, conditions) and written to `org/roles.json`.
+
+`org.json` carries only what the roster table and the agent need. The full JD
+text stays in `roles.json` and is fetched on demand by `org.html`, so the
+roster page does not pay 133 KB to render a table.
 
 ### Why `pilot.json` is column-encoded
 
@@ -144,9 +187,10 @@ six numbers. It is generated from the same records in the same run, and
 node company/_tools/test_agent.js
 ```
 
-60 checks: dataset shape, org-tree connectivity, every intent in both
-languages, guardrail refusals, and arithmetic (subsidy + tenant share = rent,
-per-building totals reconcile to the grand total).
+70+ checks: dataset shape, the 48/32/10 layer split, roster-to-JD-register
+parity, org-tree connectivity, every intent in both languages, guardrail
+refusals, and arithmetic (subsidy + tenant share = rent, per-building totals
+reconcile to the grand total).
 
 ## Conventions
 

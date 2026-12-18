@@ -55,6 +55,16 @@
 
   function t(bn, en) { return LANG === "bn" ? bn : en; }
 
+  /* Autonomy ids are hyphenated slugs ("human-approval"); the roster declares
+     their bilingual labels in org.json, so read them from there rather than
+     printing the raw id into a Bengali sentence. */
+  function levelLabel(id) {
+    var lv = ((DATA.org && DATA.org.autonomy_levels) || []).filter(function (l) {
+      return l.id === id;
+    })[0];
+    return lv ? (LANG === "bn" ? lv.bn : lv.en) : id;
+  }
+
   function sum(arr, key) {
     return arr.reduce(function (a, r) { return a + Number(r[key] || 0); }, 0);
   }
@@ -241,12 +251,11 @@
         var hits = d.filter(function (x) {
           return norm(x.code) === q ||
             norm(x.code).indexOf(q) >= 0 ||
-            norm(x.name_en).indexOf(q) >= 0 ||
-            norm(x.name_bn).indexOf(q) >= 0 ||
-            norm(x.pilot_scope).indexOf(q) >= 0 ||
+            norm(x.title).indexOf(q) >= 0 ||
+            norm(x.unit).indexOf(q) >= 0 ||
+            norm(x.purpose).indexOf(q) >= 0 ||
             norm(x.agent.runtime).indexOf(q) >= 0 ||
-            norm(x.agent.autonomy).indexOf(q) >= 0 ||
-            norm(x.agent.replaces).indexOf(q) >= 0;
+            norm(x.agent.autonomy).indexOf(q) >= 0;
         });
         return { rows: hits, note: "company/data/org.json" };
       }
@@ -274,7 +283,8 @@
         var d = DATA.org.agents.slice();
         if (a.autonomy) d = d.filter(function (x) { return x.agent.autonomy === a.autonomy; });
         if (a.runtime) d = d.filter(function (x) { return x.agent.runtime === a.runtime; });
-        if (a.type) d = d.filter(function (x) { return x.type === a.type; });
+        if (a.layer) d = d.filter(function (x) { return x.layer === a.layer; });
+        if (a.grade) d = d.filter(function (x) { return x.grade === a.grade; });
         return { rows: d, note: "company/data/org.json" };
       }
     },
@@ -656,30 +666,30 @@
         })[0];
 
         var body = table(
-          [t("কোড", "Code"), t("এজেন্ট আসন", "Agent seat"), t("স্বায়ত্তশাসন", "Autonomy"),
-           t("সময়সূচি", "Schedule"), t("প্রতিস্থাপিত ভূমিকা", "Replaces")],
+          [t("কোড", "Code"), t("পদ", "Position"), t("স্বায়ত্তশাসন", "Autonomy"),
+           t("সময়সূচি", "Schedule"), t("রানটাইম", "Runtime")],
           rows.map(function (x) {
             return [
               '<span class="mono">' + esc(x.code) + "</span>",
-              esc(LANG === "bn" ? x.name_bn : x.name_en),
+              esc(x.title),
               '<span class="org-type ' + esc(x.agent.autonomy) + '">' +
-                esc(x.agent.autonomy) + "</span>",
+                esc(levelLabel(x.agent.autonomy)) + "</span>",
               esc(x.agent.schedule),
-              esc(x.agent.replaces)
+              '<span class="mono">' + esc(x.agent.runtime) + "</span>"
             ];
           })
         );
 
         var head = level
           ? "<p>" + t(
-              "<b>" + fmt(rows.length) + "</b>টি আসন <b>" + esc(meta.id) + "</b> স্তরে — " +
+              "<b>" + fmt(rows.length) + "</b>টি আসন <b>" + esc(levelLabel(meta.id)) + "</b> স্তরে — " +
               esc(LANG === "bn" ? meta.note_bn : meta.note_en),
-              "<b>" + fmt(rows.length) + "</b> seats at <b>" + esc(meta.id) + "</b> — " +
+              "<b>" + fmt(rows.length) + "</b> seats at <b>" + esc(levelLabel(meta.id)) + "</b> — " +
               esc(LANG === "bn" ? meta.note_bn : meta.note_en)
             ) + "</p>"
           : "<p>" + t(
-              "২০টি আসনের স্বায়ত্তশাসন স্তর:",
-              "Autonomy level of all 20 seats:"
+              fmt(DATA.org.agents.length) + "টি আসনের স্বায়ত্তশাসন স্তর:",
+              "Autonomy level of all " + fmt(DATA.org.agents.length) + " seats:"
             ) + "</p>";
 
         return { html: head + body, cites: ["company/data/org.json"] };
@@ -692,7 +702,7 @@
       run: function (tr, text) {
         var q = norm(text);
         // An agent code mentioned anywhere in the sentence wins, so
-        // "who owns OPS" narrows to OPS rather than dumping all 20 seats.
+        // "who owns EDO-001" narrows to that seat rather than dumping all 90.
         var codeHit = DATA.org.agents.filter(function (d) {
           return matches(q, d.code);
         })[0];
@@ -700,17 +710,17 @@
         if (!rows.length) rows = tr.call("org_lookup", { q: "" });
 
         var body = table(
-          [t("কোড", "Code"), t("এজেন্ট আসন", "Agent seat"), t("রানটাইম", "Runtime"),
-           t("স্বায়ত্তশাসন", "Autonomy"), t("সময়সূচি", "Schedule"), t("রিপোর্ট", "Reports to")],
+          [t("কোড", "Code"), t("পদ", "Position"), t("ইউনিট", "Unit"),
+           t("গ্রেড", "Grade"), t("স্বায়ত্তশাসন", "Autonomy"), t("রানটাইম", "Runtime")],
           rows.map(function (x) {
             return [
               '<span class="mono">' + esc(x.code) + "</span>",
-              esc(LANG === "bn" ? x.name_bn : x.name_en),
-              '<span class="mono">' + esc(x.agent.runtime) + "</span>",
+              esc(x.title),
+              esc(x.unit),
+              '<span class="mono">' + esc(x.grade) + "</span>",
               '<span class="org-type ' + esc(x.agent.autonomy) + '">' +
-                esc(x.agent.autonomy) + "</span>",
-              esc(x.agent.schedule),
-              x.reports_to ? '<span class="mono">' + esc(x.reports_to) + "</span>" : "—"
+                esc(levelLabel(x.agent.autonomy)) + "</span>",
+              '<span class="mono">' + esc(x.agent.runtime) + "</span>"
             ];
           })
         );
@@ -718,16 +728,14 @@
         var scope = "";
         if (rows.length === 1) {
           var a = rows[0].agent;
-          scope = "<p class='small'><b>" + t("কী করে:", "Does:") + "</b> " +
-            esc(rows[0].pilot_scope) + "</p>" +
+          scope = "<p class='small'><b>" + t("উদ্দেশ্য:", "Purpose:") + "</b> " +
+            esc(rows[0].purpose) + "</p>" +
             "<p class='small'><b>" + t("টুল:", "Tools:") + "</b> " +
             esc(a.tools.join(", ")) + "</p>" +
             "<p class='small'><b>" + t("এস্কেলেশন:", "Escalates to:") + "</b> " +
             esc(a.escalates_to) + "</p>" +
-            "<p class='small'><b>" + t("মানুষের যে ভূমিকা প্রতিস্থাপন করে:", "Replaces the human role:") +
-            "</b> " + esc(a.replaces) + "</p>" +
-            "<p class='small'><b>" + t("সূচক:", "KPI:") + "</b> " +
-            esc(LANG === "bn" ? rows[0].kpi_bn : rows[0].kpi_en) + "</p>";
+            "<p class='small'><b>" + t("সময়সূচি:", "Schedule:") + "</b> " +
+            esc(a.schedule) + "</p>";
         }
 
         return {
@@ -736,7 +744,7 @@
             "টি আসন — প্রতিটি একটি এজেন্টের অধীনে, কোনো মানবকর্মী নয়:",
             fmt(rows.length) + " seats at SohaelTasneem Foundation — each held by an agent, not a person:"
           ) + "</p>" + body + scope,
-          cites: ["company/data/org.json", "departments.txt"]
+          cites: ["company/data/org.json", "STFL-HR-JD-001"]
         };
       }
     },

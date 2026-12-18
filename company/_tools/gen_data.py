@@ -21,7 +21,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SEED = 20261218
-OUT = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data"
 
 GIVEN_M = ["রফিক", "কামাল", "সেলিম", "জসিম", "আনোয়ার", "মিজানুর", "শাহীন", "দেলোয়ার",
            "নাজমুল", "হাবিব", "সোহেল", "মাহবুব", "আক্তার", "ফরিদ", "ইমরান", "তানভীর",
@@ -207,6 +208,197 @@ def build_pilot() -> dict:
             "review_cycle_days": 180,
         },
         "records": records,
+    }
+
+
+def build_roster() -> dict:
+    """The 90-role FFMCS establishment, each seat held by an agent.
+
+    Source of truth is company/org/roles.json, parsed from
+    STFL_Individual_Job_Descriptions_All_90_Roles.docx by parse_jd.py. Nothing
+    here invents a role: codes, titles, units, grades, purposes, KPIs and
+    boundaries all come from the register.
+
+    What this function adds is the agent layer — the part the JD register does
+    not describe, because it was written for human post-holders: which runtime
+    executes the seat, on what schedule, at what autonomy, with which tools,
+    and where it escalates.
+    """
+    src = json.loads((ROOT / "org" / "roles.json").read_text(encoding="utf-8"))
+    roles = src["roles"]
+
+    # --- unit -> layer, and the reporting parent ---------------------------
+    # Secretariat units report up through their head to the Executive Office.
+    SECRETARIAT = {
+        "EDO": ("secretariat", "Executive Office"),
+        "GOV": ("secretariat", "EDO"),
+        "SPO": ("secretariat", "EDO"),
+        "FIN": ("secretariat", "EDO"),
+        "PPL": ("secretariat", "EDO"),
+        "LEG": ("secretariat", "EDO"),
+        "TDI": ("secretariat", "EDO"),
+        "COM": ("secretariat", "EDO"),
+        "MEI": ("secretariat", "EDO"),
+        "PRO": ("secretariat", "EDO"),
+        "PAR": ("secretariat", "EDO"),
+    }
+    # Portfolio divisions report to the Executive Office via their director.
+    PORTFOLIO = {
+        "P01": ("portfolio", "Human Development & Social Ecosystem"),
+        "P02": ("portfolio", "Education & Workforce Development"),
+        "P03": ("portfolio", "Financial Inclusion & Economic Opportunity"),
+        "P04": ("portfolio", "Digital Innovation & Technology"),
+        "P05": ("portfolio", "Healthcare & Wellbeing"),
+        "P06": ("portfolio", "Knowledge, Research & Enterprise Development"),
+    }
+    # Matrix capability leads are cross-cutting; they report to the ED.
+    MATRIX = ("matrix", "EDO")
+
+    # --- autonomy by grade ------------------------------------------------
+    # G1/G2 are the seats that commit the institution, so they draft and a
+    # human approves. G5/G6 are execution seats that can act and report.
+    AUTONOMY_BY_GRADE = {
+        "G1": "human-approval",
+        "G2": "human-approval",
+        "G3": "supervised",
+        "G4": "supervised",
+        "G5": "autonomous",
+        "G6": "autonomous",
+    }
+
+    # --- runtime by unit --------------------------------------------------
+    # Anything that touches money, law or the board runs where it can be
+    # audited and gated: GitHub Actions. Everything else runs at the edge.
+    GATED = {"FIN", "LEG", "GOV", "PRO", "EDO", "SPO", "MEI", "PAR"}
+    RUNTIME_BY_UNIT = {u: ("github-actions" if u in GATED else "cloudflare-worker")
+                       for u in list(SECRETARIAT) + list(PORTFOLIO) + ["MAT"]}
+
+    # --- schedule by unit -------------------------------------------------
+    SCHEDULE_BY_UNIT = {
+        "EDO": "daily", "GOV": "on-commit", "SPO": "weekly", "FIN": "daily 02:00",
+        "PPL": "on-commit", "LEG": "on-demand", "TDI": "continuous",
+        "COM": "weekly", "MEI": "weekly", "PRO": "on-demand", "PAR": "monthly",
+        "P01": "hourly", "P02": "daily", "P03": "daily", "P04": "daily",
+        "P05": "daily", "P06": "weekly", "MAT": "on-demand",
+    }
+
+    # --- tools by unit ----------------------------------------------------
+    # A seat may only call tools the kernel implements; test_agent.js enforces
+    # this. Finance and legal seats deliberately get no household-level tool.
+    TOOLS_BY_UNIT = {
+        "EDO": ["pilot_summary", "risk_register", "org_chart", "agent_roster"],
+        "GOV": ["policy_lookup", "org_chart", "agent_roster"],
+        "SPO": ["pilot_summary", "org_chart", "agent_roster", "risk_register"],
+        "FIN": ["pilot_summary", "arrears_register", "policy_lookup"],
+        "PPL": ["org_chart", "agent_roster", "org_lookup"],
+        "LEG": ["policy_lookup", "org_lookup"],
+        "TDI": ["org_chart", "policy_lookup"],
+        "COM": ["pilot_summary", "policy_lookup"],
+        "MEI": ["pilot_summary", "risk_register", "pilot_query"],
+        "PRO": ["policy_lookup", "org_lookup"],
+        "PAR": ["pilot_summary", "policy_lookup"],
+        "P01": ["pilot_query", "household_lookup", "arrears_register", "risk_register"],
+        "P02": ["pilot_summary", "house_breakdown"],
+        "P03": ["pilot_summary", "arrears_register"],
+        "P04": ["pilot_summary", "house_breakdown"],
+        "P05": ["pilot_query", "household_lookup"],
+        "P06": ["pilot_summary", "policy_lookup"],
+        "MAT": ["pilot_summary", "org_chart", "agent_roster"],
+    }
+
+    agents = []
+    for r in roles:
+        prefix = r["code"].split("-")[0]
+        if prefix in SECRETARIAT:
+            layer, division = SECRETARIAT[prefix]
+        elif prefix in PORTFOLIO:
+            layer, division = PORTFOLIO[prefix]
+        else:
+            layer, division = MATRIX
+
+        # Reporting: the -001 seat in a unit is its head and reports to EDO;
+        # every other seat in the unit reports to that head.
+        if r["code"].endswith("-001"):
+            reports_to = "EDO-001" if r["code"] != "EDO-001" else None
+        else:
+            reports_to = prefix + "-001"
+
+        # The roster carries only what the roster page and the agent need.
+        # The full JD text (responsibilities, KPIs, boundaries, capability) is
+        # 130 KB across 90 seats and is fetched on demand from roles.json by
+        # the detail panel, so it never blocks the roster view.
+        agents.append({
+            "code": r["code"],
+            "title": r["title"],
+            "unit": r["unit"],
+            "grade": r["grade"],
+            "layer": layer,
+            "division": division,
+            "reports_to": reports_to,
+            "purpose": r["purpose"],
+            "agent": {
+                "status": "specified",
+                "runtime": RUNTIME_BY_UNIT.get(prefix, "cloudflare-worker"),
+                "schedule": SCHEDULE_BY_UNIT.get(prefix, "on-demand"),
+                "autonomy": AUTONOMY_BY_GRADE.get(r["grade"], "supervised"),
+                "tools": TOOLS_BY_UNIT.get(prefix, ["org_chart"]),
+                "escalates_to": "human:executive-director" if r["grade"] in ("G1", "G2")
+                                else "human:" + prefix.lower() + "-head",
+            },
+        })
+
+    return {
+        "generated": "2026-12-18",
+        "source": "STFL_Individual_Job_Descriptions_All_90_Roles.docx (STFL-HR-JD-001 v1.0)",
+        "model": "FFMCS — Federated Flat Matrix Corporate Structure",
+        "notice_en": "All 90 seats come from the STFL job-description register. Each is held by "
+                     "an agent rather than a human post-holder. Status is 'specified' throughout: "
+                     "this is the roster design, not a live deployment.",
+        "notice_bn": "৯০টি আসনই এসটিএফএল জব-ডেসক্রিপশন রেজিস্টার থেকে নেওয়া। প্রতিটি আসন একজন "
+                     "মানুষের বদলে একটি এজেন্টের অধীনে। সবগুলোর স্ট্যাটাস 'নির্ধারিত' — এটি "
+                     "রোস্টারের নকশা, চালু অবস্থা নয়।",
+        "entity": {
+            "legal_name": "SohaelTasneem Foundation",
+            "legal_name_bn": "সোহেলতাসনীম ফাউন্ডেশন",
+            "type": "non-profit company",
+            "country": "Bangladesh",
+            "project_id": "STFL-PRJ-2026-0001",
+            "product": "GrihostiOS",
+            "domain": "grihosti.xyz",
+        },
+        "layers": [
+            {"id": "secretariat", "en": "Foundation Secretariat", "bn": "ফাউন্ডেশন সচিবালয়",
+             "note_en": "Permanent institutional functions and shared services.",
+             "note_bn": "স্থায়ী প্রাতিষ্ঠানিক কার্যাবলি ও শেয়ার্ড সেবা।"},
+            {"id": "portfolio", "en": "Strategic Portfolio Divisions", "bn": "কৌশলগত পোর্টফোলিও বিভাগ",
+             "note_en": "Autonomous project groupings, each with its own P&L and delivery.",
+             "note_bn": "স্বায়ত্তশাসিত প্রকল্প গোষ্ঠী, প্রতিটির নিজস্ব হিসাব ও বিতরণ।"},
+            {"id": "matrix", "en": "Shared Matrix Capabilities", "bn": "শেয়ার্ড ম্যাট্রিক্স সক্ষমতা",
+             "note_en": "Cross-cutting specialists who serve every portfolio.",
+             "note_bn": "সব পোর্টফোলিওতে সেবা দেওয়া আন্তঃবিভাগীয় বিশেষজ্ঞ।"},
+        ],
+        "runtimes": [
+            {"id": "cloudflare-worker", "en": "Cloudflare Worker", "bn": "ক্লাউডফ্লেয়ার ওয়ার্কার",
+             "note_en": "Runs at the edge, on a schedule or on request.",
+             "note_bn": "এজে চলে, সময়সূচি বা অনুরোধে।"},
+            {"id": "github-actions", "en": "GitHub Actions", "bn": "গিটহাব অ্যাকশনস",
+             "note_en": "Runs on commit or cron, with the repo as its workspace. Used for "
+                        "seats that touch money, law or the board, where an auditable gate matters.",
+             "note_bn": "কমিট বা ক্রনে চলে, রিপোই তার কর্মক্ষেত্র। যেসব আসন অর্থ, আইন বা বোর্ড "
+                        "স্পর্শ করে সেগুলোর জন্য, যেখানে অডিটযোগ্য গেট দরকার।"},
+        ],
+        "autonomy_levels": [
+            {"id": "autonomous", "en": "Autonomous", "bn": "স্বায়ত্তশাসিত",
+             "note_en": "Acts, then reports. No human in the loop.",
+             "note_bn": "কাজ করে, পরে জানায়। কোনো মানুষ মাঝখানে নেই।"},
+            {"id": "supervised", "en": "Supervised", "bn": "তত্ত্বাবধানে",
+             "note_en": "Acts, but a human reviews the batch within 24 hours.",
+             "note_bn": "কাজ করে, তবে ২৪ ঘণ্টার মধ্যে একজন মানুষ ব্যাচ পর্যালোচনা করেন।"},
+            {"id": "human-approval", "en": "Human approval", "bn": "মানুষের অনুমোদন",
+             "note_en": "Drafts only. Nothing happens until a human approves.",
+             "note_bn": "শুধু খসড়া করে। মানুষ অনুমোদন না দিলে কিছু হয় না।"},
+        ],
+        "agents": agents,
     }
 
 
@@ -642,7 +834,7 @@ def main() -> None:
     payloads = (
         ("pilot.json", compact_pilot(pilot)),
         ("summary.json", build_summary(pilot)),
-        ("org.json", build_org()),
+        ("org.json", build_roster()),
         ("kb.json", build_kb()),
     )
 

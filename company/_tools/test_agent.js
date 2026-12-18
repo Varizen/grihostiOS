@@ -64,7 +64,7 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
   console.log("\n== data ==");
   check("pilot has 100 records", D.pilot.records.length === 100, D.pilot.records.length);
   check("every record is synthetic", D.pilot.records.every((r) => r.synthetic === true));
-  check("roster has 20 agent seats", D.org.agents.length === 20, D.org.agents.length);
+  check("roster has 90 agent seats", D.org.agents.length === 90, D.org.agents.length);
   check("kb has facts", D.kb.facts.length >= 10, D.kb.facts.length);
 
   const ids = new Set(D.pilot.records.map((r) => r.id));
@@ -82,6 +82,25 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
   check("every seat has an agent block", AG.every((a) => a.agent && typeof a.agent === "object"));
   check("every seat is 'specified'", AG.every((a) => a.agent.status === "specified"));
 
+  // The FFMCS document specifies 48 Secretariat + 32 Portfolio + 10 Matrix.
+  const byLayer = {};
+  AG.forEach((a) => { byLayer[a.layer] = (byLayer[a.layer] || 0) + 1; });
+  check("48 secretariat seats", byLayer.secretariat === 48, byLayer.secretariat);
+  check("32 portfolio seats", byLayer.portfolio === 32, byLayer.portfolio);
+  check("10 matrix seats", byLayer.matrix === 10, byLayer.matrix);
+
+  // Every seat must trace back to the JD register, not be invented.
+  const jd = JSON.parse(fs.readFileSync(path.join(ROOT, "org", "roles.json"), "utf8"));
+  const jdCodes = new Set(jd.roles.map((r) => r.code));
+  check("jd register has 90 roles", jd.roles.length === 90, jd.roles.length);
+  check("every seat exists in the JD register",
+    AG.every((a) => jdCodes.has(a.code)),
+    AG.filter((a) => !jdCodes.has(a.code)).map((a) => a.code).join(","));
+  check("every JD role has a seat",
+    jd.roles.every((r) => AG.some((a) => a.code === r.code)));
+  check("every seat has a purpose", AG.every((a) => !!a.purpose));
+  check("every seat has a grade", AG.every((a) => /^G\d$/.test(a.grade)));
+
   const levels = new Set(D.org.autonomy_levels.map((l) => l.id));
   check("autonomy levels declared", levels.size === 3, [...levels].join(","));
   check("every seat uses a declared level",
@@ -95,8 +114,9 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
 
   check("every seat lists tools", AG.every((a) => Array.isArray(a.agent.tools) && a.agent.tools.length > 0));
   check("every seat names an escalation", AG.every((a) => !!a.agent.escalates_to));
-  check("every seat names the role it replaces", AG.every((a) => !!a.agent.replaces));
   check("every seat has a schedule", AG.every((a) => !!a.agent.schedule));
+  check("every seat has a title", AG.every((a) => !!a.title));
+  check("every seat has a unit", AG.every((a) => !!a.unit));
 
   // A seat may only call tools the kernel actually implements.
   const known = new Set(Object.keys(A.tools));
@@ -124,7 +144,7 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
       walk(c);
     });
   })("__root__");
-  check("roster tree fully connected", seen.size === 20, seen.size);
+  check("roster tree fully connected", seen.size === 90, seen.size);
 
   console.log("\n== summary consistency ==");
   const S = D.summary;
@@ -157,7 +177,7 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
     ["ঝুঁকি তালিকা", "risk"],
     ["ভবন অনুযায়ী", "house"],
     ["STFL-HAB-2026-0007", "household"],
-    ["OPS বিভাগ", "org"],
+    ["EDO-001 বিভাগ", "org"],
     ["জামানত নিয়ম", "policy"],
     ["হ্যালো", "greeting"],
     ["আইনি পরামর্শ দরকার", "refuse_legal"],
@@ -180,7 +200,7 @@ A.load({ pilot: true, summary: true, org: true, kb: true }).then(() => {
     ["risk register", "risk"],
     ["by house", "house"],
     ["deposit policy", "policy"],
-    ["who owns OPS", "org"],
+    ["who owns EDO-001", "org"],
     ["which agents are autonomous", "autonomy"],
     ["which agents need human approval", "autonomy"],
   ].forEach(([q, want]) => {

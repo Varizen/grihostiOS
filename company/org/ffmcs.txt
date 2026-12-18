@@ -1,0 +1,2550 @@
+Federated Flat Matrix Corporate Structure (FFMCS)
+Proposed corporate operating model
+ Flat · Federated · Matrix
+
+
+The model combines centralised corporate governance, autonomous business units, shared functional departments and cross-functional delivery teams.
+
+The key principle: the parent company controls corporate direction and standards, while individual business units control their products, customers, operations and execution.
+1. Overall organisational architecture
+BOARD OF DIRECTORS
+Governance · Fiduciary oversight · Corporate direction
+GROUP CEO / MANAGING DIRECTOR
+Group leadership · Capital allocation · Executive accountability
+A. GROUP CORPORATE CENTRE
+
+Shared governance, common infrastructure and enterprise-wide services
+Corporate Strategy & PMO
+Finance & Treasury
+People & Culture
+Legal & Compliance
+Risk & Internal Audit
+Technology & Security
+Corporate Communications
+Procurement & Administration
+Governance, shared services, standards and performance agreements
+B. FEDERATED BUSINESS UNITS
+
+Independent operational ownership within group policies and delegated authority
+BUSINESS UNIT 01
+
+Healthcare & Life Sciences
+
+Business Unit Head · Product teams · Delivery · Customer operations
+BUSINESS UNIT 02
+
+Education & Workforce
+
+Business Unit Head · Product teams · Delivery · Customer operations
+BUSINESS UNIT 03
+
+Fintech & Financial Technology
+
+Business Unit Head · Product teams · Delivery · Customer operations
+BUSINESS UNIT 04
+
+Digital Products & Platforms
+
+Business Unit Head · Product teams · Delivery · Customer operations
+Additional ventures can be added as independent business units without restructuring the Group Centre.
+Cross-business collaboration and resource sharing
+C. CROSS-FUNCTIONAL MATRIX TEAMS
+
+Temporary or permanent teams assembled around products, programmes and strategic initiatives.
+Product & Design
+Engineering & AI
+Sales & Growth
+Operations & Delivery
+Quality & Assurance
+Customer Success
+2. The three operating dimensions
+Dimension 1 — Corporate Centre
+
+Owns governance, policies, financial controls, legal standards, security and shared services.
+Centralised authority
+Dimension 2 — Federated Business Units
+
+Own their P&L, product portfolio, customer relationships, business development and operational execution within delegated limits.
+Decentralised execution
+Dimension 3 — Matrix Delivery Teams
+
+Specialists from different departments collaborate on shared projects. They retain their functional reporting relationships while being accountable for project outcomes.
+Cross-functional collaboration
+3. Reporting relationships
+The structure has two reporting lines, but they must not create confusion over authority.
+Position	Reports to	Accountable for
+Department Director	Group CEO / delegated executive	Functional standards
+Business Unit Head	Group CEO / delegated executive	Business performance
+Department Manager	Department Director	Department execution
+Product Owner	Business Unit Head	Product outcomes
+Project Manager	Project sponsor	Project delivery
+Specialist	Functional Manager	Professional performance
+Project Specialist	Project Lead for delivery	Project deliverables
+Important: A Project Manager can coordinate an engineer's work without becoming that engineer's HR manager.
+4. Decision-making and authority matrix
+Decision	Corporate Centre	Business Unit
+Corporate strategy	Approves	Contributes
+Annual group budget	Approves	Proposes
+Business unit budget	Sets limits	Manages
+Product roadmap	Oversight	Owns
+Hiring	Sets policy	Executes within limits
+Pricing	Sets guardrails	Decides within limits
+Customer acquisition	Shared standards	Owns
+Security standards	Defines	Implements
+Legal compliance	Sets framework	Responsible locally
+Daily operations	No routine interference	Owns
+5. Organisational layers
+Five-layer maximum
+L0
+Board
+
+Governance
+L1
+Group CEO
+
+Executive leadership
+L2
+Directors / Business Unit Heads
+
+Functional and commercial ownership
+L3
+Managers / Product Owners / Team Leads
+
+Coordination and accountability
+L4
+Specialists / Associates
+
+Execution and expertise
+6. How the model scales
+Company size	Organisational approach
+1–15 employees	CEO + functional leads + project teams
+16–50	Shared departments + business unit leads
+51–150	Dedicated department heads + autonomous units
+151–500	Mature federated structure + regional/business divisions
+500+	Federated subsidiaries, group governance and enterprise shared services
+These are indicative design bands, not mandatory thresholds.
+7. The essential governance rules
+1. One accountable owner per business outcome.
+2. One functional owner per professional discipline.
+3. Business units cannot bypass group legal, financial or security controls.
+4. Corporate Centre must not micromanage business unit operations.
+5. Shared services operate with defined service-level agreements.
+6. Business units maintain measurable P&L responsibility.
+7. Project teams receive delegated delivery authority.
+8. Conflicts between functional and project priorities are resolved by the relevant business sponsor.
+9. Internal audit has independent access to the Board or its audit committee.
+10. Authority is delegated through documented financial and operational limits.
+8. Proposed implementation for Varizen
+I would establish the following architecture:
+VARIZEN GROUP
+Federated Flat Matrix Corporate Architecture
+
+Group Corporate Centre
+- Executive Office
+- Corporate Strategy
+- Finance & Treasury
+- People & Culture
+- Legal & Governance
+- Enterprise Technology & Security
+- Shared Business Services
+  
+  Federated Business Units
+  Healthcare Technologies
+  
+  
+  Education Technologies
+  
+  
+  Financial Technologies
+  
+  
+  Digital Platforms
+  
+  
+  Enterprise Solutions
+  
+  
+  New Ventures & Innovation
+  
+  
+  
+  Shared Matrix Capabilities
+  
+  Engineering · AI & Research · Product Design · Marketing · Sales · Operations · Quality Assurance
+The most important distinction
+Do not create six separate companies internally just because there are six business units. Equally, do not turn every business unit into a traditional department.
+
+A business unit is accountable for a business. A department is accountable for a professional function. A matrix team is accountable for delivering an outcome.
+
+That distinction is what makes this structure genuinely federated, flat and scalable.
+
+My recommendation: Make this the formal organisational operating model for Varizen Group, with a corporate governance charter, delegation-of-authority policy, departmental charter and business-unit charter.
+
+Make this the formal organisational operating model for sohaeltasneem foundation and its projecys
+SOHAELTASNEEM FOUNDATION
+Corporate Organisational & Operating Model
+Proposed formal institutional framework
+ Federated Flat Matrix (FFMCS)
+
+
+Institution: SohaelTasneem Foundation (STFL)
+Operating model: Federated Flat Matrix Corporate Structure
+Scope: Foundation, programmes, projects, ventures and affiliated initiatives
+Governance philosophy: Centralised governance · Decentralised execution · Shared resources · Measurable impact
+
+My recommendation is to establish STFL as a portfolio-driven foundation with a federated operating structure, rather than a conventional NGO with a long hierarchy of directors, managers and departmental officers.
+
+STFL should have one central governance and administrative backbone, with autonomous project teams responsible for their own objectives, delivery, performance and reporting.
+
+This structure must also accommodate projects at different maturity levels: pilots, active development, prototypes, exploratory initiatives and established operations.
+1. Institutional architecture
+BOARD OF TRUSTEES / GOVERNING BODY
+Institutional governance · Fiduciary oversight · Mission protection
+EXECUTIVE DIRECTOR / CEO
+Institutional leadership · Strategy · Portfolio accountability
+A. FOUNDATION SECRETARIAT — CENTRAL CORPORATE CENTRE
+
+Permanent institutional functions and shared services
+Governance & Secretariat
+Strategy & Portfolio Office
+Finance & Accounts
+People & Administration
+Legal & Compliance
+Technology & Digital Infrastructure
+Communications & Public Relations
+Monitoring, Evaluation & Impact
+Portfolio governance, shared services and performance agreements
+B. STRATEGIC PORTFOLIO DIVISIONS
+01 · HUMAN DEVELOPMENT & SOCIAL ECOSYSTEM
+
+Aaangina · GrihostiOS · Social development initiatives
+02 · EDUCATION & WORKFORCE DEVELOPMENT
+
+SkillConnect · Education and workforce initiatives
+03 · FINANCIAL INCLUSION & ECONOMIC OPPORTUNITY
+
+MaxRemit · Humpil Finology Services
+04 · DIGITAL INNOVATION & TECHNOLOGY
+
+Proiozon · YourGiftCardSupply · QiM-AI 2.1
+05 · HEALTHCARE & WELLBEING
+
+Doctor360 · Healthcare initiatives
+06 · KNOWLEDGE, RESEARCH & ENTERPRISE DEVELOPMENT
+
+HakimSarker.org · QiM-AI research · Cloud Kitchen exploration
+Shared talent, technology, funding and institutional support
+C. PROJECTS & DELIVERY TEAMS
+
+Each project has its own accountable Project Owner, delivery plan, budget, milestones and impact indicators.
+Project Leadership
+Product & Engineering
+Research & Innovation
+Programme Delivery
+Community Engagement
+Monitoring & Evaluation
+Note: Portfolio divisions are strategic groupings, not necessarily separate legal entities or permanent departments. Project placement can change following portfolio review.
+2. Foundation's permanent departments
+These are the central departments that should serve every STFL project.
+Code	Department	Primary responsibility
+GOV	Governance & Secretariat	Board, resolutions, records, policies
+SPO	Strategy & Portfolio Office	Project selection, planning, performance
+FIN	Finance & Accounts	Budgeting, accounts, financial reporting
+PPL	People & Administration	HR, recruitment, facilities
+LEG	Legal & Compliance	Contracts, regulatory compliance
+TDI	Technology & Digital Infrastructure	IT, cybersecurity, systems
+COM	Communications & Public Relations	Branding, media, outreach
+MEI	Monitoring, Evaluation & Impact	KPIs, outcomes, social impact
+PRO	Procurement & Vendor Management	Purchasing, vendors, procurement controls
+PAR	Partnerships & Resource Mobilisation	Grants, donors, sponsors, strategic partnerships
+These are functional departments, not mandatory separate teams from the beginning. At smaller scale, one qualified person may cover multiple functions, with appropriate segregation of financial and compliance controls.
+3. STFL project portfolio structure
+The Foundation should distinguish between a strategic portfolio and an individual project.
+Project / Initiative	Strategic portfolio	Recommended governance
+GrihostiOS	Human Development	Project Owner
+SkillConnect	Education & Workforce	Product Owner
+Aaangina	Human Development	Programme Director
+MaxRemit	Financial Inclusion	Venture / Project Lead
+Proiozon	Digital Innovation	Product Owner
+YourGiftCardSupply	Digital Innovation	Business Lead
+Cloud Kitchen	Enterprise Development	Exploration Lead
+HakimSarker.org	Knowledge & Research	Programme Lead
+QiM-AI 2.1	Knowledge & Technology	Product / Research Lead
+Doctor360	Healthcare	Product Owner
+Humpil Finology Services	Economic Opportunity	Business / Programme Lead
+The names above are portfolio assignments, not a claim that every project is currently operational or that every lead has already been appointed.
+
+Important institutional safeguard: STFL must distinguish charitable programmes from commercial activities. Where a project operates through a separate company, subsidiary or commercial partner, its legal ownership, financial accounts, contracts, intellectual property, tax treatment and relationship with the Foundation must be documented independently. A portfolio label does not itself establish legal ownership.
+4. Project maturity and lifecycle management
+Every STFL initiative should pass through a common lifecycle.
+1. Concept / Exploration
+   
+   Initial idea, feasibility assessment, mission alignment and opportunity evaluation.
+2. Validation / Research
+   
+   Market or community research, needs assessment, prototype and feasibility.
+3. Pilot / Prototype
+   
+   Limited deployment, testing, feedback and risk assessment.
+4. Development / Implementation
+   
+   Full project execution, staffing, budgets and performance targets.
+5. Active Operation / Scaling
+   
+   Operational ownership, recurring performance review and expansion.
+6. Institutionalisation / Closure
+   
+   Long-term ownership, transition, documentation or responsible closure.
+No project should advance to a higher maturity stage without an approved stage-gate review.
+5. Cross-functional matrix model
+A project should not need to create its own finance department, legal department, HR department or IT department.
+
+For example, SkillConnect would have:
+SKILLCONNECT — PROJECT OWNER
+
+Accountable for overall project outcomes
+Product & Design
+
+Product roadmap
+Technology
+
+Platform engineering
+Finance
+
+Project budget
+Legal
+
+Contracts & compliance
+Communications
+
+Marketing & outreach
+MEI
+
+Performance & impact
+Partnerships
+
+Employer network
+Operations
+
+Programme delivery
+Each contributor maintains functional accountability to their department while working against the SkillConnect project plan.
+This same operating arrangement can be replicated across all STFL projects.
+6. Governance and decision-making authority
+STFL needs a clear division between institutional governance and project execution.
+Decision	Governing Body	Executive Director	Project Owner
+Institutional mission	Approves	Recommends	Contributes
+Annual institutional strategy	Approves	Develops	Contributes
+Annual consolidated budget	Approves	Administers	Proposes
+Project selection	Oversight	Approves within delegation	Proposes
+Project expenditure	Sets policy	Delegates authority	Executes within limits
+Recruitment	Policy oversight	Approves framework	Requests resources
+Project roadmap	Oversight	Portfolio coordination	Owns
+Project delivery	Oversight	Monitors	Accountable
+Statutory compliance	Oversight	Ensures implementation	Implements applicable requirements
+Project closure	Approves reserved matters	Recommends	Prepares closure plan
+The Governing Body retains powers reserved by the Foundation's constitution, governing documents and applicable law.
+7. Institutional committees
+Avoid creating committees for every operational issue. Establish only committees with a defined purpose.
+Committee	Chair / Lead	Purpose
+Governance Committee	Board-appointed	Governance, policies and institutional integrity
+Finance & Audit Committee	Board-appointed	Financial oversight and audit
+Strategy & Portfolio Council	Executive Director	Project selection and portfolio performance
+Risk & Compliance Committee	Designated senior officer	Enterprise risk and compliance
+Innovation & Research Council	Appointed lead	Research, technology and innovation
+Committees should have written terms of reference, delegated powers, meeting schedules and reporting obligations.
+8. Performance management framework
+STFL should measure both organisational performance and actual social outcomes.
+Level	Performance measurement
+Foundation	Mission alignment, institutional sustainability, governance
+Portfolio	Strategic contribution, financial sustainability, impact
+Project	Milestones, delivery, budget, beneficiaries
+Department	Service quality, turnaround time, compliance
+Individual	Responsibilities, competencies, deliverables
+Suggested institutional KPIs:
+- 100% of projects have an accountable owner.
+- 100% of projects have approved annual plans and budgets.
+- Monthly financial reconciliation.
+- Quarterly portfolio performance reviews.
+- 100% of projects maintain risk registers.
+- Annual institutional impact report.
+- Documented closure or transition plans for discontinued projects.
+These are proposed targets, not existing performance claims.
+9. Digital operating infrastructure
+The Foundation should operate through a common digital backbone, rather than independent administrative systems for every project.
+STFL Digital Operating System
+STFL CENTRAL COMMAND / EXECUTIVE DASHBOARD
+
+Institutional overview · Portfolio intelligence · Governance
+Governance
+
+Board portal, resolutions, policies
+Portfolio Management
+
+Project registry, stage gates, KPIs
+Finance
+
+Budgets, accounting, audit trail
+Human Resources
+
+Personnel, roles, attendance
+Project Management
+
+Tasks, milestones, deliverables
+Document Management
+
+Policies, contracts, records
+Communications
+
+Brand, media, public engagement
+Impact Management
+
+Beneficiaries, outcomes, reports
+Shared infrastructure: Identity and access management · Secure cloud · Audit logs · Backup · Integration APIs · Data governance
+This can eventually become the STFL internal operating platform, with BrandCenter and the Foundation's existing digital infrastructure integrated into it.
+10. Implementation roadmap
+Phase	Timeline	Deliverables
+1. Institutional foundation	Month 1	Governance charter, org structure, authority matrix
+2. Portfolio establishment	Month 2	Project registry, owners, classifications
+3. Department activation	Month 3	Functional heads, responsibilities, SOPs
+4. Digital operations	Months 4–5	Central dashboard, workflows, document system
+5. Performance integration	Month 6	KPIs, financial reporting, impact measurement
+6. Institutional maturity	Months 7–12	Audits, optimisation, expansion and annual review
+11. Formal organisational policy document
+I recommend adopting the following as the Foundation's master policy document.
+SOHAELTASNEEM FOUNDATION
+ORGANISATIONAL GOVERNANCE & OPERATING MODEL
+Federated Flat Matrix Corporate Structure (FFMCS)
+Document Classification: Institutional Governance Policy
+Document Owner: Office of the Executive Director
+Approving Authority: Board of Trustees / Governing Body
+Version: 1.0 – Proposed
+Effective Date: Upon formal approval
+Review Cycle: Annual
+ARTICLE 1 — PURPOSE
+This policy establishes the organisational, managerial, operational and governance framework of SohaelTasneem Foundation (STFL).
+
+The Foundation adopts a Federated Flat Matrix Corporate Structure (FFMCS) to support multiple programmes, projects, social initiatives, technology platforms and enterprise-development activities under a unified institutional governance framework.
+ARTICLE 2 — OPERATING PRINCIPLES
+The Foundation shall operate according to these principles:
+1. Centralised institutional governance.
+2. Decentralised project execution.
+3. Functional accountability.
+4. Cross-functional collaboration.
+5. Transparent financial management.
+6. Evidence-based decision-making.
+7. Mission-driven resource allocation.
+8. Measurable social and institutional impact.
+9. Responsible technology adoption.
+10. Institutional continuity and sustainability.
+ARTICLE 3 — ORGANISATIONAL STRUCTURE
+The organisational structure comprises:
+
+A. Governing Body
+- Board of Trustees / Governing Body.
+- Governance Committee.
+- Finance and Audit Committee.
+B. Executive Leadership
+- Executive Director / CEO.
+- Executive Office.
+- Strategy and Portfolio Council.
+C. Foundation Secretariat
+- Governance and Secretariat.
+- Strategy and Portfolio Office.
+- Finance and Accounts.
+- People and Administration.
+- Legal and Compliance.
+- Technology and Digital Infrastructure.
+- Communications and Public Relations.
+- Monitoring, Evaluation and Impact.
+- Procurement and Vendor Management.
+- Partnerships and Resource Mobilisation.
+D. Strategic Portfolio Divisions
+- Human Development and Social Ecosystem.
+- Education and Workforce Development.
+- Financial Inclusion and Economic Opportunity.
+- Digital Innovation and Technology.
+- Healthcare and Wellbeing.
+- Knowledge, Research and Enterprise Development.
+E. Project Delivery Units
+Each project shall have a designated owner, approved objectives, implementation plan, budget, performance indicators and reporting responsibilities.
+ARTICLE 4 — PORTFOLIO CLASSIFICATION
+The Foundation's initiatives shall be organised as follows:
+Strategic portfolio	Initiatives
+Human Development	GrihostiOS, Aaangina
+Education & Workforce	SkillConnect
+Financial Inclusion	MaxRemit, Humpil Finology Services
+Digital Innovation	Proiozon, YourGiftCardSupply
+Healthcare	Doctor360
+Knowledge & Research	HakimSarker.org, QiM-AI 2.1
+Enterprise Development	Cloud Kitchen
+Portfolio classification does not establish ownership, legal status or operational maturity.
+ARTICLE 5 — PROJECT LIFECYCLE
+Every initiative shall follow a controlled lifecycle:
+1. Concept and exploration.
+2. Research and validation.
+3. Pilot and prototype.
+4. Development and implementation.
+5. Active operation and scaling.
+6. Institutionalisation, transition or closure.
+Advancement between stages requires an appropriate review and documented approval.
+ARTICLE 6 — AUTHORITY AND ACCOUNTABILITY
+The Governing Body retains institutional oversight and reserved constitutional powers.
+
+The Executive Director is responsible for:
+- Implementing institutional strategy.
+- Managing the consolidated portfolio.
+- Coordinating the Secretariat.
+- Allocating approved resources.
+- Monitoring organisational performance.
+- Reporting to the Governing Body.
+Department Heads are responsible for functional standards and service delivery.
+
+Project Owners are responsible for:
+- Project planning.
+- Implementation.
+- Resource utilisation.
+- Risk management.
+- Deliverables.
+- Performance reporting.
+No officer may exceed their formally delegated financial, contractual or operational authority.
+ARTICLE 7 — MATRIX REPORTING
+Employees and specialists may participate in multiple projects while maintaining their functional reporting relationship.
+
+Functional managers own professional standards, employee development and departmental resources.
+
+Project Owners and Project Leads own project deliverables, timelines and execution coordination.
+
+Conflicting priorities shall be resolved through the relevant departmental and portfolio leadership.
+ARTICLE 8 — FINANCIAL GOVERNANCE
+All Foundation-controlled projects shall maintain:
+- Approved project budgets.
+- Defined funding sources.
+- Documented expenditure.
+- Appropriate procurement records.
+- Financial reconciliation.
+- Audit trails.
+- Periodic financial reports.
+Restricted grants and donor funds shall be separately tracked and used according to their applicable conditions.
+
+Related-party transactions, conflicts of interest and transactions involving affiliated commercial entities require appropriate disclosure, review and approval.
+ARTICLE 9 — LEGAL AND REGULATORY SEPARATION
+Projects operating through separate companies, subsidiaries, commercial partners or other legal arrangements shall maintain appropriate legal and financial separation.
+
+The Foundation shall document:
+- Legal ownership.
+- Intellectual property rights.
+- Funding arrangements.
+- Commercial agreements.
+- Service agreements.
+- Related-party relationships.
+- Tax and regulatory responsibilities.
+Foundation resources shall not be transferred to affiliated commercial activities without appropriate legal authority, documented purpose and financial controls.
+ARTICLE 10 — PERFORMANCE AND IMPACT
+The Foundation shall implement a unified performance management framework covering:
+- Institutional performance.
+- Portfolio performance.
+- Project performance.
+- Departmental performance.
+- Individual performance.
+- Social and community impact.
+Project Owners shall submit periodic progress reports to the Strategy and Portfolio Office.
+
+The Foundation shall produce an annual institutional performance and impact report.
+ARTICLE 11 — DIGITAL OPERATIONS
+STFL shall progressively establish a centralised digital operating infrastructure incorporating:
+- Governance and document management.
+- Financial management.
+- Human resource management.
+- Project and portfolio management.
+- Procurement and vendor management.
+- Performance dashboards.
+- Monitoring and impact measurement.
+- Identity and access management.
+- Security, backup and audit logging.
+Digital workflows should minimise unnecessary paperwork and repetitive administrative approvals without removing essential human oversight.
+ARTICLE 12 — REVIEW AND AMENDMENT
+This policy shall be reviewed annually or when material institutional, legal or operational changes occur.
+
+Amendments require approval from the appropriate institutional authority.
+ARTICLE 13 — ADOPTION
+This policy shall become effective upon formal approval by the competent Governing Body of SohaelTasneem Foundation.
+
+Approved by: Board of Trustees / Governing Body
+
+Authorised signatory: ______________________
+
+Designation: ______________________________
+
+Approval date: ____________________________
+This is a proposed institutional policy framework. Its adoption should be checked against STFL's registered constitution, legal form, applicable Bangladesh laws and existing governance instruments before execution.
+12. The final organisational philosophy
+ONE FOUNDATION. MULTIPLE PORTFOLIOS. INDEPENDENT PROJECTS. SHARED CAPABILITIES.
+- One institutional identity.
+- One governance framework.
+- One central administrative backbone.
+- Multiple strategic portfolios.
+- Autonomous project ownership.
+- Shared specialist resources.
+- Unified performance and impact reporting.
+One important next step: The organisational model should now be translated into a formal STFL organisation chart, with unique department codes, project codes, positions, job descriptions and reporting relationships. This will turn the policy into an actual operating structure rather than just an organisational concept.
+
+organisational model should now be translated into a formal STFL organisation chart - do it
+SOHAELTASNEEM FOUNDATION (STFL)
+Official Institutional Organisation Chart
+Proposed master structure
+FFMCS 1.0
+Institution-wide
+Organisational principle: One Governing Body, one Executive Office, one central Secretariat, six strategic portfolios and eleven project/initiative units.
+
+This chart establishes the reporting structure, not just a list of departments. It also preserves the flat matrix principle: project teams receive shared services from the Secretariat without duplicating corporate departments.
+1. Master organisation chart
+#chatgpt-mermaid-_r_3qg_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_3qg_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_3qg_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_3qg_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_3qg_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_3qg_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_3qg_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_3qg_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_3qg_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_3qg_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_3qg_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_3qg_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_3qg_ p{margin:0;}#chatgpt-mermaid-_r_3qg_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_3qg_ .label text,#chatgpt-mermaid-_r_3qg_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ .node rect,#chatgpt-mermaid-_r_3qg_ .node circle,#chatgpt-mermaid-_r_3qg_ .node ellipse,#chatgpt-mermaid-_r_3qg_ .node polygon,#chatgpt-mermaid-_r_3qg_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .rough-node .label text,#chatgpt-mermaid-_r_3qg_ .node .label text,#chatgpt-mermaid-_r_3qg_ .image-shape .label,#chatgpt-mermaid-_r_3qg_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_3qg_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .rough-node .label,#chatgpt-mermaid-_r_3qg_ .node .label,#chatgpt-mermaid-_r_3qg_ .image-shape .label,#chatgpt-mermaid-_r_3qg_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_3qg_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_3qg_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_3qg_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-_r_3qg_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-_r_3qg_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_3qg_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_3qg_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_3qg_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-_r_3qg_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_3qg_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_3qg_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_3qg_ .icon-shape,#chatgpt-mermaid-_r_3qg_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-_r_3qg_ .icon-shape p,#chatgpt-mermaid-_r_3qg_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-_r_3qg_ .icon-shape .label rect,#chatgpt-mermaid-_r_3qg_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_3qg_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_3qg_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_3qg_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_3qg_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_3qg_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_3qg_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_3qg_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_3qg_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_3qg_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_3qg_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_3qg_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_3qg_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-_r_3qg_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_3qg_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_3qg_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .node rect,#chatgpt-mermaid-_r_3qg_ .node circle,#chatgpt-mermaid-_r_3qg_ .node ellipse,#chatgpt-mermaid-_r_3qg_ .node polygon,#chatgpt-mermaid-_r_3qg_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_3qg_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_3qg_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_3qg_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_3qg_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_3qg_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}C. SHARED MATRIX DELIVERY CAPABILITIESB. STRATEGIC PORTFOLIOS — FEDERATED DELIVERYA. FOUNDATION SECRETARIAT — CENTRAL CORPORATE CENTREGOVERNANCE AND OVERSIGHT06 · KNOWLEDGE, RESEARCH & ENTERPRISE DEVELOPMENT05 · HEALTHCARE & WELLBEING04 · DIGITAL INNOVATION & TECHNOLOGY03 · FINANCIAL INCLUSION & ECONOMIC OPPORTUNITY02 · EDUCATION & WORKFORCE DEVELOPMENT01 · HUMAN DEVELOPMENT & SOCIAL ECOSYSTEMProduct & EngineeringResearch & InnovationProgramme OperationsMarketing & GrowthQuality AssuranceCommunity & CustomerEngagementHakimSarker.orgQiM-AI 2.1Cloud KitchenDoctor360ProiozonYourGiftCardSupplyMaxRemitHumpil Finology ServicesSkillConnectGrihostiOSAaanginaSPO · Strategy & PortfolioOfficeFIN · Finance & AccountsGOV · Governance &SecretariatPPL · People & AdministrationLEG · Legal & ComplianceTDI · Technology & DigitalInfrastructureCOM · Communications &Public RelationsMEI · Monitoring, Evaluation &ImpactPRO · Procurement & VendorManagementPAR · Partnerships & ResourceMobilisationGovernance CommitteeFinance & Audit CommitteeBOARD OF TRUSTEES /GOVERNING BODYEXECUTIVE DIRECTOR / CEO
+Solid lines represent formal reporting. Dashed lines represent functional support, governance or matrix collaboration. Portfolio heads and project owners are accountable for delivery, with their appointments subject to approval.
+2. Formal portfolio leadership structure
+Each portfolio should have one accountable lead. Each initiative should have one designated Project Owner.
+Portfolio code	Portfolio leadership position	Projects / initiatives
+P01	Director, Human Development	GrihostiOS, Aaangina
+P02	Director, Education & Workforce	SkillConnect
+P03	Director, Financial Inclusion	MaxRemit, Humpil Finology Services
+P04	Director, Digital Innovation	Proiozon, YourGiftCardSupply
+P05	Director, Healthcare	Doctor360
+P06	Director, Knowledge & Enterprise	HakimSarker.org, QiM-AI 2.1, Cloud Kitchen
+These are proposed positions; they do not imply six immediate full-time appointments.
+3. Official department and portfolio coding
+A consistent coding system should be used across STFL's HR, finance, documentation, digital systems and project management.
+Code	Organisational unit
+STFL-BOG	Board of Governance
+STFL-EDO	Executive Director's Office
+STFL-GOV	Governance & Secretariat
+STFL-SPO	Strategy & Portfolio Office
+STFL-FIN	Finance & Accounts
+STFL-PPL	People & Administration
+STFL-LEG	Legal & Compliance
+STFL-TDI	Technology & Digital Infrastructure
+STFL-COM	Communications & Public Relations
+STFL-MEI	Monitoring, Evaluation & Impact
+STFL-PRO	Procurement & Vendor Management
+STFL-PAR	Partnerships & Resource Mobilisation
+Portfolio codes:
+Code	Portfolio
+STFL-P01	Human Development
+STFL-P02	Education & Workforce
+STFL-P03	Financial Inclusion
+STFL-P04	Digital Innovation
+STFL-P05	Healthcare
+STFL-P06	Knowledge & Enterprise
+4. Project identification codes
+Project	Official code
+GrihostiOS	STFL-P01-PR01
+Aaangina	STFL-P01-PR02
+SkillConnect	STFL-P02-PR01
+MaxRemit	STFL-P03-PR01
+Humpil Finology Services	STFL-P03-PR02
+Proiozon	STFL-P04-PR01
+YourGiftCardSupply	STFL-P04-PR02
+Doctor360	STFL-P05-PR01
+HakimSarker.org	STFL-P06-PR01
+QiM-AI 2.1	STFL-P06-PR02
+Cloud Kitchen	STFL-P06-PR03
+5. Position hierarchy and job titles
+Grade	Position category	Examples
+G0	Governance	Trustee, Board Chair
+G1	Executive	Executive Director
+G2	Senior leadership	Director, Head of Department, Portfolio Director
+G3	Management	Manager, Programme Manager, Project Owner
+G4	Team leadership	Team Lead, Technical Lead, Coordinator
+G5	Professional	Officer, Analyst, Engineer, Specialist
+G6	Support	Assistant, Associate, Administrative Support
+Grade is an indicative organisational classification, not a mandatory salary scale.
+6. Reporting rules
+The following relationships should be adopted:
+- Department Heads → Executive Director.
+- Portfolio Directors → Executive Director.
+- Project Owners → Relevant Portfolio Director.
+- Functional Specialists → Relevant Department Head.
+- Project Team Members → Project Owner for project deliverables.
+- Committee Chairs → Governing Body for their committee mandate.
+A person may hold more than one functional or project responsibility, particularly during the Foundation's initial operating phase, subject to competence and segregation-of-duty requirements.
+7. Organisational implementation status
+I recommend adopting the chart in three stages.
+Stage 1 — Establishment
+First priority
+- [ ] Approve organisational chart.
+- [ ] Confirm Governing Body and Executive Director.
+- [ ] Establish central Secretariat.
+- [ ] Appoint Strategy & Portfolio Office.
+- [ ] Register all eleven initiatives.
+  
+  Stage 2 — Operationalisation
+- [ ] Confirm six portfolio leads.
+- [ ] Appoint individual Project Owners.
+- [ ] Approve departmental charters.
+- [ ] Introduce financial delegation.
+- [ ] Establish project KPIs.
+  
+  Stage 3 — Digital institutionalisation
+- [ ] Deploy STFL organisational directory.
+- [ ] Implement digital approval workflows.
+- [ ] Deploy portfolio dashboard.
+- [ ] Integrate finance and project management.
+- [ ] Introduce institutional performance reporting.
+8. Final institutional recommendation
+STFL — ONE FOUNDATION, ONE GOVERNANCE SYSTEM
+The organisational identity should remain unified.
+- One Board.
+- One Executive Director.
+- One Foundation Secretariat.
+- Six Strategic Portfolios.
+- Eleven Project / Initiative Units.
+- Shared Functional Departments.
+- Cross-functional Matrix Teams.
+- One Institutional Performance Framework.
+Governance note: This is the proposed master organisation chart for institutional adoption. The final approved version must reflect STFL's registered legal structure, constitution, actual officeholders and any statutory restrictions on its activities. In particular, commercial ventures should not automatically be represented as legally owned Foundation subsidiaries.
+
+The next formal document should be the STFL Departmental & Position Establishment Register, defining every department, position, job description, appointment authority, reporting relationship and vacancy status. That will make this chart directly implementable.
+
+STFL Departmental & Position Establishment Register
+SOHAELTASNEEM FOUNDATION (STFL)
+Departmental & Position Establishment Register
+Proposed institutional master register
+ FFMCS 1.0
+
+Document control
+Field	Specification
+Document ID	STFL-HR-ORG-001
+Version	1.0
+Document owner	People & Administration (PPL)
+Policy authority	Board of Trustees
+Administrative authority	Executive Director
+Classification	Internal Institutional Document
+Review cycle	Annual
+Effective date	Upon formal approval
+Purpose
+
+This register establishes the formal departments, positions, job codes, reporting relationships, responsibilities, appointment authority and staffing establishment of SohaelTasneem Foundation.
+
+It is designed around the Federated Flat Matrix Corporate Structure (FFMCS), supporting a central Foundation Secretariat, six strategic portfolios, eleven initiatives and shared cross-functional delivery teams.
+
+Important status convention: All positions in this document are proposed establishment positions. No appointment, vacancy, employment relationship or officeholder is implied unless separately recorded in an approved appointment register.
+1. Establishment classification
+Every position shall have one of these establishment classifications.
+Code	Classification	Meaning
+PER	Permanent	Continuing institutional position
+FIX	Fixed-term	Appointment for a defined period
+PRO	Project-funded	Funded against a particular project
+PT	Part-time	Reduced working hours
+CON	Consultant	Professional contractual engagement
+VOL	Volunteer	Voluntary contribution
+SEC	Seconded	Temporarily assigned from another entity
+Position status:
+- Proposed — included in the establishment plan.
+- Approved — authorised by the competent authority.
+- Filled — occupied by an appointed person.
+- Vacant — approved but unoccupied.
+- Frozen — temporarily unavailable for recruitment.
+- Abolished — formally discontinued.
+2. Institutional grade structure
+Grade	Designation level	Examples
+G0	Governance	Chairperson, Trustee
+G1	Executive	Executive Director
+G2	Director / Head	Department Director, Portfolio Director
+G3	Manager	Department Manager, Programme Manager
+G4	Team leadership	Team Lead, Project Lead
+G5	Professional	Officer, Analyst, Engineer
+G6	Support	Assistant, Associate
+These grades establish organisational seniority, not salary entitlement. Compensation must be established separately through an approved remuneration framework.
+3. Foundation Secretariat — central establishment
+The Secretariat is STFL's permanent institutional backbone. It supports all portfolios and projects.
+3.1 Executive Office
+Department code: STFL-EDO
+Position code	Official designation	Grade	Reports to
+EDO-001	Executive Director / CEO	G1	Governing Body
+EDO-002	Executive Assistant	G6	Executive Director
+EDO-003	Executive Coordination Officer	G5	Executive Director
+EDO-004	Institutional Advisor	Contractual	Executive Director
+Core mandate
+- Execute the Foundation's approved institutional strategy.
+- Coordinate all strategic portfolios.
+- Exercise delegated executive authority.
+- Ensure institutional accountability.
+- Report organisational performance to the Governing Body.
+The Institutional Advisor is optional and should be engaged only where a defined advisory requirement exists.
+3.2 Governance & Secretariat
+Department code: STFL-GOV
+Position code	Official designation	Grade	Reports to
+GOV-001	Head of Governance & Secretariat	G2	Executive Director
+GOV-002	Governance Officer	G5	Department Head
+GOV-003	Board Secretariat Officer	G5	Department Head
+GOV-004	Records & Documentation Officer	G5	Department Head
+Core mandate
+- Board and committee administration.
+- Institutional resolutions and minutes.
+- Constitution and governance records.
+- Policy management.
+- Official registers and institutional records.
+3.3 Strategy & Portfolio Office
+Department code: STFL-SPO
+Position code	Official designation	Grade	Reports to
+SPO-001	Director, Strategy & Portfolio	G2	Executive Director
+SPO-002	Portfolio Manager	G3	Department Head
+SPO-003	Project Management Officer	G4	Department Head
+SPO-004	Strategy & Research Analyst	G5	Department Head
+SPO-005	Portfolio Reporting Officer	G5	Department Head
+Core mandate
+- Institutional strategic planning.
+- Portfolio management.
+- Project selection and stage-gate reviews.
+- Resource prioritisation.
+- Project performance monitoring.
+- Cross-portfolio coordination.
+3.4 Finance & Accounts
+Department code: STFL-FIN
+Position code	Official designation	Grade	Reports to
+FIN-001	Finance Director / Head of Finance	G2	Executive Director
+FIN-002	Finance Manager	G3	Department Head
+FIN-003	Accounts Officer	G5	Finance Manager
+FIN-004	Budget & Reporting Analyst	G5	Finance Manager
+FIN-005	Treasury & Payments Officer	G5	Finance Manager
+Core mandate
+- Institutional accounting.
+- Budget preparation and control.
+- Project expenditure monitoring.
+- Financial statements.
+- Banking and treasury administration.
+- Grant and restricted-fund accounting.
+- Financial reporting and audit coordination.
+3.5 People & Administration
+Department code: STFL-PPL
+Position code	Official designation	Grade	Reports to
+PPL-001	Head of People & Administration	G2	Executive Director
+PPL-002	Human Resources Officer	G5	Department Head
+PPL-003	Recruitment & Talent Officer	G5	Department Head
+PPL-004	Administration Officer	G5	Department Head
+PPL-005	Facilities & Office Assistant	G6	Administration Officer
+Core mandate
+- Establishment and staffing control.
+- Recruitment and onboarding.
+- Employee records and performance management.
+- Volunteer administration.
+- Office and facilities administration.
+- Organisational development.
+3.6 Legal & Compliance
+Department code: STFL-LEG
+Position code	Official designation	Grade	Reports to
+LEG-001	Head of Legal & Compliance	G2	Executive Director
+LEG-002	Legal & Contracts Officer	G5	Department Head
+LEG-003	Compliance & Regulatory Officer	G5	Department Head
+LEG-004	Risk & Policy Officer	G5	Department Head
+External qualified legal counsel may be engaged where required.
+
+Core mandate
+- Legal and regulatory compliance.
+- Contract review and management.
+- Institutional risk management.
+- Conflict-of-interest declarations.
+- Policy compliance.
+- Legal entity and commercial relationship oversight.
+3.7 Technology & Digital Infrastructure
+Department code: STFL-TDI
+Position code	Official designation	Grade	Reports to
+TDI-001	Chief Technology Officer / Head of Technology	G2	Executive Director
+TDI-002	Systems & Infrastructure Engineer	G5	Department Head
+TDI-003	Software Engineer	G5	Department Head
+TDI-004	Cybersecurity & IT Officer	G5	Department Head
+TDI-005	Data & Integration Engineer	G5	Department Head
+Core mandate
+- STFL digital infrastructure.
+- Internal operating systems.
+- Cybersecurity and identity management.
+- Cloud and data infrastructure.
+- Software architecture and integrations.
+- Technical support to portfolio projects.
+3.8 Communications & Public Relations
+Department code: STFL-COM
+Position code	Official designation	Grade	Reports to
+COM-001	Head of Communications & Public Relations	G2	Executive Director
+COM-002	Communications Officer	G5	Department Head
+COM-003	Digital Marketing Officer	G5	Department Head
+COM-004	Brand & Creative Designer	G5	Department Head
+COM-005	Media & Content Producer	G5	Department Head
+Core mandate
+- Institutional communications.
+- STFL brand governance.
+- Public relations and media.
+- Website and social media management.
+- Campaigns and public engagement.
+- BrandCenter administration.
+3.9 Monitoring, Evaluation & Impact
+Department code: STFL-MEI
+Position code	Official designation	Grade	Reports to
+MEI-001	Head of Monitoring, Evaluation & Impact	G2	Executive Director
+MEI-002	Monitoring & Evaluation Officer	G5	Department Head
+MEI-003	Data & Impact Analyst	G5	Department Head
+MEI-004	Research & Evaluation Officer	G5	Department Head
+Core mandate
+- Institutional performance indicators.
+- Project monitoring and evaluation.
+- Social impact measurement.
+- Beneficiary feedback and outcome verification.
+- Institutional reporting.
+- Programme effectiveness assessments.
+3.10 Procurement & Vendor Management
+Department code: STFL-PRO
+Position code	Official designation	Grade	Reports to
+PRO-001	Head of Procurement & Vendor Management	G2	Executive Director
+PRO-002	Procurement Officer	G5	Department Head
+PRO-003	Vendor & Contract Administrator	G5	Department Head
+Core mandate
+- Procurement policies.
+- Vendor registration and due diligence.
+- Competitive quotations and purchasing.
+- Contract administration.
+- Asset and inventory controls.
+3.11 Partnerships & Resource Mobilisation
+Department code: STFL-PAR
+Position code	Official designation	Grade	Reports to
+PAR-001	Head of Partnerships & Resource Mobilisation	G2	Executive Director
+PAR-002	Institutional Partnerships Officer	G5	Department Head
+PAR-003	Grants & Donor Relations Officer	G5	Department Head
+PAR-004	Community Engagement Officer	G5	Department Head
+Core mandate
+- Institutional partnerships.
+- Donor and grant development.
+- Strategic collaborations.
+- Resource mobilisation.
+- Community relationships.
+- Partnership performance monitoring.
+4. Strategic Portfolio Establishment
+Each portfolio is an accountable management unit, not a duplicate corporate department.
+
+The Portfolio Director is responsible for portfolio performance, while individual Project Owners are responsible for the delivery of their respective initiatives.
+4.1 P01 — Human Development & Social Ecosystem
+Portfolio code: STFL-P01
+Position code	Position	Grade	Quantity
+P01-001	Director, Human Development	G2	1
+P01-002	Programme Manager	G3	1
+P01-003	Project Owner — GrihostiOS	G3	1
+P01-004	Project Owner — Aaangina	G3	1
+P01-005	Community Programme Coordinator	G4	1
+P01-006	Programme Officer	G5	1
+4.2 P02 — Education & Workforce Development
+Portfolio code: STFL-P02
+Position code	Position	Grade	Quantity
+P02-001	Director, Education & Workforce	G2	1
+P02-002	Project Owner — SkillConnect	G3	1
+P02-003	Education Programme Manager	G3	1
+P02-004	Workforce Development Officer	G5	1
+P02-005	Institutional Partnership Coordinator	G4	1
+4.3 P03 — Financial Inclusion & Economic Opportunity
+Portfolio code: STFL-P03
+Position code	Position	Grade	Quantity
+P03-001	Director, Financial Inclusion	G2	1
+P03-002	Project Owner — MaxRemit	G3	1
+P03-003	Project Owner — Humpil Finology Services	G3	1
+P03-004	Financial Inclusion Programme Officer	G5	1
+P03-005	Financial Operations Coordinator	G4	1
+Regulated financial activities must only be undertaken through appropriately authorised legal entities and arrangements.
+4.4 P04 — Digital Innovation & Technology
+Portfolio code: STFL-P04
+Position code	Position	Grade	Quantity
+P04-001	Director, Digital Innovation	G2	1
+P04-002	Project Owner — Proiozon	G3	1
+P04-003	Project Owner — YourGiftCardSupply	G3	1
+P04-004	Digital Product Manager	G3	1
+P04-005	Digital Operations Coordinator	G4	1
+4.5 P05 — Healthcare & Wellbeing
+Portfolio code: STFL-P05
+Position code	Position	Grade	Quantity
+P05-001	Director, Healthcare & Wellbeing	G2	1
+P05-002	Project Owner — Doctor360	G3	1
+P05-003	Healthcare Programme Manager	G3	1
+P05-004	Healthcare Partnerships Officer	G5	1
+P05-005	Healthcare Quality Coordinator	G4	1
+Clinical and regulated healthcare services require appropriately qualified professionals and separate clinical governance where applicable.
+4.6 P06 — Knowledge, Research & Enterprise Development
+Portfolio code: STFL-P06
+Position code	Position	Grade	Quantity
+P06-001	Director, Knowledge & Enterprise	G2	1
+P06-002	Project Owner — HakimSarker.org	G3	1
+P06-003	Project Owner — QiM-AI 2.1	G3	1
+P06-004	Project Owner — Cloud Kitchen	G3	1
+P06-005	Research & Innovation Manager	G3	1
+P06-006	Knowledge Programme Officer	G5	1
+5. Shared Matrix Delivery Establishment
+These capabilities work across all six portfolios. They should not be duplicated within each project.
+Position code	Position	Functional home
+MAT-001	Lead, Product Management	TDI
+MAT-002	Lead, Software Engineering	TDI
+MAT-003	Lead, AI & Research	TDI / MEI
+MAT-004	Lead, UX & Product Design	TDI / COM
+MAT-005	Lead, Programme Operations	SPO
+MAT-006	Lead, Quality Assurance	MEI
+MAT-007	Lead, Marketing & Growth	COM
+MAT-008	Lead, Community Engagement	PAR
+MAT-009	Lead, Data Analytics	MEI / TDI
+MAT-010	Lead, Project Delivery	SPO
+These are capability roles. They may initially be performed by existing departmental personnel rather than ten additional hires.
+6. Position establishment summary
+The following is an indicative full establishment ceiling, not an immediate recruitment target.
+Organisational component	Positions
+Executive Office	4
+Governance & Secretariat	4
+Strategy & Portfolio Office	5
+Finance & Accounts	5
+People & Administration	5
+Legal & Compliance	4
+Technology & Digital Infrastructure	5
+Communications & PR	5
+Monitoring, Evaluation & Impact	4
+Procurement & Vendor Management	3
+Partnerships & Resource Mobilisation	4
+Six Strategic Portfolios	32
+Shared Matrix Capabilities	10
+Indicative total	90
+INDICATIVE FULL ESTABLISHMENT
+90 positions
+This includes shared matrix capability roles and portfolio roles. It does not mean 90 separate people must be recruited; some positions can be combined or shared.
+For initial operations, I recommend a lean core of approximately 12–18 people, supported by project-funded personnel, external professionals and volunteers. The full establishment should be activated only as funding, workload and governance capacity justify it.
+7. Job description and accountability standard
+Every established position must have a standard job description containing:
+Field	Requirement
+Position ID	Unique establishment code
+Job title	Official designation
+Department	Functional department
+Portfolio	If applicable
+Grade	G0–G6
+Reports to	Direct reporting officer
+Matrix supervisor	Project or programme lead
+Position purpose	Why the role exists
+Key responsibilities	Defined duties
+Decision authority	Approved limits
+Qualifications	Minimum requirements
+Experience	Relevant experience
+Competencies	Technical and behavioural
+KPIs	Measurable outcomes
+Employment type	PER / FIX / PRO / PT / CON / VOL / SEC
+Establishment status	Proposed / Approved / Filled / Vacant / Frozen / Abolished
+8. Appointment and approval authority
+Position category	Appointment / approval authority
+Trustees / Governing Body	According to constitution and applicable law
+Executive Director	Governing Body
+Department Directors	Executive Director, within approved establishment
+Portfolio Directors	Executive Director
+Department Managers	Relevant authorised executive
+Project Owners	Executive Director or delegated Portfolio Director
+Officers and Specialists	Relevant Department Head
+Consultants	Delegated procurement and appointment authority
+Volunteers	Relevant Department / Project Owner under approved policy
+Appointments must be supported by approved budgets, role descriptions and appropriate documentation.
+9. Establishment control register
+STFL should maintain one master personnel establishment register with the following fields:
+Field	Example
+Establishment ID	STFL-TDI-001
+Employee ID	Assigned upon appointment
+Position	Software Engineer
+Department	TDI
+Portfolio	P04
+Grade	G5
+Reports to	Head of Technology
+Employment category	PER
+Budget reference	Annual HR budget
+Status	Proposed
+Appointment date	Pending
+Review date	Annual
+Segregation of duties: A person must not independently initiate, approve, execute and reconcile the same financial transaction. Finance, procurement and project responsibilities must be structured to maintain appropriate controls.
+10. Recommended implementation sequence
+1. First: Establish governance
+   
+   Confirm the Governing Body, Executive Director, governance charter and appointment authority.
+2. Second: Activate the Secretariat
+   
+   Prioritise Finance, Governance, Strategy, People, Legal and Technology.
+3. Third: Establish portfolio ownership
+   
+   Designate six portfolio leads and eleven Project Owners according to actual project status.
+4. Fourth: Implement matrix resources
+   
+   Assign shared specialists across projects with clear resource commitments.
+5. Fifth: Introduce establishment controls
+   
+   Activate employee IDs, job descriptions, payroll, KPIs and digital reporting.
+11. Institutional approval
+Document: STFL Departmental & Position Establishment Register
+
+Document reference: STFL-HR-ORG-001
+
+Recommended approving authority: Board of Trustees / Governing Body
+Approval	Name	Signature	Date
+Prepared by	Head of People & Administration		
+Reviewed by	Executive Director		
+Governance review	Governance Committee		
+Approved by	Board of Trustees		
+End of proposed register — Version 1.0
+12. Recommended next administrative instruments
+The register establishes the positions, but five supporting instruments are necessary to make it operational:
+1. STFL Job Description Catalogue (JDC): Individual detailed job descriptions for all positions.
+2. STFL Delegation of Authority Matrix (DOA): Who can approve spending, recruitment, contracts and project decisions.
+3. STFL Remuneration & Benefits Framework: Salary grades, allowances and compensation rules.
+4. STFL Employee & Volunteer Handbook: Employment, conduct, leave, disciplinary and volunteer policies.
+5. STFL Master Establishment Dashboard: Live approved, filled, vacant, frozen and project-funded positions.
+My recommendation is to build these as one integrated HR and governance framework, rather than independent documents that may contradict each other.
+
+all 90 people's job description up to measurable apprisal periodical model
+SOHAELTASNEEM FOUNDATION (STFL)
+Complete Job Description, Performance & Appraisal Framework
+90-position establishment
+ FFMCS 1.0
+
+
+Document ID: STFL-HR-PER-002
+Version: 1.0 — Proposed
+Document Owner: People & Administration (PPL)
+Approval Authority: Board of Trustees / Governing Body
+Applicable to: All Foundation departments, portfolios, projects and shared matrix teams.
+
+This document establishes a complete performance-management system for all 90 positions in the proposed STFL establishment.
+
+It goes beyond conventional job descriptions. Every position receives:
+- Official position title and unique ID.
+- Job purpose.
+- Reporting relationship.
+- Principal responsibilities.
+- Measurable Key Performance Indicators (KPIs).
+- Performance targets and evidence requirements.
+- Periodical appraisal schedule.
+- Performance scoring and corrective-action procedures.
+Important distinction: These are 90 established positions, not 90 confirmed employees. The framework applies when each position is activated and filled, whether permanently, on a fixed-term basis or through project funding.
+1. Performance management architecture
+INSTITUTIONAL MISSION & STRATEGIC OBJECTIVES
+
+Foundation-wide performance expectations
+DEPARTMENT & PORTFOLIO OBJECTIVES
+
+Annual plans · Budgets · Deliverables
+POSITION-SPECIFIC JOB DESCRIPTIONS
+
+Responsibilities · KPIs · Competencies
+PERIODICAL PERFORMANCE APPRAISAL
+Monthly
+Progress monitoring
+Quarterly
+Formal appraisal
+Semiannual
+Development review
+Annual
+Final assessment
+1.1 Performance measurement principles
+Every employee should be evaluated against what their position can reasonably control.
+
+For example:
+- Finance is measured on financial accuracy, reporting and control.
+- Technology is measured on delivery, reliability and security.
+- Project Owners are measured on project outcomes, milestones and budget.
+- Communications is measured on communication quality, reach and brand consistency.
+- Monitoring & Evaluation is measured on evidence quality and impact verification.
+An employee should not be penalised for a project outcome outside their control without examining the circumstances and their own contribution.
+2. Universal performance appraisal model
+All 90 positions use a common five-dimensional assessment framework, with role-specific KPIs.
+Dimension	Weight	What is measured
+Key Performance Indicators	40%	Quantifiable job outcomes
+Quality & Accuracy	20%	Quality of work and reliability
+Productivity & Delivery	15%	Timeliness and output
+Professional Competency	15%	Skills, judgement and problem-solving
+Institutional Values & Collaboration	10%	Integrity, accountability and teamwork
+Total	100%	
+Performance rating scale
+Outstanding
+
+Consistently exceeds agreed expectations.
+90–100
+Exceeds Expectations
+
+Frequently delivers above target.
+80–89
+Meets Expectations
+
+Reliably fulfils role requirements.
+70–79
+Needs Improvement
+
+Material performance gaps require improvement.
+60–69
+Unsatisfactory
+
+Significant performance deficiencies.
+Below 60
+Score calculation
+\[
+\text{Final Score}=\sum(\text{Dimension Score}\times\text{Weight})
+\]
+Example:
+Dimension	Score	Weight	Weighted score
+KPIs	85	40%	34.0
+Quality	90	20%	18.0
+Delivery	80	15%	12.0
+Competency	80	15%	12.0
+Values	90	10%	9.0
+Final			85.0
+Final rating: Exceeds Expectations
+3. Appraisal frequency and review cycle
+Frequency	Responsible person	Activity
+Weekly	Employee / Team Lead	Work planning and task review
+Monthly	Direct Supervisor	KPI progress and delivery review
+Quarterly	Department Head / Portfolio Head	Formal performance appraisal
+Semiannual	Department Head + PPL	Competency and development review
+Annual	Executive Director / PPL	Final performance evaluation
+Annual	Governing Body	Executive Director's evaluation
+Monthly reviews should be lightweight and operational. Quarterly reviews are the formal scored assessments.
+
+The annual score should be based on the four quarterly scores, adjusted for approved changes in targets, role changes and exceptional circumstances.
+4. Complete job description catalogue — 48 central positions
+The following is the approved-format job description template applied to every central position.
+A. Executive Office — STFL-EDO
+EDO-001 — Executive Director / CEO
+G1 · Executive
+Reports to: Board of Trustees / Governing Body.
+
+Job purpose: Lead STFL's institutional strategy, governance implementation, portfolio performance, financial sustainability and organisational development.
+
+Key responsibilities
+- Execute Board-approved institutional strategy.
+- Supervise all departments and strategic portfolios.
+- Approve delegated operational and financial decisions.
+- Ensure institutional legal and regulatory compliance.
+- Lead organisational resource mobilisation.
+- Report performance and risks to the Governing Body.
+Measurable KPIs
+KPI	Annual target
+Institutional strategic objectives achieved	≥85%
+Quarterly portfolio reviews completed	4/4
+Approved annual budget execution within tolerance	≥90%
+Critical governance actions closed on time	≥95%
+Annual institutional report completed	100%
+Departmental performance reviews completed	100%
+Appraisal: Board-led quarterly review and annual evaluation.
+EDO-002 — Executive Assistant
+Reports to: Executive Director.
+
+Purpose: Provide executive administrative and coordination support.
+- Manage executive calendar and appointments.
+- Prepare correspondence, agendas and meeting records.
+- Coordinate follow-ups and executive actions.
+- Maintain confidential executive records.
+KPI	Target
+Executive action items tracked	100%
+Meeting documents prepared on time	≥95%
+Administrative response time within SLA	≥95%
+Confidentiality incidents attributable to negligence	0
+EDO-003 — Executive Coordination Officer
+Reports to: Executive Director.
+
+Purpose: Coordinate institutional activities and executive-level follow-through.
+- Coordinate department reporting.
+- Monitor executive directives.
+- Track interdepartmental dependencies.
+- Prepare consolidated management updates.
+KPI	Target
+Department reports consolidated on schedule	≥95%
+Executive directives tracked	100%
+Coordination actions closed by deadline	≥90%
+Management reports accuracy	≥98%
+EDO-004 — Institutional Advisor
+Reports to: Executive Director.
+
+Purpose: Provide specialist advice on institutional development, strategic matters and organisational improvement.
+- Conduct assigned institutional reviews.
+- Prepare recommendations.
+- Evaluate proposed strategic initiatives.
+- Advise on organisational risks.
+KPI	Target
+Agreed advisory assignments completed	≥90%
+Recommendations supported by evidence	≥95%
+Deliverables accepted against brief	≥90%
+Advisory deadlines achieved	≥95%
+Engagement is optional and contractual.
+B. Governance & Secretariat — STFL-GOV
+GOV-001 — Head of Governance & Secretariat
+Reports to: Executive Director.
+
+Purpose: Maintain institutional governance integrity and official records.
+- Coordinate Board and committee governance.
+- Maintain statutory and institutional registers.
+- Oversee policy approval and review.
+- Monitor governance compliance.
+KPI	Target
+Board records issued within agreed timeline	≥95%
+Governance register completeness	100%
+Annual policy review completion	100%
+Governance action closure	≥95%
+GOV-002 — Governance Officer
+Reports to: Head of Governance & Secretariat.
+
+Purpose: Implement and monitor governance procedures.
+- Maintain governance registers.
+- Track policy compliance.
+- Coordinate governance documentation.
+- Monitor required institutional submissions.
+KPI	Target
+Registers updated on schedule	100%
+Governance documentation accuracy	≥98%
+Compliance action tracking	100%
+Assigned submissions completed on time	≥95%
+GOV-003 — Board Secretariat Officer
+Reports to: Head of Governance & Secretariat.
+
+Purpose: Administer Board and committee proceedings.
+- Prepare agendas and meeting packs.
+- Record minutes and resolutions.
+- Maintain action registers.
+- Coordinate committee communications.
+KPI	Target
+Meeting packs issued by deadline	≥95%
+Draft minutes issued within 5 working days	≥95%
+Resolutions accurately recorded	100%
+Action register updated	100%
+GOV-004 — Records & Documentation Officer
+Reports to: Head of Governance & Secretariat.
+
+Purpose: Maintain accurate, searchable and secure institutional documentation.
+- Classify institutional records.
+- Maintain document version control.
+- Manage archival and retention procedures.
+- Coordinate authorised document retrieval.
+KPI	Target
+Records correctly classified	≥98%
+Document retrieval within SLA	≥95%
+Version-control compliance	100%
+Unauthorised disclosure attributable to negligence	0
+C. Strategy & Portfolio Office — STFL-SPO
+SPO-001 — Director, Strategy & Portfolio
+Reports to: Executive Director.
+
+Purpose: Direct the institutional portfolio and strategic planning function.
+- Maintain institutional strategy.
+- Evaluate and prioritise projects.
+- Oversee stage-gate decisions.
+- Monitor portfolio resource allocation.
+- Coordinate portfolio performance reviews.
+KPI	Target
+Portfolio reviews completed	4/4
+Projects with approved charters	100%
+Strategic objectives tracked	100%
+Portfolio reporting accuracy	≥98%
+Stage-gate decisions documented	100%
+SPO-002 — Portfolio Manager
+Reports to: Director, Strategy & Portfolio.
+
+Purpose: Coordinate performance and delivery across the STFL portfolio.
+- Monitor project plans.
+- Track dependencies and milestones.
+- Coordinate portfolio resource requests.
+- Identify delivery risks.
+KPI	Target
+Project status updates completed	≥95%
+Portfolio milestones achieved	≥85%
+Critical risks escalated on time	100%
+Portfolio data accuracy	≥98%
+SPO-003 — Project Management Officer
+Reports to: Director, Strategy & Portfolio.
+
+Purpose: Maintain project-management standards and support Project Owners.
+- Maintain project templates.
+- Monitor schedules and deliverables.
+- Coordinate project governance.
+- Track project change requests.
+KPI	Target
+Active projects with current plans	100%
+Milestone tracking accuracy	≥98%
+Project reporting timeliness	≥95%
+Project documentation compliance	≥95%
+SPO-004 — Strategy & Research Analyst
+Reports to: Director, Strategy & Portfolio.
+
+Purpose: Provide evidence-based strategic analysis.
+- Conduct institutional research.
+- Analyse opportunities and threats.
+- Prepare business cases.
+- Support strategic planning.
+KPI	Target
+Research assignments delivered on time	≥95%
+Research quality acceptance	≥90%
+Business cases supported by evidence	100%
+Data-source traceability	100%
+SPO-005 — Portfolio Reporting Officer
+Reports to: Director, Strategy & Portfolio.
+
+Purpose: Maintain reliable portfolio performance information.
+- Consolidate project reports.
+- Maintain KPI dashboards.
+- Validate performance data.
+- Prepare management reports.
+KPI	Target
+Reports issued on schedule	≥95%
+Data validation accuracy	≥98%
+Dashboard updates completed	100%
+Reporting discrepancies resolved	≥95%
+D. Finance & Accounts — STFL-FIN
+FIN-001 — Finance Director / Head of Finance
+Reports to: Executive Director.
+
+Purpose: Lead institutional financial governance and financial sustainability.
+- Direct budgeting and financial controls.
+- Oversee accounting and reporting.
+- Manage cash-flow oversight.
+- Ensure financial audit readiness.
+- Monitor restricted funding.
+KPI	Target
+Monthly financial close completed on schedule	12/12
+Financial reporting accuracy	≥99%
+Reconciliation completion	100%
+Budget variance explanations issued	100%
+Audit observations closed by deadline	≥90%
+FIN-002 — Finance Manager
+Reports to: Finance Director.
+
+Purpose: Manage routine accounting and financial operations.
+- Supervise transaction processing.
+- Maintain financial ledgers.
+- Coordinate reconciliations.
+- Review project expenditure.
+KPI	Target
+Monthly closing completed on schedule	12/12
+Transaction coding accuracy	≥99%
+Reconciliations completed	100%
+Financial control exceptions escalated	100%
+FIN-003 — Accounts Officer
+Reports to: Finance Manager.
+
+Purpose: Process and maintain accurate financial records.
+- Record income and expenditure.
+- Process invoices and receipts.
+- Maintain supporting documentation.
+- Reconcile assigned accounts.
+KPI	Target
+Transaction processing accuracy	≥99%
+Records supported by documentation	100%
+Assigned reconciliation completion	100%
+Processing within SLA	≥95%
+FIN-004 — Budget & Reporting Analyst
+Reports to: Finance Manager.
+
+Purpose: Analyse institutional and project budgets.
+- Prepare budget forecasts.
+- Analyse variances.
+- Prepare financial performance reports.
+- Support budget planning.
+KPI	Target
+Budget reports delivered on time	≥95%
+Forecast accuracy	≥90%
+Material variances explained	100%
+Budget models validated	100%
+FIN-005 — Treasury & Payments Officer
+Reports to: Finance Manager.
+
+Purpose: Administer approved payments, banking and treasury records.
+- Prepare payment schedules.
+- Maintain banking records.
+- Monitor cash-flow positions.
+- Verify payment documentation and authorisations.
+KPI	Target
+Approved payments processed within SLA	≥95%
+Payment documentation completeness	100%
+Bank reconciliation support	100%
+Unauthorised payment execution	0
+E. People & Administration — STFL-PPL
+PPL-001 — Head of People & Administration
+Reports to: Executive Director.
+
+Purpose: Lead human-resource administration, establishment control and organisational development.
+- Maintain the establishment register.
+- Oversee recruitment and onboarding.
+- Administer performance management.
+- Coordinate staff development.
+- Oversee office administration.
+KPI	Target
+Active positions with approved JDs	100%
+Quarterly appraisals completed	≥95%
+Personnel records completeness	≥98%
+Recruitment process SLA compliance	≥90%
+Mandatory training completion	≥90%
+PPL-002 — Human Resources Officer
+Reports to: Head of People & Administration.
+
+Purpose: Administer employee lifecycle processes.
+- Maintain personnel files.
+- Process HR transactions.
+- Support leave and attendance administration.
+- Maintain employee records.
+KPI	Target
+Employee records completeness	≥98%
+HR requests processed within SLA	≥95%
+Leave records accuracy	≥99%
+Monthly HR data updated	100%
+PPL-003 — Recruitment & Talent Officer
+Reports to: Head of People & Administration.
+
+Purpose: Coordinate recruitment and talent acquisition.
+- Prepare recruitment notices.
+- Coordinate shortlisting and interviews.
+- Maintain candidate records.
+- Support onboarding.
+KPI	Target
+Recruitment files complete	100%
+Hiring processes within approved SLA	≥90%
+Interview coordination accuracy	≥98%
+Onboarding completed on schedule	≥95%
+PPL-004 — Administration Officer
+Reports to: Head of People & Administration.
+
+Purpose: Manage general institutional administrative services.
+- Coordinate office administration.
+- Maintain facilities and service records.
+- Manage administrative requests.
+- Support logistics.
+KPI	Target
+Administrative requests within SLA	≥95%
+Facilities issues resolved within SLA	≥90%
+Asset register accuracy	≥98%
+Administrative expenditure within budget	≥95%
+PPL-005 — Facilities & Office Assistant
+Reports to: Administration Officer.
+
+Purpose: Provide practical facilities and office support.
+- Maintain office readiness.
+- Support meeting logistics.
+- Maintain assigned office inventory.
+- Report facility defects.
+KPI	Target
+Daily facilities checklist completion	≥95%
+Meeting readiness	≥95%
+Inventory reporting accuracy	≥98%
+Reported defects escalated promptly	100%
+F. Legal & Compliance — STFL-LEG
+LEG-001 — Head of Legal & Compliance
+Reports to: Executive Director, with appropriate independent access to the Governing Body on material compliance matters.
+
+Purpose: Oversee legal risk, institutional compliance and contractual governance.
+- Review legal and regulatory exposure.
+- Oversee contracts and legal documentation.
+- Maintain compliance registers.
+- Coordinate external legal counsel.
+- Escalate material legal risks.
+KPI	Target
+Compliance obligations mapped	100%
+Material legal risks escalated	100%
+Contract review SLA	≥95%
+Compliance review completion	100%
+Critical overdue compliance actions	0
+LEG-002 — Legal & Contracts Officer
+Reports to: Head of Legal & Compliance.
+
+Purpose: Administer contracts and legal documentation.
+- Draft and review routine agreements.
+- Maintain contract registers.
+- Monitor contractual obligations.
+- Coordinate legal correspondence.
+KPI	Target
+Contract records complete	100%
+Contract review within SLA	≥95%
+Renewal alerts issued on time	100%
+Unauthorised contractual commitments	0
+LEG-003 — Compliance & Regulatory Officer
+Reports to: Head of Legal & Compliance.
+
+Purpose: Monitor applicable regulatory obligations.
+- Maintain compliance calendars.
+- Monitor statutory submissions.
+- Track regulatory changes.
+- Coordinate compliance evidence.
+KPI	Target
+Compliance calendar coverage	100%
+Required submissions on time	100%
+Regulatory updates reviewed	100%
+Compliance evidence completeness	≥98%
+LEG-004 — Risk & Policy Officer
+Reports to: Head of Legal & Compliance.
+
+Purpose: Maintain enterprise risk and policy-management records.
+- Maintain risk registers.
+- Coordinate policy reviews.
+- Track mitigation actions.
+- Prepare risk reports.
+KPI	Target
+Department risk registers maintained	100%
+Risk mitigation actions tracked	100%
+Policy reviews completed on schedule	≥95%
+High-risk escalations timely	100%
+G. Technology & Digital Infrastructure — STFL-TDI
+TDI-001 — Chief Technology Officer / Head of Technology
+Reports to: Executive Director.
+
+Purpose: Lead STFL's technology architecture, infrastructure, engineering and security strategy.
+- Establish technology standards.
+- Oversee infrastructure and systems.
+- Manage technical delivery.
+- Ensure security and resilience.
+- Coordinate project engineering resources.
+KPI	Target
+Critical systems availability	≥99.5%
+Critical vulnerabilities remediated within SLA	≥95%
+Approved technology roadmap milestones	≥85%
+Backup and recovery tests passed	100%
+Architecture compliance	≥95%
+TDI-002 — Systems & Infrastructure Engineer
+Reports to: Head of Technology.
+
+Purpose: Operate and maintain institutional technology infrastructure.
+- Manage cloud and server infrastructure.
+- Monitor infrastructure performance.
+- Maintain backup systems.
+- Administer access and environments.
+KPI	Target
+Infrastructure availability	≥99.5%
+Scheduled backup success	≥99%
+Infrastructure incidents resolved within SLA	≥90%
+Asset and configuration records accuracy	≥98%
+TDI-003 — Software Engineer
+Reports to: Head of Technology or delegated Engineering Lead.
+
+Purpose: Design, develop, test and maintain software systems.
+- Develop approved software features.
+- Maintain code quality.
+- Fix software defects.
+- Document technical implementations.
+KPI	Target
+Sprint commitments achieved	≥85%
+Critical defects attributable to released work	Within agreed threshold
+Code review compliance	100%
+Automated test coverage	Project-specific target
+Documentation completeness	≥95%
+TDI-004 — Cybersecurity & IT Officer
+Reports to: Head of Technology.
+
+Purpose: Maintain institutional cybersecurity and IT operational controls.
+- Monitor security alerts.
+- Coordinate access reviews.
+- Support incident response.
+- Maintain security documentation.
+KPI	Target
+Scheduled access reviews completed	100%
+Critical incidents escalated within SLA	100%
+Security awareness training completion	≥95%
+Security remediation tracking	100%
+TDI-005 — Data & Integration Engineer
+Reports to: Head of Technology.
+
+Purpose: Maintain data architecture and system integrations.
+- Develop integration interfaces.
+- Maintain data pipelines.
+- Validate data quality.
+- Monitor integration failures.
+KPI	Target
+Integration service availability	≥99.5%
+Data validation accuracy	≥99%
+Integration incidents resolved within SLA	≥90%
+Data documentation completeness	≥95%
+H. Communications & Public Relations — STFL-COM
+COM-001 — Head of Communications & Public Relations
+Reports to: Executive Director.
+
+Purpose: Direct institutional communications, public relations and brand management.
+- Maintain STFL brand standards.
+- Oversee communication strategy.
+- Coordinate public announcements.
+- Supervise media and digital communication.
+KPI	Target
+Annual communication plan delivery	≥90%
+Brand compliance across controlled channels	≥95%
+Publication accuracy	≥98%
+Approved communication campaigns delivered	≥90%
+COM-002 — Communications Officer
+Reports to: Head of Communications.
+
+Purpose: Produce institutional communications.
+- Prepare official communications.
+- Draft announcements and newsletters.
+- Coordinate publication schedules.
+- Maintain communication records.
+KPI	Target
+Publication schedule adherence	≥95%
+Editorial accuracy	≥98%
+Communication requests within SLA	≥95%
+Content approval compliance	100%
+COM-003 — Digital Marketing Officer
+Reports to: Head of Communications.
+
+Purpose: Execute digital outreach and campaign activities.
+- Manage digital campaigns.
+- Monitor audience engagement.
+- Analyse campaign performance.
+- Maintain channel reporting.
+KPI	Target
+Campaign delivery against plan	≥90%
+Campaign reporting completion	100%
+Qualified engagement against agreed targets	≥85%
+Advertising budget compliance	100%
+COM-004 — Brand & Creative Designer
+Reports to: Head of Communications.
+
+Purpose: Maintain institutional visual identity and design quality.
+- Produce approved visual assets.
+- Maintain brand templates.
+- Support project branding.
+- Maintain source design files.
+KPI	Target
+Design briefs delivered within SLA	≥90%
+Brand guideline compliance	≥95%
+First-round design acceptance	≥80%
+Asset library organisation	≥95%
+COM-005 — Media & Content Producer
+Reports to: Head of Communications.
+
+Purpose: Produce institutional media and editorial content.
+- Create photography and video content.
+- Produce editorial materials.
+- Maintain content archives.
+- Obtain necessary publication permissions.
+KPI	Target
+Content production schedule adherence	≥90%
+Content approval rate	≥90%
+Publication permission compliance	100%
+Media archive completeness	≥95%
+I. Monitoring, Evaluation & Impact — STFL-MEI
+MEI-001 — Head of Monitoring, Evaluation & Impact
+Reports to: Executive Director, with independent access to the appropriate Board committee for material evaluation findings.
+
+Purpose: Ensure objective measurement of institutional and programme performance.
+- Establish evaluation methodology.
+- Approve project measurement frameworks.
+- Oversee outcome verification.
+- Publish institutional impact findings.
+KPI	Target
+Projects with approved measurement frameworks	100%
+Quarterly evaluation reviews completed	4/4
+Impact data verification compliance	≥95%
+Annual impact report completed	100%
+MEI-002 — Monitoring & Evaluation Officer
+Reports to: Head of MEI.
+
+Purpose: Monitor programme activities and deliverables.
+- Track project indicators.
+- Conduct monitoring exercises.
+- Maintain evidence records.
+- Identify delivery gaps.
+KPI	Target
+Scheduled monitoring activities completed	≥95%
+Indicator data completeness	≥95%
+Monitoring reports submitted on time	≥95%
+Corrective actions tracked	100%
+MEI-003 — Data & Impact Analyst
+Reports to: Head of MEI.
+
+Purpose: Analyse institutional and project outcome data.
+- Analyse quantitative and qualitative data.
+- Maintain impact dashboards.
+- Validate datasets.
+- Prepare analytical reports.
+KPI	Target
+Dataset validation accuracy	≥98%
+Analytical reports on time	≥95%
+Dashboard accuracy	≥98%
+Data methodology documented	100%
+MEI-004 — Research & Evaluation Officer
+Reports to: Head of MEI.
+
+Purpose: Design and conduct programme evaluations.
+- Develop evaluation instruments.
+- Conduct research and interviews.
+- Prepare evaluation reports.
+- Validate outcome claims.
+KPI	Target
+Evaluation plans approved before research	100%
+Research deliverables on time	≥90%
+Evidence traceability	100%
+Evaluation quality acceptance	≥90%
+J. Procurement & Vendor Management — STFL-PRO
+PRO-001 — Head of Procurement & Vendor Management
+Reports to: Executive Director, with financial control coordination through FIN.
+
+Purpose: Establish procurement integrity and vendor-management standards.
+- Oversee procurement policy.
+- Supervise vendor selection.
+- Ensure fair competition.
+- Monitor procurement risks.
+- Maintain procurement records.
+KPI	Target
+Procurement policy compliance	≥98%
+Competitive procurement documentation	100% where required
+Vendor due diligence completion	100%
+Procurement cycle SLA achievement	≥90%
+PRO-002 — Procurement Officer
+Reports to: Head of Procurement.
+
+Purpose: Administer procurement transactions.
+- Obtain quotations.
+- Prepare purchase documentation.
+- Coordinate requisitions.
+- Maintain purchasing records.
+KPI	Target
+Procurement files complete	100%
+Requisitions processed within SLA	≥90%
+Purchase order accuracy	≥99%
+Procurement exceptions escalated	100%
+PRO-003 — Vendor & Contract Administrator
+Reports to: Head of Procurement.
+
+Purpose: Maintain vendor records and procurement contracts.
+- Maintain vendor database.
+- Track contract expiry.
+- Monitor vendor performance.
+- Coordinate vendor documentation.
+KPI	Target
+Vendor records complete	≥98%
+Contract expiry alerts issued	100%
+Vendor reviews completed	≥95%
+Contract records accuracy	≥98%
+K. Partnerships & Resource Mobilisation — STFL-PAR
+PAR-001 — Head of Partnerships & Resource Mobilisation
+Reports to: Executive Director.
+
+Purpose: Lead institutional partnerships and resource mobilisation.
+- Develop partnership strategy.
+- Coordinate donor and sponsor engagement.
+- Identify funding opportunities.
+- Oversee partnership agreements.
+KPI	Target
+Partnership strategy implementation	≥85%
+Qualified partnership pipeline coverage	Approved annual target
+Partnership reviews completed	≥95%
+Funding proposal quality acceptance	≥90%
+Active partnership compliance reviews	100%
+PAR-002 — Institutional Partnerships Officer
+Reports to: Head of Partnerships.
+
+Purpose: Develop and maintain institutional relationships.
+- Identify potential partners.
+- Coordinate meetings.
+- Prepare partnership proposals.
+- Maintain partnership records.
+KPI	Target
+Qualified partner pipeline updated	Monthly
+Partnership follow-ups within SLA	≥95%
+Partnership records completeness	≥98%
+Approved partnership milestones delivered	≥85%
+PAR-003 — Grants & Donor Relations Officer
+Reports to: Head of Partnerships.
+
+Purpose: Coordinate grants, donor communication and funding documentation.
+- Identify grant opportunities.
+- Prepare grant documentation.
+- Track donor obligations.
+- Coordinate donor reports.
+KPI	Target
+Grant submissions completed by deadline	100%
+Donor reporting compliance	100%
+Grant records completeness	≥98%
+Funding opportunities qualified	Annual agreed target
+PAR-004 — Community Engagement Officer
+Reports to: Head of Partnerships.
+
+Purpose: Facilitate community participation and stakeholder relationships.
+- Coordinate community activities.
+- Maintain stakeholder feedback.
+- Support beneficiary communication.
+- Facilitate community partnerships.
+KPI	Target
+Community activity delivery	≥90%
+Stakeholder feedback documented	≥95%
+Engagement reports submitted	≥95%
+Community complaints referred within SLA	≥95%
+5. Strategic Portfolio Job Descriptions — 32 positions
+Portfolio P01 — Human Development & Social Ecosystem
+Departmental reporting: Executive Director
+Portfolio code: STFL-P01
+P01-001 — Director, Human Development
+Purpose: Lead the Foundation's social-development portfolio and ensure programme alignment with STFL's mission.
+
+Responsibilities: Portfolio strategy, programme oversight, community development, resource allocation and impact delivery.
+KPI	Target
+Portfolio annual objectives achieved	≥85%
+Active programmes with approved plans	100%
+Quarterly project reviews	4/4
+Programme risk registers maintained	100%
+Impact reports submitted	100%
+P01-002 — Programme Manager
+Purpose: Coordinate programme implementation across GrihostiOS and Aaangina.
+
+Responsibilities: Programme scheduling, activity coordination, resource management, stakeholder engagement and reporting.
+KPI	Target
+Programme milestones achieved	≥85%
+Activity delivery within schedule	≥90%
+Programme documentation completeness	≥95%
+Budget variance explained	100%
+P01-003 — Project Owner, GrihostiOS
+Purpose: Lead GrihostiOS as a habitation, asset-development and integrity-enhancement initiative.
+
+Responsibilities: Project planning, asset-related programme coordination, beneficiary engagement, pilot management and project reporting.
+KPI	Target
+Approved pilot milestones achieved	≥85%
+Beneficiary / stakeholder records validated	≥98%
+Project budget compliance	Within approved tolerance
+Risk actions tracked	100%
+Quarterly progress reports	4/4
+P01-004 — Project Owner, Aaangina
+Purpose: Lead Aaangina's social-ecosystem development and programme delivery.
+
+Responsibilities: Programme design, community engagement, partnership development, activity delivery and impact tracking.
+KPI	Target
+Approved programme milestones achieved	≥85%
+Community activities delivered	≥90%
+Stakeholder satisfaction	≥80%
+Outcome evidence completeness	≥95%
+Quarterly reporting	4/4
+P01-005 — Community Programme Coordinator
+Purpose: Coordinate community-based programme activities.
+
+Responsibilities: Activity logistics, participant coordination, field records, stakeholder communication and follow-up.
+KPI	Target
+Activities delivered as scheduled	≥90%
+Participant records completeness	≥98%
+Activity reports submitted on time	≥95%
+Stakeholder feedback collected	≥90%
+P01-006 — Programme Officer
+Purpose: Support operational delivery and programme administration.
+
+Responsibilities: Documentation, activity support, beneficiary communication, record maintenance and reporting.
+KPI	Target
+Assigned tasks completed on time	≥95%
+Programme records accuracy	≥98%
+Activity documentation completeness	≥95%
+Service requests within SLA	≥90%
+Portfolio P02 — Education & Workforce Development
+Portfolio code: STFL-P02
+P02-001 — Director, Education & Workforce
+Purpose: Lead STFL's education and workforce-development strategy.
+
+Responsibilities: Education programme planning, workforce partnerships, institutional relationships, portfolio performance and development strategy.
+KPI	Target
+Portfolio objectives achieved	≥85%
+Education partnerships reviewed	100%
+Approved programmes delivered	≥90%
+Quarterly portfolio reviews	4/4
+P02-002 — Project Owner, SkillConnect
+Purpose: Own SkillConnect's development and delivery as a workforce and opportunity platform.
+
+Responsibilities: Product roadmap, platform requirements, employer and workforce partnerships, adoption and product performance.
+KPI	Target
+Product roadmap milestones achieved	≥85%
+Release acceptance against specifications	≥90%
+Verified active user growth	Annual approved target
+Employer / partner onboarding	Approved annual target
+Product feedback resolution within SLA	≥90%
+P02-003 — Education Programme Manager
+Purpose: Coordinate education and workforce programmes.
+
+Responsibilities: Programme design, delivery coordination, curriculum and training partnerships, activity reporting.
+KPI	Target
+Programme milestones achieved	≥85%
+Scheduled training activities delivered	≥90%
+Participant completion rate	Approved programme target
+Programme reports on time	≥95%
+P02-004 — Workforce Development Officer
+Purpose: Support workforce development, training and employment-readiness activities.
+
+Responsibilities: Skills assessment coordination, training records, employer engagement and participant follow-up.
+KPI	Target
+Participant assessment records complete	≥98%
+Training coordination delivery	≥90%
+Participant follow-up completion	≥90%
+Employer feedback captured	≥90%
+P02-005 — Institutional Partnership Coordinator
+Purpose: Develop education and institutional partnerships.
+
+Responsibilities: Partner mapping, meeting coordination, partnership documentation and relationship maintenance.
+KPI	Target
+Qualified partner pipeline updated	Monthly
+Partnership follow-ups within SLA	≥95%
+Partnership documentation completeness	≥98%
+Approved partnership milestones achieved	≥85%
+Portfolio P03 — Financial Inclusion & Economic Opportunity
+Portfolio code: STFL-P03
+P03-001 — Director, Financial Inclusion
+Purpose: Lead economic-opportunity and financial-inclusion initiatives.
+
+Responsibilities: Portfolio strategy, business-model oversight, risk coordination, financial inclusion partnerships and performance management.
+KPI	Target
+Portfolio objectives achieved	≥85%
+Business risk reviews completed	100%
+Project milestones achieved	≥85%
+Regulatory escalation compliance	100%
+P03-002 — Project Owner, MaxRemit
+Purpose: Lead MaxRemit's remittance and cross-border opportunity initiative.
+
+Responsibilities: Product strategy, business development, provider relationships, operational design and regulatory coordination.
+KPI	Target
+Approved product milestones achieved	≥85%
+Provider due diligence completed	100%
+Compliance requirements mapped	100%
+Pilot readiness criteria satisfied	100% before pilot
+Product risk actions tracked	100%
+P03-003 — Project Owner, Humpil Finology Services
+Purpose: Lead entrepreneurial assistance and economic-opportunity services for underserved resources.
+
+Responsibilities: Service development, beneficiary or client support, partnership coordination, programme delivery and impact reporting.
+KPI	Target
+Approved service milestones achieved	≥85%
+Client / beneficiary records validated	≥98%
+Service completion against plan	≥90%
+Outcome evidence completeness	≥95%
+P03-004 — Financial Inclusion Programme Officer
+Purpose: Support financial inclusion programme administration and delivery.
+
+Responsibilities: Participant coordination, programme records, financial-literacy support and monitoring.
+KPI	Target
+Programme activities delivered	≥90%
+Participant records completeness	≥98%
+Programme reporting timeliness	≥95%
+Beneficiary follow-ups completed	≥90%
+P03-005 — Financial Operations Coordinator
+Purpose: Coordinate operational processes for financial-inclusion initiatives.
+
+Responsibilities: Workflow coordination, documentation, reconciliation support, transaction-process monitoring and exception escalation.
+KPI	Target
+Operational records completeness	≥98%
+Process exceptions escalated within SLA	100%
+Approved workflow compliance	≥98%
+Reconciliation support completion	100%
+This position does not independently authorise financial transactions or conduct regulated financial services.
+Portfolio P04 — Digital Innovation & Technology
+Portfolio code: STFL-P04
+P04-001 — Director, Digital Innovation
+Purpose: Lead the digital-product portfolio and innovation strategy.
+
+Responsibilities: Portfolio oversight, product prioritisation, innovation partnerships, business-model development and performance monitoring.
+KPI	Target
+Portfolio roadmap delivery	≥85%
+Product stage-gate compliance	100%
+Innovation projects reviewed	100%
+Product risk registers maintained	100%
+P04-002 — Project Owner, Proiozon
+Purpose: Lead Proiozon's everyday utilities platform development and operation.
+
+Responsibilities: Product roadmap, feature prioritisation, customer experience, platform delivery and growth.
+KPI	Target
+Roadmap milestone completion	≥85%
+Product acceptance against requirements	≥90%
+Critical defects resolved within SLA	≥95%
+Verified adoption against target	≥85%
+P04-003 — Project Owner, YourGiftCardSupply
+Purpose: Lead the digital voucher and e-gift-card exchange initiative.
+
+Responsibilities: Product operations, merchant relationships, product catalogue governance, customer experience and commercial performance.
+KPI	Target
+Approved product milestones achieved	≥85%
+Merchant due diligence	100%
+Catalogue accuracy	≥99%
+Customer support SLA compliance	≥90%
+Operational risk actions tracked	100%
+P04-004 — Digital Product Manager
+Purpose: Manage digital-product requirements and development coordination.
+
+Responsibilities: User research, backlog management, requirements documentation, acceptance criteria and release planning.
+KPI	Target
+Product backlog prioritisation updated	Weekly
+Requirements acceptance rate	≥90%
+Release readiness documentation	100%
+User feedback actions closed within SLA	≥90%
+P04-005 — Digital Operations Coordinator
+Purpose: Coordinate digital platform operations and operational reporting.
+
+Responsibilities: Platform monitoring coordination, support workflow, issue tracking and operational documentation.
+KPI	Target
+Operational issue tracking completeness	100%
+Support ticket SLA compliance	≥90%
+Operational reports delivered on time	≥95%
+Platform incident escalation	100%
+Portfolio P05 — Healthcare & Wellbeing
+Portfolio code: STFL-P05
+P05-001 — Director, Healthcare & Wellbeing
+Purpose: Lead STFL's healthcare and wellbeing portfolio.
+
+Responsibilities: Healthcare strategy, partnership development, service governance, regulatory coordination and programme oversight.
+KPI	Target
+Healthcare portfolio objectives achieved	≥85%
+Clinical governance arrangements verified where applicable	100%
+Regulatory requirements mapped	100%
+Healthcare project reviews completed	4/4
+P05-002 — Project Owner, Doctor360
+Purpose: Lead Doctor360's healthcare technology and online healthcare service development.
+
+Responsibilities: Product roadmap, provider relationships, service workflows, privacy coordination and product performance.
+KPI	Target
+Product milestones achieved	≥85%
+Privacy and security review completion	100% before production
+Healthcare workflow validation	100% of approved workflows
+Release acceptance	≥90%
+Clinical governance issues escalated	100%
+P05-003 — Healthcare Programme Manager
+Purpose: Coordinate healthcare programme and service operations.
+
+Responsibilities: Programme planning, service coordination, partner scheduling and operational reporting.
+KPI	Target
+Programme activities delivered	≥90%
+Service coordination within SLA	≥90%
+Programme documentation completeness	≥95%
+Partner feedback captured	≥90%
+P05-004 — Healthcare Partnerships Officer
+Purpose: Develop healthcare institutional and professional relationships.
+
+Responsibilities: Hospital and provider engagement, partnership documentation and stakeholder coordination.
+KPI	Target
+Qualified healthcare partner pipeline	Annual approved target
+Partner documentation completeness	≥98%
+Partnership follow-ups on time	≥95%
+Approved partnership milestones achieved	≥85%
+P05-005 — Healthcare Quality Coordinator
+Purpose: Coordinate non-clinical quality assurance and healthcare service standards.
+
+Responsibilities: Quality documentation, issue tracking, service feedback and improvement coordination.
+KPI	Target
+Quality review schedule completion	≥95%
+Quality issues tracked	100%
+Corrective actions closed by deadline	≥90%
+Service feedback documentation	≥95%
+This role does not replace a qualified clinical director or clinical governance committee.
+Portfolio P06 — Knowledge, Research & Enterprise Development
+Portfolio code: STFL-P06
+P06-001 — Director, Knowledge & Enterprise
+Purpose: Lead knowledge preservation, research, innovation and enterprise-development activities.
+
+Responsibilities: Portfolio strategy, research oversight, initiative prioritisation and enterprise coordination.
+KPI	Target
+Portfolio objectives achieved	≥85%
+Research / enterprise milestones achieved	≥85%
+Initiative reviews completed	4/4
+Portfolio reporting compliance	100%
+P06-002 — Project Owner, HakimSarker.org
+Purpose: Lead preservation, digitisation and accessibility of Professor Hakim Sarker's academic work and legacy.
+
+Responsibilities: Archive coordination, content verification, intellectual-property permissions, research accessibility and digital preservation.
+KPI	Target
+Approved archival milestones achieved	≥90%
+Published materials with provenance verification	100%
+Digitisation quality acceptance	≥95%
+Permissions and rights records complete	100%
+Archive backup verification	100%
+P06-003 — Project Owner, QiM-AI 2.1
+Purpose: Lead the development of the AI and research-intelligence platform.
+
+Responsibilities: Product development, research workflows, knowledge architecture, data quality, evaluation and product validation.
+KPI	Target
+Approved technical milestones achieved	≥85%
+Evaluation test coverage	100% of approved test plan
+Research source traceability	100%
+Product acceptance against specifications	≥90%
+Critical security and privacy actions closed	100% before production
+P06-004 — Project Owner, Cloud Kitchen
+Purpose: Evaluate and coordinate the Cloud Kitchen exploratory enterprise concept.
+
+Responsibilities: Feasibility research, business-model development, supplier assessment, pilot planning and investment proposals.
+KPI	Target
+Feasibility milestones completed	≥90%
+Cost-model documentation completeness	100%
+Supplier assessment completion	≥90%
+Business case approved before pilot	100%
+P06-005 — Research & Innovation Manager
+Purpose: Coordinate institutional research and innovation activities.
+
+Responsibilities: Research planning, methodology oversight, innovation pipeline, evaluation and research partnerships.
+KPI	Target
+Research milestones achieved	≥85%
+Research documentation completeness	≥95%
+Innovation assessments completed	≥90%
+Research review recommendations tracked	100%
+P06-006 — Knowledge Programme Officer
+Purpose: Administer knowledge programmes and institutional research records.
+
+Responsibilities: Research documentation, knowledge resources, publication coordination and programme administration.
+KPI	Target
+Knowledge resources catalogued	≥95%
+Publication records verified	100%
+Programme documentation completeness	≥95%
+Scheduled programme activities delivered	≥90%
+6. Shared Matrix Delivery Capabilities — 10 positions
+These specialists support multiple portfolios. Their functional supervisor remains responsible for professional standards, while assigned Project Owners evaluate project deliverables.
+Position	Job purpose	Measurable KPIs
+MAT-001 Lead, Product Management	Product standards, roadmap coordination and product governance	Roadmap review compliance 100%; product requirement acceptance ≥90%; prioritisation updates weekly
+MAT-002 Lead, Software Engineering	Engineering quality, architecture and technical delivery	Code review compliance 100%; sprint commitments ≥85%; critical defect remediation ≥95% within SLA
+MAT-003 Lead, AI & Research	AI research standards, model evaluation and technical validation	Approved evaluation coverage 100%; reproducibility documentation ≥95%; research milestones ≥85%
+MAT-004 Lead, UX & Product Design	User experience, design systems and accessibility	Design acceptance ≥90%; usability test completion 100% of approved plans; design system compliance ≥95%
+MAT-005 Lead, Programme Operations	Standardised operational delivery across projects	Workflow compliance ≥95%; operational SLA ≥90%; project process reviews quarterly
+MAT-006 Lead, Quality Assurance	Independent process and product quality assessment	Scheduled quality audits ≥95%; critical findings escalated 100%; corrective actions closed ≥90%
+MAT-007 Lead, Marketing & Growth	Shared campaign and growth strategy	Campaign plan delivery ≥90%; campaign reporting 100%; approved growth targets achieved ≥85%
+MAT-008 Lead, Community Engagement	Shared community and stakeholder engagement	Engagement plan delivery ≥90%; stakeholder feedback records ≥95%; complaints referred within SLA ≥95%
+MAT-009 Lead, Data Analytics	Data architecture, reporting and analytics support	Data validation ≥98%; dashboard accuracy ≥98%; reporting timeliness ≥95%
+MAT-010 Lead, Project Delivery	Delivery standards, project coordination and dependency management	Project milestone tracking 100%; delivery commitments ≥85%; project status reporting ≥95%
+Reporting relationships: MAT-001 to MAT-004 primarily report through TDI; MAT-005 and MAT-010 through SPO; MAT-006 through MEI; MAT-007 through COM; MAT-008 through PAR; and MAT-009 through TDI/MEI under an agreed functional arrangement.
+7. Standard performance appraisal workflow
+Every position must use the following workflow.
+1. Annual target-setting
+   
+   Supervisor and employee agree the job-specific KPI targets, evidence and delivery expectations.
+2. Monthly performance check-in
+   
+   Review progress, blockers, task completion and target adjustments.
+3. Quarterly formal appraisal
+   
+   Score the five assessment dimensions and document evidence.
+4. Semiannual development review
+   
+   Review competencies, training, career progression and improvement needs.
+5. Annual consolidated evaluation
+   
+   Combine quarterly results and determine the final rating.
+6. Performance action
+   
+   Approve recognition, development, promotion consideration or a documented improvement plan.
+8. KPI measurement and scoring methodology
+A KPI must be measurable, evidence-based, time-bound and within the employee's reasonable control.
+8.1 KPI achievement calculation
+For a KPI where higher results are better:
+\[
+\text{Achievement}=\frac{\text{Actual}}{\text{Target}}\times100
+\]
+Example:
+- Target: 20 completed project milestones.
+- Actual: 18.
+- Achievement: 90%.
+For KPIs where lower results are better, such as defect rates or processing errors, use:
+\[
+\text{Achievement}=\frac{\text{Target}}{\text{Actual}}\times100
+\]
+For zero-tolerance controls, use compliance verification rather than a ratio.
+
+Scoring safeguards:
+- Cap ordinary KPI scores at 100 for weighted appraisal purposes.
+- Set an explicit minimum and maximum threshold for every KPI.
+- Do not reward quantity when quality or safety is compromised.
+- Exclude approved leave and formally reassigned responsibilities from inappropriate productivity comparisons.
+- Adjust targets when budgets, staffing or project scope materially change, with documented approval.
+8.2 Role-specific weighting adjustments
+The standard 40/20/15/15/10 model applies by default. For specialised roles, STFL may approve the following alternatives:
+Role category	KPI	Quality	Delivery	Competency	Values
+Executive	45%	15%	15%	15%	10%
+Finance / Legal / Compliance	35%	25%	10%	15%	15%
+Technology / Engineering	40%	20%	15%	15%	10%
+Programme / Project Owners	45%	15%	20%	10%	10%
+Administration / Support	35%	20%	20%	15%	10%
+These alternatives must be approved before the appraisal period starts. No supervisor may change weights retrospectively to influence a score.
+9. Formal appraisal calendar
+The Foundation should use a consistent January–December appraisal year, unless its approved financial and operational calendar requires another cycle.
+Period	Activity	Output
+January	Annual target setting	Signed performance agreement
+Every month	Performance check-in	Monthly progress record
+March	Q1 appraisal	Q1 scorecard
+June	Q2 appraisal + development review	Midyear performance record
+September	Q3 appraisal	Q3 scorecard
+December	Q4 appraisal + annual evaluation	Annual appraisal report
+The People & Administration Department coordinates the cycle.
+9.1 Annual performance score
+\[
+S_{\text{annual}}=
+\frac{S_{Q1}+S_{Q2}+S_{Q3}+S_{Q4}}{4}
+\]
+Example:
+Quarter	Score
+Q1	76
+Q2	82
+Q3	85
+Q4	88
+Annual average	82.75
+Annual rating: Exceeds Expectations
+For new employees, employees on extended leave or people changing roles, the annual evaluation must use eligible appraisal periods and a documented assessment of the time actually worked in each role.
+10. Performance improvement and development policy
+Rating	Management action
+Outstanding	Recognition, expanded responsibility and promotion consideration
+Exceeds Expectations	Recognition and development opportunities
+Meets Expectations	Normal progression and development
+Needs Improvement	Structured Performance Improvement Plan
+Unsatisfactory	Formal performance review and possible employment action under applicable policy and law
+Performance Improvement Plan (PIP)
+A PIP should generally run for 60–90 days, depending on the nature of the performance gap.
+
+Required elements:
+1. Specific performance deficiency.
+2. Evidence and examples.
+3. Expected improvement.
+4. Agreed measurable targets.
+5. Training or resources required.
+6. Supervisor support commitments.
+7. Weekly or fortnightly progress checks.
+8. Final assessment and documented decision.
+A PIP is a support and accountability mechanism, not an automatic dismissal process. Employees must receive an opportunity to respond and follow applicable employment procedures.
+11. Performance governance and safeguards
+Control	Responsible party
+Job description approval	Executive Director / authorised authority
+Annual target approval	Direct supervisor
+Monthly check-ins	Direct supervisor
+Quarterly appraisal	Department / Portfolio Head
+HR process oversight	PPL
+Scoring consistency review	PPL + relevant senior management
+Executive Director appraisal	Governing Body
+Material conflict-of-interest review	Governance Committee
+Employee appeal	Independent designated reviewer
+Matrix reporting safeguard: Where an employee works across multiple projects, the functional supervisor assesses professional performance, and Project Owners provide documented input on project deliverables. The final score must not be determined by conflicting or duplicate reporting lines.
+12. Mandatory evidence requirements
+Every appraisal must be supported by evidence, not personal impressions.
+
+Acceptable evidence includes:
+- Approved project plans.
+- Financial and accounting records.
+- Completed deliverables.
+- Project-management system records.
+- Quality assurance reports.
+- Audit and compliance findings.
+- Service-level reports.
+- Stakeholder feedback.
+- Research and evaluation records.
+- Training and competency assessments.
+Sensitive personnel and beneficiary information must only be accessible to authorised reviewers.
+13. Standard individual appraisal form
+This form must be used for every STFL position.
+STFL — Individual Performance Appraisal
+HR FORM: STFL-PPL-FRM-001
+Employee name / IDOfficial positionDepartment / PortfolioAppraisal periodQ1
+Q2
+Q3
+Q4
+Performance scoring
+KPI achievement
+
+40%
+80
+Quality & accuracy
+
+20%
+80
+Productivity & delivery
+
+15%
+80
+Professional competency
+
+15%
+80
+Values & collaboration
+
+10%
+80
+CALCULATED WEIGHTED SCORE
+80.00/100
+Exceeds Expectations
+Supervisor comments and development requirements Copy appraisal recordIllustrative appraisal calculator. Actual submission requires verified KPI evidence, supervisor review and employee acknowledgement.
+14. Departmental performance dashboard
+The People & Administration Department should maintain a central dashboard showing the status of the entire 90-position establishment.
+
+Recommended dashboard indicators:
+Dashboard indicator	Measurement
+Established positions	90
+Approved positions	Number authorised
+Filled positions	Number appointed
+Vacant positions	Approved less filled
+Frozen positions	Temporarily suspended
+Appraisals due	Number awaiting assessment
+Appraisals completed	Number signed off
+Employees requiring PIP	Number with active plans
+Training compliance	Completion percentage
+Department performance	Average departmental score
+Portfolio performance	Average portfolio score
+15. Institutional performance management rules
+The following rules should be incorporated into the STFL HR policy:
+1. Every employee must have a written job description.
+2. Every employee must have agreed annual performance targets.
+3. Every KPI must have a measurement method and evidence source.
+4. Every employee must receive monthly feedback.
+5. Every employee must undergo quarterly formal appraisal.
+6. Every employee must receive an annual consolidated evaluation.
+7. Every appraisal must be documented.
+8. Every employee must have an opportunity to respond.
+9. Every employee must have access to a fair review or appeal mechanism.
+10. No appraisal score may be manipulated to justify predetermined employment decisions.
+16. Final document architecture
+I recommend establishing the following STFL HR document series:
+Document ID	Document name	Purpose
+STFL-HR-ORG-001	Departmental & Position Establishment Register	90 positions
+STFL-HR-PER-002	Job Description & Performance Framework	This document
+STFL-HR-KPI-003	Master KPI Catalogue	Detailed KPI definitions
+STFL-HR-APP-004	Individual Appraisal Form	Employee assessment
+STFL-HR-PIP-005	Performance Improvement Plan	Corrective development
+STFL-HR-REM-006	Remuneration & Benefits Policy	Compensation
+STFL-HR-REC-007	Recruitment & Appointment Policy	Hiring
+STFL-HR-DEV-008	Learning & Development Policy	Employee development
+STFL-HR-CON-009	Employee & Volunteer Code of Conduct	Conduct and ethics
+STFL-HR-MAN-010	HR Administration Manual	Procedures and controls
+My final recommendation
+Do not implement this as a traditional annual appraisal exercise. Implement it as a continuous performance management system integrated with STFL's project and portfolio management infrastructure.
+
+The most important operational distinction is:
+- Employees are assessed on their job responsibilities.
+- Project Owners are assessed on project outcomes.
+- Department Heads are assessed on functional performance.
+- Portfolio Directors are assessed on portfolio outcomes.
+- The Executive Director is assessed by the Governing Body.
+- The Foundation itself is assessed on mission delivery, institutional integrity and measurable impact.
+That creates a measurable accountability chain from the individual employee all the way to the Foundation's governing authority.
+
+Implementation note: The 90 role profiles and KPI targets above are proposed baseline standards. Before adoption, STFL should validate them against actual workloads, approved budgets, project maturity, local employment requirements and the Foundation's registered governing documents. Targets should be calibrated before the first appraisal year rather than treated as historical performance commitments.
+
+The 90 role profiles needs hard written  JD  human understandable either agreeable or rejectable by both employer or employee conditional
+Agreed. The previous 90-role framework is a starting point, but it is not yet sufficient as a legally and operationally meaningful employment document.
+
+STFL needs 90 individually written, mutually understandable and mutually reviewable Job Descriptions (JDs). Each JD must clearly establish what the organisation expects, what the employee is responsible for, what authority the employee has, and the conditions under which performance will be assessed.
+
+The principle should be:
+
+No employee should be held accountable for a responsibility that has not been clearly assigned, communicated, resourced and accepted. Equally, an employee cannot reject a reasonable, documented responsibility that falls within the agreed role and employment conditions.
+1. Mandatory structure of every STFL Job Description
+Every one of the 90 positions will have its own complete JD, using the following structure.
+Section	Required content
+1. Position identity	Position title, code, department, portfolio, grade and employment classification
+2. Position purpose	Why the role exists and what organisational outcome it serves
+3. Reporting relationship	Direct supervisor, functional supervisor and matrix/project reporting
+4. Scope of employment	Full-time, part-time, contractual, project-based or volunteer responsibilities
+5. Key responsibilities	Specific duties written in plain, actionable language
+6. Deliverables	Tangible outputs the employee must produce
+7. Decision-making authority	Decisions the employee can make independently
+8. Limitations	Decisions requiring approval and activities outside the role
+9. Performance standards	Measurable KPIs, quality standards and evidence requirements
+10. Working conditions	Hours, location, travel, equipment and other relevant conditions
+11. Dependencies	Resources, approvals, information and cooperation required from STFL
+12. Performance review	Monthly supervision, quarterly appraisal and annual evaluation
+13. Amendment conditions	How duties, targets and responsibilities may be changed
+14. Acceptance and disagreement	Employee agreement, employer approval, reservations and rejection process
+2. The most important part: conditional mutual acceptance
+I recommend that STFL adopt a formal JD Mutual Agreement and Conditional Acceptance Protocol.
+
+Every JD should have these possible outcomes:
+A. Accepted
+Agreed
+Both employer and employee agree to the duties, authority, targets, resources and employment conditions.B. Accepted with reservations
+Conditional
+The employee accepts the role but identifies specific concerns, dependencies, resource requirements or conditions requiring written resolution.C. Returned for revision
+Review required
+Either party identifies unclear, conflicting, excessive or impractical provisions. The JD is revised before final acceptance.D. Rejected
+Not agreed
+Either party formally declines the proposed JD, with reasons recorded. The organisation must resolve the disagreement through its employment and governance process.E. Approved but pending employee acceptance
+Awaiting acceptance
+STFL approves the proposed JD, but the employee has not yet accepted it. It is not represented as a mutually agreed document.
+Importantly, signing a JD should not waive statutory employment rights or automatically constitute acceptance of future, unspecified changes.
+3. Employer obligations must also be written into the JD
+A JD must not be a one-sided list of employee obligations.
+
+For every role, STFL must identify what it promises to provide:
+- A defined reporting supervisor and reasonable access to supervision.
+- Necessary tools, equipment, software and information.
+- Appropriate authority to perform assigned duties.
+- Timely decisions and approvals within the organisation's control.
+- Training or reasonable support where new competencies are required.
+- Clear priorities where multiple departments or project owners assign work.
+- A fair appraisal process using previously agreed performance criteria.
+- A process to raise workload, safety, ethical and compliance concerns.
+Performance accountability must be reciprocal: an employee is accountable for their performance, while management is accountable for providing the conditions necessary to perform.
+4. How to make all 90 JDs enforceable as an operating system
+I recommend three connected documents for every position:
+Document	Purpose
+Individual Job Description	Defines the permanent or agreed role
+Annual Performance Agreement	Defines the year's targets, weights and resources
+Quarterly Appraisal Record	Records evidence, achievement, feedback and disputes
+This separation is important. A job description should not need rewriting every year simply because project targets have changed.
+
+For matrix positions, the JD must also specify that the functional supervisor evaluates professional conduct and capability, while the project owner provides documented input on project delivery. Conflicting instructions must be escalated rather than leaving the employee responsible for resolving organisational conflicts alone.
+5. Acceptance and review wording
+The following should appear at the end of every JD.
+STFL — Job Description Mutual Review and Acceptance Declaration
+Document status: Proposed / Under Review / Approved / Accepted / Accepted with Reservations / Rejected
+Employer declaration
+SohaelTasneem Foundation confirms that this Job Description describes the intended responsibilities, authority, reporting relationships, performance expectations and working conditions of the stated position.
+
+The Foundation undertakes to provide the reasonable resources, information, supervision and organisational support necessary for the employee to discharge the agreed responsibilities.
+Employee declaration
+I confirm that I have received and reviewed this Job Description. I understand the stated duties, reporting arrangements, performance standards, decision-making authority and working conditions.
+
+My acceptance does not waive any statutory employment rights. Any unresolved reservation or proposed amendment is recorded below.
+Mutual review outcome
+- [ ] Accepted by both parties.
+- [ ] Accepted by employee with written reservations.
+- [ ] Returned for revision by employer.
+- [ ] Returned for revision by employee.
+- [ ] Rejected by employer.
+- [ ] Rejected by employee.
+- [ ] Employer-approved; employee acceptance pending.
+Reservations, disagreements or conditions
+Employer representative
+Name:
+
+Position:
+
+Signature:
+
+Date:
+Employee
+Name:
+
+Position:
+
+Signature:
+
+Date:
+Review and amendment record
+Revision number:
+
+Description of change:
+
+Reason for change:
+
+Approved by:
+
+Employee notified on:
+
+Employee acceptance status:
+
+Important: No material amendment to responsibilities, authority, remuneration, working hours, employment status or other contractual conditions should be treated as mutually agreed merely because an updated JD has been issued. Applicable law and the employment agreement govern the process.
+6. Proposed production standard for all 90 roles
+I recommend producing the final register in four controlled batches:
+Batch	Positions	Coverage
+1	48	Central Secretariat and corporate departments
+2	32	Six strategic portfolios
+3	10	Shared matrix capabilities
+4	All 90	Consistency, cross-role conflicts and approval audit
+Each JD should be written in plain professional English, with no vague phrases such as "perform other duties as assigned" unless accompanied by reasonable scope, authority and safeguards.
+
+One important distinction: the 90 profiles represent 90 proposed positions, not 90 confirmed employees. They should not be treated as appointments or existing employment contracts.
+
+For Bangladesh implementation, the final documents should be checked against the applicable employment legislation, STFL's governing documents, employment contracts and any role-specific regulatory requirements before adoption.
+
+My recommendation is to make this the new controlling HR standard: STFL-HR-JD-001 — Individual Job Description and Mutual Acceptance Standard, replacing the earlier generic JD approach. All 90 profiles should then be rewritten individually against it, rather than merely expanding the existing KPI list.
+
+create  Individual Job Description  fo all 90 persons top to bottom
+Worked for 2s
+Created — 90 of 90 positions
+The complete STFL Individual Job Description Register is ready.
+STFL — Individual Job Descriptions
+
+DOCX · 90 individual position profiles
+Download the complete 90-role JD register
+What's included
+- 48 Central Secretariat positions
+- 32 Strategic Portfolio positions
+- 10 Shared Matrix Capability positions
+Each individual JD includes:
+1. Position purpose and reporting relationships.
+2. Specific responsibilities and deliverables.
+3. Decision-making authority and limitations.
+4. Measurable performance indicators.
+5. Minimum capability requirements.
+6. Employer obligations and resource dependencies.
+7. Employee/employer acceptance, reservations and rejection fields.
+8. Signature and review sections.
+Important: This is Version 1.0, proposed for consultation—not an approved employment contract or appointment register. KPI targets and employment conditions require validation before adoption.
+
+The next essential step is to validate the 90 JDs against STFL's approved authority matrix and Bangladesh employment requirements before issuing them to employees.

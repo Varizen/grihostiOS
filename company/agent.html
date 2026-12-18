@@ -29,7 +29,7 @@
     <nav class="c-top-nav" aria-label="Company sections">
       <a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a>
       <a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a>
-      <a href="org.html" data-bn="কাঠামো" data-en="Structure">কাঠামো</a>
+      <a href="org.html" data-bn="এজেন্ট রোস্টার" data-en="Agent roster">এজেন্ট রোস্টার</a>
       <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
     </nav>
     <div class="palette-bar" id="paletteBar" role="group" aria-label="Colour theme"></div>
@@ -53,8 +53,8 @@
     <span aria-hidden="true">🛡</span>
     <p style="margin:0">
       <b data-bn="এটি কোনো ভাষা-মডেল নয়।" data-en="This is not a language model.">এটি কোনো ভাষা-মডেল নয়।</b>
-      <span data-bn="এটি ৯টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।"
-            data-en="It runs nine fixed tools that read from <code>company/data/</code>. It therefore cannot invent a number — and where it has no tool, it says so instead of guessing. No API key, no token cost, no server.">এটি ৯টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।</span>
+      <span data-bn="এটি ১০টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।"
+            data-en="It runs ten fixed tools that read from <code>company/data/</code>. It therefore cannot invent a number — and where it has no tool, it says so instead of guessing. No API key, no token cost, no server.">এটি ১০টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।</span>
     </p>
   </div>
 
@@ -81,8 +81,8 @@
                   data-bn="ভবন অনুযায়ী" data-en="By building">ভবন অনুযায়ী</button>
           <button type="button" class="chip" data-q="STFL-HAB-2026-0007"
                   data-bn="একটি পরিবার" data-en="One household">একটি পরিবার</button>
-          <button type="button" class="chip" data-q="OPS বিভাগ"
-                  data-bn="OPS বিভাগ" data-en="OPS department">OPS বিভাগ</button>
+          <button type="button" class="chip" data-q="P01-003 বিভাগ"
+                  data-bn="P01-003 বিভাগ" data-en="P01-003 department">P01-003 বিভাগ</button>
           <button type="button" class="chip" data-q="জামানত নিয়ম"
                   data-bn="জামানত নিয়ম" data-en="Deposit policy">জামানত নিয়ম</button>
         </div>
@@ -92,7 +92,7 @@
             <label class="sr-only" for="agentInput" data-bn="প্রশ্ন লিখুন" data-en="Type a question">প্রশ্ন লিখুন</label>
             <textarea id="agentInput" rows="1"
                       data-bn-label="প্রশ্ন লিখুন" data-en-label="Type a question"
-                      placeholder="বকেয়া কত? / STFL-HAB-2026-0007 / OPS বিভাগ"></textarea>
+                      placeholder="বকেয়া কত? / STFL-HAB-2026-0007 / P01-003"></textarea>
             <button type="submit" class="composer-send" id="agentSend"
                     data-bn-label="পাঠান" data-en-label="Send" aria-label="Send">↑</button>
           </div>
@@ -125,7 +125,7 @@
           <h3 data-bn="ডেটা সূত্র" data-en="Data sources">ডেটা সূত্র</h3>
           <ul class="tool-list">
             <li><code>company/data/pilot.json</code><span data-bn="১০০ পরিবারের রেকর্ড" data-en="100 household records">১০০ পরিবারের রেকর্ড</span></li>
-            <li><code>company/data/org.json</code><span data-bn="২০টি এজেন্ট আসন" data-en="20 agent seats">২০টি এজেন্ট আসন</span></li>
+            <li><code>company/data/org.json</code><span data-bn="৯০টি এজেন্ট আসন" data-en="90 agent seats">৯০টি এজেন্ট আসন</span></li>
             <li><code>company/data/kb.json</code><span data-bn="প্রকাশিত নীতি ও সূত্র" data-en="published policy and sources">প্রকাশিত নীতি ও সূত্র</span></li>
           </ul>
         </div>
