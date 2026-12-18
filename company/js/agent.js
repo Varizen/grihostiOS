@@ -264,8 +264,8 @@
     org_chart: {
       label: "org_chart",
       desc: {
-        bn: "পুরো এজেন্ট রোস্টার ও রিপোর্টিং কাঠামো।",
-        en: "The full agent roster and reporting structure."
+        bn: "সব ৯০টি এজেন্ট — কী করে, কোথায় চলে, কতটা একা সিদ্ধান্ত নেয়।",
+        en: "All 90 agents — what each does, where it runs, what it may decide alone."
       },
       run: function () {
         return { rows: DATA.org.agents, note: "company/data/org.json" };

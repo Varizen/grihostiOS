@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light" data-palette="plum-forest">
+<html lang="bn" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>কোম্পানি এজেন্ট — GrihostiOS</title>
 <meta name="description" content="A deterministic tool-calling agent over the pilot's own data. Every figure is traceable to a JSON file; no language model, no API key, no token cost." />
-<meta name="theme-color" content="#3B1E3F" />
+<meta name="theme-color" content="#081F2D" />
 <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="css/company.css" />
-<link rel="stylesheet" href="css/agent.css" />
 </head>
 <body>
 
@@ -29,10 +28,9 @@
     <nav class="c-top-nav" aria-label="Company sections">
       <a href="index.html" data-bn="সারসংক্ষেপ" data-en="Overview">সারসংক্ষেপ</a>
       <a href="register.html" data-bn="পাইলট রেজিস্টার" data-en="Pilot register">পাইলট রেজিস্টার</a>
-      <a href="org.html" data-bn="এজেন্ট রোস্টার" data-en="Agent roster">এজেন্ট রোস্টার</a>
+      <a href="org.html" data-bn="সক্ষমতা" data-en="Capabilities">সক্ষমতা</a>
       <a href="agent.html" data-bn="এজেন্ট" data-en="Agent">এজেন্ট</a>
     </nav>
-    <div class="palette-bar" id="paletteBar" role="group" aria-label="Colour theme"></div>
     <div class="c-top-tools">
       <button type="button" class="c-btn-ghost" id="langBtn" data-bn-label="Switch to English" data-en-label="বাংলায় দেখুন">EN</button>
       <button type="button" class="c-btn-ghost" id="themeBtn" data-bn-label="থিম বদলান" data-en-label="Toggle theme"></button>
@@ -49,8 +47,14 @@
        data-en="A tool-calling agent over the pilot's own data. Every figure comes from a file, and every answer shows which tool ran underneath it.">পাইলটের নিজের ডেটার উপর একটি টুল-কলিং এজেন্ট। প্রতিটি সংখ্যা একটি ফাইল থেকে আসে, এবং প্রতিটি উত্তরের নিচে কোন টুল চলেছে তা দেখা যায়।</p>
   </section>
 
-  <div class="guard">
-    <span aria-hidden="true">🛡</span>
+  <div class="c-notice" role="note">
+    <span aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </span>
     <p style="margin:0">
       <b data-bn="এটি কোনো ভাষা-মডেল নয়।" data-en="This is not a language model.">এটি কোনো ভাষা-মডেল নয়।</b>
       <span data-bn="এটি ১০টি নির্দিষ্ট টুল চালায় যা <code>company/data/</code> থেকে পড়ে। তাই এটি সংখ্যা বানাতে পারে না — এবং যে প্রশ্নের টুল নেই, সেখানে অনুমান না করে সরাসরি বলে দেয়। কোনো এপিআই কী, কোনো টোকেন খরচ বা সার্ভার নেই।"

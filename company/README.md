@@ -215,12 +215,23 @@ reconcile to the grand total).
 
 ## Conventions
 
-- **Colours come from `assets/brand/tokens.css`** (Plum, Green & Amber v3.1.0).
-  `css/company.css` re-declares the token values rather than importing, because
-  the section must render standalone; no new hex values are introduced.
-- **Bangla numerals** in `bn` mode via a local `bnNum()`, matching `js/p1-data.js`.
+- **The design language is stflbd.org's**, not grihosti's. `css/company.css`
+  was rebuilt from zero against the Foundation's own site: the same ink
+  `#081F2D`, navy `#0B2B43`, snow `#FAFAF8`, stone `#E7E7E2` and accent
+  `#FF6B35`; the same Mukta / Hind Siliguri stack; the same 12px card radius
+  and 1px hairline; the same uppercase accent eyebrow over a tight-tracked
+  heading. Every value was read off stflbd.org's computed styles — nothing is
+  invented, and no new hex is introduced.
+- **One stylesheet.** `css/agent.css` was folded into `css/company.css` and
+  deleted, so there is a single place where the design lives.
+- **The palette bar is gone.** The eight grihosti colour standards were a
+  grihosti feature; the Foundation's site has one identity, so the section
+  does too. `shell.js` still builds the bar if `#paletteBar` exists, so
+  removing the element was enough.
+- **Bangla numerals** in `bn` mode via a local `bnNum()`.
 - **Language and theme** persist in `localStorage` under `grihosti_company_*`
   and are independent of the main site's keys.
 - **Cache:** `_headers` forces `max-age=0, must-revalidate` on
-  `/company/data/*`, `/company/js/*` and `/company/css/*`. Without it Cloudflare
-  serves a 4-hour stale copy and a deploy looks like it did not ship.
+  `/company/data/*`, `/company/js/*`, `/company/css/*` and
+  `/company/org/roles.json`. Without it Cloudflare serves a 4-hour stale copy
+  and a deploy looks like it did not ship.
