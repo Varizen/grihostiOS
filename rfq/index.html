@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-palette="plum-forest">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFQ Packages (দরপত্র প্যাকেজ) — grihosti.xyz</title>
+  <meta name="description"
+    content="Verified download of the grihostiOS RFQ packages. Register your email address, confirm the Cloudflare verification link, then download the BOQ workbook and PDF." />
+  <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/p1.css?v=company1" />
+</head>
+
+<body class="rfq-gate" data-page="rfq">
+
+  <header class="pill-header">
+    <div class="pill-bar">
+      <a href="../index.html" class="brand" aria-label="GrihostiOS Home">
+        <img src="../assets/brand/dark-text-logo-on-light.png" alt="GrihostiOS"
+          style="height:40px;width:auto;display:block;border-radius:8px;" />
+      </a>
+      <div class="pill-center">
+        <h1 class="rfq-title">RFQ Packages</h1>
+        <p class="rfq-sub">দরপত্র প্যাকেজ</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="rfq-wrap">
+
+    <section class="rfq-hero">
+      <h2>Three packaged RFQs</h2>
+      <p class="rfq-hero-bn">তিনটি দরপত্র প্যাকেজ</p>
+      <p class="rfq-lede">
+        Each package is a single ZIP holding the worked BOQ workbook
+        (<code>.xlsx</code>) and the matching PDF, both set for A4 printing
+        throughout. Register your email address, confirm the verification link
+        Cloudflare emails you, and the downloads unlock.
+      </p>
+      <p class="rfq-lede-rn">
+        প্রতিটি প্যাকেজে একটি জিপ ফাইল আছে — এর ভিতরে কাজের হিসাবের এক্সেল
+        (<code>.xlsx</code>) ও একই নথির পিডিএফ, দুটিই পুরোটাই এ৪ কাগজে ছাপার
+        উপযোগী। আপনার ইমেইল ঠিকানা নিবন্ধন করুন, ক্লাউডফ্লেয়ার যে যাচাই লিংক
+        পাঠাবে তা নিশ্চিত করুন, তারপর ডাউনলোড খুলে যাবে।
+      </p>
+    </section>
+
+    <section class="rfq-gate-card" id="gate">
+      <div class="rfq-step">
+        <span class="rfq-step-n">১</span>
+        <div>
+          <h3>Register your email</h3>
+          <p class="rfq-bn">আপনার ইমেইল নিবন্ধন করুন</p>
+        </div>
+      </div>
+
+      <form id="regForm" class="rfq-form" novalidate>
+        <label for="regEmail">Email address <span class="rfq-bn-inline">ইমেইল ঠিকানা</span></label>
+        <input id="regEmail" name="email" type="email" autocomplete="email" inputmode="email"
+          placeholder="you@company.com" required />
+        <button type="submit" class="rfq-btn" id="regBtn">Send verification link</button>
+        <p class="rfq-hint">যাচাই লিংক পাঠান</p>
+      </form>
+
+      <div id="regMsg" class="rfq-msg" role="status" aria-live="polite" hidden></div>
+
+      <div id="pendingBox" class="rfq-pending" hidden>
+        <div class="rfq-step">
+          <span class="rfq-step-n">২</span>
+          <div>
+            <h3>Confirm the link in your inbox</h3>
+            <p class="rfq-bn">ইনবক্সের লিংকটি নিশ্চিত করুন</p>
+          </div>
+        </div>
+        <p class="rfq-lede">
+          Cloudflare has emailed <strong id="pendingEmail"></strong> a verification
+          link. Open it, then press the button below.
+        </p>
+        <button type="button" class="rfq-btn rfq-btn-2" id="checkBtn">
+          I have confirmed — continue
+        </button>
+        <p class="rfq-hint">আমি নিশ্চিত করেছি — এগিয়ে যান</p>
+      </div>
+    </section>
+
+    <section class="rfq-packages" id="packages" hidden>
+      <div class="rfq-step">
+        <span class="rfq-step-n">৩</span>
+        <div>
+          <h3>Download</h3>
+          <p class="rfq-bn">ডাউনলোড করুন</p>
+        </div>
+      </div>
+      <div id="pkgList" class="rfq-pkg-list"></div>
+      <p class="rfq-hint rfq-expiry">
+        Links stay valid for 24 hours from verification.
+        <span class="rfq-bn-inline">যাচাইয়ের পর ২৪ ঘণ্টা পর্যন্ত লিংক সক্রিয় থাকবে।</span>
+      </p>
+    </section>
+
+    <p class="rfq-foot">
+      Questions: <a href="mailto:rfq@grihosti.xyz">rfq@grihosti.xyz</a>
+    </p>
+
+  </main>
+
+  <style>
+    /* The gate page only needs a narrow, print-neutral column. Everything
+       else comes from css/p1.css so theme + palette switches apply. */
+    .rfq-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+    }
+
+    .rfq-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .rfq-sub {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: .82rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .rfq-hero h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.4vw, 2rem);
+      margin: 0 0 2px;
+      color: var(--plum);
+    }
+
+    .rfq-hero-bn,
+    .rfq-bn {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: .95rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .rfq-hero-bn {
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+    }
+
+    .rfq-lede {
+      font-size: .95rem;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin: 0 0 4px;
+    }
+
+    .rfq-lede-rn {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: .9rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .rfq-gate-card,
+    .rfq-packages {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin: 22px 0 0;
+    }
+
+    .rfq-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rfq-step-n {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--plum);
+      color: var(--on-accent);
+      font-family: var(--font-bn-num), var(--font-display);
+      font-size: .95rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .rfq-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      margin: 0 0 1px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .rfq-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rfq-form label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      display: block;
+      line-height: 1.5;
+    }
+
+    .rfq-bn-inline {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: calc(1em - 2px);
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .rfq-form input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .rfq-form input:focus {
+      outline: 2px solid var(--green);
+      outline-offset: 1px;
+    }
+
+    .rfq-btn {
+      align-self: flex-start;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--plum);
+      color: var(--on-accent);
+      font-family: var(--font-display);
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rfq-btn:hover:not(:disabled) {
+      background: var(--plum-deep);
+    }
+
+    .rfq-btn:disabled {
+      opacity: .55;
+      cursor: progress;
+    }
+
+    .rfq-btn-2 {
+      align-self: flex-start;
+    }
+
+    .rfq-hint {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: calc(.82rem - 2px);
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .rfq-msg {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: .9rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--mint);
+      color: var(--ink);
+    }
+
+    .rfq-msg.is-error {
+      background: var(--amber-soft);
+    }
+
+    .rfq-pending {
+      margin-top: 6px;
+    }
+
+    .rfq-pkg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rfq-pkg {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .rfq-pkg-id {
+      font-family: var(--font-body);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin: 0 0 3px;
+    }
+
+    .rfq-pkg h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin: 0 0 1px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .rfq-pkg-bn {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: .88rem;
+      color: var(--ink-2);
+      margin: 0 0 6px;
+    }
+
+    .rfq-pkg-tag {
+      font-size: .8rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .rfq-pkg-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rfq-pkg-size {
+      font-size: .76rem;
+      color: var(--muted);
+    }
+
+    .rfq-foot {
+      margin-top: 26px;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      .pill-header, .rfq-form, .rfq-btn, .rfq-pending { display: none; }
+      .rfq-wrap { max-width: none; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var form = document.getElementById("regForm");
+      var emailIn = document.getElementById("regEmail");
+      var regBtn = document.getElementById("regBtn");
+      var msg = document.getElementById("regMsg");
+      var pendingBox = document.getElementById("pendingBox");
+      var pendingEmail = document.getElementById("pendingEmail");
+      var checkBtn = document.getElementById("checkBtn");
+      var packagesSec = document.getElementById("packages");
+      var pkgList = document.getElementById("pkgList");
+
+      var token = null;
+      var lastEmail = "";
+
+      function show(el, text, isError) {
+        el.textContent = text;
+        el.classList.toggle("is-error", !!isError);
+        el.hidden = false;
+      }
+
+      function hide(el) { el.hidden = true; }
+
+      function fmtBytes(n) {
+        if (!n) return "";
+        if (n < 1024) return n + " B";
+        if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+        return (n / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      async function loadPackages(tk) {
+        var res = await fetch("../api/rfq/packages");
+        var data = await res.json();
+        var list = (data && data.packages) || [];
+        pkgList.textContent = "";
+        list.forEach(function (p) {
+          var card = document.createElement("article");
+          card.className = "rfq-pkg";
+
+          var id = document.createElement("p");
+          id.className = "rfq-pkg-id";
+          id.textContent = p.id;
+
+          var h = document.createElement("h4");
+          h.textContent = p.name_en;
+
+          var bn = document.createElement("p");
+          bn.className = "rfq-pkg-bn";
+          bn.textContent = p.name_bn;
+
+          var tag = document.createElement("p");
+          tag.className = "rfq-pkg-tag";
+          tag.textContent = p.tag;
+
+          var row = document.createElement("div");
+          row.className = "rfq-pkg-row";
+
+          var a = document.createElement("a");
+          a.className = "rfq-btn";
+          a.style.textDecoration = "none";
+          a.href = "../api/rfq/download?token=" + encodeURIComponent(tk) +
+                   "&id=" + encodeURIComponent(p.id);
+          a.textContent = "Download ZIP";
+          a.setAttribute("download", p.file);
+
+          var size = document.createElement("span");
+          size.className = "rfq-pkg-size";
+          size.textContent = fmtBytes(p.bytes);
+
+          row.appendChild(a);
+          row.appendChild(size);
+          card.appendChild(id);
+          card.appendChild(h);
+          card.appendChild(bn);
+          card.appendChild(tag);
+          card.appendChild(row);
+          pkgList.appendChild(card);
+        });
+        packagesSec.hidden = false;
+        packagesSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var email = (emailIn.value || "").trim();
+        if (!email) return;
+
+        regBtn.disabled = true;
+        hide(msg);
+        try {
+          var res = await fetch("../api/rfq/register", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ email: email })
+          });
+          var data = await res.json();
+          if (!data.ok) {
+            show(msg, data.error || "Could not register that address.", true);
+            return;
+          }
+          lastEmail = email;
+          if (data.status === "verified" && data.token) {
+            token = data.token;
+            show(msg, "Email verified. Your downloads are unlocked below.", false);
+            pendingBox.hidden = true;
+            await loadPackages(token);
+          } else {
+            pendingEmail.textContent = email;
+            pendingBox.hidden = false;
+            show(msg, data.message || "Verification email sent.", false);
+          }
+        } catch (_) {
+          show(msg, "Network error — please try again.", true);
+        } finally {
+          regBtn.disabled = false;
+        }
+      });
+
+      checkBtn.addEventListener("click", async function () {
+        if (!lastEmail) return;
+        checkBtn.disabled = true;
+        try {
+          var res = await fetch(
+            "../api/rfq/status?email=" + encodeURIComponent(lastEmail)
+          );
+          var data = await res.json();
+          if (!data.ok) {
+            show(msg, data.error || "Could not check verification.", true);
+            return;
+          }
+          if (data.status === "verified" && data.token) {
+            token = data.token;
+            show(msg, "Email verified. Your downloads are unlocked below.", false);
+            pendingBox.hidden = true;
+            await loadPackages(token);
+          } else {
+            show(msg, "Still waiting for the verification link to be confirmed.", false);
+          }
+        } catch (_) {
+          show(msg, "Network error — please try again.", true);
+        } finally {
+          checkBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

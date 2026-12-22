@@ -38,6 +38,7 @@ jobs:
             --exclude='_deploy/' \
             --exclude='node_modules/' \
             --exclude='.wrangler/' \
+            --exclude='functions/' \
             --exclude='desktop.ini' \
             --exclude='Thumbs.db' \
             --exclude='.DS_Store' \
@@ -45,7 +46,10 @@ jobs:
             ./ dist/
 
           # Guard: nothing from the excluded folders may reach the edge.
-          for bad in _tools _archive _private _deploy; do
+          # functions/ is server-side code (Pages Functions) and must never
+          # be copied into the static bundle — wrangler bundles it from the
+          # repository root instead.
+          for bad in _tools _archive _private _deploy functions; do
             if [ -e "dist/$bad" ]; then
               echo "REFUSING: $bad leaked into the deploy bundle" >&2
               exit 1

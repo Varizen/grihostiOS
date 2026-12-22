@@ -1,0 +1,105 @@
+// Shared helpers for the grihostiOS RFQ download gate.
+// Lives under functions/ so Cloudflare Pages picks it up automatically.
+// Files starting with "_" are not routed as endpoints.
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export const PACKAGES = [
+  {
+    id: "STFL-PRJ-2026-0001",
+    name_en: "Ullon House",
+    name_bn: "উলন হাউস",
+    tag: "173 Ullon · 828 sq ft two-storey steel-frame retail · Dhaka",
+    file: "STFL-PRJ-2026-0001_Ullon_House.zip",
+  },
+  {
+    id: "STFL-PRJ-2026-0002",
+    name_en: "Purbachal Container House",
+    name_bn: "পূর্বাচল কন্টেইনার হাউস",
+    tag: "Site A · Plot 013, Road 107B, Sector 10, Purbachal New Town, Dhaka 1460",
+    file: "STFL-PRJ-2026-0002_Purbachal_Container_House.zip",
+  },
+  {
+    id: "STFL-PRJ-2026-0003",
+    name_en: "Mawna Off-Grid Container House",
+    name_bn: "মাওনা অফ-গ্রিড কন্টেইনার হাউস",
+    tag: "Site B · Barotopa Bazar, Mawna Union, Sreepur, Gazipur · 100% off-grid",
+    file: "STFL-PRJ-2026-0003_Mawna_Off_Grid_Container_House.zip",
+  },
+];
+
+export function json(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  });
+}
+
+export function normEmail(v) {
+  return String(v == null ? "" : v).trim().toLowerCase();
+}
+
+export function validEmail(v) {
+  return EMAIL_RE.test(normEmail(v));
+}
+
+/** 32 hex chars — good enough for a single-use download token. */
+export function newToken(bytes = 16) {
+  const b = new Uint8Array(bytes);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Call the Cloudflare API. Returns { ok, status, body } and never throws.
+ */
+export async function cfApi(env, path, init = {}) {
+  const token = env.CF_API_TOKEN;
+  const acct = env.CF_ACCOUNT_ID;
+  if (!token || !acct) {
+    return { ok: false, status: 0, body: { errors: [{ message: "CF_API_TOKEN / CF_ACCOUNT_ID not configured" }] } };
+  }
+  const url = `https://api.cloudflare.com/client/v4/accounts/${acct}${path}`;
+  const headers = Object.assign(
+    { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    init.headers || {}
+  );
+  let r;
+  try {
+    r = await fetch(url, Object.assign({}, init, { headers }));
+  } catch (e) {
+    return { ok: false, status: 0, body: { errors: [{ message: String(e) }] } };
+  }
+  let body = null;
+  try {
+    body = await r.json();
+  } catch (_) {
+    body = null;
+  }
+  return { ok: r.ok && body && body.success !== false, status: r.status, body };
+}
+
+/** Read the account's destination-address list and find one email. */
+export async function findAddress(env, email) {
+  const res = await cfApi(env, "/email/routing/addresses?per_page=100", { method: "GET" });
+  if (!res.ok) return { ok: false, status: res.status, body: res.body, address: null };
+  const list = (res.body && res.body.result) || [];
+  const hit = list.find((a) => normEmail(a.email) === normEmail(email));
+  return { ok: true, status: 200, body: res.body, address: hit || null };
+}
+
+/**
+ * KV key layout (namespace RFQ_PACKAGES):
+ *   package:<ID>        the .zip bytes
+ *   reg:<email>         { email, created, status }
+ *   tok:<token>         { email, created }
+ */
+export function regKey(email) {
+  return `reg:${normEmail(email)}`;
+}
+export function tokKey(token) {
+  return `tok:${token}`;
+}
