@@ -5,9 +5,9 @@ can show it next to the download button).
 
 The cover page differs per package:
   * Purbachal / Mawna — page 1 IS the RFQ Summary.
-  * Ullon House — page 1 is the Terms & Conditions table, so we use page 20,
-    which carries the "Preliminary BOQ & Dhaka Budget Estimate" banner and the
-    project input table.
+  * Storefront Ullon Road — page 1 is the Terms & Conditions table, so we use
+    page 20, which carries the "Preliminary BOQ & Dhaka Budget Estimate"
+    banner and the project input table.
 
 Run: python make_thumbnails.py
 """
@@ -23,9 +23,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # (project id, display name, 1-based PDF page to use as the cover)
 PACKAGES = [
-    ("STFL-PRJ-2026-0001", "Ullon House", 20),
-    ("STFL-PRJ-2026-0002", "Purbachal Container House", 1),
-    ("STFL-PRJ-2026-0003", "Mawna Off-Grid Container House", 1),
+    ("STFL-PRJ-2026-0001", "Storefront Ullon Road 828 SQFT", 20),
+    ("STFL-PRJ-2026-0002", "Kit House Purbachal 160 SQFT", 1),
+    ("STFL-PRJ-2026-0003", "Flatpack Offgrid Mawna 160 SQFT", 1),
 ]
 
 TARGET_W = 420          # final thumbnail width in px

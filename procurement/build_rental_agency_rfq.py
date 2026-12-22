@@ -433,9 +433,16 @@ def add_plan_sheet(wb, name, title, subtitle, image_path, *, cols=14,
         flat = _flatten(image_path,
                         Path(r"C:\Temp\rfq_media") / f"{image_path.stem}.png")
         img = XLImage(str(flat))
-        # A4 landscape printable area is ~10.6 x 7.0 in at 96 dpi.
-        img.width = 1000
-        img.height = round(1000 * img.height / img.width)
+        # Size the image to the print area, not to a fixed pixel width: the
+        # sheet is scaled to fit the page, so an image smaller than the print
+        # area would be shrunk along with it and leave a wide margin.
+        # Excel column width 13 chars ~= 96 px; row height is in points.
+        area_w = cols * (col_w * 7 + 5)
+        area_h = rows * row_h * 96 / 72
+        nat_w, nat_h = img.width, img.height
+        scale = min(area_w / nat_w, area_h / nat_h)
+        img.width = round(nat_w * scale)
+        img.height = round(nat_h * scale)
         ws.add_image(img, "A1")
     else:
         print(f"  ! drawing missing: {image_path}")
@@ -1860,7 +1867,85 @@ def build_evaluation(wb):
 
 
 # --------------------------------------------------------------------------- #
-# 9 · Reference & Clarifications
+# 9 · Drawing Register
+# --------------------------------------------------------------------------- #
+DRAWING_ROWS = [
+    ("STFL-0004-DR-01", "Ground floor plan (existing) — Sukur Mohammad House",
+     "নিচতলা পরিকল্পনা (বিদ্যমান) — সুকুর মোহাম্মদ হাউস",
+     "1:100", "A3", "Supplied — existing"),
+    ("STFL-0004-DR-02", "Site plan and boundary survey",
+     "সাইট পরিকল্পনা ও সীমানা জরিপ",
+     "As required", "A3", "Bidder to propose"),
+    ("STFL-0004-DR-03", "Upper floor plans and roof plan",
+     "উপরতলা পরিকল্পনা ও ছাদ পরিকল্পনা",
+     "As required", "A3", "Bidder to propose"),
+    ("STFL-0004-DR-04", "Elevations and sections",
+     "উচ্চতা ও কাটা চিত্র",
+     "As required", "A3", "Bidder to propose"),
+    ("STFL-0004-DR-05", "Structural condition survey and repair schedule",
+     "কাঠামোগত অবস্থা জরিপ ও মেরামত সূচি",
+     "As required", "A3", "Engineer signed"),
+    ("STFL-0004-DR-06", "Electrical layout, load schedule and earthing",
+     "বিদ্যুৎ বিন্যাস, লোড সূচি ও আর্থিং",
+     "As required", "A3", "Engineer signed"),
+    ("STFL-0004-DR-07", "Water supply, drainage and sanitary layout",
+     "পানি সরবরাহ, ড্রেনেজ ও স্যানিটারি বিন্যাস",
+     "As required", "A3", "Engineer signed"),
+    ("STFL-0004-DR-08", "Room schedule, finishes and furniture layout",
+     "কক্ষ সূচি, ফিনিশ ও আসবাব বিন্যাস",
+     "As required", "A3", "Bidder to propose"),
+]
+
+
+def build_drawing_register(wb):
+    ws = new_sheet(
+        wb, "Drawing Register", 6,
+        {"A": 19, "B": 48, "C": 42, "D": 15, "E": 12, "F": 22},
+        "Engineering Drawings — Register · STFL House, Dhaka\n"
+        "ইঞ্জিনিয়ারিং অঙ্কন — তালিকা · এসটিএফএল হাউস, ঢাকা",
+        "Existing ground floor plan supplied · bidder to develop site-specific "
+        "drawings for the rental agency appointment\n"
+        "বিদ্যমান নিচতলা পরিকল্পনা সরবরাহ করা হয়েছে · ভাড়া এজেন্সি নিয়োগের "
+        "জন্য দরদাতা সাইট-নির্দিষ্ট অঙ্কন তৈরি করবেন",
+        header_row=4,
+    )
+    head_row(ws, 4, ("Drawing No.\nঅঙ্কন নম্বর", "Title\nশিরোনাম",
+                     "শিরোনাম (বাংলা)\nTitle (BN)", "Scale\nস্কেল",
+                     "Size\nআকার", "Status\nঅবস্থা"), 6)
+    ws.print_title_rows = "$4:$4"
+
+    r = 5
+    for no, title, title_bn, scale, size, status in DRAWING_ROWS:
+        body_cell(ws, r, 1, no, bold=True, align="center", sz=10,
+                  font_name=MONO)
+        body_cell(ws, r, 2, title, sz=10)
+        body_cell(ws, r, 3, title_bn, sz=10, font_name=BN)
+        body_cell(ws, r, 4, scale, sz=10, align="center")
+        body_cell(ws, r, 5, size, sz=10, align="center")
+        body_cell(ws, r, 6, status, sz=10)
+        r += 1
+
+    autofit_rows(ws, {"A": 19, "B": 48, "C": 42, "D": 15, "E": 12, "F": 22},
+                 first_row=5, last_row=r - 1, min_h=24)
+
+    r += 1
+    note_row(ws, r, 6,
+             "All drawings shall be site-specific and signed/sealed by "
+             "appropriately qualified engineers before construction. The "
+             "existing ground floor plan is supplied for information only and "
+             "must be verified on site.\n"
+             "সব অঙ্কন সাইট-নির্দিষ্ট হতে হবে এবং নির্মাণের আগে যোগ্য "
+             "ইঞ্জিনিয়ার দ্বারা স্বাক্ষরিত/সিলমোহরকৃত হতে হবে। বিদ্যমান "
+             "নিচতলা পরিকল্পনা শুধু তথ্যের জন্য; সাইটে যাচাই করতে হবে।",
+             height=45.95)
+    ws.print_area = f"A1:F{r}"
+    ws.page_setup.orientation = "portrait"
+    ws.page_setup.fitToWidth = 1
+    return ws
+
+
+# --------------------------------------------------------------------------- #
+# 10 · Reference & Clarifications
 # --------------------------------------------------------------------------- #
 REF_ROWS = [
     ("R-01", "Property address — STFL House, Dhaka",
@@ -1897,8 +1982,9 @@ REF_ROWS = [
     ("R-11", "Inspection access", "To arrange",
      "Arrange a joint inspection window for bidders before the question "
      "deadline.", "Employer", ""),
-    ("R-12", "Existing drawings / surveys", "Not supplied",
-     "Provide survey plan, floor plans, levels and utility information if "
+    ("R-12", "Existing drawings / surveys", "Supplied (22 Dec 2026)",
+     "Ground floor plan (existing) supplied as STFL-0004-DR-01. Provide "
+     "survey plan, upper-floor plans, levels and utility information if "
      "available.", "Employer", ""),
 ]
 
@@ -1948,7 +2034,10 @@ def force_a4(ws):
     ps = ws.page_setup
     ps.paperSize = A4
     ps.fitToWidth = 1
-    ps.fitToHeight = 0
+    # A drawing sheet is one image on one page: keep the fit-to-one-page
+    # that add_plan_sheet set, otherwise the image spills onto a second page.
+    if ps.fitToHeight != 1:
+        ps.fitToHeight = 0
     if ws.sheet_properties.pageSetUpPr is None:
         from openpyxl.worksheet.properties import PageSetupProperties
         ws.sheet_properties.pageSetUpPr = PageSetupProperties()
@@ -1992,7 +2081,17 @@ def build_workbook() -> Path:
     build_property(wb)
     build_submittals(wb)
     build_evaluation(wb)
+    build_drawing_register(wb)
     build_reference(wb)
+
+    # full-bleed landscape sheet carrying the supplied ground floor plan
+    add_plan_sheet(
+        wb, "STFL-0004-DR-01",
+        "STFL-0004-DR-01 — Ground Floor Plan (Existing) · Sukur Mohammad "
+        "House, East Ullon Road, West Rampura, Dhaka-1217",
+        "Plot 36 ft × 47 ft · 1,692 sq ft · built-up 1,914 sq ft · scale 1:100",
+        PLAN,
+    )
 
     for name in wb.sheetnames:
         force_a4(wb[name])
@@ -2035,7 +2134,9 @@ def export_pdf() -> Path:
                 ps.PaperSize = 9
                 ps.Zoom = False
                 ps.FitToPagesWide = 1
-                ps.FitToPagesTall = False
+                # A drawing sheet is one image on one page; every other
+                # sheet flows over as many pages as it needs.
+                ps.FitToPagesTall = 1 if ws.Name.startswith("STFL-") else False
                 ps.CenterFooter = f"{PKG_ID} · {NAME_EN}"
                 ps.RightFooter = "Page &P of &N"
             wb.Save()

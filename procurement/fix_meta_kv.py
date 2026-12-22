@@ -14,9 +14,9 @@ TMP.mkdir(parents=True, exist_ok=True)
 NS = "6bb0a7cd5a35493cb69c41a806a8d2a2"
 
 PACKAGES = [
-    ("STFL-PRJ-2026-0001", "Ullon House"),
-    ("STFL-PRJ-2026-0002", "Purbachal Container House"),
-    ("STFL-PRJ-2026-0003", "Mawna Off-Grid Container House"),
+    ("STFL-PRJ-2026-0001", "Storefront Ullon Road 828 SQFT"),
+    ("STFL-PRJ-2026-0002", "Kit House Purbachal 160 SQFT"),
+    ("STFL-PRJ-2026-0003", "Flatpack Offgrid Mawna 160 SQFT"),
 ]
 
 
