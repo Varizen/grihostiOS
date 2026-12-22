@@ -1176,6 +1176,17 @@ button, input, select { font-family: inherit; }
   fill: currentColor;
   color: #FFFFFF;
 }
+/* Bidding / RFQ entry — pushed to the far right of the social rail.
+   margin-left:auto works because .footer-social is a flex row. */
+.footer-social a.footer-social-bid {
+  margin-left: auto;
+  background: linear-gradient(135deg, #15803D 0%, #22C55E 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.footer-social a.footer-social-bid:hover {
+  background: linear-gradient(135deg, #16A34A 0%, #4ADE80 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+}
 /* ...but the login tile and the footer panel DO carry the gradient */
 .footer-login-tile {
   /* its own surface — a cool slate panel that separates the account door from
