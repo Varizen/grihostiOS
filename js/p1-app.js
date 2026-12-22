@@ -766,17 +766,25 @@
       if (b) setPalette(b.dataset.pal);
     });
 
-    // Only these five wordmarks are offered in the header picker. A visitor who
+    // Only these wordmarks are offered in the header picker. A visitor who
     // previously chose a retired option still has it cached in localStorage, so
     // validate the saved value and fall back rather than leaving a blank select.
     const LOGO_CHOICES = [
+      "grihostiOS-primary-horizontal.png",
       "colored-text-logo-on-light.png",
       "dark-text-logo-on-light.png",
       "light-text-logo-on-light.png",
       "light-emblem-logo-on-light.png",
       "light-emblem2-logo-on-light.png"
     ];
-    const DEFAULT_LOGO = "dark-text-logo-on-light.png";
+    const DEFAULT_LOGO = "grihostiOS-primary-horizontal.png";
+
+    // Full-colour artwork cannot be tinted with a CSS filter — brightness(0)
+    // would flatten the emblem to a black silhouette. These logos ship a
+    // hand-built dark-mode twin instead, so we swap the file rather than filter.
+    const LOGO_DARK_VARIANT = {
+      "grihostiOS-primary-horizontal.png": "grihostiOS-primary-horizontal-dark.png"
+    };
 
     const cachedLogo = localStorage.getItem("p1_logo");
     const savedLogo = LOGO_CHOICES.includes(cachedLogo) ? cachedLogo : DEFAULT_LOGO;
@@ -785,6 +793,7 @@
     }
     // Footer sits on a dark plum surface: map light-surface assets to their light/white counterpart.
     const FOOTER_LOGO_MAP = {
+      "grihostiOS-primary-horizontal.png": "grihostiOS-primary-horizontal-dark.png",
       "colored-text-logo-on-light.png": "logo-white.png",
       "dark-text-logo-on-light.png": "logo-white.png",
       "light-emblem-logo-on-light.png": "logo-white.png",
@@ -807,6 +816,17 @@
     function applyLogoTheme(theme) {
       const img = $("#mainLogoImg");
       if (!img) return;
+      const base = localStorage.getItem("p1_logo") || DEFAULT_LOGO;
+      const darkTwin = LOGO_DARK_VARIANT[base];
+
+      if (darkTwin) {
+        // Full-colour logo: swap to its dark-mode twin, never filter it.
+        img.classList.remove("logo-aware");
+        img.dataset.tint = "";
+        img.src = "assets/brand/" + (theme === "dark" ? darkTwin : base);
+        return;
+      }
+
       img.classList.add("logo-aware");
       img.dataset.tint = theme === "dark" ? "light" : "dark";
     }

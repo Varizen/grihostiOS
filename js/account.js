@@ -48,7 +48,20 @@
     const btn = $("#themeBtn");
     if (btn) btn.textContent = next === "dark" ? "☀" : "☾";
     const logo = $("#mainLogoImg");
-    if (logo) logo.dataset.tint = next === "dark" ? "light" : "dark";
+    if (logo) {
+      // The primary horizontal logo is full-colour artwork, so it ships a
+      // dark-mode twin instead of being flattened by a CSS filter.
+      const src = logo.getAttribute("src") || "";
+      if (src.indexOf("grihostiOS-primary-horizontal") !== -1) {
+        logo.classList.remove("logo-aware");
+        logo.dataset.tint = "";
+        logo.src = next === "dark"
+          ? "assets/brand/grihostiOS-primary-horizontal-dark.png"
+          : "assets/brand/grihostiOS-primary-horizontal.png";
+      } else {
+        logo.dataset.tint = next === "dark" ? "light" : "dark";
+      }
+    }
   }
 
   /* The eight colour standards live in p1-app.js on the home page; this page

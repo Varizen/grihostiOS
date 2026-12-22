@@ -307,7 +307,7 @@
   <header class="pill-header">
     <div class="pill-bar">
       <a href="../index.html" class="brand" aria-label="GrihostiOS Home">
-        <img id="mainLogoImg" src="../assets/brand/dark-text-logo-on-light.png" alt="GrihostiOS"
+        <img id="mainLogoImg" src="../assets/brand/grihostiOS-primary-horizontal.png" alt="GrihostiOS"
           style="height:40px;width:auto;display:block;border-radius:8px;" />
       </a>
       <span class="notice-head-title" data-bn="নোটিশ বোর্ড" data-en="Notice Board">নোটিশ বোর্ড</span>
@@ -547,8 +547,19 @@
         if (btn) btn.textContent = t === "dark" ? ICON_SUN : ICON_MOON;
         var logo = $("#mainLogoImg");
         if (logo) {
-          logo.classList.add("logo-aware");
-          logo.dataset.tint = t === "dark" ? "light" : "dark";
+          // The primary horizontal logo is full-colour artwork, so it ships a
+          // dark-mode twin instead of being flattened by a CSS filter.
+          var src = logo.getAttribute("src") || "";
+          if (src.indexOf("grihostiOS-primary-horizontal") !== -1) {
+            logo.classList.remove("logo-aware");
+            logo.dataset.tint = "";
+            logo.src = t === "dark"
+              ? "../assets/brand/grihostiOS-primary-horizontal-dark.png"
+              : "../assets/brand/grihostiOS-primary-horizontal.png";
+          } else {
+            logo.classList.add("logo-aware");
+            logo.dataset.tint = t === "dark" ? "light" : "dark";
+          }
         }
       }
 
