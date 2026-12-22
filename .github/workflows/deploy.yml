@@ -49,13 +49,15 @@ jobs:
             --exclude='procurement/.env.example' \
             --exclude='procurement/rfq-portal.html' \
             --exclude='procurement/grihosti-archive/' \
+            --exclude='android/' \
             ./ dist/
 
           # Guard: nothing from the excluded folders may reach the edge.
           # functions/ is server-side code (Pages Functions) and must never
           # be copied into the static bundle — wrangler bundles it from the
-          # repository root instead.
-          for bad in _tools _archive _private _deploy functions; do
+          # repository root instead. android/ is the Gradle project; the
+          # published APK lives in downloads/.
+          for bad in _tools _archive _private _deploy functions android; do
             if [ -e "dist/$bad" ]; then
               echo "REFUSING: $bad leaked into the deploy bundle" >&2
               exit 1

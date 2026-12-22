@@ -1276,6 +1276,16 @@ button, input, select { font-family: inherit; }
   background: linear-gradient(135deg, #16A34A 0%, #4ADE80 100%);
   border-color: rgba(255, 255, 255, 0.5);
 }
+/* Android beta app — same rail as the RFQ entry, plum chip so the two
+   actions read as a pair without competing. */
+.footer-social a.footer-social-app {
+  background: linear-gradient(135deg, #3B1E3F 0%, #5B2E63 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.footer-social a.footer-social-app:hover {
+  background: linear-gradient(135deg, #4A2A50 0%, #6D3A76 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+}
 /* ...but the login tile and the footer panel DO carry the gradient */
 .footer-login-tile {
   /* its own surface — a cool slate panel that separates the account door from

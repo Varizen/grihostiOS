@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing. The keystore path, alias and passwords come from
+// android/keystore.properties (git-ignored) or GRIHOSTI_* environment
+// variables. Without a keystore the release build is unsigned, which is fine
+// for a compile check but cannot be installed on a phone.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+def keystorePath = keystoreProps.getProperty('storeFile')
+        ?: project.findProperty('GRIHOSTI_KEYSTORE')
+        ?: System.getenv('GRIHOSTI_KEYSTORE')
+def keystoreFile = keystorePath ? rootProject.file(keystorePath) : null
+def hasSigning = keystoreFile != null && keystoreFile.exists()
+
+if (!hasSigning) {
+    logger.lifecycle('Release signing skipped: no keystore. Set android/keystore.properties or GRIHOSTI_KEYSTORE.')
+}
+
+android {
+    namespace 'xyz.grihosti.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'xyz.grihosti.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0-beta'
+    }
+
+    signingConfigs {
+        release {
+            if (hasSigning) {
+                storeFile keystoreFile
+                storePassword keystoreProps.getProperty('storePassword')
+                        ?: project.findProperty('GRIHOSTI_KEYSTORE_PASSWORD')
+                        ?: System.getenv('GRIHOSTI_KEYSTORE_PASSWORD')
+                keyAlias keystoreProps.getProperty('keyAlias')
+                        ?: project.findProperty('GRIHOSTI_KEY_ALIAS')
+                        ?: System.getenv('GRIHOSTI_KEY_ALIAS')
+                        ?: 'grihosti'
+                keyPassword keystoreProps.getProperty('keyPassword')
+                        ?: project.findProperty('GRIHOSTI_KEY_PASSWORD')
+                        ?: System.getenv('GRIHOSTI_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // The app is a thin WebView shell; shrinking would only risk
+            // stripping something the WebView bridge reflects on.
+            shrinkResources false
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // PNGs are already compressed; leaving them uncompressed lets the WebView
+    // memory-map them instead of unpacking on every request.
+    androidResources {
+        noCompress 'png', 'webp'
+    }
+}
+
+dependencies {
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+}

@@ -34,3 +34,15 @@ procurement/_*.py
 # brandcenter/grihostiOS.zip just repacks brand.html, guidelines.txt and
 # README.txt, all of which are already tracked individually.
 brandcenter/*.zip
+
+# --- Android build output and signing secrets ------------------------------
+# The APK is published from downloads/; the Gradle build tree and the signing
+# keystore must never reach the repo.
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/keystore/
+*.jks
+*.keystore

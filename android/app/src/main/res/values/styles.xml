@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app draws its own header, so the window background only needs to
+         match the site's paper colour to avoid a white flash between launch
+         and first paint. -->
+    <style name="Theme.Grihosti" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/brand_green</item>
+        <item name="android:statusBarColor">@color/brand_plum</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.Grihosti.Splash" parent="Theme.Grihosti">
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>

@@ -1,0 +1,23 @@
+// GrihostiOS Android build settings.
+//
+// The SDK is located from ANDROID_HOME or android/local.properties. The
+// local.properties file is machine-specific and git-ignored.
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'GrihostiOS'
+include ':app'

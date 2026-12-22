@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette, read from assets/brand/tokens.json and css/p1.css. -->
+    <color name="brand_plum">#3B1E3F</color>
+    <color name="brand_plum_deep">#2C1430</color>
+    <color name="brand_green">#15803D</color>
+    <color name="brand_green_bright">#22C55E</color>
+    <color name="paper">#F7F9FA</color>
+    <color name="ink">#374151</color>
+    <color name="ic_launcher_background">#3B1E3F</color>
+</resources>
