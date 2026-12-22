@@ -1493,17 +1493,21 @@ button, input, select { font-family: inherit; }
 }
 [data-theme="dark"] .p1-footer-bottom { border-top-color: rgba(255, 255, 255, 0.14); color: #CBD5E1; }
 @media (max-width: 1200px) {
-  .p1-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 0; row-gap: 24px; }
-  .footer-brand { padding: 0 18px 0 22px; }
-  .footer-col { border-left: 0; padding: 0 18px 0 22px; }
-  /* hairline only marks the first column of each consequent row */
-  .footer-col + .footer-col:nth-child(2n) { border-left: 1px solid rgba(255, 255, 255, 0.09); }
   .footer-login-tile, .footer-login-fields { grid-template-columns: minmax(0, 1fr); }
   /* stacked tile: the action pair spans the full width */
   .footer-login-actions { width: 100%; }
   .footer-login-actions .btn { flex: 1; }
   .footer-login-actions--public { justify-content: flex-start; }
   .footer-login-actions--public .intranet-link { flex: none; }
+}
+/* Keep the six-column footer (brand + five link columns) down to tablet
+   width; only collapse to three columns below 980px. */
+@media (max-width: 980px) {
+  .p1-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 0; row-gap: 24px; }
+  .footer-brand { padding: 0 18px 0 22px; }
+  .footer-col { border-left: 0; padding: 0 18px 0 22px; }
+  /* hairline only marks the first column of each consequent row */
+  .footer-col + .footer-col:nth-child(2n) { border-left: 1px solid rgba(255, 255, 255, 0.09); }
 }
 @media (max-width: 640px) {
   .p1-footer-grid { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
