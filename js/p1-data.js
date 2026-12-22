@@ -790,7 +790,7 @@ window.P1_DATA = {
       service_fee: 1400,
       ecoScore: 96,
       bedsLeft: 5,
-      image: "assets/rooms/coworking-commons.jpg",
+      image: "assets/utopia/rural-infra.jpg",
       mapPos: { x: 28, y: 52 },
       condition_power_en: "Solar cold chain + 100% backup",
       condition_power_bn: "সৌর শীতল সরবরাহ + ১০০% ব্যাকআপ",
