@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-palette="plum-forest">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নোটিশ বোর্ড — GrihostiOS (গৃহস্থী) | grihosti.xyz</title>
+  <meta name="description"
+    content="GrihostiOS notice board — procurement notices, rent and tenancy notices, pilot updates and legal notices, in Bangla and English." />
+  <link rel="icon" type="image/png" href="../assets/brand/logo-master.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Baloo Da 2, restricted to the Bangla digit block (U+09E6–09EF) only. -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
+  <link rel="stylesheet" href="../css/p1.css?v=company1" />
+  <style>
+    /* Notice board — reuses the shared p1.css tokens so theme + palette
+       switches apply exactly as they do on the home page. */
+    .notice-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notice-head-title {
+      font-family: var(--font-bn-num), var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-right: auto;
+      padding-left: 4px;
+      white-space: nowrap;
+    }
+
+    .notice-wrap {
+      flex: 1;
+      padding-top: 26px;
+      padding-bottom: 64px;
+    }
+
+    .notice-hero {
+      padding: 16px 0 6px;
+    }
+
+    .notice-hero .sec-title {
+      margin: 10px 0 2px;
+    }
+
+    .notice-hero-en {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .notice-hero .sec-sub {
+      max-width: 68ch;
+    }
+
+    /* ---- category tabs ---- */
+    .notice-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 18px;
+    }
+
+    .notice-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .notice-tab:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .notice-tab.active {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: var(--on-accent);
+    }
+
+    .notice-tab .n {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--elevated);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .notice-tab.active .n {
+      background: rgba(255, 255, 255, 0.18);
+      color: inherit;
+    }
+
+    /* ---- notice cards ---- */
+    .notice-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .notice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notice-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .notice-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .notice-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .notice-status.is-open {
+      background: var(--mint);
+      color: var(--green);
+    }
+
+    .notice-status.is-closed {
+      background: var(--elevated);
+      color: var(--muted);
+    }
+
+    .notice-status.is-info {
+      background: var(--amber-soft);
+      color: #92400E;
+    }
+
+    [data-theme="dark"] .notice-status.is-info {
+      color: #FDE68A;
+    }
+
+    .notice-date {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .notice-title {
+      font-family: var(--font-bn-num), var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0;
+      padding-bottom: 2px;
+    }
+
+    .notice-title-alt {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .notice-body {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      margin: 4px 0 0;
+      max-width: 78ch;
+    }
+
+    .notice-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .notice-link {
+      align-self: flex-start;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--on-accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .notice-link:hover {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+
+    .notice-empty {
+      padding: 34px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .notice-foot {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      justify-content: space-between;
+    }
+
+    .notice-foot a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .notice-foot a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .notice-head-title {
+        display: none;
+      }
+
+      .notice-card {
+        padding: 16px;
+      }
+
+      .notice-title {
+        font-size: 17px;
+      }
+
+      .notice-date {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="notice-page">
+
+  <header class="pill-header">
+    <div class="pill-bar">
+      <a href="../index.html" class="brand" aria-label="GrihostiOS Home">
+        <img id="mainLogoImg" src="../assets/brand/dark-text-logo-on-light.png" alt="GrihostiOS"
+          style="height:40px;width:auto;display:block;border-radius:8px;" />
+      </a>
+      <span class="notice-head-title" data-bn="নোটিশ বোর্ড" data-en="Notice Board">নোটিশ বোর্ড</span>
+      <div class="pill-center">
+        <button type="button" id="langBtn" class="btn btn-outline btn-sm">EN</button>
+        <button type="button" id="themeBtn" class="btn-icon" aria-label="Toggle theme">☾</button>
+        <a href="../index.html" class="btn btn-outline btn-sm" data-bn="← হোম" data-en="← Home">← হোম</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap notice-wrap">
+
+    <section class="notice-hero">
+      <span class="eyebrow" data-bn="নোটিশ বোর্ড • grihostiOS" data-en="NOTICE BOARD • grihostiOS">নোটিশ বোর্ড • grihostiOS</span>
+      <h1 class="sec-title" data-bn="নোটিশ বোর্ড" data-en="Notice Board">নোটিশ বোর্ড</h1>
+      <p class="notice-hero-en" data-bn="Notice Board" data-en="নোটিশ বোর্ড">Notice Board</p>
+      <p class="sec-sub"
+        data-bn="দরপত্র, ভাড়া ও চুক্তি, পাইলট হালনাগাদ এবং আইনি নোটিশ — সব এক জায়গায়। প্রতিটি নোটিশের সঙ্গে মূল নথির লিংক দেওয়া আছে।"
+        data-en="Procurement, rent and tenancy, pilot updates and legal notices — all in one place. Every notice links to its source document.">
+        দরপত্র, ভাড়া ও চুক্তি, পাইলট হালনাগাদ এবং আইনি নোটিশ — সব এক জায়গায়। প্রতিটি নোটিশের সঙ্গে মূল নথির লিংক দেওয়া আছে।
+      </p>
+    </section>
+
+    <div class="notice-tabs" id="noticeTabs" role="tablist" aria-label="Notice categories"></div>
+
+    <div class="notice-list" id="noticeList" role="tabpanel" aria-live="polite"></div>
+
+    <div class="notice-foot">
+      <span data-bn="সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬" data-en="Last updated: 22 December 2026">সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬</span>
+      <span>
+        <a href="../rfq/index.html" data-bn="দরপত্র প্যাকেজ ↗" data-en="RFQ Packages ↗">দরপত্র প্যাকেজ ↗</a>
+        &nbsp;·&nbsp;
+        <a href="../company/index.html" data-bn="কোম্পানি ও পাইলট ↗" data-en="Company &amp; Pilot ↗">কোম্পানি ও পাইলট ↗</a>
+      </span>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+         Notice data. Every entry is grounded in a document that already
+         exists in this repository; `href` points at that document.
+         ------------------------------------------------------------------ */
+      var NOTICES = [
+        {
+          id: "NTC-2026-001",
+          cat: "procurement",
+          status: "open",
+          dateBn: "১৯ ডিসেম্বর ২০২৬",
+          dateEn: "19 December 2026",
+          tagBn: "দরপত্র",
+          tagEn: "Procurement",
+          statusBn: "চলমান",
+          statusEn: "Open",
+          titleBn: "১৭৩ উলন — প্রাথমিক বিওকিউ বিতরণ নোটিশ",
+          titleEn: "173 Ullon — Preliminary BOQ Distribution Notice",
+          bodyBn: "১৭৩ উলন এসটিএফএল ৩৩×১২ / ৩৬×১২ দুইতলা ৮২৮ বর্গফুট প্রকল্পের প্রাথমিক বিল অব কোয়ান্টিটিজ (বিওকিউ) সরবরাহকারী দরপত্রের জন্য প্রকাশ করা হয়েছে। জমা দেওয়ার সময়সীমা জারির তারিখ থেকে ৫–৭ দিন।",
+          bodyEn: "The Preliminary Bill of Quantities (BOQ) for 173 Ullon STFL 33×12 / 36×12 two-storey 828 sq ft has been released for supplier bidding. Submission window: 5–7 days from the issue date.",
+          metaBn: "জারি ১৯ ডিসে ২০২৬ · সর্বনিম্ন ২৪ ডিসে · প্রস্তাবিত ২৫ ডিসে · সর্বোচ্চ ২৭ ডিসে",
+          metaEn: "Issued 19 Dec 2026 · Min 24 Dec · Recommended 25 Dec · Max 27 Dec",
+          linkBn: "দরপত্র প্যাকেজ দেখুন ↗",
+          linkEn: "View RFQ packages ↗",
+          href: "../rfq/index.html"
+        },
+        {
+          id: "NTC-2026-002",
+          cat: "tenancy",
+          status: "closed",
+          dateBn: "৬ ডিসেম্বর ২০২৬",
+          dateEn: "6 December 2026",
+          tagBn: "ভাড়া ও চুক্তি",
+          tagEn: "Rent & Tenancy",
+          statusBn: "সমাপ্ত",
+          statusEn: "Closed",
+          titleBn: "ভাড়া ও বকেয়া পরিশোধের অনুরোধ",
+          titleEn: "Rent and Arrears Payment Request",
+          bodyBn: "সূত্র নং GHS/RENT/২০২৬/১২/০১ — অক্টোবর ২০২৬ হতে ডিসেম্বর ২০২৬ মাসের ভাড়া ও বকেয়ার হিসাব। কক্ষ ১, ২, ৪ ও ৫-এর জন্য সর্বমোট পরিশোধযোগ্য ৬৭,৮৩৪ টাকা।",
+          bodyEn: "Ref GHS/RENT/2026/12/01 — rent and arrears statement for October to December 2026. Total payable for rooms 1, 2, 4 and 5: ৳67,834.",
+          metaBn: "তারিখ ৬ ডিসে ২০২৬ · শেষ তারিখ ১০ ডিসে ২০২৬",
+          metaEn: "Dated 6 Dec 2026 · Due 10 Dec 2026",
+          linkBn: "মূল পত্র দেখুন ↗",
+          linkEn: "View the letter ↗",
+          href: "../guides/letters/rent-demand-2026-12.html"
+        },
+        {
+          id: "NTC-2026-003",
+          cat: "general",
+          status: "info",
+          dateBn: "১ জুলাই ২০২৬",
+          dateEn: "1 July 2026",
+          tagBn: "সাধারণ",
+          tagEn: "General",
+          statusBn: "তথ্য",
+          statusEn: "Info",
+          titleBn: "হ্যাবিলিটেশন পাইলট — ১০০ পরিবার, ছয়টি ভবন",
+          titleEn: "Habilitation Pilot — 100 households, six buildings",
+          bodyBn: "সোহেলতাসনীম ফাউন্ডেশনের প্রথম পরিচালন পাইলট (STFL-HAB-PILOT-2026) ১ জুলাই ২০২৬ থেকে চলছে। প্রতিটি পরিবারের ভাড়া, ভর্তুকি, বকেয়া ও অগ্রগতি একই খতিয়ানে।",
+          bodyEn: "SohaelTasneem Foundation's first operating pilot (STFL-HAB-PILOT-2026) has been running since 1 July 2026. Every household's rent, subsidy, arrears and progress sit in one ledger.",
+          metaBn: "শুরু ১ জুলাই ২০২৬ · কোড STFL-HAB-PILOT-2026",
+          metaEn: "Started 1 July 2026 · Code STFL-HAB-PILOT-2026",
+          linkBn: "পাইলট দেখুন ↗",
+          linkEn: "View the pilot ↗",
+          href: "../company/index.html"
+        },
+        {
+          id: "NTC-2026-004",
+          cat: "general",
+          status: "open",
+          dateBn: "২২ ডিসেম্বর ২০২৬",
+          dateEn: "22 December 2026",
+          tagBn: "সাধারণ",
+          tagEn: "General",
+          statusBn: "চলমান",
+          statusEn: "Open",
+          titleBn: "তিনটি দরপত্র প্যাকেজ এখন উন্মুক্ত",
+          titleEn: "Three RFQ packages now available",
+          bodyBn: "উলন হাউস, পূর্বাচল কন্টেইনার হাউস ও মাওনা অফ-গ্রিড কন্টেইনার হাউস — প্রতিটি প্যাকেজে এ৪ ছাপার উপযোগী এক্সেল ও পিডিএফ। ইমেইল যাচাইয়ের পর ডাউনলোড খুলে যাবে।",
+          bodyEn: "Ullon House, Purbachal Container House and Mawna Off-Grid Container House — each package holds an A4-printable workbook and PDF. Downloads unlock after email verification.",
+          metaBn: "STFL-PRJ-2026-0001 · 0002 · 0003",
+          metaEn: "STFL-PRJ-2026-0001 · 0002 · 0003",
+          linkBn: "প্যাকেজ দেখুন ↗",
+          linkEn: "View packages ↗",
+          href: "../rfq/index.html"
+        },
+        {
+          id: "NTC-2026-005",
+          cat: "legal",
+          status: "info",
+          dateBn: "স্থায়ী টেমপ্লেট",
+          dateEn: "Standing template",
+          tagBn: "আইনি",
+          tagEn: "Legal",
+          statusBn: "তথ্য",
+          statusEn: "Info",
+          titleBn: "নোটিশ টু কুইট — টেমপ্লেট (স্থানান্তর আইন ১৮৮২, ধারা ১০৬)",
+          titleEn: "Notice to Quit — Template (Transfer of Property Act 1882, s.106)",
+          bodyBn: "চুক্তি ও ধারা ১০৬ অনুযায়ী নোটিশের মেয়াদ নির্ধারণের টেমপ্লেট। কোনো তালা পরিবর্তন, বিদ্যুৎ-পানি-গ্যাস বিচ্ছিন্নকরণ বা মালামাল জব্দ করা হবে না।",
+          bodyEn: "Template for setting the notice period under the agreement and s.106. No lock change, utility disconnection or seizure of belongings.",
+          metaBn: "আইনি টেমপ্লেট · eng-agr",
+          metaEn: "Legal template · eng-agr",
+          linkBn: "টেমপ্লেট দেখুন ↗",
+          linkEn: "View template ↗",
+          href: "../guides/_built/study/15-template-notice-to-quit-bn.html"
+        },
+        {
+          id: "NTC-2026-006",
+          cat: "legal",
+          status: "info",
+          dateBn: "স্থায়ী নিয়ম",
+          dateEn: "Standing rule",
+          tagBn: "আইনি",
+          tagEn: "Legal",
+          statusBn: "তথ্য",
+          statusEn: "Info",
+          titleBn: "২৪ ঘণ্টার প্রবেশ নোটিশ — নিয়ম NO-02",
+          titleEn: "24-Hour Entry Notice — Rule NO-02",
+          bodyBn: "বাড়িওয়ালা বা পরিচালনাকারী প্রতিনিধি প্রবেশের অন্তত ২৪ ঘণ্টা আগে নোটিশ দেবেন; জরুরি প্রবেশের কারণ ও ছবি লগ করা হবে।",
+          bodyEn: "The landlord or managing agent must give at least 24 hours' notice before entry; emergency entries are logged with reason and photos.",
+          metaBn: "নিয়ম NO-02 · বাসিন্দা ওএস",
+          metaEn: "Rule NO-02 · Resident OS",
+          linkBn: "বাসিন্দা ওএস দেখুন ↗",
+          linkEn: "View Resident OS ↗",
+          href: "../index.html#portal"
+        }
+      ];
+
+      var CATS = [
+        { id: "all", bn: "সব", en: "All" },
+        { id: "procurement", bn: "দরপত্র", en: "Procurement" },
+        { id: "tenancy", bn: "ভাড়া ও চুক্তি", en: "Rent & Tenancy" },
+        { id: "general", bn: "সাধারণ", en: "General" },
+        { id: "legal", bn: "আইনি", en: "Legal" }
+      ];
+
+      var BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      var $ = function (s) { return document.querySelector(s); };
+      var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+      var lang = "bn";
+      var activeCat = "all";
+
+      function bnNum(v) {
+        return String(v).replace(/[0-9]/g, function (d) { return BN_DIGITS[+d]; });
+      }
+
+      function num(v) {
+        return lang === "bn" ? bnNum(v) : String(v);
+      }
+
+      function cap(l) {
+        return l === "bn" ? "Bn" : "En";
+      }
+
+      function read(k, fallback) {
+        try { return localStorage.getItem(k) || fallback; } catch (e) { return fallback; }
+      }
+
+      function write(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) { /* private mode */ }
+      }
+
+      /* ------------------------------------------------------------------
+         Language
+         ------------------------------------------------------------------ */
+      function applyLang(next) {
+        lang = next === "en" ? "en" : "bn";
+        write("p1_lang", lang);
+        document.documentElement.lang = lang;
+
+        $$("[data-bn][data-en]").forEach(function (el) {
+          var v = el.getAttribute("data-" + lang);
+          if (v != null) el.textContent = v;
+        });
+
+        var btn = $("#langBtn");
+        if (btn) btn.textContent = lang === "bn" ? "EN" : "বাংলা";
+
+        renderTabs();
+        renderList();
+      }
+
+      /* ------------------------------------------------------------------
+         Theme + palette (same keys as the home page)
+         ------------------------------------------------------------------ */
+      var ICON_MOON = "☾";
+      var ICON_SUN = "☀";
+
+      function applyTheme(next) {
+        var t = next === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+        write("p1_theme", t);
+        var btn = $("#themeBtn");
+        if (btn) btn.textContent = t === "dark" ? ICON_SUN : ICON_MOON;
+        var logo = $("#mainLogoImg");
+        if (logo) {
+          logo.classList.add("logo-aware");
+          logo.dataset.tint = t === "dark" ? "light" : "dark";
+        }
+      }
+
+      var PALETTES = [
+        "plum-forest", "emerald-cobalt", "terracotta-sage", "obsidian-gold",
+        "cobalt-amber", "magenta-teal", "high-contrast", "sepia-read"
+      ];
+
+      function applyPalette(saved) {
+        var pal = PALETTES.indexOf(saved) >= 0 ? saved : "plum-forest";
+        document.documentElement.setAttribute("data-palette", pal);
+        if (pal === "sepia-read" && document.documentElement.getAttribute("data-theme") === "dark") {
+          applyTheme("light");
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         Tabs
+         ------------------------------------------------------------------ */
+      function renderTabs() {
+        var host = $("#noticeTabs");
+        if (!host) return;
+        host.innerHTML = CATS.map(function (c) {
+          var n = c.id === "all"
+            ? NOTICES.length
+            : NOTICES.filter(function (x) { return x.cat === c.id; }).length;
+          var on = c.id === activeCat;
+          return '<button type="button" role="tab" class="notice-tab' + (on ? " active" : "") +
+            '" data-tab="' + c.id + '" aria-selected="' + (on ? "true" : "false") + '">' +
+            c[lang] + ' <span class="n">' + num(n) + '</span></button>';
+        }).join("");
+      }
+
+      /* ------------------------------------------------------------------
+         Notice list
+         ------------------------------------------------------------------ */
+      function renderList() {
+        var host = $("#noticeList");
+        if (!host) return;
+
+        var items = NOTICES.filter(function (x) {
+          return activeCat === "all" || x.cat === activeCat;
+        });
+
+        if (!items.length) {
+          host.innerHTML = '<p class="notice-empty">' +
+            (lang === "bn" ? "এই বিভাগে কোনো নোটিশ নেই।" : "No notices in this category.") +
+            "</p>";
+          return;
+        }
+
+        var other = lang === "bn" ? "en" : "bn";
+        var L = cap(lang);
+        var O = cap(other);
+
+        host.innerHTML = items.map(function (n) {
+          var statusCls = n.status === "open" ? "is-open"
+            : n.status === "closed" ? "is-closed" : "is-info";
+          return '<article class="notice-card" data-id="' + n.id + '">' +
+            '<div class="notice-card-top">' +
+              '<span class="notice-tag">' + n["tag" + L] + '</span>' +
+              '<span class="notice-status ' + statusCls + '">' + n["status" + L] + '</span>' +
+              '<span class="notice-date">' + n["date" + L] + '</span>' +
+            '</div>' +
+            '<h2 class="notice-title">' + n["title" + L] + '</h2>' +
+            '<p class="notice-title-alt">' + n["title" + O] + '</p>' +
+            '<p class="notice-body">' + n["body" + L] + '</p>' +
+            '<p class="notice-meta">' + n["meta" + L] + '</p>' +
+            '<a class="notice-link" href="' + n.href + '">' + n["link" + L] + '</a>' +
+          '</article>';
+        }).join("");
+      }
+
+      /* ------------------------------------------------------------------
+         Wiring
+         ------------------------------------------------------------------ */
+      function init() {
+        applyPalette(read("p1_palette", "plum-forest"));
+        applyTheme(read("p1_theme", "light"));
+        applyLang(read("p1_lang", "bn") === "en" ? "en" : "bn");
+
+        var tabs = $("#noticeTabs");
+        if (tabs) {
+          tabs.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-tab]");
+            if (!b) return;
+            activeCat = b.getAttribute("data-tab");
+            renderTabs();
+            renderList();
+          });
+        }
+
+        var langBtn = $("#langBtn");
+        if (langBtn) {
+          langBtn.addEventListener("click", function () {
+            applyLang(lang === "bn" ? "en" : "bn");
+          });
+        }
+
+        var themeBtn = $("#themeBtn");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            applyTheme(cur === "dark" ? "light" : "dark");
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+
+</html>
