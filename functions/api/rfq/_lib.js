@@ -11,6 +11,7 @@ export const PACKAGES = [
     name_bn: "উলন হাউস",
     tag: "173 Ullon · 828 sq ft two-storey steel-frame retail · Dhaka",
     file: "STFL-PRJ-2026-0001_Ullon_House.zip",
+    cover: "STFL-PRJ-2026-0001.webp",
   },
   {
     id: "STFL-PRJ-2026-0002",
@@ -18,6 +19,7 @@ export const PACKAGES = [
     name_bn: "পূর্বাচল কন্টেইনার হাউস",
     tag: "Site A · Plot 013, Road 107B, Sector 10, Purbachal New Town, Dhaka 1460",
     file: "STFL-PRJ-2026-0002_Purbachal_Container_House.zip",
+    cover: "STFL-PRJ-2026-0002.webp",
   },
   {
     id: "STFL-PRJ-2026-0003",
@@ -25,6 +27,7 @@ export const PACKAGES = [
     name_bn: "মাওনা অফ-গ্রিড কন্টেইনার হাউস",
     tag: "Site B · Barotopa Bazar, Mawna Union, Sreepur, Gazipur · 100% off-grid",
     file: "STFL-PRJ-2026-0003_Mawna_Off_Grid_Container_House.zip",
+    cover: "STFL-PRJ-2026-0003.webp",
   },
 ];
 

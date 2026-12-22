@@ -313,6 +313,50 @@
       border-radius: var(--radius-md);
       padding: 14px 16px;
       background: var(--bg);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .rfq-pkg-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Small document preview on the right of the card. Fixed ratio so the
+       three cards align whether or not a cover image has loaded. */
+    .rfq-pkg-thumb {
+      flex: 0 0 auto;
+      width: 96px;
+      aspect-ratio: 210 / 297;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 4px 12px -4px rgba(59, 30, 63, 0.16);
+      display: block;
+    }
+
+    .rfq-pkg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Narrow screens: the thumbnail stays on the right, just smaller and
+       tighter, so the card keeps the same left-text / right-preview shape. */
+    @media (max-width: 560px) {
+      .rfq-pkg {
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .rfq-pkg-thumb {
+        width: 64px;
+        border-radius: 6px;
+      }
     }
 
     .rfq-pkg-id {
@@ -411,6 +455,9 @@
           var card = document.createElement("article");
           card.className = "rfq-pkg";
 
+          var body = document.createElement("div");
+          body.className = "rfq-pkg-body";
+
           var id = document.createElement("p");
           id.className = "rfq-pkg-id";
           id.textContent = p.id;
@@ -443,11 +490,35 @@
 
           row.appendChild(a);
           row.appendChild(size);
-          card.appendChild(id);
-          card.appendChild(h);
-          card.appendChild(bn);
-          card.appendChild(tag);
-          card.appendChild(row);
+          body.appendChild(id);
+          body.appendChild(h);
+          body.appendChild(bn);
+          body.appendChild(tag);
+          body.appendChild(row);
+
+          card.appendChild(body);
+
+          // Document preview, right side. Decorative — the alt text names the
+          // file so a screen reader still gets a useful description.
+          if (p.cover) {
+            var thumb = document.createElement("a");
+            thumb.className = "rfq-pkg-thumb";
+            thumb.href = "../api/rfq/download?token=" + encodeURIComponent(tk) +
+                         "&id=" + encodeURIComponent(p.id);
+            thumb.setAttribute("download", p.file);
+            thumb.setAttribute("aria-label", "Download " + p.name_en + " ZIP");
+
+            var img = document.createElement("img");
+            img.src = "../assets/rfq/" + p.cover;
+            img.alt = p.name_en + " — first page of the " + p.id +
+                      " RFQ document";
+            img.loading = "lazy";
+            img.width = 420;
+            img.height = 594;
+            thumb.appendChild(img);
+            card.appendChild(thumb);
+          }
+
           pkgList.appendChild(card);
         });
         packagesSec.hidden = false;

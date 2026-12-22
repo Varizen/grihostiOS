@@ -23,6 +23,7 @@ export async function onRequestGet(context) {
       name_bn: p.name_bn,
       tag: p.tag,
       file: p.file,
+      cover: p.cover || "",
       bytes: (meta && meta.bytes) || 0,
       available: !!(meta && meta.bytes),
     });
