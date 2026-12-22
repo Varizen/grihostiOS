@@ -558,6 +558,23 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    /* iBilik-style room-type tabs drive the hidden #fType select, so the
+       existing filter contract (state.roomType) keeps working unchanged. */
+    const typeTabs = $$("#searchForm .search-tab");
+    const fType = $("#fType");
+    if (typeTabs.length && fType) {
+      typeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          fType.value = tab.dataset.type;
+          typeTabs.forEach((t) => {
+            const on = t === tab;
+            t.classList.toggle("is-active", on);
+            t.setAttribute("aria-checked", String(on));
+          });
+        });
+      });
+    }
+
     $("#searchForm").onsubmit = (e) => {
       e.preventDefault();
       state.zone = $("#fZone").value;

@@ -459,28 +459,83 @@ button, input, select { font-family: inherit; }
 .bento-mint { background: var(--mint); border-color: rgba(22, 163, 74, 0.25); }
 .bento-dark { background: #1E1424; color: #fff; border-color: rgba(255,255,255,0.1); }
 
+/* Search dock — iBilik-inspired: a scrollable category rail above one field row.
+   The rail carries the room type (a tab, not a dropdown); the row below holds
+   the two remaining filters plus the submit button. */
 .search-dock {
   margin-top: 22px; background: var(--bg); border: 1px solid var(--border);
-  border-radius: 18px; padding: 8px; display: grid;
-  /* 2x2: each field gets enough width to show its full bilingual label */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px;
+  border-radius: 18px; padding: 10px;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.search-dock select {
-  border: none; background: var(--surface); color: var(--ink); padding: 11px 32px 11px 12px;
-  border-radius: 12px; font-size: 13px; font-weight: 600; outline: none;
-  height: 44px; box-sizing: border-box;
+
+/* Category rail — scrolls sideways on narrow screens instead of wrapping */
+.search-tabs {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  padding: 2px; margin: -2px;
+}
+.search-tabs::-webkit-scrollbar { display: none; }
+.search-tab {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 12px;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font-family: var(--font-bn); font-size: 13px; font-weight: 600; line-height: 1.2;
+  white-space: nowrap; cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.search-tab:hover { background: var(--elevated); color: var(--ink); }
+.search-tab.is-active {
+  background: var(--green); color: var(--on-accent);
+  box-shadow: 0 6px 16px -8px rgba(21, 128, 61, 0.9);
+}
+.search-tab:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; }
+
+/* the hidden select the filter code still reads */
+.search-type-proxy { display: none; }
+
+/* Field row: two selects + the submit button */
+.search-fields {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px; align-items: stretch;
+}
+.search-field { position: relative; display: flex; align-items: center; min-width: 0; }
+.search-field > svg {
+  position: absolute; left: 10px; width: 15px; height: 15px;
+  color: var(--muted); pointer-events: none; flex: none;
+}
+.search-field select {
+  border: 1px solid var(--border); background-color: var(--surface); color: var(--ink);
+  padding: 0 28px 0 30px;
+  border-radius: 12px; font-family: var(--font-bn); font-size: 13px; font-weight: 600; outline: none;
+  height: 46px; box-sizing: border-box;
   width: 100%; min-width: 0; max-width: 100%;
   appearance: none; -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239AA6B2' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 12px center;
+  background-position: right 10px center;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s;
 }
-.search-dock .btn { white-space: nowrap; justify-content: center; }
+.search-field select:hover { border-color: var(--green); }
+.search-field select:focus-visible {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+.search-submit {
+  height: 46px; padding: 0 20px; border-radius: 12px;
+  font-family: var(--font-bn); font-size: 13px; font-weight: 700; gap: 7px;
+  white-space: nowrap; justify-content: center;
+}
+.search-submit svg { width: 16px; height: 16px; flex: none; }
+
+/* Phone: the three-up row cannot hold two labels plus the button */
+@media (max-width: 560px) {
+  .search-fields { grid-template-columns: minmax(0, 1fr); }
+  .search-submit { width: 100%; }
+}
 
 /* Split Screen Explore + Sticky Map */
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
@@ -692,8 +747,9 @@ button, input, select { font-family: inherit; }
   /* minmax(0,1fr) — a bare 1fr refuses to shrink below its content and overflows on narrow phones */
   .bento-grid, .split-explore, .two-col, .yield-banner { grid-template-columns: minmax(0, 1fr); }
   .bento-photo { grid-column: span 1; grid-row: auto; }
-  .search-dock { grid-template-columns: minmax(0, 1fr); }
-  .search-dock .btn { justify-content: center; }
+  /* the dock is a flex column now; the field row keeps its 3-up layout here
+     because the bento is single-column and the dock is wide */
+  .search-submit { justify-content: center; }
   /* the nav lives in the off-canvas panel now; slim the tool cluster instead */
   .pill-center #logoSelect, .palette-bar { display: none; }
 }

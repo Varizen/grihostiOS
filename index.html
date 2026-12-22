@@ -115,28 +115,48 @@
           </div>
 
           <form class="search-dock" id="searchForm">
-            <select id="fZone">
-              <option value="all">সব এলাকা</option>
-              <option value="Dhanmondi">ধানমন্ডি</option>
-              <option value="Banani-Gulshan">বনানী-গুলশান</option>
-              <option value="Uttara">উত্তরা</option>
-              <option value="Bashundhara">বসুন্ধরা</option>
-              <option value="Mirpur">মিরপুর ১১</option>
-              <option value="Gazipur Retreat">গাজীপুর</option>
-            </select>
-            <select id="fType">
+            <!-- iBilik-style category rail: room type is a tab, not a dropdown -->
+            <div class="search-tabs" role="radiogroup" aria-label="রুমের ধরন">
+              <button type="button" class="search-tab is-active" role="radio" aria-checked="true" data-type="all" data-i18n="typeAll">সব ধরন</button>
+              <button type="button" class="search-tab" role="radio" aria-checked="false" data-type="single" data-i18n="typeSingle">সিঙ্গেল রুম</button>
+              <button type="button" class="search-tab" role="radio" aria-checked="false" data-type="double" data-i18n="typeDouble">ডাবল রুম</button>
+              <button type="button" class="search-tab" role="radio" aria-checked="false" data-type="shared_bed" data-i18n="typeShared">শেয়ার্ড বেড</button>
+            </div>
+            <!-- kept for the existing filter contract; the tabs are the visible control -->
+            <select id="fType" class="search-type-proxy" aria-hidden="true" tabindex="-1">
               <option value="all">সব ধরন</option>
               <option value="single">সিঙ্গেল রুম</option>
               <option value="double">ডাবল রুম</option>
               <option value="shared_bed">শেয়ার্ড বেড</option>
             </select>
-            <select id="fBudget">
-              <option value="999999">সব বাজেট</option>
-              <option value="10000">৳১০,০০০ পর্যন্ত</option>
-              <option value="15000">৳১৫,০০০ পর্যন্ত</option>
-              <option value="20000">৳২০,০০০ পর্যন্ত</option>
-            </select>
-            <button type="submit" class="btn btn-green" data-i18n="findBtn">ঘর খুঁজুন</button>
+
+            <div class="search-fields">
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                <select id="fZone" aria-label="এলাকা">
+                  <option value="all">সব এলাকা</option>
+                  <option value="Dhanmondi">ধানমন্ডি</option>
+                  <option value="Banani-Gulshan">বনানী-গুলশান</option>
+                  <option value="Uttara">উত্তরা</option>
+                  <option value="Bashundhara">বসুন্ধরা</option>
+                  <option value="Mirpur">মিরপুর ১১</option>
+                  <option value="Gazipur Retreat">গাজীপুর</option>
+                </select>
+              </div>
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM6.5 8A1.5 1.5 0 1 0 6.5 5a1.5 1.5 0 0 0 0 3z"/></svg>
+                <select id="fBudget" aria-label="বাজেট">
+                  <option value="999999">সব বাজেট</option>
+                  <option value="10000">৳১০,০০০ পর্যন্ত</option>
+                  <option value="15000">৳১৫,০০০ পর্যন্ত</option>
+                  <option value="20000">৳২০,০০০ পর্যন্ত</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-green search-submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+                <span data-i18n="findBtn">ঘর খুঁজুন</span>
+              </button>
+            </div>
           </form>
         </div>
 
