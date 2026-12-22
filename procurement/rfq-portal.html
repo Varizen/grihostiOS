@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request for Quotation — 173 Ullon STFL</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f9fafb;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 48px 40px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 12px;
+  color: #4b5563;
+}
+
+.intro-section {
+  background: #fafbfc;
+  border-left: 4px solid #6b7280;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 20px 0;
+}
+
+.intro-section p {
+  margin-bottom: 10px;
+}
+
+.intro-section p:last-child {
+  margin-bottom: 0;
+}
+
+.feature {
+  margin: 16px 0;
+  padding-left: 24px;
+  position: relative;
+}
+
+.feature::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #6b7280;
+  font-weight: bold;
+}
+
+.form-section {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 32px;
+  margin-top: 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+  outline: none;
+  border-color: #6b7280;
+  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.1);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  flex: 1;
+  margin: 0;
+  font-weight: 400;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #374151;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1f2937;
+}
+
+.btn-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.success {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #15803d;
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 32px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.project-info {
+  background: #f0f9ff;
+  border-left: 4px solid #0369a1;
+  padding: 16px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.project-info strong {
+  color: #0369a1;
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.loading {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #374151;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+.modal-code {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  word-break: break-all;
+  margin: 12px 0;
+  color: #1f2937;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="card">
+    <h1>Request for Quotation</h1>
+    <p style="font-size: 16px; color: #6b7280; margin-top: 4px;">
+      173 Ullon STFL 33×12 / 36×12 Two-Storey 828 sqft Turnkey Construction
+    </p>
+  </div>
+
+  <!-- GRIHOSTI INTRO -->
+  <div class="card">
+    <h2>About grihostiOS</h2>
+    <div class="intro-section">
+      <p>
+        <strong>grihostiOS</strong> is a residential construction technology platform that delivers affordable, sustainable housing solutions across Bangladesh. We combine digital design, standardized construction methods, and transparent procurement to bring quality homes to market faster and at accessible costs.
+      </p>
+      <p style="margin-top: 16px;">
+        This RFQ is part of our commitment to transparent, competitive bidding. We work with qualified contractors and suppliers who share our vision of making housing accessible.
+      </p>
+    </div>
+  </div>
+
+  <!-- PROJECT INTRO -->
+  <div class="card">
+    <h2>Project Overview</h2>
+    <p>
+      <strong>Location:</strong> 173 Ullon, Dhanmondi, Dhaka  
+      <strong>Type:</strong> Residential Two-Storey  
+      <strong>Footprint:</strong> 33×12 ft (Primary) / 36×12 ft (Rear Section)  
+      <strong>Total Buildable Area:</strong> 828 sqft
+    </p>
+
+    <p style="margin-top: 16px;">
+      This is a <strong>complete turnkey residential project</strong> comprising:
+    </p>
+
+    <div class="feature">
+      <strong>Structural Work:</strong> RCC frame, walls, floors, roof with modern waterproofing
+    </div>
+    <div class="feature">
+      <strong>Architectural Design:</strong> Two-storey layout with optimized space utilization
+    </div>
+    <div class="feature">
+      <strong>Electrical Installation:</strong> Full internal wiring, distribution board, lighting, outlets
+    </div>
+    <div class="feature">
+      <strong>Plumbing & Sanitation:</strong> Water supply, drainage, sanitary fixtures installation
+    </div>
+    <div class="feature">
+      <strong>Finishing:</strong> Paint, flooring, door/window frames, final detailing
+    </div>
+
+    <div class="project-info">
+      <strong>🏗️ Turnkey Model</strong>
+      Single contractor responsible for complete delivery from foundation to occupancy-ready finish. All materials, labor, design coordination, and site management included.
+    </div>
+  </div>
+
+  <!-- QUOTATION SCOPE -->
+  <div class="card">
+    <h2>What We're Requesting</h2>
+    <p>
+      We are calling for <strong>design and technical quotations</strong> from qualified contractors and construction firms:
+    </p>
+
+    <h2 style="font-size: 16px; margin-top: 20px; margin-bottom: 10px;">📋 Design Submission</h2>
+    <div class="feature">
+      Architectural drawings (floor plans, elevations, sections) with material specifications
+    </div>
+    <div class="feature">
+      Structural design and load calculations
+    </div>
+    <div class="feature">
+      MEP (Mechanical, Electrical, Plumbing) design documentation
+    </div>
+    <div class="feature">
+      Sustainability and energy efficiency considerations
+    </div>
+
+    <h2 style="font-size: 16px; margin-top: 20px; margin-bottom: 10px;">💰 Technical Quotation</h2>
+    <div class="feature">
+      Item-wise material costs and quantities
+    </div>
+    <div class="feature">
+      Labour costs and construction timeline
+    </div>
+    <div class="feature">
+      Quality assurance and testing protocols
+    </div>
+    <div class="feature">
+      Total project cost with payment milestone breakdown
+    </div>
+
+    <div class="project-info">
+      <strong>⚠️ Competitive Bidding</strong>
+      We will receive multiple proposals. Each submission is confidential and tracked via unique identifier. Collusion or bid-rigging will result in immediate disqualification and referral to authorities.
+    </div>
+  </div>
+
+  <!-- EMAIL GATE FORM -->
+  <div class="card">
+    <div class="form-section">
+      <h2 style="margin-top: 0;">Download RFQ Package</h2>
+      <p style="margin-bottom: 20px;">
+        Complete RFQ documents, design brief, and technical specifications are available below. <strong>Enter your contact details to proceed.</strong>
+      </p>
+
+      <form id="rfqForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="company">Company Name *</label>
+            <input type="text" id="company" name="company" required placeholder="e.g., ABC Construction Ltd">
+            <div class="error" id="err-company"></div>
+          </div>
+          <div class="form-group">
+            <label for="contact">Contact Person *</label>
+            <input type="text" id="contact" name="contact" required placeholder="e.g., Md. Rahman">
+            <div class="error" id="err-contact"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="contact@example.com">
+            <p class="hint">We'll send your unique RFQ package link here</p>
+            <div class="error" id="err-email"></div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="text" id="phone" name="phone" required placeholder="+880-1XXXXXXXXX">
+            <div class="error" id="err-phone"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="role">Your Role *</label>
+          <select id="role" name="role" required>
+            <option value="">Select...</option>
+            <option value="director">Director / Partner</option>
+            <option value="pm">Project Manager</option>
+            <option value="engineer">Site Engineer</option>
+            <option value="business">Business Development</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="error" id="err-role"></div>
+        </div>
+
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label class="checkbox-label" for="terms">
+              I confirm this is a genuine inquiry and my firm is a qualified, registered contractor or supplier
+            </label>
+            <div class="error" id="err-terms"></div>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="confidential" name="confidential" required>
+            <label class="checkbox-label" for="confidential">
+              I understand all documents are confidential and unique to my firm. Sharing with competitors will result in disqualification
+            </label>
+            <div class="error" id="err-confidential"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          Generate My RFQ Package
+        </button>
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p style="margin-top: 12px;">Preparing your RFQ package...</p>
+        </div>
+      </form>
+
+      <div id="successMessage" style="display:none;">
+        <div class="success">
+          ✅ <strong>Success!</strong> Your RFQ package is ready. A download link has been sent to your email.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <details style="margin-bottom: 16px;">
+      <summary style="cursor: pointer; font-weight: 600; color: #374151;">
+        What format should the quotation be in?
+      </summary>
+      <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+        Please follow the provided Excel template in the RFQ package. It includes all required line items, categories, and submission format.
+      </p>
+    </details>
+
+    <details style="margin-bottom: 16px;">
+      <summary style="cursor: pointer; font-weight: 600; color: #374151;">
+        What is the submission deadline?
+      </summary>
+      <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+        Submission deadline is <strong>December 27, 2026</strong>. Late submissions will not be accepted.
+      </p>
+    </details>
+
+    <details style="margin-bottom: 16px;">
+      <summary style="cursor: pointer; font-weight: 600; color: #374151;">
+        How will the winning bid be selected?
+      </summary>
+      <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+        Selection is based on: (1) Design quality and feasibility, (2) Total cost competitiveness, (3) Timeline realism, (4) Contractor experience and references, (5) Quality assurance capabilities.
+      </p>
+    </details>
+
+    <details style="margin-bottom: 16px;">
+      <summary style="cursor: pointer; font-weight: 600; color: #374151;">
+        Can multiple people from my firm download the RFQ?
+      </summary>
+      <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+        Yes, but each person should request via this form with their own email. Your team will receive the same RFQ content, but tracked under your firm's unique identifier for anti-collusion measures.
+      </p>
+    </details>
+
+    <details style="margin-bottom: 16px;">
+      <summary style="cursor: pointer; font-weight: 600; color: #374151;">
+        What if I have technical questions?
+      </summary>
+      <p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+        A pre-bid meeting will be scheduled. Details and registration link are in your RFQ package. You can also email <strong>rfq@grihosti.xyz</strong> for clarifications.
+      </p>
+    </details>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© 2026 grihosti. All rights reserved.</p>
+    <p>This RFQ is for qualified contractors and suppliers only.</p>
+    <p id="currentDate"></p>
+  </div>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <div class="modal-title">✅ RFQ Package Ready</div>
+    <div class="modal-text">
+      Your unique RFQ package has been generated and a download link has been sent to:
+    </div>
+    <div class="modal-code" id="displayEmail"></div>
+    <div class="modal-text">
+      <strong>Your Firm ID:</strong>
+    </div>
+    <div class="modal-code" id="displayFirmId"></div>
+    <div class="modal-text">
+      This ID uniquely identifies all documents associated with your submission. It's used for anti-collusion tracking and to prevent bid-rigging.
+    </div>
+    <p style="font-size: 13px; color: #6b7280; margin-top: 20px;">
+      Check your email shortly. The document includes the complete RFQ, design brief, technical specifications, and submission template.
+    </p>
+    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="closeModal()">
+      Close
+    </button>
+  </div>
+</div>
+
+<script>
+// Set current date
+document.getElementById('currentDate').textContent = 'Issued: ' + new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+
+// Form submission
+document.getElementById('rfqForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  // Clear errors
+  document.querySelectorAll('.error').forEach(el => el.textContent = '');
+  
+  // Validate
+  const company = document.getElementById('company').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const role = document.getElementById('role').value;
+  const terms = document.getElementById('terms').checked;
+  const confidential = document.getElementById('confidential').checked;
+  
+  let valid = true;
+  
+  if (!company) { document.getElementById('err-company').textContent = 'Required'; valid = false; }
+  if (!contact) { document.getElementById('err-contact').textContent = 'Required'; valid = false; }
+  if (!email) { document.getElementById('err-email').textContent = 'Required'; valid = false; }
+  if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { document.getElementById('err-email').textContent = 'Invalid email'; valid = false; }
+  if (!phone) { document.getElementById('err-phone').textContent = 'Required'; valid = false; }
+  if (!role) { document.getElementById('err-role').textContent = 'Required'; valid = false; }
+  if (!terms) { document.getElementById('err-terms').textContent = 'Must agree'; valid = false; }
+  if (!confidential) { document.getElementById('err-confidential').textContent = 'Must agree'; valid = false; }
+  
+  if (!valid) return;
+  
+  // Show loading
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('submitBtn').disabled = true;
+  
+  try {
+    // Send to backend to generate RFQ package
+    const response = await fetch('/api/rfq/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ company, contact, email, phone, role })
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      document.getElementById('displayEmail').textContent = email;
+      document.getElementById('displayFirmId').textContent = data.firmId;
+      document.getElementById('successModal').classList.add('show');
+      document.getElementById('rfqForm').style.display = 'none';
+    } else {
+      alert('Error generating package. Please try again.');
+    }
+  } catch (err) {
+    alert('Network error: ' + err.message);
+  } finally {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+  }
+});
+
+function closeModal() {
+  document.getElementById('successModal').classList.remove('show');
+  document.getElementById('rfqForm').reset();
+  document.getElementById('rfqForm').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

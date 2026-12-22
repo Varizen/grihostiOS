@@ -43,6 +43,12 @@ jobs:
             --exclude='Thumbs.db' \
             --exclude='.DS_Store' \
             --exclude='*.md' \
+            --exclude='procurement/*.py' \
+            --exclude='procurement/*.txt' \
+            --exclude='procurement/requirements.txt' \
+            --exclude='procurement/.env.example' \
+            --exclude='procurement/rfq-portal.html' \
+            --exclude='procurement/grihosti-archive/' \
             ./ dist/
 
           # Guard: nothing from the excluded folders may reach the edge.

@@ -1,0 +1,36 @@
+# --- Local tooling / caches -------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.wrangler/
+.vscode/
+node_modules/
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# --- Secrets ----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Private RFQ packages ---------------------------------------------------
+# The .zip packages live ONLY in the RFQ_PACKAGES KV namespace. They must never
+# reach the public repo or the Pages bundle — the download gate is the only way
+# to reach them.
+procurement/tobepublished/
+
+# --- Local-only design experiments -----------------------------------------
+# design-lab/README.md: "Nothing here is deployed, published, or wired into
+# production." Keep it out of the repo so the deploy rsync cannot pick it up.
+design-lab/
+
+# --- Scratch / one-off probe scripts ---------------------------------------
+# Underscore-prefixed scripts in procurement/ are throwaway inspection probes.
+# They contain local machine paths and are not part of the published toolkit.
+procurement/_*.py
+
+# --- Redundant brand bundle ------------------------------------------------
+# brandcenter/grihostiOS.zip just repacks brand.html, guidelines.txt and
+# README.txt, all of which are already tracked individually.
+brandcenter/*.zip

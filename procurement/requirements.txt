@@ -1,0 +1,29 @@
+# RFQ System Requirements
+# Python 3.8+
+
+# Web Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Werkzeug==2.3.7
+
+# PDF Generation & QR
+reportlab==4.0.4
+PyPDF2==3.0.1
+qrcode==7.4.2
+pillow==10.0.0
+pyzbar==0.1.9
+
+# Utilities
+python-dotenv==1.0.0
+gunicorn==21.2.0
+
+# Optional: For production email
+sendgrid==6.10.0
+
+# Optional: For async task queue
+celery==5.3.1
+redis==5.0.0
+
+# Development
+black==23.9.1
+pytest==7.4.0
