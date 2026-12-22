@@ -49,7 +49,7 @@ jobs:
             --exclude='procurement/.env.example' \
             --exclude='procurement/rfq-portal.html' \
             --exclude='procurement/grihosti-archive/' \
-            --exclude='android/' \
+            --exclude='/android/' \
             ./ dist/
 
           # Guard: nothing from the excluded folders may reach the edge.
