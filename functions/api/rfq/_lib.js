@@ -29,6 +29,14 @@ export const PACKAGES = [
     file: "STFL-PRJ-2026-0003_Mawna_Off_Grid_Container_House.zip",
     cover: "STFL-PRJ-2026-0003.webp",
   },
+  {
+    id: "STFL-PRJ-2026-0004",
+    name_en: "STFL House Rental Agency",
+    name_bn: "এসটিএফএল হাউস ভাড়া এজেন্সি",
+    tag: "STFL House, Dhaka · land with house · exclusive rental agency · First Right of Refusal",
+    file: "STFL-PRJ-2026-0004_STFL_House_Rental_Agency.zip",
+    cover: "STFL-PRJ-2026-0004.webp",
+  },
 ];
 
 export function json(data, status = 200) {

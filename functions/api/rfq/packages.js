@@ -1,6 +1,6 @@
 // GET /api/rfq/packages
 //
-// Public list of the three packages (names + IDs only, no files, no links).
+// Public list of the packages (names + IDs only, no files, no links).
 // The page renders the cards from this so the IDs live in one place.
 // Sizes come from the small `package:<ID>:meta` entries written by
 // push_packages_kv.py — we never pull a whole zip just to answer this.
