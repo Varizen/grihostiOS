@@ -664,22 +664,14 @@
     const savedPal = localStorage.getItem("p1_palette") || "plum-forest";
     // Values cached from an older build (or hand-edited storage) must not leave
     // the document on a palette that no longer exists.
-    const PALETTES = [
-      "plum-forest", "emerald-cobalt", "terracotta-sage", "obsidian-gold",
-      "cobalt-amber", "magenta-teal", "high-contrast", "sepia-read"
-    ];
-    const A11Y_PALETTES = ["cobalt-amber", "magenta-teal", "high-contrast", "sepia-read"];
+    const PALETTES = ["plum-forest", "cobalt-amber", "high-contrast"];
+    const A11Y_PALETTES = ["cobalt-amber", "high-contrast"];
     // Mirror of the header swatch gradients. Kept in JS so the off-canvas panel
     // can be generated once and re-labelled on every language switch.
     const PAL_META = {
       "plum-forest":     { grad: "linear-gradient(135deg,#3B1E3F,#16A34A)", key: "palPlumForest", tag: "" },
-      "emerald-cobalt":  { grad: "linear-gradient(135deg,#0F172A,#059669)", key: "palEmeraldCobalt", tag: "" },
-      "terracotta-sage": { grad: "linear-gradient(135deg,#243528,#C86D51)", key: "palTerracottaSage", tag: "" },
-      "obsidian-gold":   { grad: "linear-gradient(135deg,#1C1917,#B4842D)", key: "palObsidianGold", tag: "" },
       "cobalt-amber":    { grad: "linear-gradient(135deg,#1E3A8A,#F59E0B)", key: "palCobaltAmber", tag: "palA11yHue" },
-      "magenta-teal":    { grad: "linear-gradient(135deg,#9D174D,#0F766E)", key: "palMagentaTeal", tag: "palA11yHueBY" },
-      "high-contrast":   { grad: "linear-gradient(135deg,#000000,#FFE94A)", key: "palHighContrast", tag: "palA11yLowVision" },
-      "sepia-read":      { grad: "linear-gradient(135deg,#4A3626,#E0A458)", key: "palSepiaRead", tag: "palA11yDyslexia" }
+      "high-contrast":   { grad: "linear-gradient(135deg,#000000,#FFE94A)", key: "palHighContrast", tag: "palA11yLowVision" }
     };
     function currentPalette() {
       const p = document.documentElement.getAttribute("data-palette");
@@ -770,6 +762,7 @@
     // previously chose a retired option still has it cached in localStorage, so
     // validate the saved value and fall back rather than leaving a blank select.
     const LOGO_CHOICES = [
+      "grihostiOS-wordmark.png",
       "grihostiOS-primary-horizontal.png",
       "colored-text-logo-on-light.png",
       "dark-text-logo-on-light.png",
@@ -777,31 +770,38 @@
       "light-emblem-logo-on-light.png",
       "light-emblem2-logo-on-light.png"
     ];
-    const DEFAULT_LOGO = "grihostiOS-primary-horizontal.png";
+    // The header carries the wordmark alone; the emblem lives in the footer lockup.
+    const DEFAULT_LOGO = "grihostiOS-wordmark.png";
 
     // Full-colour artwork cannot be tinted with a CSS filter — brightness(0)
     // would flatten the emblem to a black silhouette. These logos ship a
     // hand-built dark-mode twin instead, so we swap the file rather than filter.
     const LOGO_DARK_VARIANT = {
+      "grihostiOS-wordmark.png": "grihostiOS-wordmark-dark.png",
       "grihostiOS-primary-horizontal.png": "grihostiOS-primary-horizontal-dark.png"
     };
 
     const cachedLogo = localStorage.getItem("p1_logo");
-    const savedLogo = LOGO_CHOICES.includes(cachedLogo) ? cachedLogo : DEFAULT_LOGO;
-    if (cachedLogo && !LOGO_CHOICES.includes(cachedLogo)) {
+    // If user or browser had the old full lockup cached, migrate to the text-only wordmark
+    let savedLogo = DEFAULT_LOGO;
+    if (cachedLogo && cachedLogo !== "grihostiOS-primary-horizontal.png" && LOGO_CHOICES.includes(cachedLogo)) {
+      savedLogo = cachedLogo;
+    } else {
       try { localStorage.setItem("p1_logo", DEFAULT_LOGO); } catch (_) { /* storage blocked */ }
     }
-    // Footer sits on a dark plum surface: map light-surface assets to their light/white counterpart.
+    // Footer sits on a dark plum surface: always keep the full lockup with emblem.
+    const FOOTER_LOGO_SRC = "assets/brand/grihostiOS-primary-horizontal-dark.png";
     const FOOTER_LOGO_MAP = {
+      "grihostiOS-wordmark.png": "grihostiOS-primary-horizontal-dark.png",
       "grihostiOS-primary-horizontal.png": "grihostiOS-primary-horizontal-dark.png",
-      "colored-text-logo-on-light.png": "logo-white.png",
-      "dark-text-logo-on-light.png": "logo-white.png",
-      "light-emblem-logo-on-light.png": "logo-white.png",
-      "light-emblem2-logo-on-light.png": "logo-white.png",
-      "logo-white.png": "logo-white.png"
+      "colored-text-logo-on-light.png": "grihostiOS-primary-horizontal-dark.png",
+      "dark-text-logo-on-light.png": "grihostiOS-primary-horizontal-dark.png",
+      "light-emblem-logo-on-light.png": "grihostiOS-primary-horizontal-dark.png",
+      "light-emblem2-logo-on-light.png": "grihostiOS-primary-horizontal-dark.png",
+      "logo-white.png": "grihostiOS-primary-horizontal-dark.png"
     };
     function footerSrc(file) {
-      return "assets/brand/" + (FOOTER_LOGO_MAP[file] || "logo-white.png");
+      return FOOTER_LOGO_SRC;
     }
 
     /* Day/night logo tint.
@@ -815,6 +815,10 @@
                   'brightness(0)'            yields clean black. */
     function applyLogoTheme(theme) {
       const img = $("#mainLogoImg");
+      const navLogo = document.querySelector(".nav-panel-logo");
+      if (navLogo) {
+        navLogo.src = "assets/brand/" + (theme === "dark" ? "grihostiOS-wordmark-dark.png" : "grihostiOS-wordmark.png");
+      }
       if (!img) return;
       const base = localStorage.getItem("p1_logo") || DEFAULT_LOGO;
       const darkTwin = LOGO_DARK_VARIANT[base];
