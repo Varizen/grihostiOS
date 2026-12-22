@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS — Company section shell
+   গৃহস্থী ওএস — Company section shell
    --------------------------------------------------------------------------
    Mirrors the main site's behaviour (js/p1-app.js): the same eight palettes,
    the same language toggle, the same persisted-key pattern. Kept small and

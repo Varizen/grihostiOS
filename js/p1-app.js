@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS P1 — Interactive Application Engine
+   গৃহস্থী ওএস P1 — Interactive Application Engine
    ========================================================================== */
 (function () {
   const D = window.P1_DATA;

@@ -1,11 +1,11 @@
 /* ==========================================================================
-   grihostiOS Brand System — tokens.css
+   গৃহস্থী ওএস Brand System — tokens.css
    Version: v3.2.0  ·  Palette: Plum, Green & Amber
    Effective: 2026-12-22
-   Owner: SohaelTasneem Foundation / GrihostiOS
+   Owner: SohaelTasneem Foundation / গৃহস্থী ওএস
    --------------------------------------------------------------------------
    RULE: This file is the single source of truth for every colour, size,
-   radius and shadow value in the grihostiOS estate. Never hard-code a hex
+   radius and shadow value in the গৃহস্থী ওএস estate. Never hard-code a hex
    in a page. If a value is missing here, add it here first — then use it.
 
    Verified: every contrast figure in docs/03-contrast-matrix.md is computed
@@ -15,7 +15,7 @@
 /* --- 1. Palette ---------------------------------------------------------- */
 :root {
   /* Canvas & ink */
-  --plum:              #3B1E3F;   /* Brand canvas. The GrihostiOS colour.     */
+  --plum:              #3B1E3F;   /* Brand canvas. The গৃহস্থী ওএস colour.     */
   --plum-deep:         #2A1530;   /* Darker plum for footers, bands, print.   */
   --plum-soft:         #F6F0F6;   /* 8% plum tint. Highlight surfaces only.   */
   --plum-ring:         #4A2A50;   /* Emblem ring gradient end (assets only).  */

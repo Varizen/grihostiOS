@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS P1 — Bilingual Dataset (Paired *_bn / *_en, Condition Notes & FAQ)
+   গৃহস্থী ওএস P1 — Bilingual Dataset (Paired *_bn / *_en, Condition Notes & FAQ)
    ========================================================================== */
 window.P1_DATA = {
   i18n: {
@@ -92,7 +92,7 @@ window.P1_DATA = {
       matchSleep: "ঘুমের অভ্যাস (সকালে ↔ রাতে)",
       matchWork: "কাজের ধরন (বাসা ↔ অফিস)",
       matchSocial: "সামাজিকতা (নীরব ↔ মিশুক)",
-      portalTitle: "গ্রিহোস্টিওএস বাসিন্দা পোর্টাল",
+      portalTitle: "গৃহস্থী ওএস বাসিন্দা পোর্টাল",
       portalKey: "🔑 ডিজিটাল চাবি",
       portalPay: "💳 বিকাশ / রসিদ",
       portalNotice: "🛡️ ২৪ ঘণ্টার নোটিশ",
@@ -185,6 +185,7 @@ window.P1_DATA = {
       regSubmit: "অনুমোদনের জন্য জমা দিন →",
       regApproval: "এই ফরম জমা দিলে প্রশাসনিক অনুমোদন লাগবে। প্রশাসক তথ্য যাচাই না করা পর্যন্ত হিসাবটি অপেক্ষমাণ থাকবে।",
       regInternalNote: "কর্মীর পদ নিজে নিবন্ধন করা যায় না — সোহেলতাসনীম ফাউন্ডেশন ইন্ট্রানেটের মাধ্যমে নিয়োগ দেয়।",
+      roleAdmin: "প্রশাসক (অ্যাডমিন)",
       roleLandlord: "বাড়িওয়ালা",
       roleTenant: "ভাড়াটে",
       rolePartner: "অংশীদার",
@@ -209,8 +210,8 @@ window.P1_DATA = {
       footDigitalKey: "ডিজিটাল চাবি ও ওয়াই-ফাই",
       footReceipts: "বিকাশ / নগদ রসিদ",
       footNoticeLog: "২৪ ঘণ্টার প্রবেশ নোটিশ লগ",
-      footHelpBot: "গ্রিহোস্টি সহায়ক বট",
-      chatFab: "💬 গ্রিহোস্টি সহায়তা",
+      footHelpBot: "গৃহস্থী সহায়ক বট",
+      chatFab: "💬 গৃহস্থী সহায়তা",
       footMasterPlan: "সাইট পরিকল্পনা",
       footAgri38: "কৃষি ও ফসল (৩৮%)",
       footFish24: "মৎস্য ও হ্যাচারি (২৪%)",
@@ -278,7 +279,7 @@ window.P1_DATA = {
       yieldTitle: "For Landlords: Yield-Repair Panel",
       yieldSub: "See in Taka whether retrofitting an under-yielding unit into Grihosti co-living beats your traditional lease.",
       bedsOpen: "beds open",
-      ruralEyebrow: "GrihostiOS • Integrated Agriculture, Fisheries & Livestock",
+      ruralEyebrow: "গৃহস্থী ওএস • Integrated Agriculture, Fisheries & Livestock",
       ruralTitle: "Sustainable Rural Production Ecosystem",
       ruralSub: "Every portion of land allocated with defined productive purpose, circular resource reuse, strict biosecurity separation, and scalable ROI.",
       ruralMapTitle: "Interactive Site Master Plan (Click a Zone)",
@@ -324,7 +325,7 @@ window.P1_DATA = {
       matchSleep: "Sleep Rhythm (Early ↔ Night Owl)",
       matchWork: "Work Focus (Remote ↔ Office)",
       matchSocial: "Social Energy (Quiet ↔ Community)",
-      portalTitle: "GrihostiOS Resident Portal",
+      portalTitle: "গৃহস্থী ওএস Resident Portal",
       portalKey: "🔑 Digital Key",
       portalPay: "💳 bKash / Receipt",
       portalNotice: "🛡️ 24h Notice",
@@ -417,6 +418,7 @@ window.P1_DATA = {
       regSubmit: "Submit for Approval →",
       regApproval: "This submission is subject to post-fill-up approval by the administrative channel. Your account stays pending until an administrator verifies your details.",
       regInternalNote: "Staff positions are not self-registered — SohaelTasneem Foundation provisions them through the Intranet.",
+      roleAdmin: "Administrator",
       roleLandlord: "Landlord",
       roleTenant: "Tenant",
       rolePartner: "Partner",
@@ -481,6 +483,7 @@ window.P1_DATA = {
        approval: "auto" | "admin" | "provision"
      ------------------------------------------------------------------ */
   roles: {
+    admin:      { tier: "internal", scope: "admin",    approval: "admin" },
     landlord:   { tier: "external", scope: "owner",    approval: "admin" },
     tenant:     { tier: "external", scope: "resident", approval: "admin" },
     agent:      { tier: "external", scope: "broker",   approval: "admin" },

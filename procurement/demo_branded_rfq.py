@@ -1,5 +1,5 @@
 """
-DEMO — grihostiOS RFQ, styled to match the reference workbook
+DEMO — গৃহস্থী ওএস RFQ, styled to match the reference workbook
 (173_Ullon_STFL_..._grihostiOS_v3.xlsx).
 
 Design grammar taken from the reference:
@@ -1506,7 +1506,7 @@ def build():
     build_rate_sources(wb)
     build_assumptions(wb)
 
-    wb.properties.title = "DEMO - grihostiOS RFQ (design, drawings, no prices)"
+    wb.properties.title = "DEMO - গৃহস্থী ওএস RFQ (design, drawings, no prices)"
     wb.properties.creator = "SohaelTasneem Foundation / STFL"
 
     out = OUT_DIR / "DEMO_RFQ_Summary_Model.xlsx"

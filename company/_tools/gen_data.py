@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate the GrihostiOS Company pilot dataset.
+Generate the গৃহস্থী ওএস Company pilot dataset.
 
 Writes three JSON files into ../data/:
   pilot.json  — 100 synthetic habilitation-pilot records
@@ -363,7 +363,7 @@ def build_roster() -> dict:
             "type": "non-profit company",
             "country": "Bangladesh",
             "project_id": "STFL-PRJ-2026-0001",
-            "product": "GrihostiOS",
+            "product": "গৃহস্থী ওএস",
             "domain": "grihosti.xyz",
         },
         "layers": [
@@ -619,7 +619,7 @@ def build_org() -> dict:
             "type": "non-profit company",
             "country": "Bangladesh",
             "project_id": "STFL-PRJ-2026-0001",
-            "product": "GrihostiOS",
+            "product": "গৃহস্থী ওএস",
             "domain": "grihosti.xyz",
         },
         "runtimes": [
@@ -662,7 +662,7 @@ def build_kb() -> dict:
             {"id": "NOT-01", "topic": "notice", "bn": "৩০ দিনের নোটিশ সুরক্ষা প্রযোজ্য।", "en": "30-day notice protection applies.", "source": "index.html footer"},
             {"id": "UTL-01", "topic": "utilities", "bn": "ডিপিডিসি / ওয়াসা ট্যারিফ লক — সরকারি ট্যারিফেই বিল।", "en": "DPDC / WASA tariff lock — bills follow the official tariff.", "source": "index.html footer"},
             {"id": "KYC-01", "topic": "kyc", "bn": "প্রতিটি পক্ষকে এনআইডি দিয়ে যাচাই করতে হয়; বাড়িওয়ালাকে ই-পর্চা বা মিউটেশন দিয়ে মালিকানা প্রমাণ করতে হয়।", "en": "Every party verifies with NID; a landlord proves title via e-Porcha or mutation record.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-KYC-01, BD-KYC-04)"},
-            {"id": "PLT-01", "topic": "platform_role", "bn": "গ্রিহোস্টি একটি নিয়ন্ত্রিত মার্কেটপ্লেস ও রেকর্ড-রক্ষক — ভাড়ার পক্ষ নয়, দালাল বা বীমাকারীও নয়।", "en": "GrihostiOS is a governed marketplace and record-keeper — not a party to the tenancy, not a broker or insurer.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-01, BD-PLT-02)"},
+            {"id": "PLT-01", "topic": "platform_role", "bn": "গৃহস্থী একটি নিয়ন্ত্রিত মার্কেটপ্লেস ও রেকর্ড-রক্ষক — ভাড়ার পক্ষ নয়, দালাল বা বীমাকারীও নয়।", "en": "গৃহস্থী ওএস is a governed marketplace and record-keeper — not a party to the tenancy, not a broker or insurer.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-01, BD-PLT-02)"},
             {"id": "PLT-02", "topic": "grievance", "bn": "ডিজিটাল কমার্স অপারেশন গাইডলাইন ২০২১ অনুযায়ী অভিযোগ কর্মকর্তার নাম, যোগাযোগ ও সাড়া দেওয়ার সময়সীমা প্রকাশ করতে হয়।", "en": "Per the Digital Commerce Operation Guidelines 2021, a grievance officer's name, contact and response SLA must be published.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-08)"},
             {"id": "LAW-01", "topic": "governing_law", "bn": "প্রযোজ্য আইন বাংলাদেশ; বিরোধে বাংলাদেশের আদালতের একচেটিয়া এখতিয়ার, তবে আরবিট্রেশন আইন ২০০১ অনুযায়ী সালিশি বেছে নেওয়া যায়।", "en": "Governing law is Bangladesh; courts have exclusive jurisdiction unless arbitration under the Arbitration Act 2001 is elected.", "source": "study/05_RULES_02_BUSINESS_RULES_BD.md (BD-PLT-05, BD-PLT-06)"},
             {"id": "LAW-02", "topic": "rent_law", "bn": "প্রিমাইস রেন্ট কন্ট্রোল অ্যাক্ট ১৯৯১ ও আইসিটি অ্যাক্ট ২০০৬ অনুসরণ করা হয়।", "en": "The site states compliance with the Premises Rent Control Act 1991 and the ICT Act 2006.", "source": "index.html footer"},

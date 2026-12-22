@@ -1,6 +1,6 @@
 ================================================================================
                     OFFICIAL SUBMISSION NOTICE
-                        grihostiOS Procurement
+                        গৃহস্থী ওএস Procurement
 ================================================================================
 
 PROJECT:        173 Ullon STFL 33×12 / 36×12 Two-Storey 828 sqft
@@ -95,7 +95,7 @@ BOQ File Audit Date:    December 19, 2026
 ✅ Verification Status:
    • All dates current (Created: Dec 16 • Modified: Dec 19, 2026)
    • A4 printability confirmed on all 21 sheets
-   • grihostiOS branding & logos properly integrated
+   • গৃহস্থী ওএস branding & logos properly integrated
    • Bilingual (Bengali + English) versions complete
    • All technical drawings and specifications included
    • Document ready for distribution
@@ -172,7 +172,7 @@ Bid Submission:
 
 This notice is valid from December 19, 2026 to December 27, 2026.
 
-ISSUED BY: grihostiOS Procurement Team
+ISSUED BY: গৃহস্থী ওএস Procurement Team
 AUDIT DATE: 2026-12-19
 STATUS: ACTIVE
 

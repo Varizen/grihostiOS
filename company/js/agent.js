@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS — Company Agent Kernel
+   গৃহস্থী ওএস — Company Agent Kernel
    --------------------------------------------------------------------------
    A deterministic, tool-calling agent. It is NOT a language model and it does
    not call one. Every number it prints comes from a tool that read a JSON file
@@ -544,9 +544,9 @@
         var s = tr.call("pilot_summary", {});
         return {
           html: "<p>" + t(
-            "আসসালামু আলাইকুম। আমি গ্রিহোস্টি কোম্পানি এজেন্ট — এই মুহূর্তে পাইলটে " +
+            "আসসালামু আলাইকুম। আমি গৃহস্থী কোম্পানি এজেন্ট — এই মুহূর্তে পাইলটে " +
             fmt(s.households) + "টি পরিবার ও " + fmt(s.members) + " জন সদস্য আছে।",
-            "Hello. I am the GrihostiOS company agent — the pilot currently holds " +
+            "Hello. I am the গৃহস্থী ওএস company agent — the pilot currently holds " +
             fmt(s.households) + " households and " + fmt(s.members) + " members."
           ) + "</p><p class='small muted'>" + t(
             "আমি কোনো ভাষা-মডেল নই: প্রতিটি সংখ্যা সরাসরি ডেটা ফাইল থেকে আসে।",

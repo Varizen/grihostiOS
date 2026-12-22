@@ -16,17 +16,17 @@ Design grammar is the same as the three published packages, restyled to
 brand system v3.2.0 (effective 2026-12-22). The palette is unchanged from
 v3.1 — only the type roles moved:
 
-  title band   plum #3B1E3F, STFL Boska Bold 15, white
+  title band   plum #3B1E3F, STFL Space Grotesk Bold 15, white
   subtitle     #F0EFEE, STFL Space Grotesk 10, plum
   table header plum, STFL Space Grotesk Bold 11, white, centred
-  section band #F0E3D6, STFL Boska Bold 11, plum
+  section band #F0E3D6, STFL Space Grotesk Bold 11, plum
   body rows    no fill, bottom rule #DBD7DA
   summary band amber #B45309, white, centred
   total row    #F0E3D6, bold
   caption      9pt, #806D81
 
 Five type roles, no more (brand v3.2):
-  Latin headings      STFL Boska / Boska Bold
+  Latin headings      STFL Space Grotesk Bold (serif retired at user request)
   Latin body + digits STFL Space Grotesk / Space Grotesk Bold
   Bangla              STFL Hind Siliguri / Hind Siliguri Bold
   Bangla digits       STFL Baloo Da 2 / Baloo Da 2 Bold
@@ -65,7 +65,7 @@ PLAN = RFQ_ASSETS / "STFL-PRJ-2026-0004-ground-floor-plan.png"
 PKG_ID = "STFL-PRJ-2026-0004"
 SLUG = "GrihostiOS_Residential_Rental_Agentship_1278_SQFT"
 NAME_EN = "GrihostiOS Residential Rental Agentship 1278 SQFT"
-NAME_BN = "গ্রিহোস্টি রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট"
+NAME_BN = "গৃহস্থী রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট"
 HEADER_TAG = "Rental Agency RFQ"
 
 PLUM = "FF3B1E3F"          # --plum        canvas bands, header fills
@@ -83,8 +83,8 @@ WHITE = "FFFFFFFF"
 # --- brand v3.2.0 type roles ---------------------------------------------- #
 EN = "STFL Space Grotesk"           # Latin body + digits
 EN_B = "STFL Space Grotesk Bold"
-EN_H = "STFL Boska"                 # Latin headings
-EN_HB = "STFL Boska Bold"
+EN_H = EN_B                         # headings share the body family
+EN_HB = EN_B                        # (Boska/Fraunces serif retired here)
 BN = "STFL Hind Siliguri"           # Bangla
 BN_B = "STFL Hind Siliguri Bold"
 BN_N = "STFL Baloo Da 2"            # Bangla digits only
@@ -97,6 +97,13 @@ BOTTOM_PLUM = Border(bottom=Side(style="thin", color=PLUM_RULE))
 A4 = 9
 
 
+def hfont(sz, color=WHITE):
+    """Heading font. Every English heading in this package goes through here
+    so the faces and the optical size stay in step. Space Grotesk needs no
+    optical scaling, so the size passes through unchanged."""
+    return Font(name=EN_HB, sz=sz, color=color)
+
+
 # --------------------------------------------------------------------------- #
 # shared helpers (same grammar as demo_branded_rfq.py)
 # --------------------------------------------------------------------------- #
@@ -107,14 +114,36 @@ def has_bn(text) -> bool:
     return any(BN_LO <= ch <= BN_HI for ch in str(text))
 
 
+def bn_color_for(base_color: str) -> str:
+    """Return a high-contrast color for the Bangla line.
+    
+    If the English line is light (e.g. WHITE on dark PLUM), Bangla uses AMBER_SOFT
+    (cream/soft-amber #FEF3C7) which strongly contrasts with PLUM while being
+    distinct from the white English text.
+    If English is AMBER, Bangla uses WHITE.
+    On light or white backgrounds (where English is INK #0A0A0A or PLUM #3B1E3F),
+    Bangla uses MUTED ink (#5A5A55) or PLUM (#3B1E3F) which contrasts strongly with
+    the background while visibly distinguishing the secondary Bangla line.
+    """
+    c = (base_color or "").upper().replace("#", "")
+    if len(c) == 6:
+        c = "FF" + c
+    if c in ("FFFFFFFF", "FFFEF3C7", "FFFAF5F0"):
+        return AMBER_SOFT
+    elif c in ("FFB45309",):
+        return WHITE
+    elif c in ("FF3B1E3F",):
+        return MUTED
+    else:
+        return PLUM
+
+
 def bi(text, *, latin, bangla, sz, color, mono=None):
     """Build a bilingual rich-text value.
 
-    A cell carries one font, so a mixed English/Bangla string would render
-    the Bangla in whatever the Latin font falls back to (Nirmala UI). Rich
-    text lets each run keep its own face: Latin runs get Space Grotesk or
-    Boska, Bangla runs get Hind Siliguri, and reference numbers get JetBrains
-    Mono. Returns a plain string when the value is not bilingual.
+    Each English line is immediately followed below by its Bangla translation,
+    rendered 1-2 points smaller in a distinct, high-contrast color.
+    English and Bangla are never mixed within the same line.
     """
     if text is None:
         return None
@@ -122,16 +151,23 @@ def bi(text, *, latin, bangla, sz, color, mono=None):
     if not has_bn(s):
         return s
     runs = []
+    base_sz = float(sz or 11)
+    bn_sz = max(8.0, base_sz - 1.5)
+    bn_color = bn_color_for(color)
+
     for i, line in enumerate(s.split("\n")):
         chunk = ("\n" if i else "") + line
         if not line:
-            runs.append(TextBlock(InlineFont(rFont=latin, sz=sz, color=color),
+            runs.append(TextBlock(InlineFont(rFont=latin, sz=base_sz, color=color),
                                   chunk))
             continue
-        face = bangla if has_bn(line) else latin
-        if mono and not has_bn(line) and _looks_like_ref(line):
+        is_bangla = has_bn(line)
+        face = bangla if is_bangla else latin
+        line_sz = bn_sz if is_bangla else base_sz
+        line_color = bn_color if is_bangla else color
+        if mono and not is_bangla and _looks_like_ref(line):
             face = mono
-        runs.append(TextBlock(InlineFont(rFont=face, sz=sz, color=color),
+        runs.append(TextBlock(InlineFont(rFont=face, sz=line_sz, color=line_color),
                               chunk))
     return CellRichText(runs)
 
@@ -144,7 +180,7 @@ def _looks_like_ref(line: str) -> bool:
 
 
 # Latin face -> the Bangla face that pairs with it. Bangla has no serif
-# role in v3.2, so both Boska weights pair with Hind Siliguri Bold.
+# role in v3.2, so both heading weights pair with Hind Siliguri Bold.
 BN_PAIR = {
     EN: BN,
     EN_B: BN_B,
@@ -306,7 +342,7 @@ def new_sheet(wb, name, ncols, widths, title, subtitle, *, freeze="A5",
         ws.column_dimensions[col].width = w
 
     band(ws, 1, 1, ncols, fill=PLUM, text=title,
-         font=Font(name=EN_HB, sz=title_sz, color=WHITE),
+         font=hfont(title_sz),
          align=Alignment(horizontal="left", vertical="center", wrap_text=True),
          border=BOTTOM)
     band(ws, 2, 1, ncols, fill=BAND, text=subtitle,
@@ -324,7 +360,7 @@ def new_sheet(wb, name, ncols, widths, title, subtitle, *, freeze="A5",
 
 def head_row(ws, row, heads, ncols):
     for i, h in enumerate(heads, start=1):
-        f = Font(name=EN_HB, sz=11, color=WHITE)
+        f = hfont(11)
         style(ws.cell(row=row, column=i, value=rich(h, f)),
               font=f,
               fill=PLUM,
@@ -342,7 +378,7 @@ def fit_band_height(ws, row, text, span, sz=11, min_h=30.0):
 
 def sect_row(ws, row, ncols, text, widths=None):
     band(ws, row, 1, ncols, fill=SECT, text=text,
-         font=Font(name=EN_HB, sz=11, color=PLUM),
+         font=hfont(11, PLUM),
          align=Alignment(horizontal="left", vertical="center", wrap_text=True),
          border=BOTTOM)
     span = sum(widths.get(get_column_letter(c), 9)
@@ -394,7 +430,7 @@ def _flatten(src: Path, out: Path) -> Path:
 
 
 def add_logo(ws, anchor="A3", width=132, height=44):
-    """Place the grihostiOS lockup, matching the other three packages."""
+    """Place the গৃহস্থী ওএস lockup, matching the other three packages."""
     if not LOGO.exists():
         print(f"  ! logo missing: {LOGO}")
         return None
@@ -428,7 +464,7 @@ def add_plan_sheet(wb, name, title, subtitle, image_path, *, cols=14,
     # cell: it is invisible at 1pt white, so it never paints over the drawing,
     # but the area schedule still reaches the PDF text layer.
     ws["A1"] = f"{title}\n{subtitle}" if subtitle else title
-    ws["A1"].font = Font(name=EN_HB, sz=1, color=WHITE)
+    ws["A1"].font = hfont(1)
     ws["A1"].alignment = Alignment(horizontal="left", vertical="top")
 
     if image_path.exists():
@@ -472,14 +508,14 @@ def build_summary(wb):
     band(ws, 1, 1, 4, fill=PLUM,
          text=f"{NAME_EN} — Rental Agency Appointment RFQ (Land with House)\n"
               f"{NAME_BN} — ভাড়া এজেন্সি নিয়োগ দরপত্র (জমিসহ বাড়ি)",
-         font=Font(name=EN_HB, sz=15, color=WHITE),
+         font=hfont(15),
          align=Alignment(horizontal="left", vertical="center", wrap_text=True),
          border=BOTTOM)
     band(ws, 2, 1, 4, fill=BAND,
          text=f"{PKG_ID} · STFL House, Dhaka · Land with house · "
-              "Exclusive rental agency · First Right of Refusal\n"
+              "Exclusive rental agency · First Right of Refusal · Currency: BDT\n"
               "একচেটিয়া ভাড়া এজেন্সি · প্রথম প্রত্যাখ্যানের অধিকার · "
-              "মুদ্রা: BDT",
+              "মুদ্রা: টাকা",
          font=Font(name=EN, sz=10, color=PLUM),
          align=Alignment(horizontal="left", vertical="center", wrap_text=True),
          border=BOTTOM)
@@ -500,8 +536,8 @@ def build_summary(wb):
          "STFL House, Dhaka — land with house\n"
          "এসটিএফএল হাউস, ঢাকা — জমিসহ বাড়ি"),
         ("Employer",
-         "SohaelTasneem Foundation / STFL (grihostiOS)\n"
-         "সোহেল তাসনীম ফাউন্ডেশন / এসটিএফএল",
+         "SohaelTasneem Foundation / STFL (GrihostiOS)\n"
+         "সোহেল তাসনীম ফাউন্ডেশন / এসটিএফএল (গৃহস্থী ওএস)",
          "Land area",
          "____ katha / ____ sq ft (Landlord to confirm)"),
         ("Appointment",
@@ -739,7 +775,7 @@ TC_ROWS = [
      "area, house area, room count and title particulars are in the Property "
      "Schedule and must be confirmed by the Landlord before appointment.\n"
      "সম্পত্তি হলো এসটিএফএল হাউস, ঢাকা নামের জমিসহ বাড়ি। জমির পরিমাণ, বাড়ির "
-     "পরিমাণ, কক্ষ সংখ্যা ও মালিকানা particulars সম্পত্তি সূচিতে; নিয়োগের আগে "
+     "পরিমাণ, কক্ষ সংখ্যা ও মালিকানার বিস্তারিত বিবরণ সম্পত্তি সূচিতে; নিয়োগের আগে "
      "মালিককে নিশ্চিত করতে হবে।"),
     ("1.3", "Scope of services\nসেবার পরিধি",
      "Marketing and listing; tenant sourcing and vetting; tenancy agreement "
@@ -862,7 +898,7 @@ TC_ROWS = [
      "Pricing currency is Bangladeshi Taka (BDT). Prices are exclusive of VAT "
      "and taxes unless stated; quote VAT, source tax and any other applicable "
      "tax separately.\n"
-     "মূল্যের মুদ্রা বাংলাদেশি টাকা (BDT)। উল্লেখ না থাকলে মূল্য ভ্যাট ও কর "
+     "মূল্যের মুদ্রা বাংলাদেশি টাকা (টাকা)। উল্লেখ না থাকলে মূল্য ভ্যাট ও কর "
      "ছাড়া; ভ্যাট, উৎস কর ও অন্যান্য প্রযোজ্য কর আলাদাভাবে উল্লেখ করতে হবে।"),
     ("4.2", "Payment and evidence\nপরিশোধ ও প্রমাণ",
      "Payments must be made through an agreed traceable channel. The "
@@ -870,7 +906,7 @@ TC_ROWS = [
      "Late-payment consequences and any cure period must be completed in the "
      "particulars schedule.\n"
      "পরিশোধ সম্মত অনুসরণযোগ্য মাধ্যমে হতে হবে। গ্রহণকারী পক্ষ রসিদ বা লিখিত "
-     "স্বীকৃতি দেবে। বিলম্ব-পরিশোধের ফল ও সংশোধনের সময় particulars সূচিতে "
+     "স্বীকৃতি দেবে। বিলম্ব-পরিশোধের ফল ও সংশোধনের সময় বিস্তারিত বিবরণী সূচিতে "
      "পূরণ করতে হবে।"),
     ("4.3", "Deposit and deductions\nজমা ও কর্তন",
      "Any deduction from a refundable deposit must be itemised, supported by "
@@ -937,7 +973,7 @@ TC_ROWS = [
      "যাচাইকৃত নয়।"),
 
     ("S", "5 · First Right of Refusal\n৫ · প্রথম প্রত্যাখ্যানের অধিকার"),
-    ("5.1", "Grant of the right\nঅধিকারের প্রদান",
+    ("5.1", "Grant of the right\nঅধিকার প্রদানের শর্ত",
      "The Landlord grants the Agency a first right of refusal on the terms of "
      "the dedicated First Right of Refusal schedule. The right is contractual "
      "only and creates no tenancy, lease or interest in the land.\n"
@@ -1021,8 +1057,7 @@ def build_terms(wb):
         body_cell(ws, r, 3, terms)
         r += 1
 
-    autofit_rows(ws, {"A": 12, "B": 30, "C": 105}, first_row=5, last_row=r - 1,
-                 min_h=26)
+    autofit_rows(ws, {"A": 12, "B": 30, "C": 105}, first_row=5, last_row=r - 1, min_h=26)
     ws.print_area = f"A1:C{r - 1}"
     ws.page_setup.orientation = "portrait"
     ws.page_setup.fitToWidth = 1
@@ -1472,7 +1507,7 @@ def build_offer(wb):
         "মূল্য প্রস্তাব সূচি — ভাড়া এজেন্সি নিয়োগ · এসটিএফএল হাউস",
         "Land with house · three commercial models · Currency: BDT · bidder "
         "completes Qty and Rate\n"
-        "জমিসহ বাড়ি · তিনটি বাণিজ্যিক মডেল · মুদ্রা: BDT · দরদাতা পরিমাণ ও হার "
+        "জমিসহ বাড়ি · তিনটি বাণিজ্যিক মডেল · মুদ্রা: টাকা · দরদাতা পরিমাণ ও হার "
         "পূরণ করবেন",
         header_row=4,
     )
@@ -1661,7 +1696,7 @@ SUBMITTAL_GROUPS = [
     ]),
     ("B · Technical proposal\nখ · কারিগরি প্রস্তাব", [
         ("B-01", "B-1", "Compliance matrix against every RFQ requirement",
-         "প্রতিটি RFQ শর্তের বিপরীতে অনুগত্য তালিকা", "1 set",
+         "প্রতিটি দরপত্র শর্তের বিপরীতে অনুগত্য তালিকা", "1 set",
          "With technical bid"),
         ("B-02", "B-1", "Property inspection report with photographs",
          "সম্পত্তি পরিদর্শন প্রতিবেদন ও ছবি", "1 set", "With technical bid"),
@@ -2008,7 +2043,7 @@ def build_reference(wb):
                      "Required clarification / evidence\nযে ব্যাখ্যা / প্রমাণ "
                      "দরকার",
                      "Responsible party\nদায়িত্বপ্রাপ্ত",
-                     "Response / URL\nউত্তর / URL"), 6)
+                     "Response / URL\nউত্তর / লিংক"), 6)
     ws.print_title_rows = "$4:$4"
 
     r = 5
@@ -2024,6 +2059,191 @@ def build_reference(wb):
     autofit_rows(ws, {"A": 12, "B": 32, "C": 23, "D": 62, "E": 23, "F": 30},
                  first_row=5, last_row=r - 1, min_h=24)
     ws.print_area = f"A1:F{r - 1}"
+    ws.page_setup.orientation = "portrait"
+    ws.page_setup.fitToWidth = 1
+    return ws
+
+
+# --------------------------------------------------------------------------- #
+# 11 · Draft Agency Agreement (খসড়া এজেন্সি চুক্তি)
+# --------------------------------------------------------------------------- #
+DRAFT_AGREEMENT_ROWS = [
+    ("S", "PREAMBLE & RECITALS\nপ্রস্তাবনা ও পটভূমি"),
+    ("AGR-01", "Date & Parties\nতারিখ ও পক্ষসমূহ",
+     "THIS RESIDENTIAL RENTAL AGENCY AGREEMENT ('Agreement') is made and executed on this _____ day of _______________ 2026 at Dhaka, Bangladesh, by and between:\n\n"
+     "(1) SOHAELTASNEEM FOUNDATION / STFL (GrihostiOS), having its operating office at Dhaka, Bangladesh (hereinafter referred to as the 'PRINCIPAL / LANDLORD', which expression shall unless excluded by or repugnant to the context include its successors-in-interest, legal representatives, and permitted assigns) of the FIRST PART;\n"
+     "AND\n"
+     "(2) __________________________________________________________________ [Agency Legal Name], a company / sole-proprietorship registered in Bangladesh under Trade Licence No. ________________________, having its registered office at __________________________________________________________________ (hereinafter referred to as the 'MANAGING AGENT / AGENCY', which expression shall include its successors and permitted assigns) of the SECOND PART.\n\n"
+     "এই আবাসিক ভাড়া এজেন্সি চুক্তি ('চুক্তি') ২০২৬ সালের _______________ তারিখে ঢাকায় নিম্নোক্ত দুই পক্ষের মধ্যে সম্পাদিত হলো:\n"
+     "(১) সোহেল তাসনীম ফাউন্ডেশন / এসটিএফএল (গৃহস্থী ওএস), ঢাকা (অতঃপর 'মূল মালিক / প্রিন্সিপাল' নামে অভিহিত) — প্রথম পক্ষ; এবং\n"
+     "(২) ____________________________________________________ [এজেন্সির নাম ও ট্রেড লাইসেন্স নম্বর], ঢাকা (অতঃপর 'ব্যবস্থাপনা এজেন্ট / এজেন্সি' নামে অভিহিত) — দ্বিতীয় পক্ষ।"),
+
+    ("AGR-02", "Subject Property & Schedule\nতফসিলভুক্ত সম্পত্তি",
+     "WHEREAS the Principal is in lawful, peaceful possession and rights over the land with house situated at East Ullon Road, West Rampura, Dhaka-1217, bearing usable carpet area of approx. 1,278 sq ft across ground floor premises ('Schedule Property'), as fully described in the Property Schedule & Floor Plan (STFL-0004-DR-01);\n"
+     "AND WHEREAS the Principal desires to appoint the Managing Agent as its exclusive agent for marketing, tenant induction, rent collection, and day-to-day estate management, and the Managing Agent has agreed to accept such appointment under the specific Commercial Model selected herein below.\n\n"
+     "যেহেতু প্রথম পক্ষ পূর্ব উলন রোড, পশ্চিম রামপুরা, ঢাকা-১২১৭-এ অবস্থিত প্রায় ১,২৭৮ বর্গফুট ব্যবহারযোগ্য আয়তনের জমিসহ বাড়ির (তফসিলভুক্ত সম্পত্তি) বৈধ স্বত্বাধিকারী; এবং যেহেতু প্রথম পক্ষ দ্বিতীয় পক্ষকে উক্ত সম্পত্তি ব্যবস্থাপনা, ভাড়া প্রদান ও তদারকির জন্য একচেটিয়া এজেন্ট হিসেবে নিয়োগদানে সম্মত হইয়াছেন।"),
+
+    ("S", "OPERATIVE TERMS\nকার্যকরী শর্তাবলি"),
+    ("AGR-03", "Grant of Exclusive Agency\nএকচেটিয়া এজেন্সির স্বীকৃতি",
+     "Subject to the Contract Act, 1872 (Act IX of 1872) Sections 182-238, the Principal hereby appoints the Managing Agent as its sole and exclusive letting and managing agent for the Schedule Property during the subsistence of this Agreement. The Principal warrants not to appoint any concurrent agent during the Term.\n"
+     "This Agreement creates an Agency Relationship in law and NOT a tenancy, lease, mortgage, easement, or conveyance of title. The lawful and legal possession of the underlying land and superstructure shall at all times remain solely with the Principal.\n\n"
+     "চুক্তি আইন, ১৮৭২-এর ১৮২-২৩৮ ধারা অনুযায়ী প্রথম পক্ষ দ্বিতীয় পক্ষকে তফসিলভুক্ত সম্পত্তির একচেটিয়া ভাড়া ও ব্যবস্থাপনা এজেন্ট হিসেবে নিয়োগ প্রদান করিল। এই চুক্তি কেবলমাত্র একটি এজেন্সি চুক্তি এবং কোনোভাবেই ভাড়াটিয়া স্বত্ব (ভাড়াটিয়া অধিকার), ইজারা (লিজ) বা ভূমির মালিকানা হস্তান্তর নহে। মূল জমির বৈধ দখল ও মালিকানা সর্বদা প্রথম পক্ষের থাকিবে।"),
+
+    ("AGR-04", "Scope of Agent's Services\nএজেন্টের দায়িত্ব ও সেবার পরিধি",
+     "The Managing Agent covenants and undertakes to diligently perform:\n"
+     "(a) Tenant Sourcing & Verification: Source bona fide residential occupants; execute verification as per Dhaka Metropolitan Police (DMP) Citizen Information Management System (CIMS) forms; collect copies of NID, passport photos, and permanent address certificates;\n"
+     "(b) Tenancy Agreements: Draft and execute standardized, lawful sub-tenancy agreements with occupants in conformity with the Premises Rent Control Act, 1991 and BNBC safety regulations;\n"
+     "(c) Rent Collection & Banking: Timely demand, collect, and credit all rents and charges; issue formal money receipts with duplicate copies preserved for the Principal's audit;\n"
+     "(d) Maintenance & Preservation: Keep plumbing, electrical fixtures, water supply pumps, and perimeter security in clean, operable, and tenantable condition (fair wear and tear excepted);\n"
+     "(e) Compliance & Reporting: Maintain statutory registers, submit monthly accounting statements by the 7th day of each calendar month, and immediately report structural or legal incidents.\n\n"
+     "দ্বিতীয় পক্ষ নিম্নলিখিত দায়িত্বসমূহ নিষ্ঠার সাথে পালন করিবে:\n"
+     "(ক) নাগরিক তথ্য ব্যবস্থাপনা ফরম এবং জাতীয় পরিচয়পত্র যাচাই সাপেক্ষে সৎ ও উপযুক্ত ভাড়াটিয়া নির্বাচন;\n"
+     "(খ) বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১ ও রাজউক বিধিমালার সাথে সামঞ্জস্যপূর্ণ স্ট্যান্ডার্ড ভাড়া চুক্তি সম্পাদন;\n"
+     "(গ) নিয়মিত ও সময়মতো ভাড়া আদায় এবং দ্বৈত কপি রসিদ সংরক্ষণ;\n"
+     "(ঘ) পানি, বিদ্যুৎ, স্যানিটেশন ও ভবনের নিরাপত্তা সর্বদা ব্যবহারযোগ্য অবস্থায় তদারকি ও সংরক্ষণ;\n"
+     "(ঙ) প্রতি ইংরেজি মাসের ৭ তারিখের মধ্যে মাসিক হিসাব বিবরণী প্রথম পক্ষের বরাবরে দাখিলকরণ।"),
+
+    ("AGR-05", "Principal's Covenants\nমূল মালিকের প্রতিশ্রুতি",
+     "The Principal covenants that:\n"
+     "(a) Peaceful Title & Demarcation: The Principal holds valid marketable rights and peaceful possession of the Schedule Property free from registered court injunctions;\n"
+     "(b) Non-interference: The Principal shall not directly negotiate with or solicit occupants introduced by the Managing Agent during the Term, provided the Agent is not in default;\n"
+     "(c) Major Structural Works: Structural repairs arising from latent foundation, RCC beam/column defects, or natural disasters shall be addressed by the Principal within a reasonable timeframe.\n\n"
+     "প্রথম পক্ষ প্রতিশ্রুতি দিতেছে যে, সম্পত্তিতে আইনগত বাধা নাই এবং এজেন্ট চুক্তিমতে দায়িত্ব পালনে সচেষ্ট থাকিলে প্রথম পক্ষ বৈধ পরিচালনায় সরাসরি অনধিকার হস্তক্ষেপ করিবে না; এবং মূল কাঠামোগত ত্রুটি দেখা দিলে তা প্রথম পক্ষ বিবেচনা করিবে।"),
+
+    ("S", "THREE EXCLUSIVE COMMERCIAL MODELS\nতিনটি পৃথক বাণিজ্যিক মডেল (যেকোনো একটি প্রযোজ্য)"),
+    ("AGR-06", "Model Election Rule\nমডেল নির্বাচনের সুনির্দিষ্ট নীতি",
+     "CRITICAL STANDARD: The parties expressly agree that out of the three distinct commercial structures defined below (Model A, Model B, Model C), EXACTLY ONE MODEL shall be formally initialled and elected. The election of one model automatically and irrevocably supersedes and excludes the remaining two models in their entirety.\n\n"
+     "বিশেষ বাধ্যবাধকতা: উভয় পক্ষ সুস্পষ্টভাবে সম্মত যে, নিচে বর্ণিত তিনটি পৃথক মডেলের (মডেল এ, মডেল বি, মডেল সি) মধ্য হইতে ঠিক একটি মডেল আনুষ্ঠানিকভাবে স্বাক্ষরপূর্বক চূড়ান্ত করা হইবে। একটি মডেল নির্বাচন করিলে অপর দুটি মডেল সম্পূর্ণরূপে বাতিল ও অপ্রযোজ্য বলিয়া গণ্য হইবে।"),
+
+    ("AGR-07A", "COMMERCIAL MODEL A: 'MUTAH'\nমডেল এ: 'মুতাহ'\n[High Advance · Room-Based Rent · Tax Burden on Agency]",
+     "--- OPERATIVE ONLY IF ELECTED & INITIALLED ---\n"
+     "1. Security Deposit / Advance: The Agency deposits BDT __________________ (equivalent to agreed months) with the Principal as refundable security, returnable within 7 calendar days post-exit subject only to verified arrears/damage deductions.\n"
+     "2. Net Room-Based Rent: BDT 4,234 per chargeable room per month payable by the Agency to the Principal. The room count shall be determined strictly by the joint Property Schedule (nominal usable 1,278 sq ft).\n"
+     "3. Concession: One complete room package plus two additional rooms remain rent-free for agreed agency operations.\n"
+     "4. Municipal & Land Tax Allocation: The Agency explicitly undertakes to pay the annual holding tax (City Corporation) and Land Development Tax (Khajna) levied on the property during the term and deliver original Treasury Chalan / official payment receipts to the Principal.\n"
+     "5. Termination Notice: 60 calendar days' written notice by either party.\n\n"
+     "মডেল এ: মুতাহ কাঠামো (বাছাই হইলে প্রযোজ্য):\n"
+     "১. জামানত: __________________ টাকা ফেরতযোগ্য অগ্রিম জমা;\n"
+     "২. রুমভিত্তিক নিট ভাড়া: প্রতি চার্জেবল রুম বাবদ মাসিক ৪,২৩৪/- টাকা;\n"
+     "৩. ছাড়: ১টি সম্পূর্ণ প্যাকেজ এবং অতিরিক্ত ২টি কক্ষ ভাড়ামুক্ত থাকিবে;\n"
+     "৪. কর ও খাজনা: সিটি কর্পোরেশন হোল্ডিং ট্যাক্স এবং ভূমি উন্নয়ন কর এজেন্সি নিজ ব্যয়ে পরিশোধ করিয়া মূল রসিদ হস্তান্তর করিবে;\n"
+     "৫. নোটিশ: ৬০ দিনের লিখিত নোটিশ।"),
+
+    ("AGR-07B", "COMMERCIAL MODEL B: 'NIKAH'\nমডেল বি: 'নিকাহ'\n[Six-Month Advance · Moderate Rent · Shared Expense]",
+     "--- OPERATIVE ONLY IF ELECTED & INITIALLED ---\n"
+     "1. Advance / Security: Six (6) months' agreed gross rent amounting to BDT __________________ paid upon contract execution. The schedule specifies: [  ] 100% Refundable Security / [  ] Adjustable against monthly rents in equal instalments / [  ] Combined formula.\n"
+     "2. Fixed Monthly Lump-Sum Rent: The Agency pays BDT __________________ per month, due in full on or before the 10th calendar day of each Gregorian month.\n"
+     "3. Shared Outgoings & Taxes: Property holding tax, municipal charges, and external property maintenance expenses shall be borne jointly: Landlord _____%, Managing Agent _____%. Agency operational taxes remain the Agent's sole liability.\n"
+     "4. Reconciliation & Refund: Final account reconciliation and deposit return completed within 14 calendar days after peaceful handover.\n"
+     "5. Termination Notice: 30 calendar days' written notice by either party.\n\n"
+     "মডেল বি: নিকাহ কাঠামো (বাছাই হইলে প্রযোজ্য):\n"
+     "১. অগ্রিম: ৬ মাসের সমপরিমাণ __________________ টাকা (চুক্তিমতে সমন্বয় বা ফেরতযোগ্য);\n"
+     "২. মাসিক এককালীন ভাড়া: প্রতি ইংরেজি মাসের ১০ তারিখের মধ্যে __________________ টাকা পরিশোধ;\n"
+     "৩. যৌথ দায়-দায়িত্ব: সিটি কর্পোরেশন ট্যাক্স ও সাধারণ রক্ষণাবেক্ষণ: মালিক _____%, এজেন্সি _____%;\n"
+     "৪. নোটিশ: ৩০ দিনের লিখিত নোটিশ।"),
+
+    ("AGR-07C", "COMMERCIAL MODEL C: 'USHUL'\nমডেল সি: 'উসুল'\n[Monthly Routine · Standard Rent · Landlord Retains Taxes]",
+     "--- OPERATIVE ONLY IF ELECTED & INITIALLED ---\n"
+     "1. Security Deposit: BDT __________________ (or 'Nil' as agreed) paid prior to handover.\n"
+     "2. Standard Monthly Rent: The Agency remits BDT __________________ per month to the Principal's designated bank account between the 1st and 5th calendar day of each month.\n"
+     "3. Tax Responsibility: The Principal / Landlord remains fully responsible for ownership-related Land Development Tax, City Corporation holding tax, and structural repairs. The Agency pays utility bills (WASA, DESCO/DPDC, Titas Gas) strictly according to meter readings during the tenure.\n"
+     "4. Deposit Refund: Return of deposit within 15 calendar days of expiry and vacant physical possession.\n"
+     "5. Termination Notice: 30 calendar days' written notice by either party.\n\n"
+     "মডেল সি: উসুল কাঠামো (বাছাই হইলে প্রযোজ্য):\n"
+     "১. নিরাপত্তা জামানত: __________________ টাকা;\n"
+     "২. মাসিক প্রমিত ভাড়া: প্রতি মাসের ১ থেকে ৫ তারিখের মধ্যে নির্ধারিত ব্যাংক হিসাবে প্রদেয়;\n"
+     "৩. কর ও বিল: জমির খাজনা ও হোল্ডিং ট্যাক্স মালিকের; অভ্যন্তরীণ বিদ্যুৎ, গ্যাস ও পানি বিল এজেন্সির দায়িত্ব;\n"
+     "৪. নোটিশ: ৩০ দিনের লিখিত নোটিশ।"),
+
+    ("S", "LEGAL, STATUTORY & GENERAL PROVISIONS\nসংবিধিবদ্ধ ও সাধারণ আইনগত শর্তাবলি"),
+    ("AGR-08", "Mandatory First Right of Refusal\nপ্রথম প্রত্যাখ্যানের অধিকার (বাধ্যতামূলক)",
+     "The parties agree that the First Right of Refusal Schedule (FROR-01 through FROR-12) of STFL-PRJ-2026-0004 constitutes an essential, non-severable covenant of this Agreement. In the event of contract renewal, third-party purchase offer, or pool expansion, the Agency retains an absolute 15-day pre-emption right.\n\n"
+     "উভয় পক্ষ স্বীকার করেন যে এই চুক্তির সাথে অন্তর্ভুক্ত 'ফার্স্ট রাইট অব রিফিউজাল' তফসিল বাধ্যতামূলক শর্ত হিসেবে গণ্য হইবে। চুক্তি নবায়ন বা বিক্রয় প্রস্তাবে এজেন্সির ১৫ দিনের অগ্রাধিকার অধিকার অক্ষুণ্ণ থাকিবে।"),
+
+    ("AGR-09", "Termination & Default Consequences\nচুক্তি বাতিল ও খেলাপের পরিণতি",
+     "Either party may terminate this Agreement without cause by issuing the requisite written notice period specified under the elected Commercial Model.\n"
+     "Upon material breach (including continuous non-payment of rent for exceeding 15 days, unauthorized structural alterations, sub-letting for illegal immoral purposes, or breach of DMP CIMS requirements), the non-defaulting party may issue a 7-day Cure Notice. Failure to remedy within 7 days triggers automatic termination with forfeiture of deposit or damages under Section 73 of the Contract Act, 1872.\n\n"
+     "ভাড়া বকেয়া রাখা, অননুমোদিত পরিবর্তন বা বেআইনি কাজে ব্যবহার করিলে ৭ দিনের সংশোধনের নোটিশের ব্যর্থতায় চুক্তি তাৎক্ষণিক বাতিল এবং আইনানুগ ক্ষতিপূরণ দাবি করা যাইবে।"),
+
+    ("AGR-10", "Governing Law, Stamp Duty & Jurisdiction\nপ্রযোজ্য আইন, স্ট্যাম্প ডিউটি ও এখতিয়ার",
+     "This Agreement shall be governed, construed, and enforced in accordance with the Laws of the People's Republic of Bangladesh, including the Contract Act, 1872, the Transfer of Property Act, 1882, the Stamp Act, 1899, and the Arbitration Act, 2001.\n"
+     "Stamp Duty and registration formalities (if applicable under Section 17 of the Registration Act, 1908) shall be borne as mutually agreed: [  ] Managing Agent / [  ] Shared 50:50.\n"
+     "Any dispute arising out of or in connection with this Agreement shall first be settled amicably within 14 days, failing which it shall be referred to arbitration in Dhaka under the Arbitration Act, 2001, or submitted to the competent civil courts of Dhaka jurisdiction.\n\n"
+     "এই চুক্তি গণপ্রজাতন্ত্রী বাংলাদেশের প্রচলিত আইন (চুক্তি আইন ১৮৭২, স্ট্যাম্প আইন ১৮৯৯ ও সালিশি আইন ২০০১) দ্বারা নিয়ন্ত্রিত হইবে। বিরোধ নিষ্পত্তির ক্ষেত্রে মধ্যস্থতা ব্যর্থ হইলে ঢাকার উপযুক্ত দেওয়ানি আদালতের এখতিয়ার প্রযোজ্য হইবে।"),
+
+    ("S", "FORMAL MODEL SELECTION & EXECUTION\nমডেলের চূড়ান্ত নির্বাচন ও স্বাক্ষর"),
+    ("AGR-11", "Binding Election Declaration\nবাছাইকৃত একক মডেলের চূড়ান্ত ঘোষণা",
+     "THE PARTIES HEREBY MUTUALLY DECLARE THAT THEY HAVE ELECTED AND ENTERED INTO:\n\n"
+     "    [    ]  OPTION A — MUTAH\n"
+     "            মডেল এ — মুতাহ\n"
+     "    [    ]  OPTION B — NIKAH\n"
+     "            মডেল বি — নিকাহ\n"
+     "    [    ]  OPTION C — USHUL\n"
+     "            মডেল সি — উসুল\n\n"
+     "(Mark exactly ONE checkbox above. The remaining two options are void and unexercised).\n\n"
+     "উভয় পক্ষ এই মর্মে চূড়ান্ত সম্মতি জ্ঞাপন করিলেন যে তাহারা উপরোক্ত তিনটি বিকল্পের মধ্যে হইতে নির্দিষ্ট একটি মডেল বাছাই করিয়াছেন এবং অন্য দুইটি মডেল এই চুক্তিতে অপ্রযোজ্য।"),
+
+    ("AGR-12", "Attestation & Witnesses\nসাক্ষ্য ও সম্পাদন",
+     "IN WITNESS WHEREOF the Principal and the Managing Agent have executed this Agreement by setting their hands, official seals, and signatures on the date, month, and year first written above.\n\n"
+     "SIGNED, SEALED AND DELIVERED:\n\n"
+     "FOR THE PRINCIPAL / LANDLORD:\n"
+     "প্রথম পক্ষ:\n"
+     "Signature: _____________________________________\n"
+     "Name: SOHAEL TASNEEM\n"
+     "Designation: Authorized Trustee / Representative\n"
+     "STFL / GrihostiOS\n"
+     "এসটিএফএল / গৃহস্থী ওএস\n"
+     "NID No.: _____________________________________\n\n"
+     "FOR THE MANAGING AGENT:\n"
+     "দ্বিতীয় পক্ষ:\n"
+     "Signature: _____________________________________\n"
+     "Name: _________________________________________\n"
+     "Designation: Managing Director / Proprietor\n"
+     "Agency: _______________________________________\n"
+     "Trade Licence No.: ____________________________\n\n"
+     "WITNESSES:\n"
+     "সাক্ষীগণ:\n"
+     "1. Signature: ________________________________   2. Signature: ________________________________\n"
+     "   Name: _____________________________________      Name: _____________________________________\n"
+     "   Father's Name: ____________________________      Father's Name: ____________________________\n"
+     "   Address: __________________________________      Address: __________________________________\n"
+     "   NID: ______________________________________      NID: ______________________________________"),
+]
+
+
+def build_draft_agreement(wb):
+    ws = new_sheet(
+        wb, "Draft Agreement", 3,
+        {"A": 14, "B": 28, "C": 105},
+        "Draft Residential Rental Agency Agreement — Bangladeshi Standard\n"
+        "খসড়া আবাসিক ভাড়া এজেন্সি চুক্তি — বাংলাদেশি মানদণ্ড",
+        "STFL House, Dhaka · Exclusive Agency Appointment · Mandatory Model Selection (A / B / C)\n"
+        "এসটিএফএল হাউস, ঢাকা · একচেটিয়া এজেন্সি চুক্তি · তিনটি পৃথক মডেলের যেকোনো একটি প্রযোজ্য",
+        header_row=4,
+    )
+    head_row(ws, 4, ("Clause\nধারা", "Clause Title\nদফার শিরোনাম",
+                     "Bangladeshi Standard Contract Terms\nচুক্তির শর্তাবলি (দ্বিভাষিক)"), 3)
+    ws.print_title_rows = "$4:$4"
+
+    r = 5
+    for row in DRAFT_AGREEMENT_ROWS:
+        if row[0] == "S":
+            sect_row(ws, r, 3, row[1], widths={"A": 14, "B": 28, "C": 105})
+            ws.row_dimensions[r].height = 30
+            r += 1
+            continue
+        clause, topic, terms = row
+        body_cell(ws, r, 1, clause, bold=True, align="center")
+        body_cell(ws, r, 2, topic, bold=True)
+        # Assign terms as plain text with STFL Hind Siliguri (which natively supports Latin + Bengali in Excel)
+        c = ws.cell(row=r, column=3)
+        c.value = terms
+        c.font = Font(name=BN, sz=10)
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        r += 1
+
+    autofit_rows(ws, {"A": 14, "B": 28, "C": 105}, first_row=5, last_row=r - 1, min_h=26)
+    ws.print_area = f"A1:C{r - 1}"
     ws.page_setup.orientation = "portrait"
     ws.page_setup.fitToWidth = 1
     return ws
@@ -2052,7 +2272,7 @@ def force_a4(ws):
     m.header = m.footer = 0.3
 
     ws.oddHeader.left.text = (
-        f"grihostiOS · গৃহস্থীওএস · {NAME_EN} · {HEADER_TAG}"
+        f"{NAME_EN} · {HEADER_TAG}"
     )
     ws.oddHeader.left.size = 8
     ws.oddHeader.left.color = "806D81"
@@ -2067,6 +2287,9 @@ def force_a4(ws):
     ws.oddFooter.right.text = "Page &P of &N"
     ws.oddFooter.right.size = 8
     ws.oddFooter.right.color = "806D81"
+
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
 
 
 def build_workbook() -> Path:
@@ -2085,6 +2308,7 @@ def build_workbook() -> Path:
     build_evaluation(wb)
     build_drawing_register(wb)
     build_reference(wb)
+    build_draft_agreement(wb)
 
     # full-bleed landscape sheet carrying the supplied ground floor plan
     add_plan_sheet(
@@ -2103,12 +2327,12 @@ def build_workbook() -> Path:
     wb.properties.subject = NAME_EN
     wb.properties.creator = "SohaelTasneem Foundation / STFL"
     wb.properties.keywords = (
-        f"{PKG_ID}, {NAME_EN}, grihostiOS, RFQ, rental agency, "
+        f"{PKG_ID}, {NAME_EN}, GrihostiOS, RFQ, rental agency, "
         "first right of refusal, land with house"
     )
     wb.properties.category = "RFQ"
     wb.properties.description = (
-        f"{PKG_ID} — {NAME_EN} ({NAME_BN}). Exclusive rental agency "
+        f"{PKG_ID} — {NAME_EN}. Exclusive rental agency "
         "appointment over STFL House, Dhaka (land with house), with a "
         "mandatory First Right of Refusal condition. A4 print-ready."
     )

@@ -1,4 +1,4 @@
-"""make_drawings.py — render the grihostiOS A3 drawing sheets as PNG.
+"""make_drawings.py — render the গৃহস্থী ওএস A3 drawing sheets as PNG.
 
 Sheets produced:
   STFL-M-01  3D axonometric — shaded massing
@@ -419,8 +419,8 @@ def elevation():
     # --- fascia band --------------------------------------------------------- #
     sh.rect(*P(0, Z1 - 450), *P(C_L, Z1), outline=PLUM, width=1.4, fill=PLUM)
     a, b = P(0, Z1 - 450), P(C_L, Z1)
-    sh.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, "grihostiOS · STFL",
-            f="enb", size=22, color=WHITE, anchor="mm")
+    sh.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, "গৃহস্থী ওএস · STFL",
+            f="bnb", size=22, color=WHITE, anchor="mm")
 
     # --- roof overhang ------------------------------------------------------- #
     sh.rect(*P(-ROOF_OVER, Z1), *P(C_L + ROOF_OVER, Z_TOP),

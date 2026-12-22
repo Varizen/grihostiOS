@@ -1,4 +1,4 @@
-GrihostiOS logo originals
+গৃহস্থী ওএস logo originals
 
 All included PNG files are copied at their original generated pixel dimensions. No resizing or recompression was applied.
 

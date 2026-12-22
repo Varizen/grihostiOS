@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS Co-Living — Curated Houses, Roommates, Commons & Safeguards
+   গৃহস্থী ওএস Co-Living — Curated Houses, Roommates, Commons & Safeguards
    ========================================================================== */
 
 window.GRIHOSTI_DATA = {

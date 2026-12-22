@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#081F2D" />
-<title>STFL Web GrihostiOS Property &amp; Agriculture Operating Model — Internal Guides</title>
+<title>STFL Web গৃহস্থী ওএস Property &amp; Agriculture Operating Model — Internal Guides</title>
 <link rel="icon" type="image/x-icon" href="../../../assets/stfl/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -117,15 +117,15 @@ a{color:inherit}
 <header class="g-top">
   <a class="g-back" href="../../index.html">&#8592; Guides</a>
   <div class="g-brand">
-    <h1>STFL Web GrihostiOS Property &amp; Agriculture Operating Model</h1>
+    <h1>STFL Web গৃহস্থী ওএস Property &amp; Agriculture Operating Model</h1>
     <span class="g-coll-tag">Study &amp; Rule Corpus</span>
   </div>
 </header>
 <main class="g-wrap">
   <p class="g-src">source: study/02_STFL_WEB_GRIHOSTIOS_MODEL.md</p>
   <article class="g-doc">
-<h1 id="stfl-web-grihostios-property-agriculture-operating-model">STFL Web GrihostiOS Property &amp; Agriculture Operating Model</h1>
-<p><strong>Product Name:</strong> GrihostiOS (গৃহস্থিওএস)<br>
+<h1 id="stfl-web-grihostios-property-agriculture-operating-model">STFL Web গৃহস্থী ওএস Property &amp; Agriculture Operating Model</h1>
+<p><strong>Product Name:</strong> গৃহস্থী ওএস<br>
 <strong>Parent Platform:</strong> STFL VI (Historical Architecture Name: STFL AIO) — SohaelTasneem Foundation Unified Institutional Operating Platform<br>
 <strong>Management Console:</strong> <code>/admin/property</code><br>
 <strong>Version:</strong> 2026.10.29<br>
@@ -133,7 +133,7 @@ a{color:inherit}
 <strong>Rule Corpus:</strong> <code>arch/grihostios/rules-tnc/</code> (135 rules · 69 prohibitions · 4 module specs)</p>
 <hr>
 <h2 id="1-operating-philosophy-mental-model">1. Operating Philosophy &amp; Mental Model</h2>
-<p>GrihostiOS is the institutional operating system for managing:
+<p>গৃহস্থী ওএস is the institutional operating system for managing:
 - Real Estate &amp; Urban Units (Residential, Commercial, Office, Mixed-Use).
 - Semi-Built &amp; Greenfield Structures (Construction, Fit-out, Service Charges).
 - Land &amp; Agricultural Parcels (Highland to Lowland flood classifications).
@@ -151,7 +151,7 @@ SIGN (Authorized Signatures &amp; Handover)
 RECEIVE (Immutable Cryptographic Receipt / Document)
 </code></pre>
 <h3 id="jurisdictional-stance-20261029">Jurisdictional Stance (2026.10.29)</h3>
-<p>GrihostiOS is <strong>Bangladesh-first</strong>. Every rule is tested against Bangladeshi statute and
+<p>গৃহস্থী ওএস is <strong>Bangladesh-first</strong>. Every rule is tested against Bangladeshi statute and
 market practice before it ships. The Malaysian reference corpus (iBilik / iBilikPlus) is used
 as a <strong>design input only</strong> — never as a legal template.</p>
 <table>
@@ -188,7 +188,7 @@ as a <strong>design input only</strong> — never as a legal template.</p>
 <p>Full disposition table: <code>rules-tnc/02_BUSINESS_RULES_BD.md</code> and <code>rules-tnc/04_MALAYSIA_ONLY_OPTIONAL.md</code>.</p>
 <hr>
 <h2 id="2-agreement-template-experience-tablist-architecture">2. Agreement Template Experience (Tablist Architecture)</h2>
-<p>The agreement creation interface in GrihostiOS follows the interaction philosophy of the STFL Tablist standard:
+<p>The agreement creation interface in গৃহস্থী ওএস follows the interaction philosophy of the STFL Tablist standard:
 - <strong>Horizontal Segment Tabs:</strong> Compact, horizontally scrollable tabs for rapid switching between tenancy classes:
   1. Residential Tenancy (<code>RES</code>)
   2. Commercial Lease (<code>COM</code>)
@@ -235,7 +235,7 @@ as a <strong>design input only</strong> — never as a legal template.</p>
 <p>Spec: <code>rules-tnc/05_ELECTRONIC_AGREEMENT_SPEC.md</code> §5.</p>
 <hr>
 <h2 id="3-bangladesh-land-agricultural-productivity-classifications">3. Bangladesh Land &amp; Agricultural Productivity Classifications</h2>
-<p>GrihostiOS strictly distinguishes <strong>legal land classification</strong> from <strong>agricultural productivity classification</strong>:</p>
+<p>গৃহস্থী ওএস strictly distinguishes <strong>legal land classification</strong> from <strong>agricultural productivity classification</strong>:</p>
 <h3 id="agricultural-floodplain-productivity-classes">Agricultural Floodplain / Productivity Classes:</h3>
 <ol>
 <li><strong>High Land (উঁচু জমি):</strong> Flood-free during monsoon; suitable for year-round homestead crops, vegetables, and fruit orchards.</li>
@@ -341,7 +341,7 @@ PUBLIC VERIFICATION (/v/[code] or /verify/[documentId])
 <p>Spec: <code>rules-tnc/07_ELECTRONIC_RENT_PAYMENT_SPEC.md</code>.</p>
 <hr>
 <h2 id="5-the-four-must-have-modules">5. The Four Must-Have Modules</h2>
-<p>These are non-negotiable. Everything else in GrihostiOS is optional.</p>
+<p>These are non-negotiable. Everything else in গৃহস্থী ওএস is optional.</p>
 <table>
 <thead>
 <tr>
@@ -403,7 +403,7 @@ PUBLIC VERIFICATION (/v/[code] or /verify/[documentId])
 <ul>
 <li>Rails: bKash, Nagad, Rocket, bank (BEFTN/RTGS), card, cash, cheque.</li>
 <li>3-tier reconciliation: exact → probable → review queue.</li>
-<li>GrihostiOS is a <strong>merchant/aggregator</strong>, not a PSP — all rails route through a licensed provider.</li>
+<li>গৃহস্থী ওএস is a <strong>merchant/aggregator</strong>, not a PSP — all rails route through a licensed provider.</li>
 <li>Idempotency key required on every <code>POST /v1/payments</code>.</li>
 </ul>
 <h3 id="54-deposit-exchange-eng-dep">5.4 Deposit Exchange — <code>ENG-DEP</code></h3>
@@ -416,7 +416,7 @@ PUBLIC VERIFICATION (/v/[code] or /verify/[documentId])
 </ul>
 <hr>
 <h2 id="6-prohibited-behaviours-hard-coded-blocks">6. Prohibited Behaviours (Hard-Coded Blocks)</h2>
-<p>GrihostiOS must never facilitate these. Each is enforced in code, not policy.</p>
+<p>গৃহস্থী ওএস must never facilitate these. Each is enforced in code, not policy.</p>
 <table>
 <thead>
 <tr>
@@ -512,7 +512,7 @@ PUBLIC VERIFICATION (/v/[code] or /verify/[documentId])
 </table>
 <hr>
 <h2 id="7-identity-verification-trust">7. Identity, Verification &amp; Trust</h2>
-<p>GrihostiOS deliberately exceeds the Malaysian reference bar, because Bangladesh has the
+<p>গৃহস্থী ওএস deliberately exceeds the Malaysian reference bar, because Bangladesh has the
 infrastructure to do so.</p>
 <table>
 <thead>
@@ -666,7 +666,7 @@ infrastructure to do so.</p>
 <p>Grievance officer is mandatory under the Digital Commerce Operation Guidelines 2021 (<code>BD-PLT-08</code>).</p>
 <hr>
 <h2 id="10-privacy-data">10. Privacy &amp; Data</h2>
-<p>Bangladesh has <strong>no omnibus data-protection statute</strong>. GrihostiOS voluntarily adopts
+<p>Bangladesh has <strong>no omnibus data-protection statute</strong>. গৃহস্থী ওএস voluntarily adopts
 PDPA/GDPR-grade controls — this is a strength, not a gap.</p>
 <table>
 <thead>

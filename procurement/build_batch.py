@@ -107,7 +107,7 @@ def force_a4(ws, pkg):
     # project's identity (every source carries the 173 Ullon header)
     tag = pkg.get("header_tag", "RFQ")
     ws.oddHeader.left.text = (
-        f"grihostiOS · গৃহস্থীওএস · {pkg['name_en']} · {tag}"
+        f"গৃহস্থী ওএস · {pkg['name_en']} · {tag}"
     )
     ws.oddHeader.left.size = 8
     ws.oddHeader.left.color = "806D81"
@@ -147,7 +147,7 @@ def build_workbook(pkg) -> Path:
     wb.properties.title = f"{pkg['id']} — {pkg['name_en']}"
     wb.properties.subject = pkg["name_en"]
     wb.properties.creator = "SohaelTasneem Foundation / STFL"
-    wb.properties.keywords = (f"{pkg['id']}, {pkg['name_en']}, grihostiOS, "
+    wb.properties.keywords = (f"{pkg['id']}, {pkg['name_en']}, গৃহস্থী ওএস, "
                               f"RFQ, BOQ")
     wb.properties.category = "RFQ"
     wb.properties.description = (

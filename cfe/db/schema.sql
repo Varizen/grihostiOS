@@ -1,5 +1,5 @@
 -- ============================================================================
--- grihostiOS Core Finance Engine (CFE)
+-- গৃহস্থী ওএস Core Finance Engine (CFE)
 -- Double-Entry Accounting, GWD Utility Allocation, Escrow, Payroll,
 -- Procurement AP/BG Bridge & Bangladesh Statutory Tax (TDS/VAT)
 -- PostgreSQL 15+

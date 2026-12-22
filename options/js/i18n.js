@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS Co-Living — Bilingual Dictionary (EN / বাংলা)
+   গৃহস্থী ওএস Co-Living — Bilingual Dictionary (EN / বাংলা)
    ========================================================================== */
 
 window.GRIHOSTI_I18N = {
@@ -15,7 +15,7 @@ window.GRIHOSTI_I18N = {
     heroTitlePrefix: "Live Together. Grow Together. ",
     heroTitleAccent: "Zero Hidden Markups.",
     heroDesc:
-      "Inspired by the best of global co-living (iBilik+, Cohabs, Outsite, Habyt) and rooted in GrihostiOS Home + Land + Production. Move into sunlit, solar-backed sanctuaries with rooftop hydroponics, exact-tariff utilities, and cryptographically verified leases.",
+      "Inspired by the best of global co-living (iBilik+, Cohabs, Outsite, Habyt) and rooted in গৃহস্থী ওএস Home + Land + Production. Move into sunlit, solar-backed sanctuaries with rooftop hydroponics, exact-tariff utilities, and cryptographically verified leases.",
     searchHubLabel: "Neighborhood / Hub",
     searchTypeLabel: "Living Format",
     searchBudgetLabel: "Max Monthly Budget",
@@ -44,7 +44,7 @@ window.GRIHOSTI_I18N = {
     transparencySub:
       "Built on Bangladesh's Premise Rent Control Act 1991 & ICT Act 2006. No arbitrary utility markups, no illegal lockouts, and 14-day escrow deposit refunds.",
     portalEyebrow: "Interactive Preview",
-    portalTitle: "GrihostiOS Resident Operating System",
+    portalTitle: "গৃহস্থী ওএস Resident Operating System",
     portalSub:
       "Test the live resident experience: smart-lock digital keys, bKash/Nagad rent payment, immutable SHA-256 receipts, and harvest credits.",
     landlordEyebrow: "For Property & Land Partners",

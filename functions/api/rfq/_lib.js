@@ -1,4 +1,4 @@
-// Shared helpers for the grihostiOS RFQ download gate.
+// Shared helpers for the গৃহস্থী ওএস RFQ download gate.
 // Lives under functions/ so Cloudflare Pages picks it up automatically.
 // Files starting with "_" are not routed as endpoints.
 
@@ -31,8 +31,8 @@ export const PACKAGES = [
   },
   {
     id: "STFL-PRJ-2026-0004",
-    name_en: "GrihostiOS Residential Rental Agentship 1278 SQFT",
-    name_bn: "গ্রিহোস্টি রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট",
+    name_en: "গৃহস্থী ওএস Residential Rental Agentship 1278 SQFT",
+    name_bn: "গৃহস্থী রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট",
     tag: "STFL House, Dhaka · land with house · exclusive rental agency · First Right of Refusal",
     file: "STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.zip",
     // -2 suffix: the cover is re-rendered from the renamed workbook, and

@@ -9,7 +9,7 @@
 ## 🎯 Audit Scope & Objectives
 
 ### Your Request
-> "Double check everything, date and etc. find a condition - supplier need to have at least 1 person 5 years civil bsc engineer or 2 person total 30 years experience is must; otherwise non-qualification. check a4 size printable or not? grihostiOS logo and branding properly done or not, then give them 5-7 days time for submission."
+> "Double check everything, date and etc. find a condition - supplier need to have at least 1 person 5 years civil bsc engineer or 2 person total 30 years experience is must; otherwise non-qualification. check a4 size printable or not? গৃহস্থী ওএস logo and branding properly done or not, then give them 5-7 days time for submission."
 
 ### Audit Tasks Completed ✅
 
@@ -73,7 +73,7 @@ Sheet Name                          Paper Size          Orientation
 
 ---
 
-### 3. ✅ Branding & grihostiOS Logo Verification
+### 3. ✅ Branding & গৃহস্থী ওএস Logo Verification
 
 **Status: PASSED** — Branding properly integrated
 
@@ -89,7 +89,7 @@ Distribution by Sheet Type:
 
 Quality Status: ✅ PROFESSIONAL
 Placement: ✅ PROPER (Header/Title sections)
-grihostiOS Branding: ✅ PRESENT & CONSISTENT
+গৃহস্থী ওএস Branding: ✅ PRESENT & CONSISTENT
 ```
 
 **Sheet-Level Branding Verification:**
@@ -103,10 +103,10 @@ grihostiOS Branding: ✅ PRESENT & CONSISTENT
 | STFL-173-S-02 | Sanitary | 1 | Logo visible | ✅ PASS |
 | STFL-173-D-01 | Drainage | 1 | Logo visible | ✅ PASS |
 | STFL-173-M-01 | Mechanical | 1 | Logo visible | ✅ PASS |
-| সারসংক্ষেপ (Bengali Summary) | Cover | 1 | grihostiOS logo | ✅ PASS |
-| Summary (English) | Cover | 1 | grihostiOS logo | ✅ PASS |
+| সারসংক্ষেপ (Bengali Summary) | Cover | 1 | গৃহস্থী ওএস logo | ✅ PASS |
+| Summary (English) | Cover | 1 | গৃহস্থী ওএস logo | ✅ PASS |
 
-**Finding:** Branding is comprehensive, professional, and consistent. The grihostiOS logo appears on all key sheets. No missing or corrupted images detected.
+**Finding:** Branding is comprehensive, professional, and consistent. The গৃহস্থী ওএস logo appears on all key sheets. No missing or corrupted images detected.
 
 ---
 
@@ -442,7 +442,7 @@ c:\Users\ShoebTahseen\Desktop\xmix\mbc\stfl\projects\grihostiOS-github\procureme
 
 1. ✅ **Date verification** — Current and accurate (Dec 16–19, 2026)
 2. ✅ **A4 printability** — All 21 sheets set to A4 portrait
-3. ✅ **Branding verification** — 9 images, grihostiOS logo present
+3. ✅ **Branding verification** — 9 images, গৃহস্থী ওএস logo present
 4. ✅ **Supplier qualifications** — 1×5yr engineer OR 2×30yr combined (mandatory)
 5. ✅ **Submission timeline** — 5–7 days (Dec 24–27, 2026)
 6. ✅ **Supporting documentation** — 5 guidance documents created

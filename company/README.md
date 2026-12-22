@@ -1,6 +1,6 @@
 # `company/` — the agent-operated company section
 
-The GrihostiOS product site shows what the platform *does*. This section shows
+The গৃহস্থী ওএস product site shows what the platform *does*. This section shows
 the **company that runs it**: SohaelTasneem Foundation's habilitation pilot of
 100 households, the **90 agents that hold every seat**, and an agent that
 answers questions about both from the pilot's own data.

@@ -271,7 +271,7 @@ All procurement documents have been verified for:
 **This procurement follows:**
 - Bangladesh Procurement Act
 - Standard international competitive bidding practices
-- grihostiOS procurement policy
+- গৃহস্থী ওএস procurement policy
 - Professional engineering standards
 
 **Records retained for:**
@@ -317,7 +317,7 @@ START HERE
 1. **Deadline:** Friday, December 25, 2026 (5–7 day window)
 2. **Qualification:** 1×5yr engineer OR 2×30yr combined (mandatory)
 3. **A4 Printable:** ✅ Confirmed on all 21 sheets
-4. **Branding:** ✅ grihostiOS logo present on all key sheets
+4. **Branding:** ✅ গৃহস্থী ওএস logo present on all key sheets
 5. **Documents:** 5 supporting files created for your team
 
 ---

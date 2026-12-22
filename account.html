@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>হিসাব কেন্দ্র — GrihostiOS (গৃহস্থী) | grihosti.xyz</title>
+  <title>হিসাব কেন্দ্র — গৃহস্থী ওএস | grihosti.xyz</title>
   <link rel="icon" type="image/png" href="assets/brand/logo-master.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,16 +14,16 @@
   <!-- Baloo Da 2 restricted to the Bangla digit block (U+09E6–09EF) only -->
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" />
-  <link rel="stylesheet" href="css/p1.css?v=company5" />
-  <link rel="stylesheet" href="css/account.css?v=company1" />
+  <link rel="stylesheet" href="css/p1.css?v=company6" />
+  <link rel="stylesheet" href="css/account.css?v=company2" />
 </head>
 
 <body class="account-page">
 
   <!-- Minimal header — this page is a door, not a destination -->
   <header class="acct-header">
-    <a href="index.html" class="acct-brand" aria-label="GrihostiOS Home">
-      <img id="mainLogoImg" src="assets/brand/grihostiOS-primary-horizontal.png" alt="GrihostiOS" />
+    <a href="index.html" class="acct-brand" aria-label="গৃহস্থী ওএস Home">
+      <img id="mainLogoImg" src="assets/brand/grihostiOS-primary-horizontal.png" alt="গৃহস্থী ওএস" />
     </a>
     <div class="acct-header-tools">
       <button type="button" id="langBtn" class="btn btn-outline btn-sm">EN</button>
@@ -55,6 +55,7 @@
           <span data-i18n="regRole">Your Role</span>
           <select id="loginRole" required>
             <option value="" selected data-i18n="regRolePick">Select your role</option>
+            <option value="admin" data-i18n="roleAdmin">Administrator (অ্যাডমিন)</option>
             <option value="landlord" data-i18n="roleLandlord">Landlord</option>
             <option value="tenant" data-i18n="roleTenant">Tenant</option>
             <option value="agent" data-i18n="roleAgent">Agent</option>
@@ -64,13 +65,13 @@
         </label>
 
         <label class="reg-field">
-          <span data-i18n="regMobile">Mobile Number</span>
-          <input type="tel" id="loginMobile" required autocomplete="tel" placeholder="+880 1XXX-XXXXXX" />
+          <span id="loginIdLabel" data-i18n="regMobile">Mobile Number</span>
+          <input type="text" id="loginMobile" required autocomplete="username" placeholder="+880 1XXX-XXXXXX" />
         </label>
 
         <label class="reg-field">
-          <span data-i18n="loginPin">PIN / OTP</span>
-          <input type="password" id="loginPin" required inputmode="numeric" maxlength="4" placeholder="••••" />
+          <span id="loginPinLabel" data-i18n="loginPin">PIN / OTP</span>
+          <input type="password" id="loginPin" required autocomplete="current-password" placeholder="••••" />
         </label>
 
         <p class="reg-msg" id="loginMsg" role="status" aria-live="polite"></p>
@@ -160,11 +161,11 @@
   </main>
 
   <footer class="acct-footer">
-    <span>© 2026 GrihostiOS (গৃহস্থী ওএস) • grihosti.xyz • SohaelTasneem Foundation - a non-profit company</span>
+    <span>© 2026 গৃহস্থী ওএস • grihosti.xyz • SohaelTasneem Foundation - a non-profit company</span>
   </footer>
 
-  <script src="js/p1-data.js?v=company2"></script>
-  <script src="js/account.js?v=company1"></script>
+  <script src="js/p1-data.js?v=company3"></script>
+  <script src="js/account.js?v=company2"></script>
 </body>
 
 </html>

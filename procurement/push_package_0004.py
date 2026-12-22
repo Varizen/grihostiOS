@@ -17,7 +17,7 @@ TMP.mkdir(parents=True, exist_ok=True)
 NS = "6bb0a7cd5a35493cb69c41a806a8d2a2"
 
 PID = "STFL-PRJ-2026-0004"
-NAME = "GrihostiOS Residential Rental Agentship 1278 SQFT"
+NAME = "গৃহস্থী ওএস Residential Rental Agentship 1278 SQFT"
 
 
 def run(args):

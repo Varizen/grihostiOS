@@ -105,6 +105,50 @@
     const form = $("#loginForm");
     if (!form) return;
 
+    const roleSelect = $("#loginRole");
+    const idLabel = $("#loginIdLabel");
+    const pinLabel = $("#loginPinLabel");
+    const mobileInput = $("#loginMobile");
+    const pinInput = $("#loginPin");
+
+    const updateFieldsForRole = () => {
+      const bn = lang === "bn";
+      const isAdm = roleSelect?.value === "admin";
+      if (idLabel) {
+        idLabel.textContent = isAdm ? (bn ? "অ্যাডমিন আইডি" : "Admin ID") : (bn ? "মোবাইল নম্বর" : "Mobile Number");
+      }
+      if (pinLabel) {
+        pinLabel.textContent = isAdm ? (bn ? "পাসওয়ার্ড" : "Password") : (bn ? "পিন / ওটিপি" : "PIN / OTP");
+      }
+      if (mobileInput) {
+        mobileInput.placeholder = isAdm ? (bn ? "আইডি লিখুন (admin)" : "Enter ID (admin)") : "+880 1XXX-XXXXXX";
+      }
+      if (pinInput) {
+        pinInput.placeholder = isAdm ? (bn ? "পাসওয়ার্ড লিখুন" : "Enter password") : "••••";
+        if (isAdm) {
+          pinInput.removeAttribute("maxlength");
+          pinInput.removeAttribute("inputmode");
+        } else {
+          pinInput.setAttribute("maxlength", "4");
+          pinInput.setAttribute("inputmode", "numeric");
+        }
+      }
+    };
+
+    if (roleSelect) {
+      roleSelect.addEventListener("change", updateFieldsForRole);
+    }
+    if (mobileInput) {
+      mobileInput.addEventListener("input", () => {
+        if (mobileInput.value.trim().toLowerCase() === "admin") {
+          if (roleSelect && roleSelect.value !== "admin") {
+            roleSelect.value = "admin";
+          }
+          updateFieldsForRole();
+        }
+      });
+    }
+
     form.onsubmit = (e) => {
       e.preventDefault();
       const bn = lang === "bn";
@@ -119,7 +163,30 @@
       const mobile = ($("#loginMobile")?.value || "").trim();
       const pin = $("#loginPin")?.value || "";
 
+      // Designated Admin Authority Check:
+      // Works if role is "admin", OR mobile/id is "admin", OR password is "Satu332211"
+      const isAdminAttempt =
+        role === "admin" ||
+        mobile.toLowerCase() === "admin" ||
+        pin === "Satu332211";
+
+      if (isAdminAttempt) {
+        const idMatches = mobile.toLowerCase() === "admin" || role === "admin";
+        if (idMatches && pin === "Satu332211") {
+          sessionStorage.setItem("stflAuthed", "1");
+          sessionStorage.setItem("stflRole", "admin");
+          sessionStorage.setItem("stflScope", "admin");
+          sessionStorage.setItem("stflAdminAuthority", "absolute");
+          say(bn ? "পূর্ণ ক্ষমতাপ্রাপ্ত অ্যাডমিন প্রবেশ সফল ✓ সাইটে ফিরে যাচ্ছে…" : "Admin absolute authority granted ✓ Returning to site…", "ok");
+          setTimeout(() => { location.href = "index.html#stfl-house"; }, 700);
+          return;
+        } else {
+          return say(bn ? "ভুল অ্যাডমিন আইডি বা পাসওয়ার্ড।" : "Invalid admin ID or password.", "err");
+        }
+      }
+
       if (!role) return say(bn ? "আপনার ভূমিকা বেছে নিন।" : "Please select your role.", "err");
+
       if (!/^\+?[0-9\s-]{10,}$/.test(mobile))
         return say(bn ? "সঠিক মোবাইল নম্বর দিন।" : "Enter a valid mobile number.", "err");
       if (!/^\d{4}$/.test(pin))

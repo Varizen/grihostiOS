@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrihostiOS P1 — SohaelTasneem Foundation House (173 East Ullon Rd) Room Map, Money Flow & Tenant Desk
+   গৃহস্থী ওএস P1 — SohaelTasneem Foundation House (173 East Ullon Rd) Room Map, Money Flow & Tenant Desk
    ========================================================================== */
 (function () {
   const ROOMS = [
@@ -73,7 +73,7 @@
     const isAgr = type === "agreement";
     const title = isAgr ? `Rental Agreement — Room ${roomNo}` : `Current Rent Receipt — Room ${roomNo}`;
     const amt = isAgr ? Number(st.due || 0) : Number(st.receipt || st.due || 0);
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Arial,sans-serif;max-width:740px;margin:40px auto;color:#172E2A}h1{color:#123C36}table{width:100%;border-collapse:collapse}td{padding:9px;border-bottom:1px solid #ddd}</style></head><body><h1>STFL House · GrihostiOS</h1><p>173 East Ullon Road, West Rampura, Dhaka 1219</p><h2>${title}</h2><table><tr><td>Room</td><td>${roomNo}</td></tr><tr><td>Signatory</td><td>${st.signatory}</td></tr><tr><td>National ID</td><td>${st.nid}</td></tr><tr><td>Mobile</td><td>${st.mobile}</td></tr><tr><td>Amount</td><td>Tk ${amt.toLocaleString()}</td></tr><tr><td>Generated</td><td>${new Date().toLocaleString()}</td></tr></table></body></html>`;
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Arial,sans-serif;max-width:740px;margin:40px auto;color:#172E2A}h1{color:#123C36}table{width:100%;border-collapse:collapse}td{padding:9px;border-bottom:1px solid #ddd}</style></head><body><h1>STFL House · গৃহস্থী ওএস</h1><p>173 East Ullon Road, West Rampura, Dhaka 1219</p><h2>${title}</h2><table><tr><td>Room</td><td>${roomNo}</td></tr><tr><td>Signatory</td><td>${st.signatory}</td></tr><tr><td>National ID</td><td>${st.nid}</td></tr><tr><td>Mobile</td><td>${st.mobile}</td></tr><tr><td>Amount</td><td>Tk ${amt.toLocaleString()}</td></tr><tr><td>Generated</td><td>${new Date().toLocaleString()}</td></tr></table></body></html>`;
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -229,9 +229,15 @@
 
     if (status) {
       if (authed) {
-        status.textContent = bn
-          ? `${role.toUpperCase()} হিসেবে প্রবেশ করেছেন — ঘরচিত্র ও ভাড়াটে ডেস্ক খুলে গেছে।`
-          : `Signed in as ${role.toUpperCase()} — Room Map & Tenant Desk unlocked.`;
+        if (role === "admin" || sessionStorage.getItem("stflAdminAuthority") === "absolute") {
+          status.textContent = bn
+            ? "ADMIN (সর্বোচ্চ কর্তৃপক্ষ) হিসেবে প্রবেশ করেছেন — সমস্ত সুরক্ষিত তথ্য, ঘরচিত্র ও কন্ট্রোল প্যানেল সম্পূর্ণ উন্মুক্ত।"
+            : "Signed in as ADMIN with Absolute Authority — all secured sections, room maps & controls unlocked.";
+        } else {
+          status.textContent = bn
+            ? `${role.toUpperCase()} হিসেবে প্রবেশ করেছেন — ঘরচিত্র ও ভাড়াটে ডেস্ক খুলে গেছে।`
+            : `Signed in as ${role.toUpperCase()} — Room Map & Tenant Desk unlocked.`;
+        }
       } else {
         status.textContent = bn
           ? "আপনার ভাড়াটে তথ্য, চুক্তি, ইউটিলিটি লেজার ও ভাড়ার রসিদ দেখতে প্রবেশ করুন।"

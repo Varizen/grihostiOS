@@ -79,7 +79,7 @@
 |-----------|--------|-------|
 | **Dates** | ✅ Valid | Created Dec 16 • Updated Dec 19, 2026 |
 | **A4 Printable** | ✅ Yes | All 21 sheets, portrait orientation |
-| **Branding** | ✅ Present | 9 images, grihostiOS logo integrated |
+| **Branding** | ✅ Present | 9 images, গৃহস্থী ওএস logo integrated |
 | **Languages** | ✅ Complete | Bengali + English versions |
 | **Technical** | ✅ Ready | All drawings and BOQ sections included |
 

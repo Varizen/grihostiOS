@@ -1,4 +1,4 @@
-"""draw_engine.py — PIL drawing engine for grihostiOS A3 drawing sheets.
+"""draw_engine.py — PIL drawing engine for গৃহস্থী ওএস A3 drawing sheets.
 
 Everything is authored in a 2480 x 1753 "sheet unit" space (A3 landscape at
 150 dpi) and rendered at SS x supersample, then downsampled with LANCZOS so
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONTS = Path.home() / "AppData/Local/Microsoft/Windows/Fonts"
 
-# --- brand palette (grihostiOS tokens) ------------------------------------- #
+# --- brand palette (গৃহস্থী ওএস tokens) ------------------------------------- #
 PLUM = (59, 30, 63)
 AMBER = (180, 83, 9)
 LEAF = (0, 117, 58)
@@ -69,7 +69,7 @@ WIN_W, WIN_H = 1200, 1000
 
 
 class Sheet:
-    """One A3 drawing sheet with the grihostiOS title block."""
+    """One A3 drawing sheet with the গৃহস্থী ওএস title block."""
 
     def __init__(self, drawing_no: str, title: str, subtitle: str, *,
                  scale: str = "1:50 @ A3", units: str = "MILLIMETRES",
@@ -199,7 +199,7 @@ class Sheet:
         # plum header band
         self.d.rectangle([self._s(x1), self._s(y1),
                           self._s(x2), self._s(y1 + TB_HEAD)], fill=PLUM)
-        self.text(x1 + 26, y1 + 14, "grihostiOS", f="enb", size=30,
+        self.text(x1 + 26, y1 + 14, "গৃহস্থী ওএস", f="bnb", size=30,
                   color=WHITE)
         self.text(x1 + 26, y1 + 52, "ELEVATED MODULAR CONTAINER HOME",
                   f="en", size=14, color=(210, 200, 210))
