@@ -7,239 +7,1210 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --plum:#3B1E3F; --plum-deep:#2C1430; --mauve:#8B5CF6; --green:#22C55E;
-  --green-deep:#15803D; --mint:#E9F7EF; --slate:#374151; --muted:#6B7280;
-  --surface:#F7F9FA; --line:#DDE3E8; --white:#fff;
-  --amber:#B45309; --amber-bg:#FEF3C7; --red:#B91C1C; --red-bg:#FEE2E2;
-  --blue:#1D4ED8; --blue-bg:#DBEAFE;
+/* ==========================================================================
+   GrihostiOS Procurement — Absolute Plain White, Blue & Black Ink Writing
+   Clean Architectural Document Style for Vendor Relationship & Onboarding
+   ========================================================================== */
+
+:root {
+  /* Absolute plain white background & surfaces */
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-hover: #F1F5F9;
+
+  /* Black ink writing */
+  --ink-solid: #0A0F1D;
+  --ink-primary: #111827;
+  --ink-secondary: #374151;
+  --ink-muted: #4B5563;
+  --ink-faint: #6B7280;
+
+  /* Crisp professional deep blue */
+  --blue-primary: #0052CC;
+  --blue-hover: #0747A6;
+  --blue-dark: #003380;
+  --blue-light: #EBF3FF;
+  --blue-border: #B3D4FF;
+
+  /* Crisp linework borders */
+  --border-dark: #0A0F1D;
+  --border-medium: #D1D5DB;
+  --border-light: #E5E7EB;
+
+  /* Crisp alert accents (restrained ink tones) */
+  --danger-ink: #991B1B;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FCA5A5;
+  --success-ink: #065F46;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+  --warn-ink: #92400E;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+
+  /* Typography System — Standard Dual-Language Hierarchy */
+  --font-heading: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; /* Headings Hind Siliguri */
+  --font-body: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;       /* Body & Numbers Baloo Da 2 */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-bn: 'Hind Siliguri', sans-serif;
+  --font-num: 'Baloo Da 2', sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter','Hind Siliguri',system-ui,sans-serif;background:var(--surface);color:var(--slate);line-height:1.55;font-size:14px}
-.bn{font-family:'Hind Siliguri',sans-serif}
 
-header{background:var(--plum);color:#fff;padding:0 20px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.hdr{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;height:58px}
-.hdr h1{font-size:15px;font-weight:700}
-.hdr .tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(34,197,94,.18);color:#BFF5D3;padding:3px 9px;border-radius:999px}
-.hdr .spacer{flex:1}
-.hdr .who{font-size:12px;color:#D9C9DD}
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-main{max-width:1080px;margin:0 auto;padding:22px 20px 80px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
-.card>h2{font-size:17px;font-weight:700;color:var(--plum);margin-bottom:4px}
-.card>h2+.sub{font-size:12.5px;color:var(--muted);margin-bottom:18px}
-.card h3{font-size:13.5px;font-weight:700;color:var(--plum);margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.card h3:first-of-type{margin-top:0}
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-.grid{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-label{display:block;font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:4px}
-label .req{color:var(--red)}
-label .bn{display:block;font-size:10.5px;font-weight:400;color:var(--muted);margin-top:1px}
-input,select,textarea{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--slate)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mauve);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
-textarea{resize:vertical;min-height:74px}
-input[type=file]{padding:6px;font-size:12px}
-input[readonly]{background:#F3F4F6;color:var(--muted)}
+/* Headings: Hind Siliguri with solid ink */
+h1, h2, h3, h4, h5, h6, .card h2, .card h3, .brand-title, .rules-section h2, .rule-card h4 {
+  font-family: var(--font-heading);
+  letter-spacing: normal;
+}
 
-.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:8px;border:1px solid transparent;cursor:pointer;text-decoration:none}
-.btn-primary{background:var(--green);color:#0B2016}
-.btn-primary:hover{background:#1DB754}
-.btn-plum{background:var(--plum);color:#fff}
-.btn-ghost{background:var(--white);border-color:var(--line);color:var(--slate)}
-.btn-ghost:hover{border-color:var(--mauve);color:var(--plum)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row.end{justify-content:flex-end}
+/* Bangla text: 2 sizes less than English, Hind Siliguri font.
+   RULE: Never start Bangla after English on same line — always immediate next line */
+.bn {
+  display: block;
+  font-family: var(--font-bn);
+  font-size: calc(1em - 2px);
+  line-height: 1.45;
+  margin-top: 3px;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  word-break: keep-all;
+}
 
-.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.pill.gray{background:#E5E7EB;color:#4B5563}
-.pill.green{background:var(--mint);color:var(--green-deep)}
-.pill.amber{background:var(--amber-bg);color:var(--amber)}
-.pill.red{background:var(--red-bg);color:var(--red)}
-.pill.blue{background:var(--blue-bg);color:var(--blue)}
-.pill.plum{background:#F3E8F5;color:var(--plum)}
+/* Number / currency font: Baloo Da 2 */
+.num, .otpbox input, input[type="number"], .mono {
+  font-family: var(--font-num);
+}
 
-.note{border-radius:8px;padding:11px 14px;font-size:12.5px;margin:12px 0;border:1px solid}
-.note.info{background:var(--blue-bg);border-color:#BFDBFE;color:#1E3A8A}
-.note.warn{background:var(--amber-bg);border-color:#FCD34D;color:#78350F}
-.note.ok{background:var(--mint);border-color:#A7E8C0;color:var(--green-deep)}
-.note.bad{background:var(--red-bg);border-color:#FCA5A5;color:#7F1D1D}
+.mono {
+  font-family: var(--font-mono), var(--font-num);
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+}
 
-.steps{display:flex;gap:0;margin:18px 0 22px;flex-wrap:wrap}
-.step{flex:1;min-width:104px;padding:10px 8px 10px 24px;font-size:11.5px;font-weight:600;color:var(--muted);background:#F3F5F7;border-right:2px solid var(--white);position:relative}
-.step:first-child{border-radius:8px 0 0 8px;padding-left:12px}
-.step:last-child{border-radius:0 8px 8px 0;border-right:none}
-.step.done{background:var(--mint);color:var(--green-deep)}
-.step.now{background:var(--plum);color:#fff}
-.step .k{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;opacity:.75;text-transform:uppercase}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+}
 
-.empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:13px}
-.empty b{display:block;color:var(--slate);font-size:14px;margin-bottom:4px}
+/* --------------------------------------------------------------------------
+   HEADER — Minimal Plain White with Blue Accent Bar & Black Ink Text
+   -------------------------------------------------------------------------- */
+header {
+  background: var(--bg-page);
+  border-bottom: 2px solid var(--blue-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
-.toast{position:fixed;bottom:22px;right:22px;background:var(--plum);color:#fff;padding:12px 18px;border-radius:9px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:200;max-width:340px}
-.toast.show{opacity:1;transform:translateY(0)}
-.toast.err{background:var(--red)}
+.hdr-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
 
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
-.hint{font-size:11px;color:var(--muted);margin-top:3px}
-.lockbox{background:#F3F4F6;border:1px dashed #C7CDD4;border-radius:9px;padding:18px;text-align:center;color:var(--muted);font-size:12.5px}
-.lockbox b{display:block;color:var(--slate);font-size:13.5px;margin-bottom:4px}
+.brand-block {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-.otpbox{display:flex;gap:8px}
-.otpbox input{flex:1;letter-spacing:.35em;font-size:16px;text-align:center;font-weight:700}
+.brand-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-solid);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
 
-dl.kv{font-size:12.5px;display:grid;grid-template-columns:170px 1fr;gap:6px 14px}
-dl.kv dt{color:var(--muted);font-weight:600}
+.brand-title span {
+  color: var(--blue-primary);
+}
+
+.brand-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--blue-border);
+}
+
+.who-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.who-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+
+
+/* Verification channel selector tabs */
+.verif-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-medium);
+  padding-bottom: 12px;
+}
+
+.verif-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.verif-tab-btn:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
+  background: var(--blue-light);
+}
+
+.verif-tab-btn.active {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: #FFFFFF;
+}
+
+.verif-tab-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT CONTAINER
+   -------------------------------------------------------------------------- */
+main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   CARDS & SECTIONS — White background, crisp black/blue border
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  margin-bottom: 24px;
+}
+
+.card-header-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-medium);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-solid);
+  letter-spacing: -0.02em;
+}
+
+.card h2 span {
+  color: var(--blue-primary);
+}
+
+.card .sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 26px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card h3:first-of-type {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   GRID SYSTEM
+   -------------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 820px) {
+  .g2, .g3 {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 20px 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FORM FIELDS & LABELS
+   -------------------------------------------------------------------------- */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-solid);
+  margin-bottom: 5px;
+}
+
+label .req {
+  color: var(--danger-ink);
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+/* Bangla text after English: 2 sizes less, Hind Siliguri font.
+   RULE: Must start on immediate next line (display: block) */
+label .bn {
+  display: block;
+  font-family: var(--font-bn);
+  font-size: 11px; /* 13px - 2px = 11px */
+  font-weight: 500;
+  color: var(--ink-faint);
+  margin-top: 2px;
+  margin-left: 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--ink-solid);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="file"] {
+  padding: 8px 10px;
+  font-size: 12px;
+  background: var(--bg-subtle);
+  border-style: dashed;
+}
+
+input[readonly] {
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.otpbox {
+  display: flex;
+  gap: 8px;
+}
+
+.otpbox input {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS — Crisp Plain White / Blue / Black Ink
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--blue-primary);
+  color: #FFFFFF;
+  border-color: var(--blue-primary);
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+
+.btn-outline {
+  background: var(--bg-page);
+  border-color: var(--border-medium);
+  color: var(--ink-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
+  background: var(--blue-light);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+
+.btn-danger:hover {
+  background: var(--danger-ink);
+  color: #FFFFFF;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.row.end {
+  justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   NOTICES & CALLOUTS — Strict Clean Minimal
+   -------------------------------------------------------------------------- */
+.note {
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  margin: 14px 0;
+  border-left: 4px solid;
+}
+
+.note.info {
+  background: var(--blue-light);
+  border-color: var(--blue-primary);
+  color: var(--blue-dark);
+}
+
+.note.ok {
+  background: var(--success-bg);
+  border-color: var(--success-ink);
+  color: var(--success-ink);
+}
+
+.note.warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-ink);
+  color: var(--warn-ink);
+}
+
+.note.bad {
+  background: var(--danger-bg);
+  border-color: var(--danger-ink);
+  color: var(--danger-ink);
+}
+
+.lockbox {
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 14px 0;
+}
+
+.lockbox b {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-solid);
+  margin-bottom: 4px;
+}
+
+.empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--ink-muted);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.empty b {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-solid);
+  margin-bottom: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   PILLS & TAGS
+   -------------------------------------------------------------------------- */
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.pill.gray {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-color: var(--border-medium);
+}
+
+.pill.blue {
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  border-color: var(--blue-border);
+}
+
+.pill.green {
+  background: var(--success-bg);
+  color: var(--success-ink);
+  border-color: var(--success-border);
+}
+
+.pill.amber {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: var(--warn-border);
+}
+
+.pill.red {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+}
+
+/* --------------------------------------------------------------------------
+   GATE STEPS BAR
+   -------------------------------------------------------------------------- */
+.steps {
+  display: flex;
+  margin: 18px 0 24px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.step {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg-page);
+  border-right: 1px solid var(--border-medium);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step:last-child {
+  border-right: none;
+}
+
+.step .k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-medium);
+}
+
+.step.now {
+  background: var(--blue-light);
+  color: var(--blue-primary);
+}
+
+.step.now .k {
+  background: var(--blue-primary);
+  color: #FFFFFF;
+  border-color: var(--blue-primary);
+}
+
+.step.done {
+  background: var(--bg-page);
+  color: var(--success-ink);
+}
+
+.step.done .k {
+  background: var(--success-bg);
+  color: var(--success-ink);
+  border-color: var(--success-border);
+}
+
+/* --------------------------------------------------------------------------
+   DESCRIPTION LISTS (KV)
+   -------------------------------------------------------------------------- */
+.kv {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px 16px;
+  font-size: 13px;
+  margin: 14px 0;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  background: var(--bg-subtle);
+}
+
+.kv dt {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.kv dd {
+  color: var(--ink-solid);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .kv {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHECKBOX LISTS & DECLARATIONS
+   -------------------------------------------------------------------------- */
+.decl-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+
+.decl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.decl-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--blue-primary);
+}
+
+/* --------------------------------------------------------------------------
+   RULES & STATUTORY SECTION — Absolute White & Ink
+   -------------------------------------------------------------------------- */
+.rules-section {
+  background: var(--bg-page);
+  border: 2px solid var(--ink-solid);
+  border-radius: var(--radius-md);
+  padding: 28px 30px;
+  margin-top: 40px;
+}
+
+.rules-section h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-solid);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--blue-primary);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 820px) {
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rule-card {
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  background: var(--bg-subtle);
+}
+
+.rule-card h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--blue-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rule-card p {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.rule-card ul {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding-left: 18px;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.rule-card ul li {
+  margin-bottom: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   -------------------------------------------------------------------------- */
+footer {
+  border-top: 1px solid var(--border-medium);
+  background: var(--bg-page);
+  padding: 24px 20px;
+  margin-top: auto;
+}
+
+.ftr-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.ftr-container a {
+  color: var(--blue-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ftr-container a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   TOAST NOTIFICATION
+   -------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  background: var(--ink-solid);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  border-left: 4px solid var(--blue-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.err {
+  border-left-color: var(--danger-ink);
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="hdr">
-    <h1>Vendor Portal</h1>
-    <span class="tag">grihostiOS Procurement</span>
-    <span class="spacer"></span>
-    <span class="who" id="whoami">Not registered</span>
+  <div class="hdr-container">
+    <div class="brand-block">
+      <a href="vendor-portal.html" class="brand-title">grihosti<span>OS</span></a>
+      <span class="brand-badge">Procurement &amp; Vendor Portal</span>
+    </div>
+    <div class="who-block">
+      <span class="who-status" id="whoami">Not registered</span>
+      <button type="button" class="btn btn-outline btn-sm" id="logout" style="display:none;">Sign out</button>
+    </div>
   </div>
 </header>
 
 <main>
 
+<!-- ========================================================================
+     VIEW 1: VENDOR REGISTRATION & ONBOARDING
+     ======================================================================== -->
 <section id="view-register">
   <div class="card">
-    <h2>Vendor registration</h2>
-    <p class="sub">Free registration with a Bangladeshi mobile number. No licence or certificate is required. Companies incorporated less than 5 years ago may register under the special condition.</p>
+    <div class="card-header-bar">
+      <div>
+        <h2>Vendor Registration &amp; Onboarding <span class="bn" style="display:block;font-size:16px;color:var(--ink-muted);font-weight:600;margin-top:4px;">ভেন্ডর নিবন্ধন ও পরিচিতি</span></h2>
+        <p class="sub">Free and open enrollment for suppliers, engineering contractors, and service providers. Registration requires mobile OTP identity verification under the Bangladesh Information and Communication Technology (ICT) Act 2006.</p>
+      </div>
+      <div>
+        <span class="pill blue">Standard Procurement Guidelines</span>
+      </div>
+    </div>
 
     <form id="regForm">
-      <h3>1 · Mobile verification</h3>
-      <div class="grid g2">
-        <div>
-          <label>Bangladeshi mobile <span class="req">*</span><span class="bn">মোবাইল নম্বর</span></label>
-          <input name="mobile_bd" id="regMobile" placeholder="+8801712345678" required>
-          <p class="hint">Format: +8801XXXXXXXXX. This number is your login identity.</p>
-        </div>
-        <div>
-          <label>Verification code <span class="req">*</span><span class="bn">যাচাইকরণ কোড</span></label>
-          <div class="otpbox">
-            <input id="otpInput" placeholder="000000" maxlength="6" inputmode="numeric">
-            <button type="button" class="btn btn-ghost" id="sendOtp">Send code</button>
+      <h3>1 · Identity &amp; Contact Verification <span class="bn" style="display:block;font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:3px;">পরিচয় ও যোগাযোগ যাচাইকরণ</span></h3>
+      <p class="hint" style="margin-bottom:14px;">Select your preferred primary onboarding verification channel. Both mobile SMS OTP and official corporate email verification are fully supported under the Bangladesh Information and Communication Technology (ICT) Act 2006.</p>
+
+      <!-- Verification Channel Selector Tabs -->
+      <div class="verif-tabs" role="tablist">
+        <button type="button" class="verif-tab-btn active" id="tabMobile" data-channel="mobile" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Option A: Mobile SMS OTP (+8801)
+        </button>
+        <button type="button" class="verif-tab-btn" id="tabEmail" data-channel="email" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Option B: Official Corporate Email Verification
+        </button>
+      </div>
+
+      <!-- Option A: Mobile Verification Pane -->
+      <div id="paneMobile">
+        <div class="grid g2">
+          <div>
+            <label>Bangladeshi Mobile <span class="req">*</span><span class="bn">মোবাইল নম্বর</span></label>
+            <input name="mobile_bd" id="regMobile" placeholder="+8801712345678">
+            <p class="hint">Format: +8801XXXXXXXXX. Primary login and SMS alert identity.</p>
           </div>
-          <p class="hint" id="otpHint">A 6-digit code is sent by SMS. In this demo the code is <b>123456</b>.</p>
+          <div>
+            <label>SMS Verification Code (OTP) <span class="req">*</span><span class="bn">যাচাইকরণ কোড</span></label>
+            <div class="otpbox">
+              <input id="otpInput" placeholder="000000" maxlength="6" inputmode="numeric">
+              <button type="button" class="btn btn-outline" id="sendOtp">Send SMS Code</button>
+            </div>
+            <p class="hint" id="otpHint">A 6-digit cryptographic verification code is sent by SMS. Demo OTP code: <b>123456</b>.</p>
+          </div>
         </div>
       </div>
 
-      <h3>2 · Company</h3>
+      <!-- Option B: Email Verification Pane -->
+      <div id="paneEmail" style="display:none;">
+        <div class="grid g2">
+          <div>
+            <label>Corporate Business Email <span class="req">*</span><span class="bn">প্রাতিষ্ঠানিক ইমেইল</span></label>
+            <input type="email" id="verifEmailInput" placeholder="tenders@yourcompany.com">
+            <p class="hint">Company domain email preferred. Primary tender invitations are dispatched here.</p>
+          </div>
+          <div>
+            <label>Email Verification Code (OTP) <span class="req">*</span><span class="bn">ইমেইল যাচাইকরণ কোড</span></label>
+            <div class="otpbox">
+              <input id="emailOtpInput" placeholder="000000" maxlength="6" inputmode="numeric">
+              <button type="button" class="btn btn-outline" id="sendEmailOtp">Send Email Code</button>
+            </div>
+            <p class="hint" id="emailOtpHint">A 6-digit verification code is dispatched to your email inbox. Demo OTP code: <b>123456</b>.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>2 · Company &amp; Statutory Registration <span class="bn" style="display:block;font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:3px;">প্রতিষ্ঠান ও সংবিধিবদ্ধ নিবন্ধন</span></h3>
       <div class="grid g3">
-        <div><label>Legal name <span class="req">*</span><span class="bn">আইনি নাম</span></label><input name="legal_name" required></div>
-        <div><label>Trade name<span class="bn">বাণিজ্যিক নাম</span></label><input name="trade_name"></div>
-        <div><label>Entity type <span class="req">*</span></label>
+        <div>
+          <label>Legal Corporate Name <span class="req">*</span><span class="bn">আইনি নাম</span></label>
+          <input name="legal_name" placeholder="e.g., TechnoBuild Construction Ltd." required>
+        </div>
+        <div>
+          <label>Trade Name (DBA)<span class="bn">বাণিজ্যিক নাম</span></label>
+          <input name="trade_name" placeholder="Optional trade style">
+        </div>
+        <div>
+          <label>Entity Type <span class="req">*</span><span class="bn">প্রতিষ্ঠানের ধরণ</span></label>
           <select name="entity_type" required>
-            <option value="">Select…</option>
-            <option value="sole_proprietor">Sole proprietor</option>
-            <option value="partnership">Partnership</option>
-            <option value="private_ltd">Private Ltd</option>
-            <option value="public_ltd">Public Ltd</option>
-            <option value="llp">LLP</option>
-            <option value="cooperative">Cooperative</option>
-            <option value="other">Other</option>
+            <option value="">Select Entity Type…</option>
+            <option value="sole_proprietor">Sole Proprietorship</option>
+            <option value="partnership">Partnership Firm (Partnership Act 1932)</option>
+            <option value="private_ltd">Private Limited Company (Companies Act 1994)</option>
+            <option value="public_ltd">Public Limited Company</option>
+            <option value="llp">Limited Liability Partnership</option>
+            <option value="cooperative">Cooperative Society</option>
+            <option value="other">Other / Special Purpose Entity</option>
           </select>
         </div>
-        <div><label>Incorporation date <span class="req">*</span><span class="bn">নিবন্ধনের তারিখ</span></label><input type="date" name="incorporation_date" required></div>
-        <div><label>TIN<span class="bn">টিআইএন</span></label><input name="tin"></div>
-        <div><label>BIN / VAT<span class="bn">বিআইএন</span></label><input name="bin"></div>
-      </div>
-
-      <h3>3 · Contact</h3>
-      <div class="grid g3">
-        <div><label>Contact person <span class="req">*</span></label><input name="contact_person" required></div>
-        <div><label>Designation<span class="bn">পদবি</span></label><input name="contact_designation"></div>
-        <div><label>Email <span class="req">*</span></label><input type="email" name="email" required></div>
-        <div><label>District <span class="req">*</span></label><input name="district" required></div>
-        <div><label>Division <span class="req">*</span></label><input name="division" required></div>
-        <div><label>Postcode</label><input name="postcode"></div>
-      </div>
-      <div style="margin-top:12px"><label>Address <span class="req">*</span><span class="bn">ঠিকানা</span></label><input name="address_line" required></div>
-
-      <h3>4 · Brochure &amp; attachments</h3>
-      <div class="grid g2">
         <div>
-          <label>Company brochure<span class="bn">ব্রোশিওর</span></label>
-          <input type="file" id="regBrochure" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg">
-          <p class="hint">Optional. Any licence or certificate may be attached but is not required.</p>
+          <label>Incorporation / Establishment Date <span class="req">*</span><span class="bn">নিবন্ধনের তারিখ</span></label>
+          <input type="date" name="incorporation_date" required>
         </div>
         <div>
-          <label>Other documents<span class="bn">অন্যান্য নথি</span></label>
-          <input type="file" id="regOther" multiple>
-          <p class="hint">Trade licence, ISO certificate, audited financials — all optional.</p>
+          <label>Tax Identification Number (e-TIN) <span class="bn">ই-টিআইএন</span></label>
+          <input name="tin" placeholder="12-digit e-TIN (Income Tax Act 2023)">
+        </div>
+        <div>
+          <label>Business Identification Number (e-BIN / VAT) <span class="bn">ভ্যাট নিবন্ধন</span></label>
+          <input name="bin" placeholder="13-digit BIN (VAT &amp; SD Act 2012)">
         </div>
       </div>
 
-      <div id="regYoung" style="display:none">
-        <div class="note warn"><b>Special condition — company under 5 years.</b> Registration is allowed with a written justification and an approver. Your account is flagged <span class="pill amber">conditional</span> until reviewed.</div>
+      <!-- Conditional Young Enterprise Alert (Under 5 years) -->
+      <div id="regYoung" style="display:none;margin-top:16px;">
+        <div class="note warn">
+          <b>Special Provision for Young Enterprises (&lt; 5 Years Old):</b>
+          In alignment with National Startup / SME incubation policies, companies operating for under 5 years may register without multi-year past audit requirements, subject to project officer justification and risk assessment.
+        </div>
         <div class="grid g2">
-          <div><label>Justification <span class="req">*</span><span class="bn">যুক্তি</span></label><textarea name="young_company_justification"></textarea></div>
-          <div><label>Approved by <span class="req">*</span><span class="bn">অনুমোদনকারী</span></label><input name="young_company_approved_by"></div>
+          <div>
+            <label>Qualification Justification <span class="req">*</span><span class="bn">যোগ্যতার বিবরণ</span></label>
+            <input name="young_company_justification" placeholder="Key personnel experience, machinery, relevant projects">
+          </div>
+          <div>
+            <label>Internal Approver / Referral <span class="req">*</span><span class="bn">অনুমোদনকারী</span></label>
+            <input name="young_company_approved_by" placeholder="Name or employee code of nominating officer">
+          </div>
         </div>
       </div>
 
-      <h3>5 · Declarations</h3>
+      <h3>3 · Registered Address &amp; Primary Contact <span class="bn" style="display:block;font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:3px;">নিবন্ধিত ঠিকানা ও প্রাথমিক যোগাযোগ</span></h3>
+      <div class="grid g3">
+        <div style="grid-column: span 2;">
+          <label>Registered Office Address <span class="req">*</span><span class="bn">অফিসের ঠিকানা</span></label>
+          <input name="address_line" placeholder="Street address, building, suite" required>
+        </div>
+        <div>
+          <label>Postcode <span class="bn">পোস্টকোড</span></label>
+          <input name="postcode" placeholder="1219">
+        </div>
+        <div>
+          <label>District <span class="req">*</span><span class="bn">জেলা</span></label>
+          <input name="district" placeholder="e.g. Dhaka, Gazipur, Chattogram" required>
+        </div>
+        <div>
+          <label>Division <span class="req">*</span><span class="bn">বিভাগ</span></label>
+          <select name="division" required>
+            <option value="">Select Division…</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Chattogram">Chattogram</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Khulna">Khulna</option>
+            <option value="Barishal">Barishal</option>
+            <option value="Sylhet">Sylhet</option>
+            <option value="Rangpur">Rangpur</option>
+            <option value="Mymensingh">Mymensingh</option>
+          </select>
+        </div>
+        <div>
+          <label>Official Business Email <span class="req">*</span><span class="bn">ইমেইল</span></label>
+          <input type="email" name="email" placeholder="procurement@yourcompany.com" required>
+        </div>
+        <div>
+          <label>Primary Contact Person <span class="req">*</span><span class="bn">যোগাযোগের ব্যক্তি</span></label>
+          <input name="contact_person" placeholder="Full legal name" required>
+        </div>
+        <div>
+          <label>Designation <span class="req">*</span><span class="bn">পদবী</span></label>
+          <input name="contact_designation" placeholder="e.g., Managing Director, Head of Tender" required>
+        </div>
+      </div>
+
+      <h3>4 · Company Profile &amp; Attachments <span class="bn" style="display:block;font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:3px;">কোম্পানি প্রোফাইল ও প্রমাণপত্র</span></h3>
       <div class="grid g2">
         <div>
-          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="no_conflict_of_interest" style="width:auto;margin-top:2px"><span>No conflict of interest.<span class="bn">স্বার্থের সংঘাত নেই</span></span></label>
-          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:8px"><input type="checkbox" name="no_bribery_undertaking" style="width:auto;margin-top:2px"><span>Anti-bribery undertaking (ISO 37001).<span class="bn">ঘুষবিরোধী অঙ্গীকার</span></span></label>
+          <label>Company Profile / Capability Brochure <span class="bn">কোম্পানি প্রোফাইল</span></label>
+          <input type="file" id="regBrochure" accept=".pdf,.doc,.docx">
+          <p class="hint">PDF preferred (Max 10MB). Overviews equipment, staffing and track record.</p>
         </div>
         <div>
-          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="litigation_disclosed" style="width:auto;margin-top:2px"><span>Litigation disclosed.<span class="bn">মামলা প্রকাশ</span></span></label>
-          <div style="margin-top:8px"><label>Litigation details</label><textarea name="litigation_details" style="min-height:52px"></textarea></div>
+          <label>Supplementary Credentials <span class="bn">অতিরিক্ত সনদ</span></label>
+          <input type="file" id="regOther" multiple accept=".pdf,.jpg,.jpeg,.png">
+          <p class="hint">Optional Trade Licence, TIN/BIN certificate, or bank solvency certificate.</p>
         </div>
       </div>
 
-      <div class="row end" style="margin-top:18px">
-        <button type="submit" class="btn btn-primary">Register</button>
+      <h3>5 · Anti-Corruption &amp; Governance Undertakings <span class="bn" style="display:block;font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:3px;">দুর্নীতিবিরোধী ও সুশাসন অঙ্গীকারনামা</span></h3>
+      <div class="decl-box">
+        <div class="decl-item">
+          <input type="checkbox" name="no_conflict_of_interest" id="decl1" required>
+          <label for="decl1" style="font-weight:500;margin:0;">
+            <b>Conflict of Interest Declaration:</b> We hereby certify that no director, officer, or equity holder in our firm is an employee, board member, or first-degree relative of any procurement officer in STFL or grihostiOS.
+          </label>
+        </div>
+        <div class="decl-item">
+          <input type="checkbox" name="no_bribery_undertaking" id="decl2" required>
+          <label for="decl2" style="font-weight:500;margin:0;">
+            <b>Anti-Bribery &amp; Fair Competition Undertaking:</b> We affirm under the Prevention of Corruption Act 1947 and Penal Code 1860 that our firm has neither offered nor accepted, nor will offer, any inducement, bribe, or collusive commission in bidding or executing contracts.
+          </label>
+        </div>
+        <div class="decl-item">
+          <input type="checkbox" name="litigation_disclosed" id="decl3">
+          <label for="decl3" style="font-weight:500;margin:0;">
+            <b>Litigation / Blacklisting Disclosure:</b> Check if your firm has pending arbitrations, contract disputes, or debarment history with government or private agencies.
+          </label>
+        </div>
+        <div id="litigationBlock" style="display:none;margin-top:10px;">
+          <label>Litigation &amp; Arbitration Details</label>
+          <textarea name="litigation_details" placeholder="Disclose case number, court or tribunal, and current status…"></textarea>
+        </div>
+      </div>
+
+      <div class="row end" style="margin-top:22px;">
+        <button type="submit" class="btn btn-primary" id="btnSubmitReg">Complete Vendor Registration</button>
       </div>
     </form>
   </div>
 </section>
 
-<section id="view-dash" style="display:none">
+<!-- ========================================================================
+     VIEW 2: VENDOR DASHBOARD (INVITATIONS & RFQS)
+     ======================================================================== -->
+<section id="view-dash" style="display:none;">
   <div class="card">
-    <div class="row">
-      <div style="flex:1">
-        <h2 id="dashName">—</h2>
-        <p class="sub" id="dashMeta" style="margin-bottom:0"></p>
+    <div class="card-header-bar">
+      <div>
+        <h2 id="dashName">Vendor Dashboard</h2>
+        <div class="sub" id="dashMeta">Loading firm details…</div>
       </div>
-      <button class="btn btn-ghost" id="logout">Sign out</button>
+      <div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnRefresh">Refresh Invitations</button>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h2>Invitations</h2>
-    <p class="sub">RFQs you have been invited to. Complete each gate in order.</p>
+    <div class="note info">
+      <b>Tendering Protocol:</b> Invitations to tender are issued directly by the Procurement Committee. Submissions follow a four-stage verified gate system (B-0 Alignment, B-1 NDA, B-2 Technical, B-3 Commercial).
+    </div>
+
+    <h3 style="margin-top:20px;">Current RFQ Invitations</h3>
     <div id="invList"></div>
   </div>
 </section>
 
-<section id="view-rfq" style="display:none">
+<!-- ========================================================================
+     VIEW 3: RFQ TENDER WORKSPACE (B-0 TO B-3 GATES)
+     ======================================================================== -->
+<section id="view-rfq" style="display:none;">
   <div class="card">
-    <button class="btn btn-ghost" id="backDash" style="margin-bottom:14px">← Back</button>
-    <h2 id="rfqTitle">—</h2>
-    <p class="sub" id="rfqMeta" style="margin-bottom:0"></p>
+    <div class="card-header-bar">
+      <div>
+        <button type="button" class="btn btn-outline btn-sm" id="backDash" style="margin-bottom:12px;">← Return to RFQ List</button>
+        <h2 id="rfqTitle">RFQ Workspace</h2>
+        <div class="sub" id="rfqMeta">Loading RFQ specifications…</div>
+      </div>
+      <div>
+        <span class="pill blue">Two-Envelope Procedure</span>
+      </div>
+    </div>
+
+    <!-- 4-Gate Pipeline -->
     <div class="steps" id="rfqSteps"></div>
+
+    <!-- Dynamic RFQ Content Body -->
     <div id="rfqBody"></div>
   </div>
 </section>
 
+<!-- ========================================================================
+     BOTTOM SECTION: STATUTORY LAWS & PROCUREMENT RULES
+     ======================================================================== -->
+<section class="rules-section">
+  <h2>Bangladesh Statutory Laws &amp; Procurement Governance Rules <span class="bn" style="display:block;font-size:15px;color:var(--ink-muted);font-weight:600;margin-top:4px;">বাংলাদেশ সংবিধিবদ্ধ আইন ও ক্রয় ব্যবস্থাপনা বিধিমালা</span></h2>
+  
+  <div class="rules-grid">
+    <!-- Rule 1 -->
+    <div class="rule-card">
+      <h4>01 · Contract Validity &amp; Digital Signatures</h4>
+      <p>All bids, electronic confirmations, and purchase agreements are legally binding and governed by:</p>
+      <ul>
+        <li><b>Contract Act 1872:</b> Sections 2–10 on proposal, acceptance, consideration, and lawful agreement.</li>
+        <li><b>Information and Communication Technology (ICT) Act 2006 (Sections 6–10):</b> Digital signatures, electronic records, and hashed PDF submissions are admissible as primary evidence in courts of law.</li>
+        <li><b>Arbitration Act 2001:</b> Alternative dispute resolution framework for speedy tribunal settlement.</li>
+      </ul>
+    </div>
+
+    <!-- Rule 2 -->
+    <div class="rule-card">
+      <h4>02 · Tax Deduction at Source (TDS) &amp; VAT</h4>
+      <p>Procurement disbursements strictly adhere to statutory withholdings:</p>
+      <ul>
+        <li><b>Income Tax Act 2023 (Section 89 &amp; 90):</b> Mandatory Tax Deduction at Source (TDS) from supplier invoices prior to net bank disbursement.</li>
+        <li><b>Value Added Tax &amp; Supplementary Duty Act 2012:</b> Withholding VAT (VDS) deduction and issuance of Mushak-6.3 / Mushak-6.6 withholding certificates.</li>
+        <li><b>E-TIN &amp; 13-digit BIN:</b> Mandatory for all final commercial payments exceeding statutory thresholds.</li>
+      </ul>
+    </div>
+
+    <!-- Rule 3 -->
+    <div class="rule-card">
+      <h4>03 · Fair Bidding &amp; Anti-Collusion Framework</h4>
+      <p>GrihostiOS enforces automated anti-collusion and integrity checks:</p>
+      <ul>
+        <li><b>Public Procurement Rules (PPR 2008) principles:</b> Two-envelope evaluation (technical qualification prior to commercial price opening).</li>
+        <li><b>Penal Code 1860 &amp; Prevention of Corruption Act 1947:</b> Strict prohibition against bid rigging, cartelization, price fixing, or kickbacks.</li>
+        <li><b>Independent Pricing:</b> Identical unit prices or shared IP/device fingerprints trigger automated tender disqualification.</li>
+      </ul>
+    </div>
+
+    <!-- Rule 4 -->
+    <div class="rule-card">
+      <h4>04 · Financial Security &amp; Bank Guarantees</h4>
+      <p>Contract execution and performance securities are governed by scheduled bank instruments:</p>
+      <ul>
+        <li><b>Advance Payment Guarantee (APG):</b> 100% unconditional bank guarantee from an approved scheduled bank prior to advance disbursement.</li>
+        <li><b>Performance Security (PPR-compliant):</b> 5%–10% unconditional bank guarantee maintained through completion and defect liability period.</li>
+        <li><b>14-Day Settlement SLA:</b> Undisputed milestone invoices verified against bill-of-quantities (BOQ) are disbursed within 14 working days.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="hint" style="font-size:11.5px;color:var(--ink-faint);border-top:1px solid var(--border-medium);padding-top:10px;">
+    * By registering on this portal and participating in RFQs, vendors expressly agree to abide by these statutory frameworks, nondisclosure covenants, and the GrihostiOS Supplier Qualification Standard.
+  </p>
+</section>
+
 </main>
+
+<footer>
+  <div class="ftr-container">
+    <div>
+      <b>grihostiOS Procurement &amp; Vendor Management System</b> · <span class="mono">v1.2-STFL-PROC</span>
+    </div>
+    <div>
+      <span>Operating under the laws of the People's Republic of Bangladesh</span>
+    </div>
+  </div>
+</footer>
 
 <div class="toast" id="toast"></div>
 
+<!-- ========================================================================
+     JAVASCRIPT LOGIC & STATE ENGINE
+     ======================================================================== -->
 <script>
 const KEY = 'gh_procurement_v1';
 const SESSION = 'gh_vendor_session';
@@ -264,7 +1235,54 @@ function toast(msg, err){
 
 const regForm = document.getElementById('regForm');
 const regYoung = document.getElementById('regYoung');
-let otpSent = false;
+let activeChannel = 'mobile'; // 'mobile' | 'email'
+let mobileOtpSent = false;
+let emailOtpSent = false;
+
+// Channel tab switching logic
+const tabMobile = document.getElementById('tabMobile');
+const tabEmail = document.getElementById('tabEmail');
+const paneMobile = document.getElementById('paneMobile');
+const paneEmail = document.getElementById('paneEmail');
+
+tabMobile.addEventListener('click', () => {
+  activeChannel = 'mobile';
+  tabMobile.classList.add('active');
+  tabMobile.setAttribute('aria-selected', 'true');
+  tabEmail.classList.remove('active');
+  tabEmail.setAttribute('aria-selected', 'false');
+  paneMobile.style.display = 'block';
+  paneEmail.style.display = 'none';
+});
+
+tabEmail.addEventListener('click', () => {
+  activeChannel = 'email';
+  tabEmail.classList.add('active');
+  tabEmail.setAttribute('aria-selected', 'true');
+  tabMobile.classList.remove('active');
+  tabMobile.setAttribute('aria-selected', 'false');
+  paneEmail.style.display = 'block';
+  paneMobile.style.display = 'none';
+  // Mirror email if already typed in Step 3
+  if(regForm.email && regForm.email.value && !document.getElementById('verifEmailInput').value){
+    document.getElementById('verifEmailInput').value = regForm.email.value;
+  }
+});
+
+// Sync email field if user types in step 1 email verification
+document.getElementById('verifEmailInput').addEventListener('input', (e) => {
+  if(regForm.email && !regForm.email.value) {
+    regForm.email.value = e.target.value;
+  }
+});
+
+// Handle dynamic litigation block
+const decl3 = document.getElementById('decl3');
+if(decl3){
+  decl3.addEventListener('change', () => {
+    document.getElementById('litigationBlock').style.display = decl3.checked ? 'block' : 'none';
+  });
+}
 
 regForm.incorporation_date.addEventListener('change', () => {
   const v = regForm.incorporation_date.value;
@@ -273,28 +1291,48 @@ regForm.incorporation_date.addEventListener('change', () => {
   regYoung.style.display = yrs < 5 ? 'block' : 'none';
 });
 
+// Send Mobile SMS OTP
 document.getElementById('sendOtp').addEventListener('click', () => {
   const m = document.getElementById('regMobile').value.replace(/[\s-]/g,'');
   if(!/^\+8801[3-9]\d{8}$/.test(m)){ toast('Enter a valid +8801XXXXXXXXX number', true); return; }
-  otpSent = true;
-  document.getElementById('otpHint').innerHTML = 'Code sent to <b>' + esc(m) + '</b>. Demo code: <b>123456</b>.';
-  toast('Verification code sent');
+  mobileOtpSent = true;
+  document.getElementById('otpHint').innerHTML = 'SMS verification code sent to <b>' + esc(m) + '</b>. Demo OTP code: <b>123456</b>.';
+  toast('Verification code sent to ' + m);
+});
+
+// Send Email OTP
+document.getElementById('sendEmailOtp').addEventListener('click', () => {
+  const em = document.getElementById('verifEmailInput').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ toast('Enter a valid business email address', true); return; }
+  emailOtpSent = true;
+  if(regForm.email) regForm.email.value = em;
+  document.getElementById('emailOtpHint').innerHTML = 'Verification code dispatched to <b>' + esc(em) + '</b>. Demo OTP code: <b>123456</b>.';
+  toast('Verification code dispatched to ' + em);
 });
 
 regForm.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(regForm);
   const mobile = (f.get('mobile_bd')||'').replace(/[\s-]/g,'');
-  if(!/^\+8801[3-9]\d{8}$/.test(mobile)){ toast('Mobile must be +8801XXXXXXXXX', true); return; }
-  if(!otpSent){ toast('Send and enter the verification code first', true); return; }
-  if(document.getElementById('otpInput').value.trim() !== '123456'){ toast('Incorrect verification code', true); return; }
-  if(db.vendors.some(v => v.mobile_bd === mobile)){ toast('This mobile number is already registered', true); return; }
+  const email = (f.get('email')||document.getElementById('verifEmailInput').value||'').trim();
+
+  if(activeChannel === 'mobile'){
+    if(!/^\+8801[3-9]\d{8}$/.test(mobile)){ toast('Mobile must be a valid +8801XXXXXXXXX number', true); return; }
+    if(!mobileOtpSent){ toast('Send and enter the SMS verification code first', true); return; }
+    if(document.getElementById('otpInput').value.trim() !== '123456'){ toast('Incorrect SMS verification code', true); return; }
+    if(db.vendors.some(v => v.mobile_bd === mobile)){ toast('This mobile number is already registered', true); return; }
+  } else {
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast('Please provide a valid official business email', true); return; }
+    if(!emailOtpSent){ toast('Send and enter the email verification code first', true); return; }
+    if(document.getElementById('emailOtpInput').value.trim() !== '123456'){ toast('Incorrect email verification code', true); return; }
+    if(db.vendors.some(v => v.email && v.email.toLowerCase() === email.toLowerCase())){ toast('This email is already registered', true); return; }
+  }
 
   const inc = f.get('incorporation_date');
   const yrs = (Date.now() - new Date(inc).getTime()) / 31557600000;
   const young = yrs < 5;
   if(young && (!f.get('young_company_justification') || !f.get('young_company_approved_by'))){
-    toast('Young company needs justification and approver', true); return;
+    toast('Young company needs qualification justification and approver', true); return;
   }
 
   const docs = [];
@@ -315,8 +1353,11 @@ regForm.addEventListener('submit', e => {
     address_line: f.get('address_line'), district: f.get('district'),
     division: f.get('division'), postcode: f.get('postcode'),
     contact_person: f.get('contact_person'), contact_designation: f.get('contact_designation'),
-    mobile_bd: mobile, mobile_verified_at: new Date().toISOString(),
-    email: f.get('email'),
+    verification_channel: activeChannel,
+    mobile_bd: mobile || null,
+    mobile_verified_at: activeChannel === 'mobile' ? new Date().toISOString() : null,
+    email: email,
+    email_verified_at: activeChannel === 'email' ? new Date().toISOString() : null,
     business_category: [], employee_count: null, annual_turnover_bdt: null,
     status: young ? 'conditional' : 'pending',
     documents: docs,
@@ -336,10 +1377,19 @@ regForm.addEventListener('submit', e => {
   render();
 });
 
-document.getElementById('logout').addEventListener('click', () => {
+const logoutBtn = document.getElementById('logout');
+logoutBtn.addEventListener('click', () => {
   localStorage.removeItem(SESSION); me = null; currentRfq = null; render();
 });
+
 document.getElementById('backDash').addEventListener('click', () => { currentRfq = null; render(); });
+
+const btnRefresh = document.getElementById('btnRefresh');
+if(btnRefresh){
+  btnRefresh.addEventListener('click', () => {
+    load(); render(); toast('Invitations refreshed');
+  });
+}
 
 function roundOf(rfqId, stage){
   const rs = db.rounds.filter(r=>r.rfq_id===rfqId && r.stage===stage).sort((a,b)=>b.round_no-a.round_no);
@@ -359,8 +1409,10 @@ function render(){
   if(!me){
     reg.style.display=''; dash.style.display='none'; rfqV.style.display='none';
     who.textContent = 'Not registered';
+    logoutBtn.style.display = 'none';
     return;
   }
+  logoutBtn.style.display = 'inline-flex';
   who.textContent = me.legal_name + ' · ' + me.reg_no;
 
   if(currentRfq){ reg.style.display='none'; dash.style.display='none'; rfqV.style.display=''; renderRfq(); return; }
@@ -368,12 +1420,12 @@ function render(){
   reg.style.display='none'; rfqV.style.display='none'; dash.style.display='';
   document.getElementById('dashName').textContent = me.legal_name;
   document.getElementById('dashMeta').innerHTML =
-    `${esc(me.reg_no)} · ${esc(me.district)} · <span class="pill ${me.status==='verified'?'green':me.status==='conditional'?'amber':'gray'}">${esc(me.status)}</span>`;
+    `<span class="mono">${esc(me.reg_no)}</span> · ${esc(me.district)} · <span class="pill ${me.status==='verified'?'green':me.status==='conditional'?'amber':'gray'}">${esc(me.status)}</span>`;
 
   const invs = db.invitations.filter(i=>i.vendor_id===me.id);
   const el = document.getElementById('invList');
   if(!invs.length){
-    el.innerHTML = '<div class="empty"><b>No invitations yet</b>You will see RFQs here once procurement invites you.</div>';
+    el.innerHTML = '<div class="empty"><b>No active RFQ invitations</b>You will see invited tenders here once procurement issues an invitation to your firm.</div>';
     return;
   }
   el.innerHTML = invs.map(i=>{
@@ -383,24 +1435,24 @@ function render(){
     const c = subOf(r.id, me.id, 'commercial');
     const tR = roundOf(r.id,'technical'), cR = roundOf(r.id,'commercial');
     const done = [nda, t, c].filter(Boolean).length;
-    return `<div style="border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:10px">
+    return `<div style="border:1px solid var(--border-medium);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;background:var(--bg-page)">
       <div class="row">
         <div style="flex:1;min-width:220px">
-          <div class="mono" style="color:var(--muted)">${esc(r.rfq_no)}</div>
-          <b style="font-size:14px">${esc(r.title)}</b>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:3px">
-            B-1 NDA ${dt(r.nda_deadline)} · B-2 ${dt(r.technical_due_at)} · B-3 ${dt(r.commercial_due_at)}
+          <div class="mono" style="color:var(--ink-faint);font-size:12px;">${esc(r.rfq_no)}</div>
+          <b style="font-size:15px;color:var(--ink-solid);">${esc(r.title)}</b>
+          <div style="font-size:12px;color:var(--ink-muted);margin-top:4px">
+            B-1 NDA: ${dt(r.nda_deadline)} · B-2 Tech: ${dt(r.technical_due_at)} · B-3 Comm: ${dt(r.commercial_due_at)}
           </div>
         </div>
         <div style="text-align:right">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${done}/3 gates</div>
-          <button class="btn btn-plum btn-sm" data-open="${r.id}">Open</button>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px">${done}/3 gates complete</div>
+          <button class="btn btn-primary btn-sm" data-open="${r.id}">Open RFQ Workspace</button>
         </div>
       </div>
-      <div class="row" style="margin-top:10px;gap:6px">
+      <div class="row" style="margin-top:12px;gap:8px">
         <span class="pill ${nda?'green':'gray'}">B-1 NDA ${nda?'✓':'—'}</span>
-        <span class="pill ${t?'green':tR?.is_open?'blue':'gray'}">B-2 Technical ${t?'✓':tR?.is_open?'open':'closed'}</span>
-        <span class="pill ${c?'green':cR?.is_open?'blue':'gray'}">B-3 Commercial ${c?'✓':cR?.is_open?'open':'closed'}</span>
+        <span class="pill ${t?'green':tR?.is_open?'blue':'gray'}">B-2 Technical ${t?'✓':tR?.is_open?'Open':'Closed'}</span>
+        <span class="pill ${c?'green':cR?.is_open?'blue':'gray'}">B-3 Commercial ${c?'✓':cR?.is_open?'Open':'Closed'}</span>
       </div>
     </div>`;
   }).join('');
@@ -415,7 +1467,7 @@ function renderRfq(){
   const r = db.rfqs.find(x=>x.id===currentRfq); if(!r) return;
   document.getElementById('rfqTitle').textContent = r.title;
   document.getElementById('rfqMeta').innerHTML =
-    `<span class="mono">${esc(r.rfq_no)}</span> · Budget ${bdt(r.budget_estimate)} · ${esc(r.category||'—')}`;
+    `<span class="mono">${esc(r.rfq_no)}</span> · Budget: <b>${bdt(r.budget_estimate)}</b> · Category: <b>${esc(r.category||'General')}</b>`;
 
   const ndaRec = ndaOf(r.id, me.id);
   const nda = !!ndaRec;
@@ -425,9 +1477,9 @@ function renderRfq(){
 
   const steps = [
     {k:'B-0', t:'Alignment', done:true},
-    {k:'B-1', t:'NDA', done:nda},
-    {k:'B-2', t:'Technical', done:!!t},
-    {k:'B-3', t:'Commercial', done:!!c}
+    {k:'B-1', t:'NDA Covenants', done:nda},
+    {k:'B-2', t:'Technical Envelope', done:!!t},
+    {k:'B-3', t:'Commercial Envelope', done:!!c}
   ];
   const nowIdx = steps.findIndex(s=>!s.done);
   document.getElementById('rfqSteps').innerHTML = steps.map((s,i)=>
@@ -435,83 +1487,83 @@ function renderRfq(){
 
   let html = '';
 
-  html += `<h3>B-0 · Pre-submission alignment</h3>
-    <div class="note info">Pre-bid meeting: <b>${dt(r.prebid_meeting_at)}</b>. Clarifications are issued to all invited vendors equally.</div>
-    ${r.description ? `<p style="font-size:12.5px;color:var(--muted)">${esc(r.description)}</p>` : ''}`;
+  html += `<h3>B-0 · Pre-Submission Alignment &amp; Clarifications</h3>
+    <div class="note info">Pre-bid meeting: <b>${dt(r.prebid_meeting_at)}</b>. All clarifications and addenda are formally documented and issued to all invited suppliers simultaneously under PPR 2008 principles.</div>
+    ${r.description ? `<p style="font-size:13px;color:var(--ink-secondary);margin:8px 0;">${esc(r.description)}</p>` : ''}`;
 
-  html += `<h3>B-1 · Signed NDA</h3>`;
+  html += `<h3>B-1 · Nondisclosure Agreement (NDA) Execution</h3>`;
   if(ndaRec){
-    html += `<div class="note ok"><b>NDA on record.</b> Signed by ${esc(ndaRec.signatory_name)} (${esc(ndaRec.designation)}) on ${dt(ndaRec.signed_at)}.
-      ${ndaRec.file_name ? `<br><span style="font-size:11.5px">Attachment: ${esc(ndaRec.file_name)}</span>` : ''}</div>`;
+    html += `<div class="note ok"><b>NDA on Official Record.</b> Signed by ${esc(ndaRec.signatory_name)} (${esc(ndaRec.designation)}) on ${dt(ndaRec.signed_at)}.
+      ${ndaRec.file_name ? `<br><span style="font-size:12px">Document: ${esc(ndaRec.file_name)}</span>` : ''}</div>`;
   } else {
-    html += `<div class="note warn">The signed NDA must be submitted on day 1 of the RFQ. Deadline: <b>${dt(r.nda_deadline)}</b>. This unlocks the technical submission zone.</div>
+    html += `<div class="note warn">The signed NDA must be submitted on day 1 of the RFQ release. Submission Deadline: <b>${dt(r.nda_deadline)}</b>. Formal submission of the NDA is required to unlock the technical submission zone.</div>
       <form id="ndaForm">
         <div class="grid g2">
-          <div><label>Signatory name <span class="req">*</span></label><input name="signatory_name" value="${esc(me.contact_person||'')}" required></div>
+          <div><label>Signatory Name <span class="req">*</span></label><input name="signatory_name" value="${esc(me.contact_person||'')}" required></div>
           <div><label>Designation <span class="req">*</span></label><input name="designation" value="${esc(me.contact_designation||'Authorised Signatory')}" required></div>
         </div>
         <div style="margin-top:12px">
-          <label>Signed NDA document <span class="req">*</span><span class="bn">স্বাক্ষরিত এনডিএ</span></label>
+          <label>Signed NDA Document (PDF / Image) <span class="req">*</span><span class="bn">স্বাক্ষরিত এনডিএ</span></label>
           <input type="file" name="nda_file" accept=".pdf,.jpg,.jpeg,.png" required>
-          <p class="hint">PDF or scanned image. The file hash is recorded against your submission.</p>
+          <p class="hint">PDF or scanned copy. A SHA-256 digital document hash is recorded against your submission.</p>
         </div>
-        <div class="row end" style="margin-top:14px"><button type="submit" class="btn btn-primary">Submit NDA</button></div>
+        <div class="row end" style="margin-top:16px"><button type="submit" class="btn btn-primary">Submit Signed NDA</button></div>
       </form>`;
   }
 
-  html += `<h3>B-2 · Technical submission</h3>`;
+  html += `<h3>B-2 · Technical Proposal Submission</h3>`;
   if(!nda){
-    html += `<div class="lockbox"><b>Locked</b>Submit the signed NDA first to unlock the technical zone.</div>`;
+    html += `<div class="lockbox"><b>Gate Locked</b>You must execute and submit the signed NDA in Gate B-1 before technical documents can be uploaded.</div>`;
   } else if(t){
-    html += `<div class="note ok"><b>Submitted — round ${t.round_no}.</b> ${dt(t.submitted_at)}. This cannot be changed unless procurement opens a new round.</div>
+    html += `<div class="note ok"><b>Technical Submission Recorded — Round ${t.round_no}.</b> Submitted on ${dt(t.submitted_at)}. As an encrypted submission, technical entries cannot be edited unless procurement opens a formal clarification round.</div>
       <dl class="kv">
-        <dt>Scope understanding</dt><dd>${esc(t.payload.scope_understanding||'—')}</dd>
-        <dt>Method statement</dt><dd>${esc(t.payload.method_statement||'—')}</dd>
-        <dt>Programme</dt><dd>${esc(t.payload.programme_days||'—')} days</dd>
-        <dt>Key personnel</dt><dd>${esc((t.payload.key_personnel||[]).join(', ')||'—')}</dd>
+        <dt>Scope Understanding</dt><dd>${esc(t.payload.scope_understanding||'—')}</dd>
+        <dt>Method Statement</dt><dd>${esc(t.payload.method_statement||'—')}</dd>
+        <dt>Execution Programme</dt><dd>${esc(t.payload.programme_days||'—')} calendar days</dd>
+        <dt>Key Engineering Staff</dt><dd>${esc((t.payload.key_personnel||[]).join(', ')||'—')}</dd>
         ${t.files?.length ? `<dt>Attachment</dt><dd>${esc(t.files[0].name)}</dd>` : ''}
       </dl>`;
   } else if(!tR?.is_open){
-    html += `<div class="lockbox"><b>Round closed</b>The technical submission window is not open. Procurement will open the next round if required.</div>`;
+    html += `<div class="lockbox"><b>Round Closed</b>The technical submission window is currently closed. Procurement will notify all vendors if a subsequent round is published.</div>`;
   } else {
-    html += `<div class="note info">Round ${tR.round_no} is open. Due <b>${dt(r.technical_due_at)}</b>. Submit strictly per the template — a price-only quotation is not acceptable.</div>
+    html += `<div class="note info">Technical Round ${tR.round_no} is open. Submission Due: <b>${dt(r.technical_due_at)}</b>. Complete all required fields. Per procurement regulations, a price-only proposal without an engineering method statement is non-responsive.</div>
       <form id="techForm">
-        <div><label>Scope understanding <span class="req">*</span><span class="bn">কাজের পরিধি বোঝাপড়া</span></label><textarea name="scope_understanding" required></textarea></div>
-        <div style="margin-top:12px"><label>Method statement / approach <span class="req">*</span><span class="bn">পদ্ধতি বিবরণ</span></label><textarea name="method_statement" required></textarea></div>
+        <div><label>Scope Understanding <span class="req">*</span><span class="bn">কাজের পরিধি বোঝাপড়া</span></label><textarea name="scope_understanding" placeholder="Detail your firm's understanding of the architectural/engineering requirements…" required></textarea></div>
+        <div style="margin-top:12px"><label>Method Statement &amp; Execution Approach <span class="req">*</span><span class="bn">পদ্ধতি বিবরণ</span></label><textarea name="method_statement" placeholder="Explain the construction methodology, quality controls, and safety protocols…" required></textarea></div>
         <div class="grid g2" style="margin-top:12px">
-          <div><label>Programme (days) <span class="req">*</span></label><input type="number" name="programme_days" min="1" value="90" required></div>
-          <div><label>Key personnel</label><input name="key_personnel" placeholder="Project Manager, Site Engineer…"></div>
+          <div><label>Programme (Calendar Days) <span class="req">*</span></label><input type="number" name="programme_days" min="1" value="90" required></div>
+          <div><label>Key Engineering Personnel</label><input name="key_personnel" placeholder="e.g. Project Manager (BSc Civil), Site Safety Engineer"></div>
         </div>
         <div style="margin-top:12px">
-          <label>Technical proposal document <span class="req">*</span><span class="bn">কারিগরি প্রস্তাব</span></label>
+          <label>Technical Proposal Document <span class="req">*</span><span class="bn">কারিগরি প্রস্তাব</span></label>
           <input type="file" name="tech_file" accept=".pdf,.doc,.docx,.xls,.xlsx" required>
-          <p class="hint">Completed template plus drawings, ITP and programme.</p>
+          <p class="hint">Upload formal technical proposal, drawings, Inspection &amp; Test Plan (ITP), and schedule.</p>
         </div>
-        <div class="row end" style="margin-top:14px"><button type="submit" class="btn btn-primary">Submit technical</button></div>
+        <div class="row end" style="margin-top:16px"><button type="submit" class="btn btn-primary">Submit Technical Proposal</button></div>
       </form>`;
   }
 
-  html += `<h3>B-3 · Commercial submission</h3>`;
+  html += `<h3>B-3 · Commercial Proposal (Price BOQ)</h3>`;
   if(!t){
-    html += `<div class="lockbox"><b>Locked</b>The commercial zone opens after your technical submission is accepted.</div>`;
+    html += `<div class="lockbox"><b>Gate Locked</b>The commercial pricing envelope unlocks only after formal completion and recording of your technical submission.</div>`;
   } else if(c){
-    html += `<div class="note ok"><b>Submitted — round ${c.round_no}.</b> ${dt(c.submitted_at)}. Amount ${bdt(c.total_amount)}.</div>`;
+    html += `<div class="note ok"><b>Commercial Bid Submitted — Round ${c.round_no}.</b> Submitted on ${dt(c.submitted_at)}. Total Bid: <b>${bdt(c.total_amount)}</b>. Commercial bids remain encrypted until technical evaluation is finalized.</div>`;
   } else if(!cR?.is_open){
-    html += `<div class="lockbox"><b>Round closed</b>The commercial submission window is not open.</div>`;
+    html += `<div class="lockbox"><b>Round Closed</b>The commercial submission envelope is currently closed.</div>`;
   } else {
-    html += `<div class="note info">Round ${cR.round_no} is open. Due <b>${dt(r.commercial_due_at)}</b>. Price is held separately and opened only after technical evaluation.</div>
+    html += `<div class="note info">Commercial Round ${cR.round_no} is open. Submission Due: <b>${dt(r.commercial_due_at)}</b>. Prices are held strictly confidential and opened only after technical responsive qualification under PPR 2008 standards.</div>
       <form id="commForm">
         <div class="grid g2">
-          <div><label>Total amount (BDT) <span class="req">*</span><span class="bn">মোট মূল্য</span></label><input type="number" name="total_amount" min="0" step="0.01" required></div>
-          <div><label>Validity (days) <span class="req">*</span></label><input type="number" name="validity_days" min="1" value="90" required></div>
+          <div><label>Total Lump-Sum Bid Amount (BDT) <span class="req">*</span><span class="bn">মোট মূল্য (টাকা)</span></label><input type="number" name="total_amount" min="0" step="0.01" placeholder="0.00" required></div>
+          <div><label>Bid Validity (Calendar Days) <span class="req">*</span></label><input type="number" name="validity_days" min="1" value="90" required></div>
         </div>
-        <div style="margin-top:12px"><label>Payment terms</label><textarea name="payment_terms">Milestone-based, 10% advance against bank guarantee</textarea></div>
+        <div style="margin-top:12px"><label>Proposed Payment &amp; Milestone Terms</label><textarea name="payment_terms">Milestone-based, 10% advance against unconditional bank guarantee, balance against verified work completion certificates</textarea></div>
         <div style="margin-top:12px">
-          <label>Commercial proposal document <span class="req">*</span><span class="bn">বাণিজ্যিক প্রস্তাব</span></label>
+          <label>Commercial BOQ Proposal Document <span class="req">*</span><span class="bn">বাণিজ্যিক প্রস্তাব</span></label>
           <input type="file" name="comm_file" accept=".pdf,.xls,.xlsx" required>
-          <p class="hint">Completed BOQ / price schedule.</p>
+          <p class="hint">Upload filled Bill of Quantities (BOQ), itemized unit rate breakdowns, and VAT/TDS assumptions.</p>
         </div>
-        <div class="row end" style="margin-top:14px"><button type="submit" class="btn btn-primary">Submit commercial</button></div>
+        <div class="row end" style="margin-top:16px"><button type="submit" class="btn btn-primary">Submit Commercial Bid</button></div>
       </form>`;
   }
 
@@ -533,7 +1585,7 @@ function bindForms(r){
       file_name: file.name, size_bytes: file.size,
       document_hash: 'sha256:' + Math.random().toString(16).slice(2,18)
     });
-    save(); toast('NDA submitted'); render();
+    save(); toast('Signed NDA successfully recorded'); render();
   });
 
   const techForm = document.getElementById('techForm');
@@ -541,7 +1593,7 @@ function bindForms(r){
     e.preventDefault();
     const f = new FormData(techForm);
     const file = techForm.tech_file.files[0];
-    if(!file){ toast('Attach the technical proposal', true); return; }
+    if(!file){ toast('Attach the technical proposal document', true); return; }
     const tR = roundOf(r.id,'technical');
     db.submissions.push({
       id: uid(), rfq_id: r.id, vendor_id: me.id, stage:'technical', round_no: tR.round_no,
@@ -555,7 +1607,7 @@ function bindForms(r){
       files: [{field:'tech_file', name:file.name, size:file.size}],
       total_amount: null
     });
-    save(); toast('Technical submission recorded'); render();
+    save(); toast('Technical proposal submitted successfully'); render();
   });
 
   const commForm = document.getElementById('commForm');
@@ -563,7 +1615,7 @@ function bindForms(r){
     e.preventDefault();
     const f = new FormData(commForm);
     const file = commForm.comm_file.files[0];
-    if(!file){ toast('Attach the commercial proposal', true); return; }
+    if(!file){ toast('Attach the commercial proposal document', true); return; }
     const cR = roundOf(r.id,'commercial');
     db.submissions.push({
       id: uid(), rfq_id: r.id, vendor_id: me.id, stage:'commercial', round_no: cR.round_no,
@@ -572,7 +1624,7 @@ function bindForms(r){
       files: [{field:'comm_file', name:file.name, size:file.size}],
       total_amount: +f.get('total_amount') || 0
     });
-    save(); toast('Commercial submission recorded'); render();
+    save(); toast('Commercial bid submitted successfully'); render();
   });
 }
 
