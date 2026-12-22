@@ -54,6 +54,14 @@
   /* ---- motion: 120 ms linear, state only ---- */
   --c-t: 120ms linear;
 
+  /* ---- smart glassmorphism tokens — solid fallbacks by default ---- */
+  --c-glass-bg: var(--c-raise);
+  --c-glass-bg-subtle: var(--c-sink);
+  --c-glass-border: var(--c-hair);
+  --c-glass-blur: none;
+  --c-glass-blur-sm: none;
+  --c-glass-highlight: none;
+
   /* ======================================================================
      LEGACY ALIASES — the Replacement Invoice form was written against the
      old --i-* token names. They now resolve to Console tokens so the form
@@ -1914,5 +1922,59 @@ svg { display: block; }
   .app-main [data-print-color] {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+}
+
+/* ==========================================================================
+   SMART GLASSMORPHISM (@supports progressive enhancement)
+   The Console is Deep Ink, rows, 4 px — glass here is a *film*, not a card:
+   a 6% white lift with a hairline and no shadow, so the register stays
+   operational. Solid --c-raise/--c-sink fallbacks by default; the glass
+   only appears where backdrop-filter is supported.
+   ========================================================================== */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --c-glass-bg: rgba(14, 36, 51, 0.62);
+    --c-glass-bg-subtle: rgba(6, 23, 34, 0.55);
+    --c-glass-border: rgba(255, 255, 255, 0.12);
+    --c-glass-blur: blur(14px) saturate(130%);
+    --c-glass-blur-sm: blur(8px) saturate(120%);
+    --c-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  /* gate + shell: the two surfaces that float over the page gradient */
+  .gate-shell {
+    background: var(--c-glass-bg);
+    backdrop-filter: var(--c-glass-blur);
+    -webkit-backdrop-filter: var(--c-glass-blur);
+    border-color: var(--c-glass-border);
+    box-shadow: var(--c-glass-highlight);
+  }
+  .gate-identity {
+    background: var(--c-glass-bg-subtle);
+    backdrop-filter: var(--c-glass-blur-sm);
+    -webkit-backdrop-filter: var(--c-glass-blur-sm);
+  }
+
+  /* KPI tiles + panel boxes: the working surfaces */
+  .kpi,
+  .panel-box {
+    background: var(--c-glass-bg-subtle);
+    backdrop-filter: var(--c-glass-blur-sm);
+    -webkit-backdrop-filter: var(--c-glass-blur-sm);
+    border-color: var(--c-glass-border);
+    box-shadow: var(--c-glass-highlight);
+  }
+}
+
+/* Reduced transparency accessibility compliance */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --c-glass-blur: none !important;
+    --c-glass-blur-sm: none !important;
+  }
+  .gate-shell, .gate-identity, .kpi, .panel-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }

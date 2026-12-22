@@ -15,6 +15,76 @@
 <link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand/tokens.css">
 <style>
+  /* ---- base layer — brand.html previously shipped without component
+     styles: tokens.css only defines tokens, so the masthead logo rendered
+     at its full 2049px width and every card was an unstyled div. This layer
+     gives the page its editorial look; the glass block below enhances it. */
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--t-body);
+    line-height: var(--lh-body);
+  }
+  h1, h2, h3 { font-family: var(--font-heading); line-height: var(--lh-heading); letter-spacing: var(--track-heading); }
+  h1.display { font-size: var(--t-display); font-weight: 700; margin: var(--space-4) 0 var(--space-5); letter-spacing: var(--track-display); }
+  h2 { font-size: var(--t-h2); margin: 0 0 var(--space-3); }
+  h3 { font-size: var(--t-h3); margin: 0 0 var(--space-2); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  .eyebrow {
+    font-size: var(--t-micro); font-weight: 700;
+    letter-spacing: var(--track-micro); text-transform: uppercase;
+    color: var(--green-deep);
+  }
+  .lede { font-size: clamp(17px, 2vw, 21px); color: var(--ink-muted); max-width: var(--measure); }
+  .section-head { margin-bottom: var(--space-6); }
+  section { padding: var(--space-8) 0; border-top: 1px solid var(--rule); }
+
+  .masthead {
+    position: sticky; top: 0; z-index: var(--z-sticky);
+    background: var(--canvas); border-bottom: 1px solid var(--rule);
+  }
+  .masthead .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 62px; }
+  .masthead nav { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+  .masthead nav a { font-size: var(--t-small); font-weight: 600; color: var(--ink-muted); }
+  .masthead nav a:hover { color: var(--ink); }
+  .theme-toggle {
+    border: 1px solid var(--rule); background: var(--white); color: var(--ink);
+    width: 34px; height: 34px; border-radius: var(--r-pill); cursor: pointer; font-size: 15px;
+  }
+
+  .card {
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: var(--r-lg); padding: var(--space-5);
+    box-shadow: var(--shadow-card); margin-bottom: var(--space-4);
+  }
+  .swatch {
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: var(--r-lg); padding: var(--space-4);
+  }
+  .swatch-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); }
+  .chip { display: block; height: 44px; border-radius: var(--r-sm); margin-bottom: var(--space-2); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+  .toc {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: var(--space-2); margin-top: var(--space-6);
+    border: 1px solid var(--rule); border-radius: var(--r-lg); padding: var(--space-4);
+    background: var(--white);
+  }
+  .toc a { font-size: var(--t-small); color: var(--ink); padding: var(--space-1) 0; }
+  .toc a .n { color: var(--green-deep); font-weight: 700; margin-right: var(--space-2); }
+  .lockup { border: 1px solid var(--rule); border-radius: var(--r-lg); padding: var(--space-5); display: grid; place-items: center; background: var(--white); }
+  .lockup img { max-height: 120px; width: auto; }
+  .lockup.on-dark { background: var(--plum); }
+  .lockup.on-mint { background: var(--mint, #F6F0F6); }
+
+  /* masthead brand sizing — the source PNG is 2049px wide; without a cap it
+     renders full-size and blows the header apart. */
+  .masthead .brand { display: inline-flex; align-items: center; }
+  .masthead .brand img { height: 34px; width: auto; display: block; }
+
   .hero-brand { padding-block: var(--space-9) var(--space-8); border-bottom: 1px solid var(--rule); }
   .hero-brand .display { max-width: 15ch; }
   .hero-brand .display em { font-style: normal; color: var(--green-deep); }
@@ -31,6 +101,32 @@
   .masthead .brand .logo-dark { display: none; }
   [data-theme="dark"] .masthead .brand .logo-light { display: none; }
   [data-theme="dark"] .masthead .brand .logo-dark { display: block; }
+
+  /* Smart glassmorphism — the spec pages' own cards become a film over the
+     canvas. Uses the shared --glass-* tokens from tokens.css; solid fallback
+     for browsers without backdrop-filter. */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    body { background-image: var(--glass-ambient); background-attachment: fixed; }
+    .masthead {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .card, .swatch, .chip, .type-spec {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--shadow-card);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .masthead, .card, .swatch, .chip, .type-spec {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  }
 </style>
 </head>
 <body>

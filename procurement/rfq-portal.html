@@ -33,6 +33,34 @@ body {
   margin-bottom: 24px;
 }
 
+/* Smart glassmorphism — solid fallback by default. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 26px -6px rgba(31, 41, 55, 0.10);
+  }
+  .intro-section {
+    background: rgba(250, 251, 252, 0.62);
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+  }
+  .form-section {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px) saturate(135%);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card, .intro-section, .form-section {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
 h1 {
   font-size: 32px;
   font-weight: 700;

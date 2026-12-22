@@ -1083,3 +1083,64 @@ table.data thead th { font-size: 10.5px; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   SMART GLASSMORPHISM (@supports progressive enhancement)
+   Mirrors the p1.css token contract, tuned to the company register: white
+   surfaces at 68% over the snow ground, hairline borders, no heavy shadows.
+   Solid fallbacks by default; glass only where backdrop-filter is supported.
+   ========================================================================== */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.68);
+    --glass-bg-subtle: rgba(250, 250, 248, 0.55);
+    --glass-border: rgba(8, 31, 45, 0.10);
+    --glass-blur: blur(14px) saturate(140%);
+    --glass-blur-sm: blur(8px) saturate(130%);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  /* sticky header — already translucent; now a true glass film */
+  .c-top {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+  }
+
+  /* bento cards — the company section's working surface */
+  .bento-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-highlight), 0 8px 26px -6px rgba(8, 31, 45, 0.08);
+  }
+  .bento-mint {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-blur-sm);
+  }
+
+  /* capability cards */
+  .cap-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-highlight), 0 8px 26px -6px rgba(8, 31, 45, 0.08);
+  }
+}
+
+/* Reduced transparency accessibility compliance */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-blur: none !important;
+    --glass-blur-sm: none !important;
+  }
+  .c-top, .bento-card, .cap-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

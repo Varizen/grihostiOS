@@ -22,6 +22,9 @@
   padding: 16px clamp(16px, 3vw, 34px);
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 
 .acct-brand img {
@@ -183,6 +186,61 @@
 /* ---------- dark theme ---------- */
 [data-theme="dark"] .acct-header { background: rgba(18, 11, 22, 0.72); }
 [data-theme="dark"] .acct-tab.active { background: rgba(255, 255, 255, 0.09); }
+
+/* ==========================================================================
+   SMART GLASSMORPHISM (@supports progressive enhancement)
+   Same token contract as p1.css — solid fallbacks by default, glass only
+   where backdrop-filter is supported. Contrast is preserved: the glass
+   backgrounds sit at 72% / 6.5% opacity over the page's own gradient.
+   ========================================================================== */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .acct-header {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+  }
+  [data-theme="dark"] .acct-header {
+    background: rgba(18, 11, 22, 0.55);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+
+  .acct-tabs {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-blur-sm);
+    border-color: var(--glass-border);
+  }
+  .acct-tab.active {
+    background: var(--glass-bg);
+    box-shadow: var(--glass-highlight), 0 2px 10px -4px rgba(59, 30, 63, 0.22);
+  }
+
+  .acct-form {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-highlight), var(--shadow);
+  }
+
+  .acct-back {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-blur-sm);
+    border-color: var(--glass-border);
+  }
+}
+
+/* Reduced transparency accessibility compliance */
+@media (prefers-reduced-transparency: reduce) {
+  .acct-header, .acct-tabs, .acct-form, .acct-back {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 640px) {

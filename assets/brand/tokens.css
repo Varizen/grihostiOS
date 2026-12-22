@@ -135,6 +135,52 @@
   --z-sticky:   60;
   --z-modal:   100;
   --z-toast:   120;
+
+  /* --- 13. Smart glassmorphism — solid fallbacks by default ---------------
+     Cards are solid here so the register stays editorial. Consumers that want
+     glass flip --glass-blur inside an @supports (backdrop-filter) block and
+     pair it with --glass-bg / --glass-border / --glass-highlight.            */
+  --glass-bg:         var(--surface-card);
+  --glass-bg-subtle:  var(--surface-raised);
+  --glass-border:     var(--rule);
+  --glass-blur:       none;
+  --glass-blur-sm:    none;
+  --glass-highlight:  inset 0 1px 0 rgba(255,255,255,.85);
+  --glass-ambient:    none;
+}
+
+/* Glass token values when backdrop-filter is actually supported. Declared at
+   the end of the file so a browser without @supports keeps the solid set.   */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg:         rgba(255, 255, 255, 0.72);
+    --glass-bg-subtle:  rgba(242, 242, 236, 0.60);
+    --glass-border:     rgba(255, 255, 255, 0.75);
+    --glass-blur:       blur(16px) saturate(145%);
+    --glass-blur-sm:    blur(10px) saturate(135%);
+    --glass-highlight:  inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --glass-ambient:
+      radial-gradient(58% 48% at 8% 6%, rgba(59, 30, 63, 0.05) 0%, transparent 62%),
+      radial-gradient(52% 44% at 92% 12%, rgba(0, 117, 58, 0.05) 0%, transparent 60%),
+      radial-gradient(58% 52% at 85% 88%, rgba(59, 30, 63, 0.04) 0%, transparent 60%);
+  }
+
+  :root[data-theme="dark"] {
+    --glass-bg:         rgba(255, 255, 255, 0.065);
+    --glass-bg-subtle:  rgba(255, 255, 255, 0.04);
+    --glass-border:     rgba(255, 255, 255, 0.14);
+    --glass-highlight:  inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --glass-ambient:    none;
+  }
+}
+
+/* Reduced transparency — the tripwire respects it too. */
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme="dark"] {
+    --glass-blur: none !important;
+    --glass-blur-sm: none !important;
+    --glass-ambient: none !important;
+  }
 }
 
 /* --- 9. Dark mode -------------------------------------------------------

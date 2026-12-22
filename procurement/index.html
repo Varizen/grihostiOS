@@ -45,6 +45,26 @@ main{max-width:1400px;margin:0 auto;padding:22px 20px 80px}
 .card h3{font-size:13.5px;font-weight:700;color:var(--plum);margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .card h3:first-of-type{margin-top:0}
 
+/* Smart glassmorphism — cards become a film over the page, not a solid block.
+   Solid fallback by default; glass only where backdrop-filter is supported. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .card{
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-color:rgba(255,255,255,.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 8px 26px -6px rgba(59,30,63,.08);
+  }
+  nav{
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(12px) saturate(135%);
+    -webkit-backdrop-filter:blur(12px) saturate(135%);
+  }
+}
+@media (prefers-reduced-transparency: reduce){
+  .card, nav{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+}
+
 .grid{display:grid;gap:12px}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
