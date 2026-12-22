@@ -1,7 +1,7 @@
 /* ==========================================================================
    grihostiOS Brand System — tokens.css
-   Version: v3.1.0  ·  Palette: Plum, Green & Amber
-   Effective: 2026-12-05
+   Version: v3.2.0  ·  Palette: Plum, Green & Amber
+   Effective: 2026-12-22
    Owner: SohaelTasneem Foundation / GrihostiOS
    --------------------------------------------------------------------------
    RULE: This file is the single source of truth for every colour, size,
@@ -63,9 +63,13 @@
   --logo-water:        var(--green-deep);   /* Pond / wave line              */
 
   /* --- 4. Typography ----------------------------------------------------- */
-  --font-latin:        "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  /* Five roles. Latin headings are serif, Latin body is grotesque, Bangla is
+     fixed, Bangla digits are a separate face, code is mono. No other faces.  */
+  --font-heading:      "Boska", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:         "Space Grotesk", "Rubik", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --font-bn:           "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
-  --font-mono:         ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-bn-num:       "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --font-mono:         "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --fw-regular:        400;
   --fw-medium:         500;

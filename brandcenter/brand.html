@@ -10,7 +10,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/brand/tokens.css">
 <style>
   .hero-brand { padding-block: var(--space-9) var(--space-8); border-bottom: 1px solid var(--rule); }
@@ -53,7 +55,7 @@
 
 <header class="hero-brand">
   <div class="wrap">
-      <div class="eyebrow">Brand System v3.1 · 2026-12-04 · Plum, Green &amp; Amber</div>
+      <div class="eyebrow">Brand System v3.2 · 2026-12-22 · Plum, Green &amp; Amber</div>
     <h1 class="display">Sharper.<br>One green.<br><em>Nothing extra.</em></h1>
     <p class="lede">A light-first editorial system for grihostiOS. Near-black ink on warm off-white, a single green accent with three defined jobs, hairline rules instead of shadow. Every colour pairing on this page is measured against WCAG AA.</p>
     <p class="bn bn-demo">স্পষ্ট। সরল। এক রঙে।</p>
@@ -235,27 +237,52 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">02 — Typography</div>
-      <h2>Inter for Latin, Hind Siliguri for Bangla</h2>
-      <p class="lede">Both typefaces are unchanged from the shipped site — the change is in scale, tracking and the Bangla floor.</p>
+      <h2>Boska &amp; Fraunces for headings, Space Grotesk &amp; Rubik for body</h2>
+      <p class="lede">Five roles, no more. Latin headings are serif, Latin body and digits are grotesque, Bangla is fixed, Bangla digits have their own face, and code is mono. Inter, Outfit and Plus Jakarta Sans are retired.</p>
     </div>
 
     <div class="grid-2" style="margin-bottom:var(--space-7)">
       <div class="card">
-        <div class="eyebrow">Latin</div>
-        <h3 style="font-family:var(--font-latin)">Inter</h3>
+        <div class="eyebrow">Heading · English</div>
+        <h3 style="font-family:var(--font-heading);font-weight:700">Boska <span style="color:var(--ink-muted);font-weight:400">/</span> <span style="font-family:'Fraunces',Georgia,serif">Fraunces</span></h3>
         <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
-          Weights 400 / 500 / 600 / 700 / 800. Fallback: <code>Segoe UI</code>, system-ui, Arial.
-          Headings run <code>-.028em</code> to <code>-.042em</code> tracking.
+          Boska primary (400–700, Fontshare), Fraunces secondary (100–900 variable, Google Fonts).
+          Fallback: <code>Georgia</code>, Times New Roman, serif. Headings run
+          <code>-.028em</code> to <code>-.042em</code> tracking.
         </p>
       </div>
       <div class="card">
-        <div class="eyebrow">Bangla</div>
+        <div class="eyebrow">Body &amp; digits · English</div>
+        <h3 style="font-family:var(--font-body);font-weight:700">Space Grotesk <span style="color:var(--ink-muted);font-weight:400">/</span> <span style="font-family:'Rubik',system-ui,sans-serif">Rubik</span></h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Space Grotesk primary (400–700), Rubik secondary (400–800). Fallback: <code>Segoe UI</code>,
+          system-ui, Arial. Figures are tabular in tables and receipts — <code>৳12,500</code>.
+        </p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Bangla · heading &amp; body</div>
         <h3 class="bn">হিন্দ শিলিগুড়ি</h3>
         <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
           Weights 400–700. Fallback: <code>Noto Sans Bengali</code>. Line-height 1.62.
           <b>Never letter-spaced. Never all-caps. Never below 12px.</b>
         </p>
       </div>
+      <div class="card">
+        <div class="eyebrow">Digits · Bangla</div>
+        <h3 style="font-family:var(--font-bn-num);font-weight:700">০১২৩৪৫৬৭৮৯</h3>
+        <p style="margin-top:10px;font-size:var(--t-small);color:var(--ink-muted)">
+          Baloo Da 2, digits only — loaded as a <code>text=</code> subset so the payload stays small.
+          Used wherever a Bangla numeral appears, including inside Latin sentences.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:var(--space-7)">
+      <div class="t">Mono</div>
+      <p style="font-size:var(--t-small);color:var(--ink-soft)">
+        <b>JetBrains Mono</b> (400–700) for code, IDs, hashes and reference numbers. Fallback:
+        <code>ui-monospace</code>, SFMono-Regular, Menlo, Consolas. Never used for Bangla.
+      </p>
     </div>
 
     <h3 style="margin-bottom:var(--space-3)">Scale</h3>
@@ -542,7 +569,8 @@
       <table>
         <thead><tr><th>Version</th><th>Date</th><th>Change</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td class="mono">v3.1</td><td class="mono">2026-12-04</td><td><strong>Third colour added — Amber <code>#F59E0B</code></strong> (“harvest” accent: wheat, value, highlights, badges; text uses amber-deep <code>#B45309</code>). Plum and green unchanged. Palette is now Plum, Green &amp; Amber. Tokens v1.1.0.</td><td class="pass">Current</td></tr>
+          <tr><td class="mono">v3.2</td><td class="mono">2026-12-22</td><td><strong>Typography replaced.</strong> Latin headings are now <strong>Boska</strong> (primary) and <strong>Fraunces</strong> (secondary); Latin body and digits are <strong>Space Grotesk</strong> (primary) and <strong>Rubik</strong> (secondary); code is <strong>JetBrains Mono</strong>. Bangla stays Hind Siliguri, Bangla digits stay Baloo Da 2. <strong>Inter, Outfit and Plus Jakarta Sans are retired</strong> — <code>--font-latin</code> is removed and replaced by <code>--font-heading</code> / <code>--font-body</code> / <code>--font-bn-num</code>. Palette unchanged. Tokens v3.2.0.</td><td class="pass">Current</td></tr>
+          <tr><td class="mono">v3.1</td><td class="mono">2026-12-04</td><td><strong>Third colour added — Amber <code>#F59E0B</code></strong> (“harvest” accent: wheat, value, highlights, badges; text uses amber-deep <code>#B45309</code>). Plum and green unchanged. Palette is now Plum, Green &amp; Amber. Tokens v1.1.0.</td><td>Superseded by v3.2 (typography)</td></tr>
           <tr><td class="mono">v3.0</td><td class="mono">2026-11-06</td><td>“Sharper” — single-accent palette, light-first, hairline elevation, Bangla-first rule</td><td>Proposed — not adopted; live site and tokens remain on the plum palette</td></tr>
           <tr><td class="mono">v2.0</td><td class="mono">2026-10-31</td><td>“Plum &amp; Green” — four-hue palette, dark plum default</td><td>Active — extended by v3.1 (amber added)</td></tr>
           <tr><td class="mono">v1.x</td><td class="mono">—</td><td>Teal-forward kit (<code>#0F7A5A</code>)</td><td>Superseded</td></tr>
