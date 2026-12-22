@@ -31,10 +31,10 @@ export const PACKAGES = [
   },
   {
     id: "STFL-PRJ-2026-0004",
-    name_en: "STFL House Rental Agency",
-    name_bn: "এসটিএফএল হাউস ভাড়া এজেন্সি",
+    name_en: "GrihostiOS Residential Rental Agentship 1278 SQFT",
+    name_bn: "গ্রিহোস্টি রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট",
     tag: "STFL House, Dhaka · land with house · exclusive rental agency · First Right of Refusal",
-    file: "STFL-PRJ-2026-0004_STFL_House_Rental_Agency.zip",
+    file: "STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.zip",
     cover: "STFL-PRJ-2026-0004.webp",
   },
 ];

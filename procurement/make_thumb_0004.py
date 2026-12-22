@@ -17,7 +17,7 @@ TARGET_W = 420
 SCALE = 2
 WEBP_QUALITY = 82
 
-pdf = next((BATCH / f"{PID}_STFL_House_Rental_Agency").glob("*.pdf"))
+pdf = next((BATCH / f"{PID}_GrihostiOS_Residential_Rental_Agentship_1278_SQFT").glob("*.pdf"))
 doc = pymupdf.open(pdf)
 page = doc[0]
 zoom = TARGET_W * SCALE / page.rect.width

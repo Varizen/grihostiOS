@@ -7,10 +7,10 @@ three-option proposal (A MUTAH / B NIKAH / C USHUL).
 
 Output:
   C:\\Users\\ShoebTahseen\\Downloads\\RFQ_Batch_3_Packages\\
-      STFL-PRJ-2026-0004_STFL_House_Rental_Agency\\
-          STFL-PRJ-2026-0004_STFL_House_Rental_Agency.xlsx
-          STFL-PRJ-2026-0004_STFL_House_Rental_Agency.pdf
-      STFL-PRJ-2026-0004_STFL_House_Rental_Agency.zip
+      STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT\\
+          STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.xlsx
+          STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.pdf
+      STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.zip
 
 Design grammar is the same as the three published packages, restyled to
 brand system v3.2.0 (effective 2026-12-22). The palette is unchanged from
@@ -63,9 +63,9 @@ LOGO = BRAND / "gh-lockup-color@1200.png"
 PLAN = RFQ_ASSETS / "STFL-PRJ-2026-0004-ground-floor-plan.png"
 
 PKG_ID = "STFL-PRJ-2026-0004"
-SLUG = "STFL_House_Rental_Agency"
-NAME_EN = "STFL House Rental Agency"
-NAME_BN = "এসটিএফএল হাউস ভাড়া এজেন্সি"
+SLUG = "GrihostiOS_Residential_Rental_Agentship_1278_SQFT"
+NAME_EN = "GrihostiOS Residential Rental Agentship 1278 SQFT"
+NAME_BN = "গ্রিহোস্টি রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট"
 HEADER_TAG = "Rental Agency RFQ"
 
 PLUM = "FF3B1E3F"          # --plum        canvas bands, header fills
@@ -424,8 +424,10 @@ def add_plan_sheet(wb, name, title, subtitle, image_path, *, cols=14,
         ws.row_dimensions[r].height = row_h
 
     # A1 carries the sheet title so the drawing is never an orphan page and
-    # the PDF text layer names the sheet.
-    ws["A1"] = title
+    # the PDF text layer names the sheet. The subtitle rides along in the same
+    # cell: it is invisible at 1pt white, so it never paints over the drawing,
+    # but the area schedule still reaches the PDF text layer.
+    ws["A1"] = f"{title}\n{subtitle}" if subtitle else title
     ws["A1"].font = Font(name=EN_HB, sz=1, color=WHITE)
     ws["A1"].alignment = Alignment(horizontal="left", vertical="top")
 
@@ -468,8 +470,8 @@ def build_summary(wb):
         ws.column_dimensions[col].width = w
 
     band(ws, 1, 1, 4, fill=PLUM,
-         text="STFL House — Rental Agency Appointment RFQ (Land with House)\n"
-              "এসটিএফএল হাউস — ভাড়া এজেন্সি নিয়োগ দরপত্র (জমিসহ বাড়ি)",
+         text=f"{NAME_EN} — Rental Agency Appointment RFQ (Land with House)\n"
+              f"{NAME_BN} — ভাড়া এজেন্সি নিয়োগ দরপত্র (জমিসহ বাড়ি)",
          font=Font(name=EN_HB, sz=15, color=WHITE),
          align=Alignment(horizontal="left", vertical="center", wrap_text=True),
          border=BOTTOM)
@@ -506,7 +508,7 @@ def build_summary(wb):
          "Exclusive rental agency — marketing, tenant sourcing, tenancy "
          "management, rent collection, reporting",
          "House area",
-         "____ sq ft gross (Landlord to confirm)"),
+         "1,278 sq ft usable · ____ sq ft gross (Landlord to confirm)"),
         ("Commercial models",
          "Three structures: A MUTAH · B NIKAH · C USHUL — bidder prices all "
          "three",
@@ -1569,8 +1571,8 @@ PROPERTY_ROWS = [
      "Verify against deed"),
     ("P-03", "Land title", "Title deed, mutation (khatian), tax receipt",
      "Landlord to provide", "Verify originals"),
-    ("P-04", "House area", "____ sq ft gross / ____ sq ft net",
-     "Landlord to confirm", "Measure on inspection"),
+    ("P-04", "House area", "1,278 sq ft usable · ____ sq ft gross / "
+     "____ sq ft net", "Landlord to confirm", "Measure on inspection"),
     ("P-05", "Storeys", "____ storeys", "Landlord to confirm",
      "Verify on inspection"),
     ("P-06", "Rooms", "____ total · ____ chargeable · ____ rent-free",
@@ -2089,7 +2091,8 @@ def build_workbook() -> Path:
         wb, "STFL-0004-DR-01",
         "STFL-0004-DR-01 — Ground Floor Plan (Existing) · Sukur Mohammad "
         "House, East Ullon Road, West Rampura, Dhaka-1217",
-        "Plot 36 ft × 47 ft · 1,692 sq ft · built-up 1,914 sq ft · scale 1:100",
+        "Plot 36 ft × 47 ft · 1,692 sq ft · built-up 1,914 sq ft · usable 1,278 "
+        "sq ft · scale 1:100",
         PLAN,
     )
 
