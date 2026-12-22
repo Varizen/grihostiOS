@@ -29,7 +29,9 @@ final = img.resize(
     (TARGET_W, round(img.height * TARGET_W / img.width)),
     Image.LANCZOS,
 )
-out = OUT / f"{PID}.webp"
+# -2 suffix: /assets/* is served immutable for a year, so a rebuilt cover has
+# to land on a new filename or the edge keeps returning the old title band.
+out = OUT / f"{PID}-2.webp"
 final.save(out, "WEBP", quality=WEBP_QUALITY, method=6)
 print(f"{PID}: page 1 -> {final.width}x{final.height} px  "
       f"{out.stat().st_size:,} bytes")

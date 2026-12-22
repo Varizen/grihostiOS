@@ -35,7 +35,10 @@ export const PACKAGES = [
     name_bn: "গ্রিহোস্টি রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট",
     tag: "STFL House, Dhaka · land with house · exclusive rental agency · First Right of Refusal",
     file: "STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.zip",
-    cover: "STFL-PRJ-2026-0004.webp",
+    // -2 suffix: the cover is re-rendered from the renamed workbook, and
+    // /assets/* is served with immutable max-age=31536000 — the bare name
+    // would keep serving the old title band from the edge cache.
+    cover: "STFL-PRJ-2026-0004-2.webp",
   },
 ];
 
