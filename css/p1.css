@@ -1295,6 +1295,37 @@ button, input, select { font-family: inherit; }
   background: linear-gradient(135deg, #16A34A 0%, #4ADE80 100%);
   border-color: rgba(255, 255, 255, 0.5);
 }
+/* iOS app — placeholder chip, muted graphite so it reads as not-yet-live. */
+.footer-social a.footer-social-ios {
+  background: linear-gradient(135deg, #23272F 0%, #343A44 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.footer-social a.footer-social-ios:hover {
+  background: linear-gradient(135deg, #2C313B 0%, #414855 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+/* "coming soon" flash toast */
+.fs-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 300;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1B2430 0%, #22303C 55%, #1A2A24 100%);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.85);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+  max-width: 320px;
+}
+.fs-toast.is-on { opacity: 1; transform: translateY(0); }
 /* ...but the login tile and the footer panel DO carry the gradient */
 .footer-login-tile {
   /* its own surface — a cool slate panel that separates the account door from

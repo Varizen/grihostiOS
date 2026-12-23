@@ -284,6 +284,41 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+     "Coming soon" flash for placeholder footer chips (iOS app store).
+     Exposed globally because the chip is an inline onclick anchor.
+     ------------------------------------------------------------------ */
+  let fsToastEl = null;
+  let fsToastTimer = null;
+
+  window.showComingSoon = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const bn = document.documentElement.lang === "bn";
+    const msg = e && e.currentTarget && e.currentTarget.dataset.msg
+      ? e.currentTarget.dataset.msg
+      : bn
+        ? "আইওএস অ্যাপ — শীঘ্রই আসছে"
+        : "iOS app — coming soon";
+
+    if (!fsToastEl) {
+      fsToastEl = document.createElement("div");
+      fsToastEl.className = "fs-toast";
+      fsToastEl.setAttribute("role", "status");
+      fsToastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(fsToastEl);
+    }
+
+    fsToastEl.textContent = msg;
+    /* restart the flash even on rapid repeat clicks */
+    fsToastEl.classList.remove("is-on");
+    void fsToastEl.offsetWidth;
+    fsToastEl.classList.add("is-on");
+
+    clearTimeout(fsToastTimer);
+    fsToastTimer = setTimeout(() => fsToastEl.classList.remove("is-on"), 2600);
+    return false;
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     initLogin();
     updateAuthUI();
