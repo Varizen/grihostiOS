@@ -225,7 +225,16 @@
     const signedInLabel = (bn ? "লগআউট (" : "Logout (") + role.toUpperCase() + ")";
     const signInLabel = bn ? "প্রবেশ" : "Login";
     if (headerBtn) headerBtn.textContent = authed ? signedInLabel : signInLabel;
-    if (footBtn) footBtn.textContent = authed ? signedInLabel : (bn ? "সাইন ইন →" : "Sign In →");
+    if (footBtn) {
+      const label = authed ? signedInLabel : (bn ? "সাইন ইন" : "Sign In");
+      if (footBtn.querySelector("svg")) {
+        /* icon chip — keep the glyph, update the accessible label only */
+        footBtn.setAttribute("aria-label", label);
+        footBtn.setAttribute("title", label);
+      } else {
+        footBtn.textContent = authed ? signedInLabel : (bn ? "সাইন ইন →" : "Sign In →");
+      }
+    }
 
     if (status) {
       if (authed) {
@@ -259,7 +268,10 @@
     ["headerLoginBtn", "footerSignInBtn"].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        /* the footer control is a link to account.html — stop the default
+           so the logout branch stays in place */
+        if (el.tagName === "A") e.preventDefault();
         if (sessionStorage.getItem("stflAuthed") === "1") {
           sessionStorage.removeItem("stflAuthed");
           sessionStorage.removeItem("stflRole");

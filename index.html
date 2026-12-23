@@ -459,19 +459,10 @@
         <a href="app/index.html" class="footer-social-app" aria-label="Android app — beta APK download">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.15-.55.4.4 0 0 0-.55.15l-1.86 3.22a11.4 11.4 0 0 0-9.76 0L5.26 5.9a.4.4 0 0 0-.55-.15.4.4 0 0 0-.15.55l1.84 3.18A10.2 10.2 0 0 0 2 17.5h20a10.2 10.2 0 0 0-4.4-8.02zM7 14.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
         </a>
-      </div>
-
-      <!-- Public account entry — one door only. Sign-in and registration live on
-           the dedicated account page; staff access is signposted there, not here. -->
-      <div class="footer-login-tile" id="accountCenter">
-        <div>
-          <span class="eyebrow" style="background:rgba(74,222,128,0.16);color:#4ADE80;" data-i18n="footLoginTag">ACCOUNT CENTER • SohaelTasneem Foundation &amp; RESIDENT OS</span>
-          <h3 style="font-family:var(--font-display);font-size:22px;margin:8px 0 4px;color:#fff;" data-i18n="footLoginTitle">Account Center</h3>
-          <p id="accountStatusText" style="font-size:13px;color:#CBD5E1;margin:0;" data-i18n="footLoginSub">Sign in to manage your tenancy, agreements, utility ledger and rent receipts.</p>
-        </div>
-        <div class="footer-login-actions footer-login-actions--public">
-          <button type="button" id="footerSignInBtn" class="btn btn-green" data-i18n="footSignIn">Sign In →</button>
-        </div>
+        <!-- Account center — far right of the rail, same small chip as the rest. -->
+        <a href="account.html" id="footerSignInBtn" class="footer-social-account" aria-label="Account Center — sign in" title="Account Center">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5zm0 1.9c-4.06 0-7.5 2.05-7.5 4.6V20h15v-1.5c0-2.55-3.44-4.6-7.5-4.6z"/></svg>
+        </a>
       </div>
 
       <!-- Unified Footer Panel — single surface, no separate tiles -->
@@ -526,7 +517,7 @@
           <h4 data-i18n="footPartners">Partners &amp; Desk</h4>
           <ul>
             <li><a href="#yield" data-i18n="footYieldPanel">Yield-Repair Panel</a></li>
-            <li><a href="#accountCenter" data-i18n="footAccountLogin">Account Center Login</a></li>
+            <li><a href="account.html" data-i18n="footAccountLogin">Account Center Login</a></li>
             <li><a href="rfq/index.html" data-i18n="footRfqPackages">RFQ Packages ↗</a></li>
             <li><a href="app/index.html" data-i18n="footAndroidApp">Android App (Beta) ↗</a></li>
             <li><a href="brandcenter/brand.html" target="_blank" data-i18n="footBrandCenter">Brand Center ↗</a></li>

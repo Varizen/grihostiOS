@@ -1286,6 +1286,15 @@ button, input, select { font-family: inherit; }
   background: linear-gradient(135deg, #4A2A50 0%, #6D3A76 100%);
   border-color: rgba(255, 255, 255, 0.5);
 }
+/* Account center — far right of the rail, green to match the old Sign In button. */
+.footer-social a.footer-social-account {
+  background: linear-gradient(135deg, #15803D 0%, #22C55E 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.footer-social a.footer-social-account:hover {
+  background: linear-gradient(135deg, #16A34A 0%, #4ADE80 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+}
 /* ...but the login tile and the footer panel DO carry the gradient */
 .footer-login-tile {
   /* its own surface — a cool slate panel that separates the account door from
