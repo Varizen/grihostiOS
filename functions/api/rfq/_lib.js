@@ -35,10 +35,11 @@ export const PACKAGES = [
     name_bn: "গৃহস্থী রেসিডেন্সিয়াল রেন্টাল এজেন্টশিপ ১২৭৮ বর্গফুট",
     tag: "STFL House, Dhaka · land with house · exclusive rental agency · First Right of Refusal",
     file: "STFL-PRJ-2026-0004_GrihostiOS_Residential_Rental_Agentship_1278_SQFT.zip",
-    // -2 suffix: the cover is re-rendered from the renamed workbook, and
-    // /assets/* is served with immutable max-age=31536000 — the bare name
-    // would keep serving the old title band from the edge cache.
-    cover: "STFL-PRJ-2026-0004-2.webp",
+    // -3 suffix: the cover is re-rendered from the workbook that now carries
+    // the response deadline, and /assets/* is served with immutable
+    // max-age=31536000 — the bare name would keep serving the old title band
+    // from the edge cache.
+    cover: "STFL-PRJ-2026-0004-3.webp",
   },
 ];
 
@@ -58,6 +59,17 @@ export function normEmail(v) {
 
 export function validEmail(v) {
   return EMAIL_RE.test(normEmail(v));
+}
+
+/**
+ * When the Cloudflare API token is unavailable (expired, or the account is on
+ * a plan that cannot call Email Routing), the gate can still release the
+ * download link. Set RFQ_GATE_FALLBACK=1 on the Pages project to enable it.
+ * This is deliberately explicit: it disables email verification, so it must
+ * be a conscious operator choice, not a silent degradation.
+ */
+export function gateFallback(env) {
+  return String(env.RFQ_GATE_FALLBACK || "").trim() === "1";
 }
 
 /** 32 hex chars — good enough for a single-use download token. */

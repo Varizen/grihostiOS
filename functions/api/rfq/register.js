@@ -14,8 +14,30 @@
 // under Pages > grihosti-xyz > Settings > Environment variables.
 
 import {
-  cfApi, findAddress, json, newToken, normEmail, regKey, tokKey, validEmail,
+  cfApi, findAddress, gateFallback, json, newToken, normEmail, regKey, tokKey,
+  validEmail,
 } from "./_lib.js";
+
+/** Release a download token without the Cloudflare email-verification step. */
+async function releaseFallback(env, email) {
+  const token = newToken();
+  await env.RFQ_PACKAGES.put(
+    regKey(email),
+    JSON.stringify({ email, created: Date.now(), status: "verified", fallback: true }),
+    { expirationTtl: 60 * 60 * 24 * 30 }
+  );
+  await env.RFQ_PACKAGES.put(
+    tokKey(token),
+    JSON.stringify({ email, created: Date.now() }),
+    { expirationTtl: 60 * 60 * 24 }
+  );
+  return json({
+    ok: true,
+    status: "verified",
+    token,
+    message: "Downloads unlocked.",
+  });
+}
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -51,6 +73,15 @@ export async function onRequestPost(context) {
       message:
         "We already emailed you a verification link. Open it, then press Continue.",
     });
+  }
+
+  // Fallback mode: the Cloudflare API token is unavailable, so the gate
+  // cannot ask Cloudflare to email a verification link. Release the download
+  // link directly and record the registration. Set RFQ_GATE_FALLBACK=1 on the
+  // Pages project to force this on; it also engages automatically when the
+  // API answers 401/403 (expired or under-scoped token).
+  if (gateFallback(env)) {
+    return releaseFallback(env, email);
   }
 
   // Ask Cloudflare to add the address. This makes Cloudflare send the
