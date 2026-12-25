@@ -37,20 +37,48 @@
   <main class="rfq-wrap">
 
     <section class="rfq-hero">
-      <h2>Four packaged RFQs</h2>
-      <p class="rfq-hero-bn">চারটি দরপত্র প্যাকেজ</p>
-      <p class="rfq-lede">
-        Each package is a single ZIP holding the worked BOQ workbook
-        (<code>.xlsx</code>) and the matching PDF, both set for A4 printing
-        throughout. Register your email address, confirm the verification link
-        Cloudflare emails you, and the downloads unlock.
-      </p>
-      <p class="rfq-lede-rn">
-        প্রতিটি প্যাকেজে একটি জিপ ফাইল আছে — এর ভিতরে কাজের হিসাবের এক্সেল
-        (<code>.xlsx</code>) ও একই নথির পিডিএফ, দুটিই পুরোটাই এ৪ কাগজে ছাপার
-        উপযোগী। আপনার ইমেইল ঠিকানা নিবন্ধন করুন, ক্লাউডফ্লেয়ার যে যাচাই লিংক
-        পাঠাবে তা নিশ্চিত করুন, তারপর ডাউনলোড খুলে যাবে।
-      </p>
+      <div class="rfq-letter">
+        <p class="rfq-letter-salute">Dear Respected Partner(s),</p>
+        <p class="rfq-letter-salute-bn">সম্মানিত অংশীদার,</p>
+
+        <p class="rfq-lede">
+          Greetings from <strong>GrihostiOS</strong> — SohaelTasneem Foundation (STFL).
+          We are pleased to invite your firm to participate in our four open RFQ
+          packages. Each package is a single ZIP holding the worked BOQ workbook
+          (<code>.xlsx</code>) and the matching PDF, both set for A4 printing
+          throughout.
+        </p>
+        <p class="rfq-lede-rn">
+          গৃহস্থী ওএস — সোহেলতাসনীম ফাউন্ডেশন (এসটিএফএল) থেকে শুভেচ্ছা। আমাদের
+          চারটি চলমান দরপত্র প্যাকেজে অংশগ্রহণের জন্য আপনার প্রতিষ্ঠানকে সাদরে
+          আমন্ত্রণ জানাচ্ছি। প্রতিটি প্যাকেজে একটি জিপ ফাইল আছে — এর ভিতরে কাজের
+          হিসাবের এক্সেল (<code>.xlsx</code>) ও একই নথির পিডিএফ, দুটিই পুরোটাই
+          এ৪ কাগজে ছাপার উপযোগী।
+        </p>
+
+        <p class="rfq-lede">
+          To receive the documents, please register your email address below and
+          confirm the verification link Cloudflare emails you. The downloads then
+          unlock for 24 hours. The last date for submission is shown against each
+          tender in the list below.
+        </p>
+        <p class="rfq-lede-rn">
+          নথি পেতে নিচে আপনার ইমেইল ঠিকানা নিবন্ধন করুন এবং ক্লাউডফ্লেয়ার যে যাচাই
+          লিংক পাঠাবে তা নিশ্চিত করুন। এরপর ২৪ ঘণ্টার জন্য ডাউনলোড খুলে যাবে।
+          জমা দেওয়ার শেষ তারিখ নিচের তালিকায় প্রতিটি দরপত্রের পাশে দেওয়া আছে।
+        </p>
+
+        <p class="rfq-letter-sign">
+          With warm regards,<br />
+          <strong>Procurement Office</strong><br />
+          GrihostiOS · SohaelTasneem Foundation
+        </p>
+        <p class="rfq-letter-sign-bn">
+          আন্তরিক শুভেচ্ছাসহ,<br />
+          <strong>ক্রয় দপ্তর</strong><br />
+          গৃহস্থী ওএস · সোহেলতাসনীম ফাউন্ডেশন
+        </p>
+      </div>
     </section>
 
     <section class="rfq-tenders" id="tenders" aria-labelledby="tendersTitle">
@@ -176,6 +204,46 @@
       font-size: clamp(1.5rem, 3.4vw, 2rem);
       margin: 0 0 2px;
       color: var(--plum);
+    }
+
+    /* ---- salutation letter ---- */
+    .rfq-letter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+
+    .rfq-letter-salute {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--plum);
+      margin: 0 0 2px;
+    }
+
+    .rfq-letter-salute-bn {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: calc(1.05rem - 2px);
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.62;
+    }
+
+    .rfq-letter-sign {
+      font-size: .92rem;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin: 16px 0 0;
+    }
+
+    .rfq-letter-sign-bn {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: calc(.92rem - 2px);
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 6px 0 0;
     }
 
     .rfq-hero-bn,
