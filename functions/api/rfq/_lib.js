@@ -12,6 +12,7 @@ export const PACKAGES = [
     tag: "173 Ullon · 828 sq ft two-storey steel-frame retail · Dhaka",
     file: "STFL-PRJ-2026-0001_Storefront_Ullon_Road_828_SQFT.zip",
     cover: "STFL-PRJ-2026-0001.webp",
+    due: "2026-12-31",
   },
   {
     id: "STFL-PRJ-2026-0002",
@@ -20,6 +21,7 @@ export const PACKAGES = [
     tag: "Site A · Plot 013, Road 107B, Sector 10, Purbachal New Town, Dhaka 1460",
     file: "STFL-PRJ-2026-0002_Kit_House_Purbachal_160_SQFT.zip",
     cover: "STFL-PRJ-2026-0002.webp",
+    due: "2026-12-31",
   },
   {
     id: "STFL-PRJ-2026-0003",
@@ -28,6 +30,7 @@ export const PACKAGES = [
     tag: "Site B · Barotopa Bazar, Mawna Union, Sreepur, Gazipur · 100% off-grid",
     file: "STFL-PRJ-2026-0003_Flatpack_Offgrid_Mawna_160_SQFT.zip",
     cover: "STFL-PRJ-2026-0003.webp",
+    due: "2026-12-31",
   },
   {
     id: "STFL-PRJ-2026-0004",
@@ -40,6 +43,7 @@ export const PACKAGES = [
     // max-age=31536000 — the bare name would keep serving the old title band
     // from the edge cache.
     cover: "STFL-PRJ-2026-0004-3.webp",
+    due: "2026-12-31",
   },
 ];
 

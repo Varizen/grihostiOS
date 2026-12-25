@@ -24,6 +24,7 @@ export async function onRequestGet(context) {
       tag: p.tag,
       file: p.file,
       cover: p.cover || "",
+      due: p.due || "",
       bytes: (meta && meta.bytes) || 0,
       available: !!(meta && meta.bytes),
     });
