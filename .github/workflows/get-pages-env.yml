@@ -16,16 +16,17 @@ jobs:
           curl -sS \
             -H "Authorization: Bearer ${CF_TOKEN}" \
             "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/pages/projects/grihosti-xyz" \
-            | python3 -c "
-import sys, json
-d = json.load(sys.stdin)
-print('success:', d.get('success'))
-cfg = (d.get('result') or {}).get('deployment_configs') or {}
-for env_name, env in cfg.items():
-    ev = (env or {}).get('env_vars') or {}
-    print(env_name, '->', sorted(ev.keys()))
-    for k, v in ev.items():
-        t = (v or {}).get('type')
-        val = (v or {}).get('value')
-        print('   ', k, t, (val if t != 'secret_text' else '***'))
-"
+            -o /tmp/pages.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/pages.json"))
+          print("success:", d.get("success"))
+          cfg = (d.get("result") or {}).get("deployment_configs") or {}
+          for env_name, env in cfg.items():
+              ev = (env or {}).get("env_vars") or {}
+              print(env_name, "->", sorted(ev.keys()))
+              for k, v in ev.items():
+                  t = (v or {}).get("type")
+                  val = (v or {}).get("value")
+                  print("   ", k, t, (val if t != "secret_text" else "***"))
+          PY
