@@ -1005,20 +1005,29 @@
           var row = document.createElement("div");
           row.className = "rfq-pkg-row";
 
-          var a = document.createElement("a");
-          a.className = "rfq-btn";
-          a.style.textDecoration = "none";
-          a.href = "../api/rfq/download?token=" + encodeURIComponent(tk) +
-                   "&id=" + encodeURIComponent(p.id);
-          a.textContent = "Download ZIP";
-          a.setAttribute("download", p.file);
+          if (p.id === "STFL-PRJ-2026-0004") {
+            var direct = document.createElement("span");
+            direct.className = "rfq-tender-na";
+            direct.textContent = "Direct inquiry only";
+            direct.title = "Contact question.gos@atomicmail.io for appointment package";
+            row.appendChild(direct);
+          } else {
+            var a = document.createElement("a");
+            a.className = "rfq-btn";
+            a.style.textDecoration = "none";
+            a.href = "../api/rfq/download?token=" + encodeURIComponent(tk) +
+                     "&id=" + encodeURIComponent(p.id);
+            a.textContent = "Download ZIP";
+            a.setAttribute("download", p.file);
 
-          var size = document.createElement("span");
-          size.className = "rfq-pkg-size";
-          size.textContent = fmtBytes(p.bytes);
+            var size = document.createElement("span");
+            size.className = "rfq-pkg-size";
+            size.textContent = fmtBytes(p.bytes);
 
-          row.appendChild(a);
-          row.appendChild(size);
+            row.appendChild(a);
+            row.appendChild(size);
+          }
+
           body.appendChild(id);
           body.appendChild(h);
           body.appendChild(bn);
@@ -1030,12 +1039,18 @@
           // Document preview, right side. Decorative — the alt text names the
           // file so a screen reader still gets a useful description.
           if (p.cover) {
-            var thumb = document.createElement("a");
-            thumb.className = "rfq-pkg-thumb";
-            thumb.href = "../api/rfq/download?token=" + encodeURIComponent(tk) +
-                         "&id=" + encodeURIComponent(p.id);
-            thumb.setAttribute("download", p.file);
-            thumb.setAttribute("aria-label", "Download " + p.name_en + " ZIP");
+            var thumb;
+            if (p.id === "STFL-PRJ-2026-0004") {
+              thumb = document.createElement("div");
+              thumb.className = "rfq-pkg-thumb";
+            } else {
+              thumb = document.createElement("a");
+              thumb.className = "rfq-pkg-thumb";
+              thumb.href = "../api/rfq/download?token=" + encodeURIComponent(tk) +
+                           "&id=" + encodeURIComponent(p.id);
+              thumb.setAttribute("download", p.file);
+              thumb.setAttribute("aria-label", "Download " + p.name_en + " ZIP");
+            }
 
             var img = document.createElement("img");
             img.src = "../assets/rfq/" + p.cover;
