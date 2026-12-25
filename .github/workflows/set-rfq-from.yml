@@ -1,0 +1,30 @@
+name: Set RFQ sender address
+
+on:
+  workflow_dispatch:
+
+jobs:
+  set-from:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch RFQ_FROM on the Pages project
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          body='{"deployment_configs":{"production":{"env_vars":{"RFQ_FROM":{"type":"plain_text","value":"hi@grihosti.xyz"}}}}}'
+          curl -sS -X PATCH \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            -H "content-type: application/json" \
+            --data "${body}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/pages/projects/grihosti-xyz" \
+            -o /tmp/patch.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/patch.json"))
+          print("success:", d.get("success"))
+          print("errors:", [e.get("message") for e in d.get("errors", [])])
+          ev = ((d.get("result") or {}).get("deployment_configs") or {}).get("production", {}).get("env_vars", {})
+          print("RFQ_FROM:", (ev.get("RFQ_FROM") or {}).get("value"))
+          PY
