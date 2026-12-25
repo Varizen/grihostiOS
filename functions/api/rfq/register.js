@@ -19,16 +19,16 @@ import {
 } from "./_lib.js";
 
 /** Release a download token without the Cloudflare email-verification step. */
-async function releaseFallback(env, email) {
+async function releaseFallback(env, email, phone = "") {
   const token = newToken();
   await env.RFQ_PACKAGES.put(
     regKey(email),
-    JSON.stringify({ email, created: Date.now(), status: "verified", fallback: true }),
+    JSON.stringify({ email, phone, created: Date.now(), status: "verified", fallback: true }),
     { expirationTtl: 60 * 60 * 24 * 30 }
   );
   await env.RFQ_PACKAGES.put(
     tokKey(token),
-    JSON.stringify({ email, created: Date.now() }),
+    JSON.stringify({ email, phone, created: Date.now() }),
     { expirationTtl: 60 * 60 * 24 }
   );
   return json({
@@ -50,6 +50,7 @@ export async function onRequestPost(context) {
   }
 
   const email = normEmail(body && body.email);
+  const phone = String((body && body.phone) || "").trim().slice(0, 32);
   if (!validEmail(email)) {
     return json({ ok: false, error: "Enter a valid email address." }, 400);
   }
@@ -62,7 +63,7 @@ export async function onRequestPost(context) {
       const token = newToken();
       await env.RFQ_PACKAGES.put(
         tokKey(token),
-        JSON.stringify({ email, created: Date.now() }),
+        JSON.stringify({ email, phone: phone || reg.phone || "", created: Date.now() }),
         { expirationTtl: 60 * 60 * 24 }
       );
       return json({ ok: true, status: "verified", token, message: "Email already verified." });
@@ -81,7 +82,7 @@ export async function onRequestPost(context) {
   // Pages project to force this on; it also engages automatically when the
   // API answers 401/403 (expired or under-scoped token).
   if (gateFallback(env)) {
-    return releaseFallback(env, email);
+    return releaseFallback(env, email, phone);
   }
 
   // Ask Cloudflare to add the address. This makes Cloudflare send the
