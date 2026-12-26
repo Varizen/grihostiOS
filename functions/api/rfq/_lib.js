@@ -78,11 +78,12 @@ export function gateFallback(env) {
 
 /**
  * True when the Cloudflare API rejected our credentials (expired or
- * under-scoped token). The gate treats this the same as fallback mode so a
- * dead token can never take the download gate offline.
+ * under-scoped token) or could not be reached at all. The gate treats this
+ * the same as fallback mode so a dead token can never take the download gate
+ * offline.
  */
 export function isAuthFailure(res) {
-  return !!res && (res.status === 401 || res.status === 403);
+  return !!res && (res.status === 0 || res.status === 401 || res.status === 403);
 }
 
 /** 32 hex chars — good enough for a single-use download token. */
@@ -92,15 +93,54 @@ export function newToken(bytes = 16) {
   return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+const OAUTH_CLIENT_ID = "54d11594-84e4-41aa-b438-e81b8fa78ee7";
+const OAUTH_TOKEN_URL = "https://dash.cloudflare.com/oauth2/token";
+const OAUTH_CACHE_KEY = "oauth:access";
+
 /**
- * Call the Cloudflare API. Returns { ok, status, body } and never throws.
+ * Mint a short-lived Cloudflare access token from the reusable OAuth refresh
+ * token stored in CF_OAUTH_REFRESH_TOKEN. Cached in KV for ~50 minutes so we
+ * do not hit the token endpoint on every request.
  */
-export async function cfApi(env, path, init = {}) {
-  const token = env.CF_API_TOKEN;
-  const acct = env.CF_ACCOUNT_ID;
-  if (!token || !acct) {
-    return { ok: false, status: 0, body: { errors: [{ message: "CF_API_TOKEN / CF_ACCOUNT_ID not configured" }] } };
+async function oauthAccessToken(env, force = false) {
+  const rt = env.CF_OAUTH_REFRESH_TOKEN;
+  if (!rt) return null;
+  if (!force) {
+    try {
+      const cached = await env.RFQ_PACKAGES.get(OAUTH_CACHE_KEY);
+      if (cached) return cached;
+    } catch (_) {}
   }
+  let r;
+  try {
+    r = await fetch(OAUTH_TOKEN_URL, {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: rt,
+        client_id: OAUTH_CLIENT_ID,
+      }).toString(),
+    });
+  } catch (_) {
+    return null;
+  }
+  if (!r.ok) return null;
+  let j = null;
+  try {
+    j = await r.json();
+  } catch (_) {
+    return null;
+  }
+  const at = j && j.access_token;
+  if (!at) return null;
+  try {
+    await env.RFQ_PACKAGES.put(OAUTH_CACHE_KEY, at, { expirationTtl: 3000 });
+  } catch (_) {}
+  return at;
+}
+
+async function cfFetch(acct, token, path, init) {
   const url = `https://api.cloudflare.com/client/v4/accounts/${acct}${path}`;
   const headers = Object.assign(
     { authorization: `Bearer ${token}`, "content-type": "application/json" },
@@ -119,6 +159,35 @@ export async function cfApi(env, path, init = {}) {
     body = null;
   }
   return { ok: r.ok && body && body.success !== false, status: r.status, body };
+}
+
+/**
+ * Call the Cloudflare API. Returns { ok, status, body } and never throws.
+ * Prefers CF_API_TOKEN; if that is missing or rejected, falls back to an
+ * access token minted from CF_OAUTH_REFRESH_TOKEN.
+ */
+export async function cfApi(env, path, init = {}) {
+  const acct = env.CF_ACCOUNT_ID;
+  if (!acct) {
+    return { ok: false, status: 0, body: { errors: [{ message: "CF_ACCOUNT_ID not configured" }] } };
+  }
+  let res = null;
+  if (env.CF_API_TOKEN) {
+    res = await cfFetch(acct, env.CF_API_TOKEN, path, init);
+    if (res.ok) return res;
+    if (res.status !== 401 && res.status !== 403) return res;
+  }
+  if (env.CF_OAUTH_REFRESH_TOKEN) {
+    let at = await oauthAccessToken(env);
+    if (at) {
+      const res2 = await cfFetch(acct, at, path, init);
+      if (res2.ok || res2.status !== 401) return res2;
+      // cached access token may be stale — refresh once more
+      at = await oauthAccessToken(env, true);
+      if (at) return cfFetch(acct, at, path, init);
+    }
+  }
+  return res || { ok: false, status: 0, body: { errors: [{ message: "CF_API_TOKEN / CF_OAUTH_REFRESH_TOKEN not configured" }] } };
 }
 
 /** Read the account's destination-address list and find one email. */
