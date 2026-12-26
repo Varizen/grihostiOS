@@ -188,10 +188,10 @@
           <p class="rfq-bn">ডাউনলোড উন্মুক্ত হয়েছে</p>
         </div>
       </div>
-      <p class="rfq-lede">
+      <p class="rfq-lede" id="unlockedLede">
         Your email is verified. Use the download buttons above or below to save your RFQ packages.
       </p>
-      <p class="rfq-hint rfq-expiry">
+      <p class="rfq-hint rfq-expiry" id="unlockedExpiry">
         Links stay valid for 24 hours from verification.
         <span class="rfq-bn-inline">যাচাইয়ের পর ২৪ ঘণ্টা পর্যন্ত লিংক সক্রিয় থাকবে।</span>
       </p>
@@ -892,6 +892,20 @@
         }
         if (regBtn) regBtn.textContent = "Unlock downloads";
         if (hint) hint.textContent = "ডাউনলোড আনলক করুন";
+        var lede = document.getElementById("unlockedLede");
+        if (lede) {
+          lede.textContent =
+            "Your downloads are unlocked. Use the download buttons above or below " +
+            "to save your RFQ packages.";
+        }
+        var expiry = document.getElementById("unlockedExpiry");
+        if (expiry) {
+          expiry.textContent = "Links stay valid for 24 hours. ";
+          var bn = document.createElement("span");
+          bn.className = "rfq-bn-inline";
+          bn.textContent = "লিংক ২৪ ঘণ্টা পর্যন্ত সক্রিয় থাকবে।";
+          expiry.appendChild(bn);
+        }
       }
 
       async function loadTenders() {
