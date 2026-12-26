@@ -1,0 +1,53 @@
+name: Set Cloudflare API token for the RFQ gate
+
+# Restores real email verification on the RFQ download gate.
+#
+# The gate needs a Cloudflare API token with these permissions:
+#   Account > Email Routing Addresses: Edit
+#   Account > Workers KV Storage: Edit
+#
+# Create one at https://dash.cloudflare.com/profile/api-tokens, then add it as
+# the repository secret CF_API_TOKEN and run this workflow. It writes the token
+# to the Pages project and removes RFQ_GATE_FALLBACK so the gate switches from
+# instant-unlock back to Cloudflare email verification.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  set-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch CF_API_TOKEN and clear RFQ_GATE_FALLBACK
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GATE_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GATE_TOKEN}" ]; then
+            echo "Repository secret CF_API_TOKEN is empty." >&2
+            echo "Create a token with Email Routing Addresses:Edit + Workers KV:Edit," >&2
+            echo "add it as the CF_API_TOKEN secret, then re-run this workflow." >&2
+            exit 1
+          fi
+          body=$(python3 - <<'PY'
+          import json, os
+          print(json.dumps({
+            "deployment_configs": {
+              "production": {
+                "env_vars": {
+                  "CF_API_TOKEN": {"type": "secret_text", "value": os.environ["GATE_TOKEN"]},
+                  "RFQ_GATE_FALLBACK": None,
+                }
+              }
+            }
+          }))
+          PY
+          )
+          curl -sS -X PATCH \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            -H "content-type: application/json" \
+            --data "${body}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/pages/projects/grihosti-xyz" \
+            | python3 -c "import sys,json; d=json.load(sys.stdin); print('success:', d.get('success')); print([e.get('message') for e in d.get('errors',[])])"

@@ -59,7 +59,10 @@ export async function onRequestPost(context) {
   const existing = await env.RFQ_PACKAGES.get(regKey(email));
   if (existing) {
     const reg = JSON.parse(existing);
-    if (reg.status === "verified") {
+    // A record cleared while the gate was in fallback mode must not bypass
+    // real email verification once a working credential is restored.
+    const staleFallback = !!reg.fallback && !gateFallback(env);
+    if (reg.status === "verified" && !staleFallback) {
       // already cleared — mint a fresh token and let them straight through
       const token = newToken();
       await env.RFQ_PACKAGES.put(
@@ -75,12 +78,16 @@ export async function onRequestPost(context) {
         message: reg.fallback ? "Downloads unlocked." : "Email already verified.",
       });
     }
-    return json({
-      ok: true,
-      status: "pending",
-      message:
-        "We already emailed you a verification link. Open it, then press Continue.",
-    });
+    if (reg.status === "verified" && staleFallback) {
+      // fall through to the normal verification path below
+    } else {
+      return json({
+        ok: true,
+        status: "pending",
+        message:
+          "We already emailed you a verification link. Open it, then press Continue.",
+      });
+    }
   }
 
   // Fallback mode: the Cloudflare API token is unavailable, so the gate
