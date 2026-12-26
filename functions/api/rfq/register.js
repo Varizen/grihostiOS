@@ -14,8 +14,8 @@
 // under Pages > grihosti-xyz > Settings > Environment variables.
 
 import {
-  cfApi, findAddress, gateFallback, json, newToken, normEmail, regKey, tokKey,
-  validEmail,
+  cfApi, findAddress, gateFallback, isAuthFailure, json, newToken, normEmail, regKey,
+  tokKey, validEmail,
 } from "./_lib.js";
 
 /** Release a download token without the Cloudflare email-verification step. */
@@ -100,6 +100,11 @@ export async function onRequestPost(context) {
   });
 
   if (!add.ok) {
+    // A dead or under-scoped token must not take the gate offline: fall back
+    // to releasing the download link directly.
+    if (isAuthFailure(add)) {
+      return releaseFallback(env, email, phone);
+    }
     const msg =
       (add.body && add.body.errors && add.body.errors[0] && add.body.errors[0].message) ||
       "Could not start verification.";

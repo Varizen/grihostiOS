@@ -5,8 +5,8 @@
 // the gate opens and a single-use download token is minted.
 
 import {
-  cfApi, findAddress, gateFallback, json, newToken, normEmail, regKey, tokKey,
-  validEmail,
+  cfApi, findAddress, gateFallback, isAuthFailure, json, newToken, normEmail, regKey,
+  tokKey, validEmail,
 } from "./_lib.js";
 
 export async function onRequestGet(context) {
@@ -22,7 +22,7 @@ export async function onRequestGet(context) {
   if (!hit.ok) {
     // Fallback mode: the Cloudflare API token is unavailable. If the address
     // already registered, release a fresh download token instead of failing.
-    if (gateFallback(env)) {
+    if (gateFallback(env) || isAuthFailure(hit)) {
       const existing = await env.RFQ_PACKAGES.get(regKey(email));
       if (existing) {
         const token = newToken();

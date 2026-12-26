@@ -76,6 +76,15 @@ export function gateFallback(env) {
   return String(env.RFQ_GATE_FALLBACK || "").trim() === "1";
 }
 
+/**
+ * True when the Cloudflare API rejected our credentials (expired or
+ * under-scoped token). The gate treats this the same as fallback mode so a
+ * dead token can never take the download gate offline.
+ */
+export function isAuthFailure(res) {
+  return !!res && (res.status === 401 || res.status === 403);
+}
+
 /** 32 hex chars — good enough for a single-use download token. */
 export function newToken(bytes = 16) {
   const b = new Uint8Array(bytes);
