@@ -56,13 +56,13 @@
           এ৪ কাগজে ছাপার উপযোগী।
         </p>
 
-        <p class="rfq-lede">
+        <p class="rfq-lede" id="gateIntroEn">
           To receive the documents, please register your email address below and
           confirm the verification link Cloudflare emails you. The downloads then
           unlock for 24 hours. The last date for submission is shown against each
           tender in the list below.
         </p>
-        <p class="rfq-lede-rn">
+        <p class="rfq-lede-rn" id="gateIntroBn">
           নথি পেতে নিচে আপনার ইমেইল ঠিকানা নিবন্ধন করুন এবং ক্লাউডফ্লেয়ার যে যাচাই
           লিংক পাঠাবে তা নিশ্চিত করুন। এরপর ২৪ ঘণ্টার জন্য ডাউনলোড খুলে যাবে।
           জমা দেওয়ার শেষ তারিখ নিচের তালিকায় প্রতিটি দরপত্রের পাশে দেওয়া আছে।
@@ -158,7 +158,7 @@
           placeholder="+880 1700-000000" />
 
         <button type="submit" class="rfq-btn" id="regBtn">Send verification link</button>
-        <p class="rfq-hint">যাচাই লিংক পাঠান</p>
+        <p class="rfq-hint" id="regHint">যাচাই লিংক পাঠান</p>
       </form>
 
       <div id="regMsg" class="rfq-msg" role="status" aria-live="polite" hidden></div>
@@ -873,10 +873,32 @@
         });
       }
 
+      function applyGateMode(mode) {
+        if (mode !== "instant") return;
+        var introEn = document.getElementById("gateIntroEn");
+        var introBn = document.getElementById("gateIntroBn");
+        var hint = document.getElementById("regHint");
+        if (introEn) {
+          introEn.textContent =
+            "To receive the documents, please register your email address below. " +
+            "The downloads then unlock for 24 hours. The last date for submission " +
+            "is shown against each tender in the list below.";
+        }
+        if (introBn) {
+          introBn.textContent =
+            "নথি পেতে নিচে আপনার ইমেইল ঠিকানা নিবন্ধন করুন। এরপর ২৪ ঘণ্টার জন্য " +
+            "ডাউনলোড খুলে যাবে। জমা দেওয়ার শেষ তারিখ নিচের তালিকায় প্রতিটি দরপত্রের " +
+            "পাশে দেওয়া আছে।";
+        }
+        if (regBtn) regBtn.textContent = "Unlock downloads";
+        if (hint) hint.textContent = "ডাউনলোড আনলক করুন";
+      }
+
       async function loadTenders() {
         try {
           var res = await fetch("../api/rfq/packages");
           var data = await res.json();
+          applyGateMode(data && data.gate);
           renderTenders((data && data.packages) || []);
         } catch (_) {
           tenderList.textContent = "";

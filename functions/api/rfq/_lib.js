@@ -76,6 +76,32 @@ export function gateFallback(env) {
   return String(env.RFQ_GATE_FALLBACK || "").trim() === "1";
 }
 
+const GATE_MODE_KEY = "gate:mode";
+
+/**
+ * Which gate mode is active right now:
+ *   "email"   — Cloudflare Email Routing sends a verification link
+ *   "instant" — no email is sent; downloads unlock on register
+ * The page reads this so its copy never promises an email that is not sent.
+ * Probes the credential (cached in KV for 5 minutes) because a token can be
+ * present yet dead.
+ */
+export async function gateMode(env) {
+  if (gateFallback(env)) return "instant";
+  if (!env.CF_ACCOUNT_ID) return "instant";
+  if (!env.CF_API_TOKEN && !env.CF_OAUTH_REFRESH_TOKEN) return "instant";
+  try {
+    const cached = await env.RFQ_PACKAGES.get(GATE_MODE_KEY);
+    if (cached === "email" || cached === "instant") return cached;
+  } catch (_) {}
+  const probe = await cfApi(env, "/email/routing/addresses?per_page=5", { method: "GET" });
+  const mode = probe.ok ? "email" : "instant";
+  try {
+    await env.RFQ_PACKAGES.put(GATE_MODE_KEY, mode, { expirationTtl: 300 });
+  } catch (_) {}
+  return mode;
+}
+
 /**
  * True when the Cloudflare API rejected our credentials (expired or
  * under-scoped token) or could not be reached at all. The gate treats this
@@ -96,21 +122,29 @@ export function newToken(bytes = 16) {
 const OAUTH_CLIENT_ID = "54d11594-84e4-41aa-b438-e81b8fa78ee7";
 const OAUTH_TOKEN_URL = "https://dash.cloudflare.com/oauth2/token";
 const OAUTH_CACHE_KEY = "oauth:access";
+const OAUTH_REFRESH_KEY = "oauth:refresh";
 
 /**
- * Mint a short-lived Cloudflare access token from the reusable OAuth refresh
- * token stored in CF_OAUTH_REFRESH_TOKEN. Cached in KV for ~50 minutes so we
- * do not hit the token endpoint on every request.
+ * Mint a short-lived Cloudflare access token from the OAuth refresh token.
+ *
+ * Cloudflare rotates the refresh token on every use, so the rotated value is
+ * persisted in KV and preferred over the CF_OAUTH_REFRESH_TOKEN env seed on
+ * the next call. Without that, the first refresh would invalidate the seed
+ * and every later call would fail with invalid_grant.
  */
 async function oauthAccessToken(env, force = false) {
-  const rt = env.CF_OAUTH_REFRESH_TOKEN;
-  if (!rt) return null;
   if (!force) {
     try {
       const cached = await env.RFQ_PACKAGES.get(OAUTH_CACHE_KEY);
       if (cached) return cached;
     } catch (_) {}
   }
+  let rt = null;
+  try {
+    rt = await env.RFQ_PACKAGES.get(OAUTH_REFRESH_KEY);
+  } catch (_) {}
+  if (!rt) rt = env.CF_OAUTH_REFRESH_TOKEN;
+  if (!rt) return null;
   let r;
   try {
     r = await fetch(OAUTH_TOKEN_URL, {
@@ -136,6 +170,9 @@ async function oauthAccessToken(env, force = false) {
   if (!at) return null;
   try {
     await env.RFQ_PACKAGES.put(OAUTH_CACHE_KEY, at, { expirationTtl: 3000 });
+    if (j.refresh_token) {
+      await env.RFQ_PACKAGES.put(OAUTH_REFRESH_KEY, j.refresh_token);
+    }
   } catch (_) {}
   return at;
 }

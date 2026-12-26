@@ -5,7 +5,7 @@
 // Sizes come from the small `package:<ID>:meta` entries written by
 // push_packages_kv.py — we never pull a whole zip just to answer this.
 
-import { PACKAGES, json } from "./_lib.js";
+import { PACKAGES, gateMode, json } from "./_lib.js";
 
 export async function onRequestGet(context) {
   const { env } = context;
@@ -29,5 +29,5 @@ export async function onRequestGet(context) {
       available: !!(meta && meta.bytes),
     });
   }
-  return json({ ok: true, packages: out });
+  return json({ ok: true, gate: await gateMode(env), packages: out });
 }
