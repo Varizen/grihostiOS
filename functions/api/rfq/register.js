@@ -35,6 +35,7 @@ async function releaseFallback(env, email, phone = "") {
     ok: true,
     status: "verified",
     token,
+    fallback: true,
     message: "Downloads unlocked.",
   });
 }
@@ -66,7 +67,13 @@ export async function onRequestPost(context) {
         JSON.stringify({ email, phone: phone || reg.phone || "", created: Date.now() }),
         { expirationTtl: 60 * 60 * 24 }
       );
-      return json({ ok: true, status: "verified", token, message: "Email already verified." });
+      return json({
+        ok: true,
+        status: "verified",
+        token,
+        fallback: !!reg.fallback,
+        message: reg.fallback ? "Downloads unlocked." : "Email already verified.",
+      });
     }
     return json({
       ok: true,

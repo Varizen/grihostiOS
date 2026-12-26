@@ -31,7 +31,7 @@ export async function onRequestGet(context) {
           JSON.stringify({ email, created: Date.now() }),
           { expirationTtl: 60 * 60 * 24 }
         );
-        return json({ ok: true, status: "verified", token });
+        return json({ ok: true, status: "verified", token, fallback: true });
       }
       return json({ ok: true, status: "pending" });
     }
